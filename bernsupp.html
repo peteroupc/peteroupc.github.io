@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/bernsupp.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/bernsupp.html">
 <meta name="citation_title" content="Supplemental Notes for Bernoulli Factory Algorithms">
-<meta name="dc.date" content="2026-11-23">
-<meta name="citation_date" content="2026/11/23">
-<meta name="citation_publication_date" content="2026/11/23">
-<meta name="citation_online_date" content="2026/11/23">
+<meta name="dc.date" content="2026-11-28">
+<meta name="citation_date" content="2026/11/28">
+<meta name="citation_publication_date" content="2026/11/28">
+<meta name="citation_online_date" content="2026/11/28">
 <meta property="og:title" content="Supplemental Notes for Bernoulli Factory Algorithms">
 <meta property="og:description" content="Supplemental Notes for Bernoulli Factory Algorithms">
 <meta name="description" content="Supplemental Notes for Bernoulli Factory Algorithms">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="supplemental-notes-for-bernoulli-factory-algorithms">Supplemental Notes for Bernoulli Factory Algorithms</h1><p>This version of the document is dated 2026-11-23.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="supplemental-notes-for-bernoulli-factory-algorithms">Supplemental Notes for Bernoulli Factory Algorithms</h1><p>This version of the document is dated 2026-11-28.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -1217,7 +1217,14 @@
   <p>$C_0$ or $C_1$ may depend on $r$ and the sequence $W_n$, but not on $f$, $\lambda$, or $n$. When $C_0$ or $C_1$ exists, find a good upper bound for it.</p>
 </blockquote>
 
-<p>On October 14, 2026, a reader sent me a proof of a <a href="https://peteroupc.github.io/bernreq.html#A_Conjecture_on_Polynomial_Approximation"><strong>counterexample</strong></a> to that statement, and the proof suggests that the statement remains false even if the sequence $W_n$ is known to approach $f$ at a rate no faster than a constant times $1/n^s$, where $s$ is less than half of $r$.</p>
+<p>On October 14, 2026, a reader sent me a proof of a <a href="https://peteroupc.github.io/bernreq.html#A_Conjecture_on_Polynomial_Approximation"><strong>counterexample</strong></a> to that statement.  On November 28, 2026, Zachary L. Perkinson sent to me a short proof of another counterexample, where again $f=1/2$ and $n$ is a power of 2 (with $W_n$ approaching $f$ at a rate no faster than a constant times $1/n^{1/2}$), namely $W_n(f)(\lambda)$ is—</p>
+
+<ul>
+  <li>$f(\lambda)-2f(0)\lambda(1-\lambda)\cos(\pi\lambda n)/n^{1/2}$ if $n=4^j$ for some positive integer $j$, and</li>
+  <li>$f(\lambda)$ otherwise.</li>
+</ul>
+
+<p>Given the convergence rate of the $W_n$ in the counterexample, the statement remains false even if the sequence $W_n$ is known to approach $f$ at a rate no faster than a constant times $1/n^{1/2}$ for large-enough values of $n$.</p>
 
 <blockquote>
   <p><strong>Notes:</strong></p>

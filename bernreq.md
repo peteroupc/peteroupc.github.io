@@ -95,11 +95,18 @@ On the following statement:
 
 I suspected there was a counterexample with $f=1/2$, namely the sequence $B_n(W_n(f; \lambda); \lambda)=\frac{(T_n(1-2\lambda)+1)\varphi_n}{2 \mu_n} + 1/2$, where $\varphi_n$ is a decreasing sequence of positive numbers that tends slowly enough to 0, $\mu_n$ is the maximum Bernstein coefficient (in absolute value) of the degree-$n$ polynomial $(T_n(1-2\lambda)+1)/2$, and $T_n(x)$ is the Chebyshev polynomial of the first kind of degree $n$. $W_n$ maps to a piecewise linear function that connects the Bernstein coefficients of $B_n(W_n(\lambda))$.  On October 14, 2026, a reader sent me a proof of this counterexample with $\varphi_n = 1/(4\cdot\ln(n+2))$ and the assumption that $n$ is a power of 2.  The proof suggests the statement remains false even if $W_n$ is known to converge at the rate $O(1/n^s)$ for some $s\lt r/2$.
 
+On November 28, 2026, Zachary L. Perkinson sent to me a short proof of another counterexample, where again $f=1/2$ and $n$ is a power of 2, with $W_n$ converging at the rate $O(1/n^{1/2})$, namely $W_n(f)(\lambda)$ is&mdash;
+
+- $f(\lambda)-2f(0)\lambda(1-\lambda)\cos(\pi\lambda n)/n^{1/2}$ if $n=4^j$ for some positive integer $j$, and
+- $f(\lambda)$ otherwise.
+
+Thus, the statement is false even if $W_n$ is known to converge at the rate $O(1/n^{1/2})$.
+
 > **Notes:**
 >
 > 1. If $W_n(f)$ is a linear operator, the left-hand side of $(PB)$ can be treated as a linear operator, too, after a change of variables from $k$ to $2n\lambda$, with $0\le\lambda\le 1$.  Call the new operator $L_n(f)$.  The goal is then to find an upper bound for $L_n$ that is $O(1/n^{r/2})$. See the [**example given in "Notes on Approximation Theory"**](https://peteroupc.github.io/approxtheory.html#Example).
 >
-> 2. For every $s\ge 2$, if the sequence $(W_n)$ is such that $B_n(W_n(f))$ preserves all polynomials of degree $s$ or less, then $B_n(W_n(f))$ must be nonlinear, nonpositive, or equal to $f$ (Gavrea and Ivan 2018[^21], Păltănea 2004[^22], so that, for example, $(W_n)$ cannot be a sequence of linear positive operators (Finta 2013)[^23].
+> 2. For every $s\ge 2$, if the sequence $(W_n)$ is such that $B_n(W_n(f))$ preserves all polynomials of degree $s$ or less, then $B_n(W_n(f))$ must be nonlinear, nonpositive, or equal to $f$ (Gavrea and Ivan 2018[^21], Păltănea 2004[^22]), so that, for example, $(W_n)$ cannot be a sequence of linear positive operators (Finta 2013)[^23].
 >
 
 <a id=Strategies></a>

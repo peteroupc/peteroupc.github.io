@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/bernreq.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/bernreq.html">
 <meta name="citation_title" content="Open Questions on the Bernoulli Factory Problem">
-<meta name="dc.date" content="2026-11-15">
-<meta name="citation_date" content="2026/11/15">
-<meta name="citation_publication_date" content="2026/11/15">
-<meta name="citation_online_date" content="2026/11/15">
+<meta name="dc.date" content="2026-11-28">
+<meta name="citation_date" content="2026/11/28">
+<meta name="citation_publication_date" content="2026/11/28">
+<meta name="citation_online_date" content="2026/11/28">
 <meta property="og:title" content="Open Questions on the Bernoulli Factory Problem">
 <meta property="og:description" content="Open Questions on the Bernoulli Factory Problem">
 <meta name="description" content="Open Questions on the Bernoulli Factory Problem">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="open-questions-on-the-bernoulli-factory-problem">Open Questions on the Bernoulli Factory Problem</h1><p>This version of the document is dated 2026-11-15.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="open-questions-on-the-bernoulli-factory-problem">Open Questions on the Bernoulli Factory Problem</h1><p>This version of the document is dated 2026-11-28.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -140,6 +140,15 @@
 
 <p>I suspected there was a counterexample with $f=1/2$, namely the sequence $B_n(W_n(f; \lambda); \lambda)=\frac{(T_n(1-2\lambda)+1)\varphi_n}{2 \mu_n} + 1/2$, where $\varphi_n$ is a decreasing sequence of positive numbers that tends slowly enough to 0, $\mu_n$ is the maximum Bernstein coefficient (in absolute value) of the degree-$n$ polynomial $(T_n(1-2\lambda)+1)/2$, and $T_n(x)$ is the Chebyshev polynomial of the first kind of degree $n$. $W_n$ maps to a piecewise linear function that connects the Bernstein coefficients of $B_n(W_n(\lambda))$.  On October 14, 2026, a reader sent me a proof of this counterexample with $\varphi_n = 1/(4\cdot\ln(n+2))$ and the assumption that $n$ is a power of 2.  The proof suggests the statement remains false even if $W_n$ is known to converge at the rate $O(1/n^s)$ for some $s\lt r/2$.</p>
 
+<p>On November 28, 2026, Zachary L. Perkinson sent to me a short proof of another counterexample, where again $f=1/2$ and $n$ is a power of 2, with $W_n$ converging at the rate $O(1/n^{1/2})$, namely $W_n(f)(\lambda)$ is—</p>
+
+<ul>
+  <li>$f(\lambda)-2f(0)\lambda(1-\lambda)\cos(\pi\lambda n)/n^{1/2}$ if $n=4^j$ for some positive integer $j$, and</li>
+  <li>$f(\lambda)$ otherwise.</li>
+</ul>
+
+<p>Thus, the statement is false even if $W_n$ is known to converge at the rate $O(1/n^{1/2})$.</p>
+
 <blockquote>
   <p><strong>Notes:</strong></p>
 
@@ -148,7 +157,7 @@
       <p>If $W_n(f)$ is a linear operator, the left-hand side of $(PB)$ can be treated as a linear operator, too, after a change of variables from $k$ to $2n\lambda$, with $0\le\lambda\le 1$.  Call the new operator $L_n(f)$.  The goal is then to find an upper bound for $L_n$ that is $O(1/n^{r/2})$. See the <a href="https://peteroupc.github.io/approxtheory.html#Example"><strong>example given in “Notes on Approximation Theory”</strong></a>.</p>
     </li>
     <li>
-      <p>For every $s\ge 2$, if the sequence $(W_n)$ is such that $B_n(W_n(f))$ preserves all polynomials of degree $s$ or less, then $B_n(W_n(f))$ must be nonlinear, nonpositive, or equal to $f$ (Gavrea and Ivan 2018<sup id="fnref:21"><a href="#fn:21" class="footnote" rel="footnote" role="doc-noteref">21</a></sup>, Păltănea 2004<sup id="fnref:22"><a href="#fn:22" class="footnote" rel="footnote" role="doc-noteref">22</a></sup>, so that, for example, $(W_n)$ cannot be a sequence of linear positive operators (Finta 2013)<sup id="fnref:23"><a href="#fn:23" class="footnote" rel="footnote" role="doc-noteref">23</a></sup>.</p>
+      <p>For every $s\ge 2$, if the sequence $(W_n)$ is such that $B_n(W_n(f))$ preserves all polynomials of degree $s$ or less, then $B_n(W_n(f))$ must be nonlinear, nonpositive, or equal to $f$ (Gavrea and Ivan 2018<sup id="fnref:21"><a href="#fn:21" class="footnote" rel="footnote" role="doc-noteref">21</a></sup>, Păltănea 2004<sup id="fnref:22"><a href="#fn:22" class="footnote" rel="footnote" role="doc-noteref">22</a></sup>), so that, for example, $(W_n)$ cannot be a sequence of linear positive operators (Finta 2013)<sup id="fnref:23"><a href="#fn:23" class="footnote" rel="footnote" role="doc-noteref">23</a></sup>.</p>
     </li>
   </ol>
 

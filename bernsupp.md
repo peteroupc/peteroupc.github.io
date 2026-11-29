@@ -879,7 +879,12 @@ Take the following statement:
 >
 > $C_0$ or $C_1$ may depend on $r$ and the sequence $W_n$, but not on $f$, $\lambda$, or $n$. When $C_0$ or $C_1$ exists, find a good upper bound for it.
 
-On October 14, 2026, a reader sent me a proof of a [**counterexample**](https://peteroupc.github.io/bernreq.html#A_Conjecture_on_Polynomial_Approximation) to that statement, and the proof suggests that the statement remains false even if the sequence $W_n$ is known to approach $f$ at a rate no faster than a constant times $1/n^s$, where $s$ is less than half of $r$.
+On October 14, 2026, a reader sent me a proof of a [**counterexample**](https://peteroupc.github.io/bernreq.html#A_Conjecture_on_Polynomial_Approximation) to that statement.  On November 28, 2026, Zachary L. Perkinson sent to me a short proof of another counterexample, where again $f=1/2$ and $n$ is a power of 2 (with $W_n$ approaching $f$ at a rate no faster than a constant times $1/n^{1/2}$), namely $W_n(f)(\lambda)$ is&mdash;
+
+- $f(\lambda)-2f(0)\lambda(1-\lambda)\cos(\pi\lambda n)/n^{1/2}$ if $n=4^j$ for some positive integer $j$, and
+- $f(\lambda)$ otherwise.
+
+Given the convergence rate of the $W_n$ in the counterexample, the statement remains false even if the sequence $W_n$ is known to approach $f$ at a rate no faster than a constant times $1/n^{1/2}$ for large-enough values of $n$.
 
 > **Notes:**
 >
