@@ -487,6 +487,8 @@ The following table summarizes the rate of simulation (in terms of the number of
 
 [^59]: Richman, F. (2012). Algebraic functions, calculus style. Communications in Algebra, 40(7), 2671-2683. [**https://doi.org/10.1080/00927872.2011.584337**](https://doi.org/10.1080/00927872.2011.584337)
 
+[^60]: Haobo Ma, Wenlin Zhang (2026). Sharp corrections for Occil's Bernstein question: beyond Taylor's counterexample. Mathesis, version 2. [https://doi.org/10.5281/zenodo.24663756](https://doi.org/10.5281/zenodo.24663756)
+
 <a id=Appendix></a>
 
 ## Appendix
@@ -703,70 +705,71 @@ _Proof._ Note that $\mathbb{E}[X/n] = k/(2n)$, and $\tau_2[X/n]\le (k/(2n))\cdot
 > 1. A hypergeometric(2 \* _n_, _k_, _n_) random variable is the number of "good" balls out of _k_ balls taken uniformly at random, all at once, from a bag containing 2 \* _n_ balls, _n_ of which are "good".
 > 2. Parts 1 through 3 exploit a tighter bound on the variance of $X/n$ than the bound given in Nacu and Peres (2005, Lemma 6(i) and 6(ii), respectively\)[^1].
 > 3. All continuous functions that map the closed unit interval to itself, including all of them that admit a Bernoulli factory, have a modulus of continuity.  The proof of part 1 remains valid even if _&omega;_(0) > 0, because the bounds proved remain correct even if _&omega;_ is overestimated.  Certain functions have a simple modulus of continuity; for details, see Remark 2 of "[**Notes on Approximation Theory**](https://peteroupc.github.io/approxtheory.html)".
+> 4. This lemma does not assume $n$ is an integer power of 2.
 
-**Theorem 1.** _Let $f$ be continuous on the closed unit interval and have a minimum greater than 0 and a maximum less than 1, let $n_0$ be a positive integer, and let $\phi(n)$ be a function that takes on a nonnegative value.  Suppose $f$ is such that the expression (1) in Lemma 2 is less than or equal to $\phi(n)$ whenever $n\ge n_0$ is an integer power of 2.  Let&mdash;_
+**Theorem 1.** _Let $f$ be continuous on the closed unit interval and have a minimum greater than 0 and a maximum less than 1, let $n_0$ be a positive integer, and let $\phi(n)$ be a function that takes on a nonnegative value.  Suppose $f$ is such that the expression (1) in Lemma 2 is less than or equal to $\phi(n)$ whenever $n$ is_ admissible, _that is, $n$ is an integer of the form $n_0\cdot 2^k$ for some integer $k\ge 0$.  Let&mdash;_
 
-$$\eta(n)=\sum_{k\ge \log_2(n)} \phi(2^k),$$
+$$\eta(n)=\sum_{k\ge 0} \phi(n\cdot 2^k),$$
 
-_for every integer n&ge;1 that's a power of 2.  If the series &eta;(n) converges to a finite value for each such $n$, and if it converges to 0 as $n$ gets large, then the following scheme for f(&lambda;) is valid in the following sense:_
+_where $n$ is admissible.  If the series &eta;(n) converges to a finite value for each such $n$, and if its terms approach 0 as $n$ increases, then the following scheme for f(&lambda;) is valid in the following sense:_
 
-- _There are polynomials $g_n$ and $h_n$ (where $n$ is a positive integer power of two) as follows. The $k$-th Bernstein coefficient of $g_n$ and $h_n$ is **fbelow**(n, k) and **fabove**(n, k), respectively (where $0\le k\le n$), where:_
-    - _If $n_0 = 1$: **fbelow**(n, k) =_ $f(k/n)-\eta(n)$; **fabove**(n, k) =_ $f(k/n)+\eta(n)$._
+- _There are polynomials $g_n$ and $h_n$ (where $n$ is admissible or a positive integer less than $n_0$) as follows. The $k$-th Bernstein coefficient of $g_n$ and $h_n$ is **fbelow**(n, k) and **fabove**(n, k), respectively (where $0\le k\le n$), where:_
+    - _If $n_0 = 1$: **fbelow**(n, k) =_ $f(k/n)-\eta(n)$; _**fabove**(n, k)_ = $f(k/n)+\eta(n)$.
     - _If $n_0 > 1$:_
         -  _**fbelow**(n, k) =_ min(**fbelow**($n_0$,0), **fbelow**($n_0$,1), ..., **fbelow**($n_0$,$n_0$)) _if_ $n < n_0$; $f(k/n)-\eta(n)$ _otherwise._
         - _**fabove**(n, k) =_ max(**fabove**($n_0$,0), **fabove**($n_0$,1), ..., **fbelow**($n_0$,$n_0$)) _if_ $n < n_0$; $f(k/n)+\eta(n)$ _otherwise._
 
-_If the scheme is valid in the sense just given, then there are also polynomials $g_n$ and $h_n$ for each integer $n\gt 1$ other than a power of 2, whose Bernstein coefficients are **fbelow** and **fabove** as before, where:_
+_If the scheme is valid in the sense just given, then there are also polynomials $g_n$ and $h_n$ for each integer $n\gt 1$ that is neither admissible nor less than $n_0$, whose Bernstein coefficients are **fbelow** and **fabove** as before, where:_
 
 - _**fbelow**(n, k) = (k/n)\***fbelow**(n&minus;1, max(0, k&minus;1)) + ((n&minus;k)/n)\***fbelow**(n&minus;1, min(n&minus;1, k)), and_
 - _**fabove**(n, k) = (k/n)\***fabove**(n&minus;1, max(0, k&minus;1)) + ((n&minus;k)/n)\***fabove**(n&minus;1, min(n&minus;1, k)),_
 
 _The polynomials $g_n$ and $h_n$ satisfy:_
 
-1. _$g_n \le h_n$._
-2. _$g_n$ and $h_n$ converge to $f$ as $n$ gets large._
+1. $g_n \le h_n$.
+2. $g_n$ _and_ $h_n$ _converge to $f$ as $n$ gets large._
 3. $(g_{n+1}-g_n)$ _and_ $(h_{n}-h_{n+1})$ _are polynomials with nonnegative Bernstein coefficients once they are rewritten to polynomials in Bernstein form of degree exactly $n+1$._
 
-_Proof._ For simplicity, this proof assumes first that $n_0 = 1$.  First, deal with the case that $n$ is a power of 2.
+_Proof._ For simplicity, this proof assumes first that $n_0 = 1$.
 
 For the series _&eta;_(_n_) in the theorem, because $\phi(n)$ is nonnegative, each term of the series is nonnegative making the series nonnegative and, by the assumption that the series converges, _&eta;_(_n_) is nowhere increasing with increasing _n_.
 
-Item 1 is trivial.  If $n\ge n_0$, $g_n$ is simply the Bernstein polynomial of $f$ minus a nonnegative value, and $h_n$ is the Bernstein polynomial of $f$ plus that same value, and if $n$ is less than $n_0$, $g_n$ is a constant value not less than the lowest point reachable by the lower polynomials, and $h_n$ is a constant value not less than the highest point reachable by the upper polynomials.
+Item 1 is trivial.  If $n\ge n_0$ and $n$ is admissible, $g_n$ is simply the Bernstein polynomial of $f$ minus a nonnegative value, and $h_n$ is the Bernstein polynomial of $f$ plus that same value. If $n\ge n_0$ and $n$ is not admissible, $g_n$ and $h_n$ correspond to the same polynomials as those for the last admissible $n$ (see Remark B of Nacu and Peres 2005). If $n$ is less than $n_0$, $g_n$ is a constant value not less than the lowest point reachable by the lower polynomials, and $h_n$ is a constant value not less than the highest point reachable by the upper polynomials.
 
 Item 2 is likewise trivial. A well known result is that the Bernstein polynomials of $f$ converge to $f$ as their degree $n$ gets large.  And because the series _&eta;_ (in Theorem 1) sums to a finite value that goes to 0 as $n$ increases, the upper and lower shifts will converge to 0 so that $g_n$ and $h_n$ converge to the degree-$n$ Bernstein polynomials and thus to $f$.
 
 Item 3 is the _consistency requirement_ described earlier in this page. This is ensured as in Proposition 10 of Nacu and Peres (2005)[^1] by bounding, from below, the offset by which to shift the approximating polynomials.  This lower bound is _&eta;_(_n_), a solution to the equation 0 = _&eta;_(_n_) &minus; _&eta;_(2 \* _n_) &minus; _&phi;_(_n_) (see note later), where _&phi;_(_n_) is a function that takes on a nonnegative value.
 
-_&phi;_(_n_) is, roughly speaking, the minimum distance between one polynomial and the next so that the consistency requirement is met between those two polynomials.  Compare the assumptions on _&phi;_ in Theorem 1 with equations (10) and (11) in Nacu and Peres (2005).
+_&phi;_(_n_) is, roughly speaking, the minimum distance between one polynomial and the next (where one polynomial has twice the degree of the other) so that the consistency requirement is met between those two polynomials.  Compare the assumptions on _&phi;_ in Theorem 1 with equations (10) and (11) in Nacu and Peres (2005).
 
 The solution for $\eta(n)$ given in the statement of the theorem is easy to prove by noting that this is a recursive process: we start by calculating the series for _n_ = 2\*_n_, then adding _&phi;_(_n_) to it (which will be positive), in effect working backwards and recursively, and we can easily see that we can calculate the series for _n_ = 2\*_n_ only if the series converges, hence the assumption of a converging series.
 
-Now to prove the result assuming that $n_0 > 1$, again dealing with the case that $n$ is a power of 2.
+Now to prove the result assuming that $n_0 > 1$.
 
 Doing this involves taking advantage of the observation in Remark B of Nacu and Peres (2005)[^1] that we can start defining the polynomials at any $n$ greater than 0, including $n = n_0$; in that case, the upper and lower polynomials of degree 1 or greater, but less than $n_0$, would be constant functions, so that the Bernstein coefficients of each polynomial would be equal. The lower constants are no greater than $g_{n_0}$'s lowest Bernstein coefficient, and the upper constants are no less than $g_{n_0}$'s highest Bernstein coefficients; they meet Item 3 because these lower and upper constants, when rewritten as polynomials in Bernstein form of degree $n_0$, have Bernstein coefficients that are still no greater or no less, respectively, than the corresponding degree-$n_0$ polynomial. With the _&phi;_ given in this theorem, the series _&eta;_(_n_) in the theorem remains nonnegative.  Moreover, since _&eta;_ is assumed to converge, _&eta;_(_n_) still decreases with increasing _n_.
 
-For the case where $n$ is a power of 2, the result also follows from Remark B of Nacu and Peres (2005\)[^1]. &#x25a1;
+For the case where $n$ is admissible, the result also follows from Remark B of Nacu and Peres (2005\)[^1]. &#x25a1;
 
 > **Notes:**
 >
 > 1. There is only one solution _&eta;_(_n_) in the case at hand.  Unlike so-called [**_functional equations_**](https://math.stackexchange.com/questions/3993739) and linear recurrences, with a solution that varies depending on the starting value, there is only one solution in the case at hand, namely the solution that makes the series converge, if it exists at all.  Alternatively, the equation can be expanded to 0 = _&eta;_(_n_) &minus; _&eta;_(4 \* _n_) &minus; _&phi;_(2\*_n_) &minus; _&phi;_(_n_) = _&eta;_(_n_) &minus; _&eta;_(8 \* _n_) &minus; _&phi;_(4\*_n_) &minus; _&phi;_(2\*_n_) &minus; _&phi;_(_n_) = ...
 > 2. $\log_2(n)$ is the number $x$ such that $2^x = n$.
 
-**Proposition 1A.** _If a scheme satisfies Theorem 1, then given only polynomials $g_n$ and $h_n$ in the scheme where $n$ is a power of two, the polynomials can be made to satisfy conditions (i), (iii), and (iv) of Proposition 3 of Nacu and Peres (2005)[^1] as follows:_
+**Proposition 1A.** _If a scheme satisfies Theorem 1, then given only polynomials $g_n$ and $h_n$ in the scheme for values of $n$ that is admissible or less than $n_0$ in the sense of Theorem 1, the polynomials can be made to satisfy conditions (i), (iii), and (iv) of Proposition 3 of Nacu and Peres (2005)[^1] as follows:_
 
-- $g_n$ = $g_{n-1}$ _and_ $h_n$ = $h_{n-1}$ _whenever $n$ is an integer greater than 1 and not a power of 2._
+- $g_n$ = $g_{n-1}$ _and_ $h_n$ = $h_{n-1}$ _whenever $n$ is an integer greater than 1 and neither admissible nor less than $n_0$._
 - _If **fabove**(n, k) > 1 for a given $n$ and some $k$, the Bernstein coefficients of $h_n$ (the upper polynomial) are all 1._
 - _If **fbelow**(n, k) < 0 for a given $n$ and some $k$, the Bernstein coefficients of $g_n$ (the lower polynomial) are all 0._
 
-_Proof:_ Condition (i) of Proposition 3 says that each Bernstein coefficient of the polynomials must be 0 or greater and 1 or less.  This is ensured starting with a large enough value of _n_ greater than 0 that's a power of 2, call it _n_<sub>1</sub>, as shown next.
+_Proof:_ Condition (i) of Proposition 3 says that each Bernstein coefficient of the polynomials must be 0 or greater and 1 or less.  This is ensured starting with a large enough value of $n$ that is positive and either admissible or less than $n_0$, call it _n_<sub>1</sub>, as shown next.
 
-Let _&epsilon;_ be a positive distance between 0 and the minimum or between 1 and the maximum of _f_, whichever is smaller.  This _&epsilon;_ exists by the assumption that _f_ is bounded away from 0 and 1. Because the series _&eta;_ (in Theorem 1) sums to a finite value that goes to 0 as $n$ increases, _&eta;_(_n_) will eventually stay less than _&epsilon;_.  And if $n\ge n_0$ is a power of 2 (where $n_0$ is as in Theorem 1), the `f(k/n)` term is bounded by the minimum and maximum of _f_ by construction. This combined means that the lower and upper polynomials' Bernstein coefficients will eventually be bounded by 0 and 1 for every integer _n_ starting with _n_<sub>1</sub>.
+Let _&epsilon;_ be a positive distance between 0 and the minimum or between 1 and the maximum of _f_, whichever is smaller.  This _&epsilon;_ exists by the assumption that _f_ is bounded away from 0 and 1. Because the series _&eta;_ (in Theorem 1) sums to a finite value that goes to 0 as $n$ increases, _&eta;_(_n_) will eventually stay less than _&epsilon;_.  And if $n\ge n_0$ is admissible, the `f(k/n)` term is bounded by the minimum and maximum of _f_ by construction. This combined means that the lower and upper polynomials' Bernstein coefficients will eventually be bounded by 0 and 1 for every integer _n_ starting with _n_<sub>1</sub>.
 
 For _n_ less than _n_<sub>1</sub>, condition (i) is ensured by setting the lower or upper polynomial's Bernstein coefficient to 0 or 1, respectively, whenever a Bernstein coefficient of the degree-_n_ polynomial would otherwise be less than 0 or greater than 1, respectively.
 
-Condition (iii) of Proposition 3 is mostly ensured by item 2 of Theorem 1.  The only thing to add is that for $n$ less than _n_<sub>1</sub>, the lower and upper polynomials $g_n$ and $h_n$ can be treated as 0 or 1, respectively, without affecting convergence, and that for $n$ other than a power of 2, defining $g_n = g_{n-1}$ and $h_n = h_{n-1}$ maintains condition (iii) by Remark B of Nacu and Peres (2005)[^1].
+Condition (iii) of Proposition 3 is mostly ensured by item 2 of Theorem 1.  The only thing to add is that for $n$ less than _n_<sub>1</sub>, the lower and upper polynomials $g_n$ and $h_n$ can be treated as 0 or 1, respectively, without affecting convergence, and that for values of $n$ that are neither admissible nor less than $n_0$, defining $g_n = g_{n-1}$ and $h_n = h_{n-1}$ maintains condition (iii) by Remark B of Nacu and Peres (2005)[^1].
 
-Condition (iv) of Proposition 3 is mostly ensured by item 3 of Theorem 1.  For _n_=_n_<sub>1</sub>, condition (iv) is maintained by noting that the degree-_n_<sub>1</sub> polynomial's Bernstein coefficients must be bounded by 0 and 1 by condition (i) so they will likewise be bounded by those of the lower and upper polynomials of degree less than _n_<sub>1</sub>, and those polynomials are the constant 0 and the constant 1, respectively, as are their Bernstein coefficients. Finally, for $n$ other than a power of 2, defining $g_n = g_{n-1}$ and $h_n = h_{n-1}$ maintains condition (iv) by Remark B of Nacu and Peres (2005)[^1].  &#x25a1;
+Condition (iv) of Proposition 3 is mostly ensured by item 3 of Theorem 1.  For _n_=_n_<sub>1</sub>, condition (iv) is maintained by noting that the degree-_n_<sub>1</sub> polynomial's Bernstein coefficients must be bounded by 0 and 1 by condition (i) so they will likewise be bounded by those of the lower and upper polynomials of degree less than _n_<sub>1</sub>, and those polynomials are the constant 0 and the constant 1, respectively, as are their Bernstein coefficients. Finally, for values of $n$ that are neither admissible nor less than $n_0$, defining $g_n = g_{n-1}$ and $h_n = h_{n-1}$ maintains condition (iv) by Remark B of Nacu and Peres (2005)[^1].  &#x25a1;
 
 > **Note:** The last condition of Proposition 3, condition (ii), says **fabove**(_n_, _k_)\*choose(_n_,_k_) and **fbelow**(_n_, _k_)\*choose(_n_,_k_) must be integers. [^29] But Proposition 3 assumes only the biased coin and no other randomness is used, and that the coin doesn't show heads every time or tails every time.  Therefore, $f(0)$, if it exists, must be an integer, and the same is true for _f_(1), so that condition (ii) is redundant with condition (iii) due to a result that goes back to Kantorovich (1931)[^30]; see also Remark C of Nacu and Peres (2005)[^1].
 
@@ -782,8 +785,8 @@ _If $f$ is Lipschitz continuous with Lipschitz constant M or less, then each of 
 
 _Proof._ Because $f$ is Hölder continuous, it admits the modulus of continuity $\omega(x)=Mx^{\alpha}$.  By part 1 of lemma 2:
 
-- For each integer $n\ge 1$ that's a power of 2 ($n_0=1$ in Theorem 1), $\phi(n)=\omega(\sqrt{1/(2n)})=M (1/(2n))^{\alpha/2}$ can be taken for each such integer $n$, and thus $\eta(n)=D(n)=\frac{M}{((2^{\alpha/2}-1) n^{\alpha/2}}$ (where $\eta(n)$ is as in Theorem 1).
-- For each integer $n\ge 4$ that's a power of 2 ($n_0=4$ in Theorem 1), $\phi(n)=\omega(\sqrt{1/(2n)})=M (1/(7n))^{\alpha/2}$ can be taken for each such integer $n$, and thus $\eta(n)=$ M\*(2/7)$^{\alpha/2}$/((2$^{\alpha/2}$&minus;1)\*n$^{\alpha/2}$).
+- For each integer $n\ge 1$ that's a power of 2 ($n_0=1$ in Theorem 1; such integers are admissible under that theorem), $\phi(n)=\omega(\sqrt{1/(2n)})=M (1/(2n))^{\alpha/2}$ can be taken for each such integer $n$, and thus $\eta(n)=D(n)=\frac{M}{((2^{\alpha/2}-1) n^{\alpha/2}}$ (where $\eta(n)$ is as in Theorem 1).
+- For each integer $n\ge 4$ that's a power of 2 ($n_0=4$ in Theorem 1; such integers are admissible under that theorem), $\phi(n)=\omega(\sqrt{1/(2n)})=M (1/(7n))^{\alpha/2}$ can be taken for each such integer $n$, and thus $\eta(n)=$ M\*(2/7)$^{\alpha/2}$/((2$^{\alpha/2}$&minus;1)\*n$^{\alpha/2}$).
 
 In both cases $\eta(n)$ is finite and converges to 0 as $n$ increases.
 
@@ -796,7 +799,7 @@ The first and second schemes then follow from Theorem 1. The third and fourth sc
 
 **Corollary 3.** _Let f(&lambda;) be continuous on the closed unit interval and have a minimum greater than 0 and a maximum less than 1. If that function has a Lipschitz-continuous derivative with Lipschitz constant L, then a scheme where_ $n_0=4$ _and_ $\eta(n)=L/(7n)$ _is valid in the sense of Theorem 1._
 
-_Proof._ By part 3 of lemma 2, for each integer $n\ge 4$ that's a power of 2 ($n_0=4$ in Theorem 1), $\phi(n)=(L/2) (1/(7n))$ can be taken for each such integer $n$, and thus $\eta(n)=L/(7n)$ (where $\eta(n)$ is as in Theorem 1). $\eta(n)$ is finite and converges to 0 as $n$ increases. The result then follows from Theorem 1. &#x25a1;
+_Proof._ By part 3 of lemma 2, for each integer $n\ge 4$ that's a power of 2 ($n_0=4$ in Theorem 1; such integers are admissible under that theorem), $\phi(n)=(L/2) (1/(7n))$ can be taken for each such integer $n$, and thus $\eta(n)=L/(7n)$ (where $\eta(n)$ is as in Theorem 1). $\eta(n)$ is finite and converges to 0 as $n$ increases. The result then follows from Theorem 1. &#x25a1;
 
 > **Note:** Nacu and Peres (2005\)[^1] already proved a looser scheme in the case when $f$ has a second derivative on the closed unit interval whose maximum absolute value is finite \(a slightly stronger condition than having a Lipschitz-continuous derivative on that domain).
 
@@ -804,10 +807,12 @@ _Proof._ By part 3 of lemma 2, for each integer $n\ge 4$ that's a power of 2 ($n
 
 _Proof._  Follows from Theorem 1 and part 4 of Lemma 2 above. With the _&phi;_ given in this theorem, the series _&eta;_(_n_) in Theorem 1 remains nonnegative; also, this theorem adopts Theorem 1's assumption that the series converges, so that _&eta;_(_n_) still decreases with increasing _n_. &#x25a1;
 
+**Result 1** (Ma and Zhang 2026, Theorem 1)[^60]. _Let f(&lambda;) be continuous and convex on the closed unit interval, have a minimum greater than 0 and a maximum of 1 or less, and have a Lipschitz-continuous derivative with Lipschitz constant $L$ or less.  Then a scheme with any positive integer value of $n_0$ and with $\eta(n)=\frac{1}{n}\frac{L \text{floor}((2n)^2/4)}{4n(2n-1)}$ is valid in the sense of Theorem 1._
+
 **Proposition 1.**
 
-1. _Let f be as given in Theorem 1 or 2 or Corollary 1 or 3, except that f must be concave and may have a minimum of 0. Then the schemes of those results remain valid if **fbelow**(n, k) = f(k/n), rather than as given in those results._
-2. _Let f be as given in Theorem 1 or 2 or Corollary 1 or 3, except that f must be convex and may have a maximum of 1.  Then the schemes of those results remain valid if **fabove**(n, k) = f(k/n), rather than as given in those results._
+1. _Let f be as given in Theorem 1 or 2, Corollary 1 or 3, or Result 1, except that f must be concave and may have a minimum of 0. Then the schemes of those results remain valid if **fbelow**(n, k) = f(k/n), rather than as given in those results._
+2. _Let f be as given in Theorem 1 or 2, Corollary 1 or 3, or Result 1, except that f must be convex and may have a maximum of 1.  Then the schemes of those results remain valid if **fabove**(n, k) = f(k/n), rather than as given in those results._
 
 _Proof._ Parts 1 and 2 follow from Theorem 1 or 2 or Corollary 1 or 3, as the case may be.  For part 1, the lower polynomials are replaced by the degree-_n_ Bernstein polynomials of _f_, and they meet the conditions in those theorems by Jensen's inequality.  For part 2, the upper polynomials are involved instead of the lower polynomials.   &#x25a1;
 
@@ -836,7 +841,7 @@ Likewise, if $B_n(W_n(\lambda)) > f(\lambda)$ for some $\lambda$ in the closed u
 
 This combined means that $\text{abs}(f(x) - B_n(W_n(\lambda))) \le \epsilon_n(f)$ whenever $0\le \lambda\le 1$.  &#x25a1;
 
-**Corollary 4**.  _If $f(\lambda)$ satisfies a scheme given in Theorem 1 with $n_0\ge 1$, then $B_n(f(\lambda))$ comes within $\eta(n)$ of $f$ for every integer $n\ge n_0$ that's a power of 2; that is, $\text{abs}(B_n(f(\lambda))) \le \eta(n)$ for every such $n$._
+**Corollary 4**.  _If $f(\lambda)$ satisfies a scheme given in Theorem 1 with $n_0\ge 1$, then $B_n(f(\lambda))$ comes within $\eta(n)$ of $f$ for every integer $n\ge n_0$ that is admissible; that is, $\text{abs}(B_n(f(\lambda))) \le \eta(n)$ for every such $n$._
 
 **Lemma 5**. _Let $n$ be a positive integer.  Suppose_ $g_{2n}$ _and_ $g_{n}$ _are polynomials in Bernstein form of degree $2n$ and $n$, respectively, and their domain is the closed unit interval. Suppose_ $g_{2n}$ _and_ $g_n$ _satisfy the following property:_ $(g_{2n}-g_n)$ _is a polynomial with nonnegative Bernstein coefficients once it is rewritten to a polynomial in Bernstein form of degree exactly $2n$. Then for every $x\ge 0$,_ $g_{2n}+x$ _and_ $g_n$ _satisfy that property, and for every $x\ge 1$_, $g_{2n}\cdot x$ _and_ $g_n$ _do as well._
 
@@ -867,7 +872,7 @@ Take the following statement:
 >
 > whenever $0\le \lambda\le 1$, where $B_n(W_n(\lambda))$ is the degree-$n$ Bernstein polynomial of $W_n(\lambda)$.
 >
-> Then there is a number $C_0\ge D$ such that the polynomials $(g_n)$ in Bernstein form of degree 2, 4, 8, ..., $2^i$, ..., defined as $g_n=B_n(W_n(\lambda)) - C_0 M/n^{r/2}$, converge from below to $f$ with increasing $n$ and have the following property: For each $n$ that's a power of two, $(g_{2n}-g_{n})$ is a polynomial with nonnegative Bernstein coefficients once it's rewritten to a polynomial in Bernstein form of degree exactly $2n$.
+> Then there is a number $C_0\ge D$ such that the polynomials $(g_n)$ in Bernstein form of degree 2, 4, 8, ..., $2^i$, ..., defined as $g_n=B_n(W_n(\lambda)) - C_0 M/n^{r/2}$, converge from below to $f$ with increasing $n$ and have the following property: For each positive integer $n$ that's a power of two, $(g_{2n}-g_{n})$ is a polynomial with nonnegative Bernstein coefficients once it's rewritten to a polynomial in Bernstein form of degree exactly $2n$.
 >
 > Equivalently (see also Nacu and Peres 2005), there is $C_1>0$ such that the inequality&mdash;
 >
@@ -884,7 +889,7 @@ On October 14, 2026, a reader sent me a proof of a [**counterexample**](https://
 - $f(\lambda)-2f(0)\lambda(1-\lambda)\cos(\pi\lambda n)/n^{1/2}$ if $n=4^j$ for some positive integer $j$, and
 - $f(\lambda)$ otherwise.
 
-Given the convergence rate of the $W_n$ in the counterexample, the statement remains false even if the sequence $W_n$ is known to approach $f$ at a rate no faster than a constant times $1/n^{1/2}$ for large-enough values of $n$.
+Given the convergence rate of the $W_n$ in the counterexample, the statement remains false (with or without the power-of-two assumptions) even if the sequence $W_n$ is known to approach $f$ at a rate no faster than a constant times $1/n^{1/2}$ for large-enough values of $n$.
 
 > **Notes:**
 >
@@ -1168,14 +1173,14 @@ _When the probability &lambda; is such that a &le; &lambda; &le; b, is there a m
 
 So far, the following functions do admit an _optimal factory_:
 
-- The functions _&lambda;_ and 1 &minus; _&lambda;_.
-- Constants _c_ satisfying 0 &le; _c_ &le; 1.  As Nacu and Peres (2005\)[^1] already showed, any such constant admits an optimal factory: turn flips of the input coin into _fair coin flips_ (numbers that each equal 1 or 0 with equal probability) using Peres's iterated von Neumann extractor (Peres 1992\)[^41], then build a binary tree that generates 1 with probability _c_ and 0 otherwise (Knuth and Yao 1976\)[^42].
+- The functions $\lambda$ and $1-\lambda$.
+- Constants _c_ satisfying $0\le c\le 1$  As Nacu and Peres (2005\)[^1] already showed, any such constant admits an optimal factory: turn flips of the input coin into _fair coin flips_ (numbers that each equal 1 or 0 with equal probability) using Peres's iterated von Neumann extractor (Peres 1992\)[^41], then build a binary tree that generates 1 with probability _c_ and 0 otherwise (Knuth and Yao 1976\)[^42].
 
 It is easy to see that if an _optimal factory_ exists for _f_(_&lambda;_), then one also exists for 1 &minus; _f_(_&lambda;_): simply change all ones returned by the _f_(_&lambda;_) factory into zeros and vice versa.
 
-Also, as Yuval Peres (Jun. 24, 2021) told me, there is an efficient multiple-output Bernoulli factory for _f_(_&lambda;_) = _&lambda;_/2: the key is to flip the input coin enough times to produce fair coin flips using his extractor (Peres 1992\)[^14], then multiply each fair coin flip with another input coin flip to get a sample from _&lambda;_/2.  Given that the sample is equal to 0, there are three possibilities that can "be extracted to produce more fair bits": either the fair coin flip is 0, or the coin flip is 0, or both are 0.
+Also, as Yuval Peres (Jun. 24, 2021) told me, there is an efficient multiple-output Bernoulli factory for _f_(_&lambda;_) = _&lambda;_/2: the key is to flip the input coin enough times to produce fair-coin flips using his extractor (Peres 1992\)[^41], then multiply each fair-coin flip with another input coin flip to get a sample from _&lambda;_/2.  Given that the sample is equal to 0, there are three possibilities that can "be extracted to produce more fair bits": either the fair-coin flip is 0, or the coin flip is 0, or both are 0.
 
-This algorithm, though, doesn't count as an _optimal factory_, and Peres described this algorithm only incompletely.  By simulation and trial and error I found an improved version of the algorithm.  It uses two randomness extractors (extractor 1 and extractor 2) that produce fair coin flips from bits that are not necessarily from fair coin flips (which is done using a method given later in this section).  The extractors must be asymptotically optimal (they must approach the entropy limit as closely as desired); one example is the iterated von Neumann construction in Peres (1992\)[^41].  The algorithm consists of doing the following in a loop until the desired number of outputs is generated.
+This algorithm, though, doesn't count as an _optimal factory_, and Peres described this algorithm only incompletely.  By simulation and trial and error I found an improved version of the algorithm.  It uses two randomness extractors (extractor 1 and extractor 2) that produce fair coin flips from bits that are not necessarily from fair coin flips (which is done using a method given later in this section).  The extractors must be asymptotically optimal (they must approach the entropy limit as closely as desired); one example is the iterated von Neumann construction in Peres (1992\)[^41].  The improved algorithm consists of doing the following in a loop until the desired number of outputs is generated.
 
 1. If the number of outputs generated so far is divisible by 20, do the following:
     - Generate a fair coin using the method given later in this section.  If that bit is zero, output 0, then repeat this step unless the desired number of outputs has been generated.  If the bit is 1, flip the input coin and output the result.
@@ -1197,7 +1202,7 @@ The algorithm is a modified version of the "block simulation" in Mossel and Pere
 
 1. Set _iter_ to 0.
 2. Flip the input coin _k_ times.  Then build a bitstring _B1_ consisting of the coin flip results in the order they occurred.  Let _i_ be the number of ones in _B1_.
-3. Generate 2\*_r_ a fair coin using the method given later in this section.  (Rather than flipping the input coin 2\*_r_ times, as in the algorithm of Proposition 2.5.)  Then build a bitstring _B2_ consisting of the coin flip results in the order they occurred.
+3. Generate 2\*_r_ fair-coin flips using the method given later in this section.  (Rather than flipping the input coin 2\*_r_ times, as in the algorithm of Proposition 2.5.)  Then build a bitstring _B2_ consisting of the coin flip results in the order they occurred.
 4. If the number of ones in _B2_ is other than _r_: Translate _B1_ + _B2_ to an integer under mapping 1, then pass that number to extractor 2 (&dagger;), then add 1 to _iter_, then go to step 2.
 5. Translate _B1_ + _B2_ to an integer under mapping 2, call the integer _&beta;_.  If _&beta;_ < _d_\[_i_\], pass _&beta;_ to extractor 3, then pass _iter_ to extractor 6, then give out a 1.  Otherwise, if _&beta;_ < _e_\[_i_\], pass _&beta;_ &minus; _d_\[_i_\] to extractor 4, then pass _iter_ to extractor 6, then give out a 0.  Otherwise, pass _&beta;_ &minus; _e_\[_i_\] to extractor 5, then add 1 to _iter_, then go to step 2.
 

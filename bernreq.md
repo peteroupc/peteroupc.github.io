@@ -51,7 +51,7 @@ Suppose $f:[0,1]\to [0,1]$ is continuous and belongs to a large class of functio
 2. (_Approximate Bernoulli factory_): Given $\epsilon > 0$, compute the Bernstein coefficients of a polynomial or rational function (of some degree $n$) that is within $\epsilon$ of $f$.[^2]
 3. (_Series expansion of simple functions_): Find a nonnegative random variable $X$ and a series $f(\lambda)=\sum_{a\ge 0}\gamma_a(\lambda)$ such that $\gamma_a(\lambda)/\mathbb{P}(X=a)$ (letting 0/0 equal 0) is a polynomial or rational function with rational Bernstein coefficients lying in $[0, 1]$.[^3]  Do the same for a function that is within $\epsilon$ of $f$, rather than $f$.
 
-The convergence rate must be $O(1/n^{r/2})$ if the class has only functions with Lipschitz-continuous $(r-1)$-th derivative.  (Emphasis is given to cases where $r\ge 3$.)  The method may not introduce transcendental or trigonometric functions (as with Chebyshev interpolants).
+The convergence rate must be $O(1/n^{r/2})$ if the class has only functions with Lipschitz-continuous $(r-1)$-th derivative.  (Emphasis is given to cases where $r\ge 3$, but cases where $r<3$ may also be of interest if the results are significantly better or more practical than those given in "[**Supplemental Notes for Bernoulli Factories**](https://peteroupc.github.io/bernsupp.html)" or my other pages on Bernoulli factories.)  The method may not introduce transcendental or trigonometric functions (as with Chebyshev interpolants).
 
 <a id=Solving_the_Bernoulli_factory_problem_with_polynomials></a>
 
@@ -100,7 +100,7 @@ On November 28, 2026, Zachary L. Perkinson sent to me a short proof of another c
 - $f(\lambda)-2f(0)\lambda(1-\lambda)\cos(\pi\lambda n)/n^{1/2}$ if $n=4^j$ for some positive integer $j$, and
 - $f(\lambda)$ otherwise.
 
-Thus, the statement is false even if $W_n$ is known to converge at the rate $O(1/n^{1/2})$.
+Thus, the statement is false (with or without the power-of-two assumptions) even if $W_n$ is known to converge at the rate $O(1/n^{1/2})$.  But the statement may remain true under certain additional assumptions on $f$, $W_n$, and/or $B_n(W_n)$; for example, the assumption that $f$ is nonlinear (the counterexamples so far assume $f$ is linear), or assumptions on the convergence rate of $W_n$ and $B_n(W_n)$.
 
 > **Notes:**
 >
@@ -165,7 +165,7 @@ On the statement:
 
 > Given that $f:[0,1]\to (0,1]$ is convex, the polynomials $(g_n) = (B_n(f) - \max\lbrace\text{abs}(B_n(f)(\lambda)-f(\lambda))) : 0\le\lambda\le 1\rbrace$ (where $n$ is a positive integer power of 2) are in Bernstein form of degree $n$, converge to $f$ from below, and satisfy: $(g_{2n}-g_{n})$ is a polynomial with nonnegative Bernstein coefficients once it's rewritten to a polynomial in Bernstein form of degree exactly $2n$. The same is true for the polynomials $(g_n) = (B_n(f) - \text{abs}(B_n(f)(1/2)-f(1/2)))$, if $f$ is also symmetric about 1/2.
 
-...Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$.
+...Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$.  The functions most of interest in the statement are those without a Lipschitz-continuous derivative, especially convex and piecewise linear functions that are merely Lipschitz continuous (an example is $\min(x,1-x)$).
 
 Prove or disprove:
 
