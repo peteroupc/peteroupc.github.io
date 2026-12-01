@@ -165,7 +165,7 @@ On the statement:
 
 > Given that $f:[0,1]\to (0,1]$ is convex, the polynomials $(g_n) = (B_n(f) - \max\lbrace\text{abs}(B_n(f)(\lambda)-f(\lambda))) : 0\le\lambda\le 1\rbrace$ (where $n$ is a positive integer power of 2) are in Bernstein form of degree $n$, converge to $f$ from below, and satisfy: $(g_{2n}-g_{n})$ is a polynomial with nonnegative Bernstein coefficients once it's rewritten to a polynomial in Bernstein form of degree exactly $2n$. The same is true for the polynomials $(g_n) = (B_n(f) - \text{abs}(B_n(f)(1/2)-f(1/2)))$, if $f$ is also symmetric about 1/2.
 
-...Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$.  The functions most of interest in the statement are those without a Lipschitz-continuous derivative, especially convex and piecewise linear functions that are merely Lipschitz continuous (an example is $\min(x,1-x)$).
+...Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$, and Ma and Zhang (2026)[^30] extended this counterexample to a broader family of functions.
 
 Prove or disprove:
 
@@ -241,3 +241,5 @@ Prove or disprove:
 [^28]: On pushdown automata: Etessami and Yannakakis ("Recursive Markov chains, stochastic grammars, and monotone systems of nonlinear equations", _Journal of the ACM_ 56(1), pp.1-66, 2009) showed that pushdown automata with rational probabilities are equivalent to recursive Markov chains (with rational transition probabilities), and that for every recursive Markov chain, the system of polynomial equations has nonnegative coefficients. But this paper doesn't deal with the case of recursive Markov chains where the transition probabilities cannot just be rational, but can also be $\lambda$ and $1-\lambda$ where $\lambda$ is an unknown rational or irrational probability of heads.  Also, Banderier and Drmota ("Formulae and asymptotics for coefficients of algebraic functions", _Combinatorics, Probability and Computing_ 24(1), pp.1-53., 2014, [**https://doi.org/10.1017/S0963548314000728**](https://doi.org/10.1017/S0963548314000728)) showed the asymptotic behavior of power series solutions $f(\lambda)$ of a polynomial system, where both the series and the system have nonnegative real coefficients. Notably, functions of the form $\lambda^{1/p}$ where $p\ge 3$ is not a power of 2, are not possible solutions, because their so-called "critical exponent" is not dyadic. But the result seems not to apply to _piecewise_ power series such as $\min(\lambda,1-\lambda)$, which are likewise algebraic functions.
 
 [^29]: Wästlund, J., "[**Functions arising by coin flipping**](https://www.math.chalmers.se/~wastlund/coinFlip.pdf)", 1999.
+
+[^30]: Haobo Ma, Wenlin Zhang (2026). Sharp corrections for Occil's Bernstein question: beyond Taylor's counterexample. Mathesis, version 2. [**https://doi.org/10.5281/zenodo.24663756**](https://doi.org/10.5281/zenodo.24663756)
