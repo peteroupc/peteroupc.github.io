@@ -267,14 +267,14 @@ Then an algorithm to toss heads with probability equal to $f$ would be:
 
 If _T_ turns out to be greater than 1 in this algorithm, but still finite, one way to simulate $f$ is to create a coin that simulates $f(\lambda)/T$ instead, and use that coin as the input to a [**_linear Bernoulli factory_**](https://peteroupc.github.io/bernoulli.html#Linear_Bernoulli_Factories) that simulates $T\cdot (f(\lambda)/T)$.  (This is possible especially because $f(\lambda)$ is assumed to have a maximum of less than 1.)
 
-> **Example**: The following parameters allow this algorithm to work if $f$ is concave, has a maximum of less than 1, and has a Lipschitz-continuous derivative with Lipschitz constant _M_ or less.  In this case, it is allowed that $f(0)=0$, $f(1)=0$, or both.
+> **Example**: The following parameters allow this algorithm to work if $f$ is concave, has a maximum of less than 1, and has a Lipschitz-continuous derivative with Lipschitz constant $M$ or less.  In this case, it is allowed that $f(0)=0$, $f(1)=0$, or both.
 >
 > - The family of polynomials $L_n(f)$ is simply the family of Bernstein polynomials of $f$.  The Bernstein coefficients of $L_n(f)$ are $f(0/n), f(1/n), ..., f(n/n)$.
 > - The error bound is $\epsilon(f, n) = M/(8n)$ (Lorentz 1964)[^8].
 > - The **starting polynomial** is found as follows. Let _c_ = max($f(0), f(1)$).  Then the starting polynomial has two Bernstein coefficients both equal to $c$; **StartWidth** is equal to ceil($c\cdot 65536$)/65536, and **StartOrder** is equal to 0.
 > - ErrShift($f,m$) = 0. The reason for 0 is that $f$ is concave, so its Bernstein polynomials naturally "increase" with increasing degree (Temple 1954)[^9], (Moldovan 1962)[^10].
 > - DiffWidth($f,m$) = $1.01\cdot 3 M/(8\cdot 2^m)$.  For the same reason as the previous point, and because the Bernstein polynomials are always "below" $f$, DiffWidth($f,m$) can also equal 1.01 $\cdot \epsilon(f, 2^{m})$ = $1.01\cdot M/(8\cdot 2^m)$.  This is what is used to calculate _T_, later.
-> - _T_ is calculated as **StartWidth** + $1.01\cdot M/4$.
+> - $T$ is calculated as **StartWidth** + $1.01\cdot M/4$.
 
 <a id=Request_for_Additional_Methods></a>
 
@@ -331,8 +331,8 @@ To build an approximate Bernoulli factory with a polynomial:
 > 2. There are other kinds of functions, besides polynomials and rational functions, that serve to approximate continuous functions.  But many of them work poorly as approximate Bernoulli factory functions because their lack of "smoothness" means there is no simple Bernoulli factory for them.  For example, a _spline_, which is a continuous function made up of a finite number of polynomial pieces, is generally not "smooth" at the points where the spline's pieces meet.
 > 3. Bias and variance are the two sources of error in a randomized estimation algorithm.  Let _g_(_&lambda;_) be an approximation of _f_(_&lambda;_). The original Bernoulli factory for _f_, if it exists, has bias 0 and variance _f_(_&lambda;_)\*(1&minus;_f_(_&lambda;_)), but the approximate Bernoulli factory has bias _g_(_&lambda;_) &minus; _f_(_&lambda;_) and variance _g_(_&lambda;_)\*(1&minus;_g_(_&lambda;_)). ("Variance reduction" methods are outside the scope of this document.)  An estimation algorithm's _mean squared error_ equals variance plus square of bias.
 > 4. There are two known approximations to the linear function $f(\lambda) = 2\lambda$ using a polynomial in Bernstein form of degree $n$ that maps the open interval (0, 1) to itself.  In each case, if _g_(_&lambda;_) is that polynomial and if $0\le\lambda\le 1/2$, then the error in approximating _f_(_&lambda;_) is no greater than 1&minus;_g_(1/2).
->     - In Henderson and Glynn (2003, Remark 4\)[^12], the polynomial's _j_<sup>th</sup> Bernstein coefficient (starting at 0) is min((_j_/_n_)\*2, 1&minus;1/_n_).  The polynomial _g_ can be computed with the SymPy computer algebra library as follows: `from sympy.stats import *; g=2*E( Min(sum(Bernoulli(("B%d" % (i)),z) for i in range(n))/n,(S(1)-S(1)/n)/2))`.
->     - In Nacu and Peres (2005, section 6\)[^1], the polynomial's _j_<sup>th</sup> Bernstein coefficient (starting at 0) is min((_j_/_i_)\*2, 1). It corresponds to the following algorithm: Flip the input coin _n_ times or until the ratio of "heads" to "flips" becomes at least 1/2, whichever comes first, then if _n_ flips were made without the ratio becoming at least 1/2, return 0; otherwise, return 1.
+>     - In Henderson and Glynn (2003, Remark 4\)[^12], the polynomial's _j_<sup>th</sup> Bernstein coefficient (starting at 0) is min($2j/n$, $1-1/n$).  The polynomial _g_ can be computed with the SymPy computer algebra library as follows: `from sympy.stats import *; g=2*E( Min(sum(Bernoulli(("B%d" % (i)),z) for i in range(n))/n,(S(1)-S(1)/n)/2))`.
+>     - In Nacu and Peres (2005, section 6\)[^1], the polynomial's _j_<sup>th</sup> Bernstein coefficient (starting at 0) is min($2j/n$, 1). It corresponds to the following algorithm: Flip the input coin _n_ times or until the ratio of "heads" to "flips" becomes at least 1/2, whichever comes first, then if _n_ flips were made without the ratio becoming at least 1/2, return 0; otherwise, return 1.
 
 <a id=Achievable_Simulation_Rates></a>
 
@@ -791,7 +791,7 @@ The first and second schemes then follow from Theorem 1. The third and fourth sc
 >
 > 1. For specific values of _&alpha;_, the equation _D_(_n_) = _D_(2 \* _n_) + _&phi;_(_n_) can be solved via linear recurrences; an example for _&alpha;_ = 1/2 is the following code in Python that uses the SymPy computer algebra library: `alpha=(S(1)/2); rsolve(Eq(f(n), f(n+1)+z*(1/(2*2**n))**(alpha/2)), f(n)).subs(n,ln(n,2)).simplify()`.  Trying different values of _&alpha;_ suggested the following formula for Hölder-continuous functions with _&alpha;_ of 1/_j_ or greater: (_M_\* $\sum_{i=0}^{2j-1} 2^{i/(2j)}$)/_n_<sup>1/(2\*_j_)</sup> = _M_ / ((2<sup>1/(2\*_j_)</sup>&minus;1)\*_n_<sup>1/(2\*_j_)</sup>); and generalizing the latter expression led to the term in the theorem.
 > 2. The third scheme given here is a special case of Theorem 1 that was already found by Nacu and Peres (2005\)[^1].
-> 3. A scheme $n_0=1$ and $\phi(n)$ equal to the maximum of $\text{abs}(B_n(f)(\lambda)-f(\lambda))$, where $0\le\lambda\le 1$ and $B_n(f)$ is the degree-$n$ Bernstein polynomial of $f$, does not work, even if $f$ is convex.  A scheme $n_0=1$ and $\phi(n) = \text{abs}(B_n(f)(1/2)-f(1/2))$ also does not work, even if $f$ is convex and symmetric about 1/2.  In both cases, Jessica Taylor on November 3, 2026 let me know of a counterexample involving the convex function $f(\lambda)=1/2 + (x-1/2)^2$, and Ma and Zhang (2026, section 1)[^31] extended this counterexample to a broader family of convex functions.
+> 3. A scheme $n_0=1$ and $\eta(n)$ equal to the maximum of $\text{abs}(B_n(f)(\lambda)-f(\lambda))$, where $0\le\lambda\le 1$ and $B_n(f)$ is the degree-$n$ Bernstein polynomial of $f$, does not work, even if $f$ is convex.  A scheme $n_0=1$ and $\eta(n) = \text{abs}(B_n(f)(1/2)-f(1/2))$ also does not work, even if $f$ is convex and symmetric about 1/2.  In both cases, Jessica Taylor on November 3, 2026 let me know of a counterexample involving the convex function $f(\lambda)=1/2 + (\lambda-1/2)^2$, and Ma and Zhang (2026, section 1)[^31] extended this counterexample to a broader family of convex functions.
 
 **Corollary 3.** _Let f(&lambda;) be continuous on the closed unit interval and have a minimum greater than 0 and a maximum less than 1. If that function has a Lipschitz-continuous derivative with Lipschitz constant L, then a scheme where_ $n_0=4$ _and_ $\eta(n)=L/(7n)$ _is valid in the sense of Theorem 1._
 
@@ -803,11 +803,13 @@ _Proof._ By part 3 of lemma 2, for each integer $n\ge 4$ that's a power of 2 ($n
 
 _Proof._  Follows from Theorem 1 and part 4 of Lemma 2 above. With the _&phi;_ given in this theorem, the series _&eta;_(_n_) in Theorem 1 remains nonnegative; also, this theorem adopts Theorem 1's assumption that the series converges, so that _&eta;_(_n_) still decreases with increasing _n_. &#x25a1;
 
-**Result 1** (Ma and Zhang 2026, Theorem 1)[^31]. _Let f(&lambda;) be continuous and convex on the closed unit interval, have a minimum greater than 0 and a maximum of 1 or less, and have a Lipschitz-continuous derivative with Lipschitz constant $L$ or less.  Then a scheme where $n_0$ is any positive integer and where&mdash;_
+**Result 1** (Ma and Zhang 2026, Theorem 1 and Corollary 2)[^31]. _Let f(&lambda;) be continuous and convex on the closed unit interval, have a minimum greater than 0 and a maximum of 1 or less, and have a Lipschitz-continuous derivative with Lipschitz constant $L$ or less.  Then a scheme where $n_0$ is a positive integer and where&mdash;_
 
-$$\phi(n)=\frac{1}{n}\frac{L\cdot\text{floor}((2n)^2/4)}{4n(2n-1)},$$
+$$\eta(n)=\frac{1}{n}\frac{L\cdot\text{floor}((2n)^2/4)}{4n(2n-1)},$$
 
-_is valid in the sense of Theorem 1._
+_is valid in the sense of Theorem 1.  If $n_0$ is also an integer power of 2, then a scheme with that $n_0$ and with $\eta(n)=L n_0/(4(2 n_0-1))$ is valid in the sense of Theorem 1._
+
+> **Note:** The schemes in the result relate not to $\phi(n)$ (the gap between the degree-$n$ and degree-$2n$ polynomials), but to $\eta(n)$ (roughly speaking, the "sum of those gaps starting from $n_0$").  Thus, in general, the scheme allows **fbelow**($n$, $k$) = $f(k/n)-\eta(n)$, where $n$ is admissible in the sense of Theorem 1.
 
 **Proposition 1.**
 
