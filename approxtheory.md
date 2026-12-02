@@ -355,7 +355,7 @@ Formulas (3) and (4) are because, in this case, the operator $LF$ equals 0 for e
 >
 > where $k\ge 0$, is called the _Peano kernel of order $k+1$_ of $LF$ (Brass and Förster 1998)[^43]), with a fixed value of $t$ such that $a\le t\le b$.  But finding a "closed form" of Peano kernels is relatively hard compared to "raw moments" and "central moments".  Luckily, only an upper bound of the Peano kernel is needed to use the formulas in this lemma.
 
-**Lemma 8** (see Theorem 4 of Gavrea and Ivan (2015)[^45]). _With the assumptions in Lemma 7, if $LF$ is the difference of two positive linear operators $LA$ and $LB$, so that $LF(f)=LA(f)-LB(f)$ (or $L(f)=f-LA(f)+LB(f)$), and $LA$ and $LB$ both map continuous functions on that interval to functions of that kind, then:_
+**Lemma 8** (see Theorem 4 of Gavrea and Ivan (2015)[^45]). _With the assumptions in Lemma 7, if $LF$ is the difference of two positive linear operators $LA$ and $LB$, so that $LF(f)=LA(f)-LB(f)$ (or $L(f)=f-LA(f)+LB(f)$), and $LA$ and $LB$ both map continuous functions on $f$'s domain to functions of that kind, then:_
 
 $$\text{abs}(L(f)(\lambda) - f(\lambda))\le \frac{C - c}{(k+1)!} \text{abs}(LA(e_{k+1})(\lambda)),$$
 
@@ -565,7 +565,7 @@ _where $P$ is any function such that $L(P)=0$._
 
 This example shows how to find a linear operator's bounds.
 
-Let $L_n(f)$ be a linear operator inspired by [**a conjecture I have**](https://peteroupc.github.io/bernsupp.html#A_Conjecture_on_Polynomial_Approximation) on polynomial approximation.  It is described as follows:
+Let $L_n(f)$ be a linear operator inspired by [**a disproved conjecture I had**](https://peteroupc.github.io/bernsupp.html#A_Conjecture_on_Polynomial_Approximation) on polynomial approximation.  It is described as follows:
 
 $$L_n(f)(\lambda) = \sum_{i=0}^n \left( W_{2n}\left(f\right)\left(\frac{k}{2n}\right) - W_n\left(f\right)\left(\frac{i}{n}\right)\right)\sigma_{n,k,i}$$
 
@@ -804,7 +804,7 @@ To improve this article, explicit error bounds (with no hidden constants) of the
 
 In addition, the following will be helpful.
 
-- Results on ways to rewrite a nonpositive linear operator into a difference of two positive linear operators, as used in Lemma 8 and the first Example section.
+- Results on ways to rewrite a nonpositive linear operator into a difference of two positive linear operators, as used in Lemma 8 and the first Example section.  Moreover, a proof technique used in Jaddoa et al. (2026, Remark 6(iii))[^95] suggests that it may be helpful to decompose a nonpositive linear operator into a linear combination of two _or more_ positive linear operators.
 - Does Lemma 7 also work for linear operators, such as the [**Lorentz operator**](#Example_The_Lorentz_operators), whose norm is not based on the maximum absolute value?
 
 Also:
@@ -1010,13 +1010,15 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 
 [^94]: Rivlin, T.J., _An Introduction to the Approximation of Functions_, Dover, 1969/1981.
 
+[^95]: Jaddoa, A., Abdulsattar, H., & Jassim, N. (2026). Improving approximation via linear combinations of Bernstein operators. J. Numer. Anal. Approx. Theory, 55(1), 88-107. [https://doi.org/10.33993/jnaat551-1718](https://doi.org/10.33993/jnaat551-1718)
+
 <a id=Appendix></a>
 
 ## Appendix
 
 The following technical results help adapt certain upper bounds that work only for functions on a given compact interval, such as $[-1, 1]$ or the closed unit interval.
 
-**Lemma A:** _Let $a$, $b$, $c$, and $d$ be constant real numbers. Let $f(\lambda)$ be continuous on the interval $[c, d]$. Let $\gamma(\lambda)=c+(d-c)(\lambda-a)/(b-a)$, which linearly transforms $\lambda$'s in the interval $[a, b]$ to the interval $[c, d]$. (Thus, $f(\gamma(\lambda))$ is a function on $[a, b]$.)  Then for each $h>0$,_ $\omega_k(f(\gamma(\lambda)), h)$ $\le\omega_k(f, h(d-c)/(b-a))$, _where $k$ is a positive integer and_ $\omega_k(f, h)$ _is the smallest modulus of continuity of $f$ of order $k$, with parameter $h$._
+**Lemma A:** _Let $a$, $b$, $c$, and $d$ be constant real numbers with $a\lt b$ and $c\le d$. Let $f(\lambda)$ be continuous on the interval $[c, d]$. Let $\gamma(\lambda)=c+(d-c)(\lambda-a)/(b-a)$, which linearly transforms $\lambda$'s in the interval $[a, b]$ to the interval $[c, d]$. (Thus, $f(\gamma(\lambda))$ is a function on $[a, b]$.)  Then for each $h>0$,_ $\omega_k(f(\gamma(\lambda)), h)$ $\le\omega_k(f, h(d-c)/(b-a))$, _where $k$ is a positive integer and_ $\omega_k(f, h)$ _is the smallest modulus of continuity of $f$ of order $k$, with parameter $h$._
 
 _Proof:_ $\gamma(\lambda)$ is linear in $\lambda$ and thus continuous and concave.  Because $\gamma$ is continuous and maps the interval $[a, b]$ to $[c, d]$, and by the remarks of Topcu et al. (2011, (14))[^92]:
 
@@ -1030,6 +1032,6 @@ $$\omega_k(f(\gamma), h)\le\omega_k(f,h(d-c)/(b-a)).$$
 
 The special case $[a, b] = [-1, 1]$ in Lemma A leads to:
 
-**Lemma B:** _Let $f(\lambda)$ be continuous on the interval $[a, b]$, where $a$ and $b$ are constant real numbers. Let $\gamma(x)=a+(b-a)(x+1)/2$, which linearly transforms $\lambda$'s in the interval $[-1, 1]$ to the interval $[a,b]$. Then for each $h>0$,_ $\omega_k(f(\gamma(\lambda)), h)$ $\le\omega_k(f, h(b-a)/2)$, _where $k$ and_ $\omega_k$ _are as in Lemma A._
+**Lemma B:** _Let $f(\lambda)$ be continuous on the interval $[a, b]$, where $a$ and $b$ are constant real numbers and $a\le b$. Let $\gamma(x)=a+(b-a)(x+1)/2$, which linearly transforms $\lambda$'s in the interval $[-1, 1]$ to the interval $[a,b]$. Then for each $h>0$,_ $\omega_k(f(\gamma(\lambda)), h)$ $\le\omega_k(f, h(b-a)/2)$, _where $k$ and_ $\omega_k$ _are as in Lemma A._
 
 > **Note:** For $k=1$, Lemma B was also suggested in Exercise 1.7 of Rivlin (1969/1981)[^94].
