@@ -804,7 +804,7 @@ To improve this article, explicit error bounds (with no hidden constants) of the
 
 In addition, the following will be helpful.
 
-- Results on ways to rewrite a nonpositive linear operator into a difference of two positive linear operators, as used in Lemma 8 and the first Example section.  Moreover, a proof technique used in Jaddoa et al. (2026, Remark 6(iii))[^95] suggests that it may be helpful to decompose a nonpositive linear operator into a linear combination of two _or more_ positive linear operators.
+- Results on ways to rewrite a nonpositive linear operator into a difference of two positive linear operators, as used in Lemma 8 and the first Example section.  Moreover, a proof technique used in Jaddoa et al. (2026, Remark 6(iii))[^94] suggests that it may be helpful to decompose a nonpositive linear operator into a linear combination of two _or more_ positive linear operators.
 - Does Lemma 7 also work for linear operators, such as the [**Lorentz operator**](#Example_The_Lorentz_operators), whose norm is not based on the maximum absolute value?
 
 Also:
@@ -1008,9 +1008,9 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 
 [^93]: Yeon, K., "[**Deep Univariate Polynomial and Conformal Approximation**](https://arxiv.org/abs/2503.00698)", arXiv:2503.00698 [math.NA], 2025.
 
-[^94]: Rivlin, T.J., _An Introduction to the Approximation of Functions_, Dover, 1969/1981.
+[^94]: Jaddoa, A., Abdulsattar, H., & Jassim, N. (2026). Improving approximation via linear combinations of Bernstein operators. J. Numer. Anal. Approx. Theory, 55(1), 88-107. [**https://doi.org/10.33993/jnaat551-1718**](https://doi.org/10.33993/jnaat551-1718)
 
-[^95]: Jaddoa, A., Abdulsattar, H., & Jassim, N. (2026). Improving approximation via linear combinations of Bernstein operators. J. Numer. Anal. Approx. Theory, 55(1), 88-107. [https://doi.org/10.33993/jnaat551-1718](https://doi.org/10.33993/jnaat551-1718)
+[^95]: Rivlin, T.J., _An Introduction to the Approximation of Functions_, Dover, 1969/1981.
 
 <a id=Appendix></a>
 
@@ -1034,4 +1034,4 @@ The special case $[a, b] = [-1, 1]$ in Lemma A leads to:
 
 **Lemma B:** _Let $f(\lambda)$ be continuous on the interval $[a, b]$, where $a$ and $b$ are constant real numbers and $a\le b$. Let $\gamma(x)=a+(b-a)(x+1)/2$, which linearly transforms $\lambda$'s in the interval $[-1, 1]$ to the interval $[a,b]$. Then for each $h>0$,_ $\omega_k(f(\gamma(\lambda)), h)$ $\le\omega_k(f, h(b-a)/2)$, _where $k$ and_ $\omega_k$ _are as in Lemma A._
 
-> **Note:** For $k=1$, Lemma B was also suggested in Exercise 1.7 of Rivlin (1969/1981)[^94].
+> **Note:** For $k=1$, Lemma B was also suggested in Exercise 1.7 of Rivlin (1969/1981)[^95].
