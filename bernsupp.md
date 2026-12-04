@@ -489,6 +489,8 @@ The following table summarizes the rate of simulation (in terms of the number of
 
 [^60]: Richman, F. (2012). Algebraic functions, calculus style. Communications in Algebra, 40(7), 2671-2683. [**https://doi.org/10.1080/00927872.2011.584337**](https://doi.org/10.1080/00927872.2011.584337)
 
+[^61]: I acknowledge Zhang for pointing out an error in this result's presentation in a previous version of this document.
+
 <a id=Appendix></a>
 
 ## Appendix
@@ -807,9 +809,9 @@ _Proof._  Follows from Theorem 1 and part 4 of Lemma 2 above. With the _&phi;_ g
 
 $$\eta(n)=\frac{1}{n}\frac{L\cdot\text{floor}((2n)^2/4)}{4n(2n-1)},$$
 
-_is valid in the sense of Theorem 1.  If $n_0$ is also an integer power of 2, then a scheme with that $n_0$ and with $\eta(n)=L n_0/(4(2 n_0-1))$ is valid in the sense of Theorem 1._
+_is valid in the sense of Theorem 1.  If $n_0$ is also an integer power of 2, then a scheme with that $n_0$ and with $\eta(n)=L n_0/(4 n(2 n_0-1))$ is valid in the sense of Theorem 1._[^61]
 
-> **Note:** The schemes in the result relate not to $\phi(n)$ (the gap between the degree-$n$ and degree-$2n$ polynomials), but to $\eta(n)$ (roughly speaking, the "sum of those gaps starting from $n_0$").  Thus, in general, the scheme allows **fbelow**($n$, $k$) = $f(k/n)-\eta(n)$, where $n$ is admissible in the sense of Theorem 1.
+> **Note:** The schemes in the result relate not to $\phi(n)$ (the gap between the degree-$n$ and degree-$2n$ polynomials), but to $\eta(n)$ (roughly speaking, the "sum of those gaps starting from $n_0$").  Thus, when $n$ is large enough, the scheme allows **fbelow**($n$, $k$) = $f(k/n)-\eta(n)$, where $n$ is admissible in the sense of Theorem 1.
 
 **Proposition 1.**
 
