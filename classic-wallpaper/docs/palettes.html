@@ -37,13 +37,15 @@
 
 <ul>
   <li>The VGA palette plus the following four colors set by early versions of Windows: (192,220,192), (160,160,164), (255,251,240), (166,202,240). <span style="background:rgb(192,220,192);border:1px black">   </span><span style="background:rgb(160,160,164);border:1px black">   </span><span style="background:rgb(255,251,240);border:1px black">   </span><span style="background:rgb(166,202,240);border:1px black">   </span></li>
+  <li>16-color <a href="https://int10h.org/blog/2022/06/ibm-5153-color-true-cga-palette/"><strong>canonical Color/Graphics Monitor Adapter (CGA) palette</strong></a> (each color component is 85 or 255; or each color component is 0 or 170, except (170, 85, 0) instead of (170, 170, 0)). <span style="background:rgb(0,0,0);border:1px black">   </span><span style="background:rgb(170,0,0);border:1px black">   </span><span style="background:rgb(0,170,0);border:1px black">   </span><span style="background:rgb(170,85,0);border:1px black">   </span><span style="background:rgb(0,0,170);border:1px black">   </span><span style="background:rgb(170,0,170);border:1px black">   </span><span style="background:rgb(0,170,170);border:1px black">   </span><span style="background:rgb(170,170,170);border:1px black">   </span><span style="background:rgb(85,85,85);border:1px black">   </span><span style="background:rgb(255,85,85);border:1px black">   </span><span style="background:rgb(85,255,85);border:1px black">   </span><span style="background:rgb(255,255,85);border:1px black">   </span><span style="background:rgb(85,85,255);border:1px black">   </span><span style="background:rgb(255,85,255);border:1px black">   </span><span style="background:rgb(85,255,255);border:1px black">   </span><span style="background:rgb(255,255,255);border:1px black">   </span>.</li>
   <li>The VGA palette plus each “half-and-half mixture” of any two colors in the palette, for a total of 98 unique colors (each color component is 0, 64, 128, or 192; or each color component is 0, 128, or 255; or each color component is 96 or 160; or each color component is 96 or 224).  A “half-and-half mixture” of two red–green–blue colors is found by averaging their three components then rounding each average up to the nearest integer.
     <ul>
       <li>This palette is proposed to ease the process of designing images with colors limited to the VGA palette.  In this case, after the image is finished, the areas with a “half-and-half mixture” are replaced with an alternating checkerboard pattern of the two colors making up the “mixture”, in a process called <em>dithering</em>.  When drawing images with this palette, “manual” dithering patterns to simulate off-palette colors should be avoided.</li>
     </ul>
   </li>
-  <li>16-color <a href="https://int10h.org/blog/2022/06/ibm-5153-color-true-cga-palette/"><strong>canonical Color/Graphics Monitor Adapter (CGA) palette</strong></a> (each color component is 85 or 255; or each color component is 0 or 170, except (170, 85, 0) instead of (170, 170, 0)). <span style="background:rgb(0,0,0);border:1px black">   </span><span style="background:rgb(170,0,0);border:1px black">   </span><span style="background:rgb(0,170,0);border:1px black">   </span><span style="background:rgb(170,85,0);border:1px black">   </span><span style="background:rgb(0,0,170);border:1px black">   </span><span style="background:rgb(170,0,170);border:1px black">   </span><span style="background:rgb(0,170,170);border:1px black">   </span><span style="background:rgb(170,170,170);border:1px black">   </span><span style="background:rgb(85,85,85);border:1px black">   </span><span style="background:rgb(255,85,85);border:1px black">   </span><span style="background:rgb(85,255,85);border:1px black">   </span><span style="background:rgb(255,255,85);border:1px black">   </span><span style="background:rgb(85,85,255);border:1px black">   </span><span style="background:rgb(255,85,255);border:1px black">   </span><span style="background:rgb(85,255,255);border:1px black">   </span><span style="background:rgb(255,255,255);border:1px black">   </span>.</li>
   <li>The canonical CGA palette plus each “half-and-half mixture” of any two colors in the palette, for a total of 85 unique colors.</li>
+  <li>A palette of the 256 colors used by default in <a href="https://github.com/canidlogic/vgapal"><strong>VGA 256-color mode</strong></a>.</li>
+  <li>The 16 gray tones where each color component is a multiple of 17.</li>
   <li>One of the following “color-cube” palettes:
     <ul>
       <li>A 27-color palette where each color component is 0, 128, or 255.</li>
@@ -51,15 +53,6 @@
       <li>A 125-color palette where each color component is 0, 64, 128, 192, or 255.</li>
     </ul>
   </li>
-  <li>An excerpt from larger divisions of the “color cube”:
-    <ul>
-      <li>Up to 16 colors from those displayable by original Atari ST computers and other 9-bit color displays (each color component is either 255 or a multiple of 32).</li>
-      <li>Up to 32 or 64 colors from those displayable by Amiga computers and other 12-bit color displays (each color component is a multiple of 17).</li>
-      <li>Up to 16 colors from those displayable by 15-bit color displays (each color component is a multiple of 8).</li>
-    </ul>
-  </li>
-  <li>A palette of the 256 colors used by default in <a href="https://github.com/canidlogic/vgapal"><strong>VGA 256-color mode</strong></a>.</li>
-  <li>A palette of five to 64 gray tones (all color components the same).</li>
   <li>A 255-color palette in which each color component is a multiple of 3 and each color is as follows: All components are the same; or both the green and blue components are 0; or the red component is 255 and the green and blue components are the same.<sup id="fnref:4"><a href="#fn:4" class="footnote" rel="footnote" role="doc-noteref">4</a></sup>
     <ul>
       <li>Essentially, the palette is made of two color gradients: one going from black to white, and another going from black to “red” (255,0,0) to white.</li>
@@ -71,15 +64,24 @@
   <li>A subset of a color palette mentioned earlier in this section, such as:
     <ul>
       <li>The canonical CGA palette’s four gray tones: black, (85, 85, 85), (170, 170, 170), white. (Allows for situations where the palette’s four colors can be reassigned by users.  Here, the grays are distributed evenly, unlike with the VGA palette’s four gray tones.)</li>
+      <li>The 128 gray tones of the following gradient from “black” to “white”: (0, 0, 0), (2, 2, 2), (4, 4, 4), …, (250, 250, 250), (252, 252, 252), (255, 255, 255).</li>
     </ul>
   </li>
 </ul>
 
-<p>The following color palettes are within the spirit of this page, but not preferred:</p>
+<p>The following kinds of color palettes, taken from larger divisions of the “color cube” is within the spirit of this page, but not preferred:</p>
 
 <ul>
+  <li>Up to 16 colors from those displayable by original Atari ST computers and other 9-bit color displays (each color component is either 255 or a multiple of 32).</li>
+  <li>Up to 32 or 64 colors from those displayable by Amiga computers and other 12-bit color displays (each color component is a multiple of 17).</li>
+  <li>Up to 16 colors from those displayable by 15-bit color displays (each color component is a multiple of 8).</li>
   <li>Up to 16 colors from those displayable by 16-bit color displays (each red and blue component is a multiple of 8; each green, a multiple of 4).</li>
   <li>Up to 16 colors from those displayable by pure VGA monitors (each color component is a multiple of 4).</li>
+</ul>
+
+<p>The following specific color palettes are within the spirit of this page, but not preferred:</p>
+
+<ul>
   <li>A palette of 236 gray tones (all color components the same).<sup id="fnref:6"><a href="#fn:6" class="footnote" rel="footnote" role="doc-noteref">6</a></sup></li>
   <li>A palette of 256 gray tones (all color components the same).</li>
   <li>A color palette of up to 256 colors listed in the <a href="https://lospec.com/palette-list"><strong><em>Lospec</em> palette list</strong></a>.</li>
