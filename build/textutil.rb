@@ -213,8 +213,8 @@ def preparePandoc(markdown)
   markdown=markdown.gsub(/&ge;/) { " $\\ge$ " }
   markdown=markdown.gsub(/&ne;/) { " $\\ne$ " }
   markdown=markdown.gsub(/&le;/) { " $\\le$ " }
-  markdown=markdown.gsub(/\\lt/) { "\\less" }
-  markdown=markdown.gsub(/\\gt/) { "\\greater" }
+  markdown=markdown.gsub(/\\lt/) { "\\less" } # required by xelatex
+  markdown=markdown.gsub(/\\gt/) { "\\greater" } # required by xelatex
   markdown=markdown.gsub(/&Sigma;/) { " $\\Sigma$ " }
   markdown=markdown.gsub(/_&alpha;_/) { " $\\alpha$ " }
   markdown=markdown.gsub(/_&beta;_/) { " $\\beta$ " }
@@ -315,7 +315,6 @@ Dir.glob("*.md").sort.each{|fn|
     #output="-o '#{rtex}'"
     File.delete(rtex) rescue nil
     cmd="pandoc -V papersize=letter --number-sections --number-offset=0 --top-level-division=" + (outputengine=="html5" ? "chapter" : "section")
-    cmd+=" -t #{outputengine}"
     cmd+=" --from=markdown"
     cmd+=" #{output} --metadata=pagetitle:\"#{title}\""
     cmd+=" --metadata=title:\"#{title}\""
@@ -342,8 +341,6 @@ Dir.glob("*.md").sort.each{|fn|
        "author Peter Occil\ntitle #{title}\n")
     `setpdfmetadata '#{rtmppdf}' '#{tm}' '#{rtmppdf}'`
     FileUtils.cp(rtmppdf,rpdf) rescue nil
-    p rpdf
-    p FileTest.exist?(rpdf)
     if FileTest.exist?(rpdf) || FileTest.exist?(rtex)
       File.delete("/tmp/#{file}.md") rescue nil
       File.delete("/tmp/tempmeta.meta") rescue nil
