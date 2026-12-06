@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/approxtheory.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/approxtheory.html">
 <meta name="citation_title" content="Notes on Approximation Theory">
-<meta name="dc.date" content="2026-12-05">
-<meta name="citation_date" content="2026/12/05">
-<meta name="citation_publication_date" content="2026/12/05">
-<meta name="citation_online_date" content="2026/12/05">
+<meta name="dc.date" content="2026-12-06">
+<meta name="citation_date" content="2026/12/06">
+<meta name="citation_publication_date" content="2026/12/06">
+<meta name="citation_online_date" content="2026/12/06">
 <meta property="og:title" content="Notes on Approximation Theory">
 <meta property="og:description" content="Notes on Approximation Theory">
 <meta name="description" content="Notes on Approximation Theory">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="notes-on-approximation-theory">Notes on Approximation Theory</h1><p>This version of the document is dated 2026-12-05.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="notes-on-approximation-theory">Notes on Approximation Theory</h1><p>This version of the document is dated 2026-12-06.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -527,12 +527,14 @@
   <li><em>maps continuous functions (or, if $k=0$, bounded functions) on the interval $[a, b]$ to continuous functions on that interval.</em></li>
 </ul>
 
-<p><em>Let $LF(f) = f - L(f)$.  Then, whenever $a\le\lambda\le b$:</em>
-\(\begin{multline}\text{abs}(LF(f)(\lambda)) = \text{abs}(f(\lambda) - L(f)(\lambda))\\\\\le \frac{C - c}{2}\int_a^b \text{abs}\left(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)/(k!)\right) dt\quad\quad\mbox{(3)}\\\\= \frac{C - c}{2(k!)} \int_a^b \text{abs}\left(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\right) dt\quad\quad\mbox{(4)}\\\\= \frac{C - c}{2(k!)} \left\lgroup\int_a^\lambda \text{abs}\left(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\right) dt +\\\\\int_\lambda^b \text{abs}\left(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\right) dt\right)\rgroup\\\\= \frac{C - c}{2(k!)} \lgroup\int_a^\lambda \text{abs}\left((\lambda-t)^k - L(\lgroup e_1-t\rgroup_+^k)(\lambda)\right) dt +\\\\
-\int_\lambda^b \text{abs}\left(L((e_1-t)_+^k)(\lambda)\right) dt\rgroup,\\\\\end{multline}\)
-\(\begin{multline}
+<p><em>Let $LF(f) = f - L(f)$.  Then, whenever $a\le\lambda\le b$:</em></p>
+
+\[\begin{multline}\text{abs}(LF(f)(\lambda)) = \text{abs}(f(\lambda) - L(f)(\lambda))\\\\\le \frac{C - c}{2}\int_a^b \text{abs}\big(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)/(k!)\big) dt\quad\quad\mbox{(3)}\\\\= \frac{C - c}{2(k!)} \int_a^b \text{abs}\big(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\big) dt\quad\quad\mbox{(4)}\\\\= \frac{C - c}{2(k!)} \big\lgroup\int_a^\lambda \text{abs}\big(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\big) dt +\\\\\int_\lambda^b \text{abs}\big(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\big) dt\big)\rgroup\\\\= \frac{C - c}{2(k!)} \lgroup\int_a^\lambda \text{abs}\big((\lambda-t)^k - L(\lgroup e_1-t\rgroup_+^k)(\lambda)\big) dt +\\\\
+\int_\lambda^b \text{abs}\big(L((e_1-t)_+^k)(\lambda)\big) dt\rgroup,\\\\\end{multline}\]
+
+\[\begin{multline}
 \text{abs}(LF(f)(\lambda))\le \frac{M}{k!} \int_a^b \text{abs}\left(LF(\lgroup e_1-t\rgroup_+^k)(\lambda))\right) dt,\quad\quad\mbox{(5)}
-\end{multline}\)</p>
+\end{multline}\]
 
 <p><em>where the notation</em> $\lgroup x\rgroup^k_+$ <em>is as follows. If $k\gt 0$, this equals $((x+\text{abs}(x))/2)^k$, or $\max(0, x)^k$, and if $k$ is 0, this equals either 1 if $x\ge 0$ or 0 otherwise.</em></p>
 
@@ -910,7 +912,7 @@
 
 <p>With the help of Lemma 6, the following holds if $n$ is also 2 or greater and $m$ is a positive integer:</p>
 
-\[\Vert H_{n,m}(f)(\lambda)\Vert  \le \frac{\Vert f^{(m)}\Vert  \mu_{m}}{ (m!) n^{m/2}} + \Vert \text{Lag}_m(R_m(f,\lambda)) - B_n(\text{Lag}_m(R_m(f,\lambda)))\Vert\]
+\[\Vert H_{n,m}(f)(\lambda)\Vert  \le \frac{\Vert f^{(m)}\Vert  \mu_{m}}{ (m!) n^{m/2}} + \Vert \text{Lag}_m(R_m(f,\lambda)) - B_n(\text{Lag}_m(R_m(f,\lambda)))\Vert,\]
 
 <p>where $\mu_r$ is as in Proposition 1.</p>
 
@@ -927,7 +929,7 @@
   <li>$M(m) = (4/3)\cdot \max(2,m)^2(\max(2,m)^2-1)$.  This is an upper bound on the maximum absolute value of a polynomial’s second derivative (on the closed unit interval) when that polynomial has a maximum absolute value of 1 (on that interval).  This uses the following lemma based on one proved for the interval $[-1,1]$ by V. Markov in 1892 (see also Schaeffer and Duffin 1938 <sup id="fnref:80"><a href="#fn:80" class="footnote" rel="footnote" role="doc-noteref">80</a></sup>).</li>
 </ul>
 
-<p><strong>Lemma</strong>: <em>Let</em> $p(\lambda)=c_0 \lambda^0 + … + c_n \lambda^n$ <em>be a polynomial on the interval</em> $[a,b]$, <em>where</em> $c_0$, …, $c_n$ <em>are real numbers and</em> $c_n$ <em>is not zero. If</em> $\Vert p\Vert\le 1$, <em>then</em> $\Vert p^{(2)}\Vert\le (b-a)^2 n^2 (n^2-1)/3$.</p>
+<p><strong>Lemma</strong>: <em>Let</em> $p(\lambda)=c_0 \lambda^0 + … + c_n \lambda^n$ <em>be a polynomial on the interval</em> $[a,b]$, <em>where</em> $c_0$, …, $c_n$ <em>are real numbers and</em> $c_n$ <em>is not zero. If $p$ has a maximum absolute value of 1 or less, _then</em> $\Vert p^{(2)}\Vert\le (b-a)^2 n^2 (n^2-1)/3$.</p>
 
 <p>An error bound for $H_{n,m}$ can also be written as:</p>
 
@@ -1068,7 +1070,7 @@
   <li>Is it helpful to introduce the concept of functions of bounded variation in this article?</li>
 </ul>
 
-<p>Those are not all the possible ways this article can be improved.</p>
+<p>Those are not all the possible ways this article can be improved.  If you can answer any of these improvement questions (or know of papers or books that answer them), post an issue in the <a href="https://github.com/peteroupc/peteroupc.github.io/issues"><strong>GitHub issues page</strong></a>.  If you have found any new results on these questions, they should be published (online or otherwise) rather than communicated in private to me.</p>
 
 <p><a id="License"></a></p>
 

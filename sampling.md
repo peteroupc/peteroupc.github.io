@@ -88,6 +88,8 @@ There are also three other results on the existence of fixed-size and asymptotic
 
 In a result closely related to the sampling problem, given a stream of independent random variates each distributed as $\varphi$ with probability $\lambda$ or as $Q$ otherwise (where $\varphi$ and $Q$ are probability distributions, $\varphi$ and $\lambda$ are known, and $Q$ is unknown), there is no way in general to generate a variate distributed as $Q$, even if values from $Q$ and $\varphi$ must come from the same set of numbers [^23].
 
+If you know of papers or books that give results on the sampling problem, post an issue in the [**GitHub issues page**](https://github.com/peteroupc/peteroupc.github.io/issues).  If you have found any new results on the sampling problem, they should be published (online or otherwise) rather than communicated in private to me.
+
 <a id=Question></a>
 
 ### Question

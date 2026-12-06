@@ -331,7 +331,7 @@ Readers are requested to let me know of additional solutions to the following pr
 
     (Note: There is no bounded convergence rate for $P$ if $f$ is assumed only to have a continuous $k$-th derivative for every $k$; a counterexample is $h(x)=\exp(-1/x)$ ($h(0)=0$), $h(h(x))$, $h(h(h(x)))$, and so on.)
 
-See also the [**open questions**](https://peteroupc.github.io/bernreq.html#Polynomials_that_approach_a_factory_function_fast).
+See also the [**open questions**](https://peteroupc.github.io/bernreq.html#Polynomials_that_approach_a_factory_function_fast).  If you can answer any of these requests (or know of papers or books that answer them), post an issue in the [**GitHub issues page**](https://github.com/peteroupc/peteroupc.github.io/issues).  If you have found any new results on these requests, they should be published (online or otherwise) rather than communicated in private to me.
 
 <a id=References_on_Polynomial_Sequences_with_Fast_Approximation></a>
 

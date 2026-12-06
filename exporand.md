@@ -375,7 +375,7 @@ The following algorithm (**UniformAdd**) shows how to add two uniform PSRNs (**a
 11. If _y_ is less than _lower_, do the following:
      1. Set _s_ to _minv_ if _dir_ is 0, or _midmax_ otherwise, then set _s_ to _s_\*(_base_<sup>_newdigits_</sup>) + _pw_.
      2. Create a new uniform PSRN, _ret_.  If _s_ is less than 0, set _s_ to abs(1 + _s_) and set _ret_'s sign to negative.  Otherwise, set _ret_'s sign to positive.
-     3. Transfer the _digitcount_ + _newdigits_ least significant digits of _s_ to _ret_'s fractional part, then set _ret_'s integer part to floor(_s_/_base_<sup>_digitcount_ + _newdigits_</sup>), then return _ret_.
+     3. Transfer the _digitcount_ + _newdigits_ least significant digits of _s_ to _ret_'s fractional part, then set _ret_'s integer part to floor($s/base^{digitcount+newdigits}$), then return _ret_.
 12. If _y_ is greater than _lower_ + 1, go to step 7. (This is a rejection event.)
 13. Multiply _pw_, _y_, and _b_ each by _base_, then add a digit chosen uniformly at random to _pw_, then add a digit chosen uniformly at random to _y_, then add 1 to _newdigits_, then go to step 10.
 
@@ -395,7 +395,7 @@ The following algorithm (**UniformAddRational**) shows how to add a uniform PSRN
 8. (Inner bounds.) Set _innerstart_ to _mind_ if _minv_ is less than 0, or _mind_+1 otherwise, then set _innerend_ to _maxd_&minus;1 if _maxv_ is less than 0, or _maxd_ otherwise.
 9. If _rvs_ is greater than _innerstart_ and less than _innerend_, then the algorithm is almost done, so do the following:
     1. Create an empty uniform PSRN, call it _ret_.  If _rvs_ is less than 0, set _rvs_ to abs(1 + _rvs_) and set _ret_'s sign to negative.  Otherwise, set _ret_'s sign to positive.
-    2. Transfer the _digitcount_ + _newdigits_ least significant digits of _rvs_ to _ret_'s fractional part, then set _ret_'s integer part to floor(_rvs_/_base_<sup>_digitcount_ + _newdigits_</sup>), then return _ret_.
+    2. Transfer the _digitcount_ + _newdigits_ least significant digits of _rvs_ to _ret_'s fractional part, then set _ret_'s integer part to floor($rvs/base^{digitcount+newdigits}$), then return _ret_.
 10. If _rvs_ is equal to or less than _innerstart_ and (_rvs_+1)/_ddc_ (calculated using rational arithmetic) is less than or equal to _minv_, go to step 6.  (This is a rejection event.)
 11. If _rvs_/_ddc_ (calculated using rational arithmetic) is greater than or equal to _maxv_, go to step 6.  (This is a rejection event.)
 12. Add 1 to _newdigits_, then multiply _ddc_, _rvstart_, _rv_, and _rvend_ each by _base_, then set _mind_ to floor(abs(_minv_\*_ddc_)), then set _maxd_ to floor(abs(_maxv_\*_ddc_)), then add a digit chosen uniformly at random to _rv_, then set _rvs_ to _rv_+_rvstart_, then go to step 8.

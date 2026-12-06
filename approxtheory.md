@@ -338,8 +338,8 @@ The next two lemmas rely on the so-called _Peano kernel theorem_, which was orig
 
 _Let $LF(f) = f - L(f)$.  Then, whenever $a\le\lambda\le b$:_
 
-$$\begin{multline}\text{abs}(LF(f)(\lambda)) = \text{abs}(f(\lambda) - L(f)(\lambda))\\\\\le \frac{C - c}{2}\int_a^b \text{abs}\left(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)/(k!)\right) dt\quad\quad\mbox{(3)}\\\\= \frac{C - c}{2(k!)} \int_a^b \text{abs}\left(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\right) dt\quad\quad\mbox{(4)}\\\\= \frac{C - c}{2(k!)} \left\lgroup\int_a^\lambda \text{abs}\left(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\right) dt +\\\\\int_\lambda^b \text{abs}\left(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\right) dt\right)\rgroup\\\\= \frac{C - c}{2(k!)} \lgroup\int_a^\lambda \text{abs}\left((\lambda-t)^k - L(\lgroup e_1-t\rgroup_+^k)(\lambda)\right) dt +\\\\
-\int_\lambda^b \text{abs}\left(L((e_1-t)_+^k)(\lambda)\right) dt\rgroup,\\\\\end{multline}$$
+$$\begin{multline}\text{abs}(LF(f)(\lambda)) = \text{abs}(f(\lambda) - L(f)(\lambda))\\\\\le \frac{C - c}{2}\int_a^b \text{abs}\big(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)/(k!)\big) dt\quad\quad\mbox{(3)}\\\\= \frac{C - c}{2(k!)} \int_a^b \text{abs}\big(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\big) dt\quad\quad\mbox{(4)}\\\\= \frac{C - c}{2(k!)} \big\lgroup\int_a^\lambda \text{abs}\big(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\big) dt +\\\\\int_\lambda^b \text{abs}\big(LF(\lgroup e_1-t\rgroup_+^k)(\lambda)\big) dt\big)\rgroup\\\\= \frac{C - c}{2(k!)} \lgroup\int_a^\lambda \text{abs}\big((\lambda-t)^k - L(\lgroup e_1-t\rgroup_+^k)(\lambda)\big) dt +\\\\
+\int_\lambda^b \text{abs}\big(L((e_1-t)_+^k)(\lambda)\big) dt\rgroup,\\\\\end{multline}$$
 
 $$\begin{multline}
 \text{abs}(LF(f)(\lambda))\le \frac{M}{k!} \int_a^b \text{abs}\left(LF(\lgroup e_1-t\rgroup_+^k)(\lambda))\right) dt,\quad\quad\mbox{(5)}
@@ -670,7 +670,7 @@ $$=B_n(R_m(f,\lambda)) + \text{Lag}_m(R_m(f,\lambda)) - B_n(\text{Lag}_m(R_m(f,\
 
 With the help of Lemma 6, the following holds if $n$ is also 2 or greater and $m$ is a positive integer:
 
-$$\Vert H_{n,m}(f)(\lambda)\Vert  \le \frac{\Vert f^{(m)}\Vert  \mu_{m}}{ (m!) n^{m/2}} + \Vert \text{Lag}_m(R_m(f,\lambda)) - B_n(\text{Lag}_m(R_m(f,\lambda)))\Vert$$
+$$\Vert H_{n,m}(f)(\lambda)\Vert  \le \frac{\Vert f^{(m)}\Vert  \mu_{m}}{ (m!) n^{m/2}} + \Vert \text{Lag}_m(R_m(f,\lambda)) - B_n(\text{Lag}_m(R_m(f,\lambda)))\Vert,$$
 
 where $\mu_r$ is as in Proposition 1.
 
@@ -685,7 +685,7 @@ where:
 - $\Vert Lag_m\Vert_{op}$ is the operator norm of $Lag_m$, which in this case equals its _Lebesgue constant_, which will vary depending on the points on the closed unit interval where the polynomial meets (interpolates) $f$ (Ibrahimoglu 2016)[^79].
 - $M(m) = (4/3)\cdot \max(2,m)^2(\max(2,m)^2-1)$.  This is an upper bound on the maximum absolute value of a polynomial's second derivative (on the closed unit interval) when that polynomial has a maximum absolute value of 1 (on that interval).  This uses the following lemma based on one proved for the interval $[-1,1]$ by V. Markov in 1892 (see also Schaeffer and Duffin 1938 [^80]).
 
-**Lemma**: _Let_ $p(\lambda)=c_0 \lambda^0 + ... + c_n \lambda^n$ _be a polynomial on the interval_ $[a,b]$, _where_ $c_0$, ..., $c_n$ _are real numbers and_ $c_n$ _is not zero. If_ $\Vert p\Vert\le 1$, _then_ $\Vert p^{(2)}\Vert\le (b-a)^2 n^2 (n^2-1)/3$.
+**Lemma**: _Let_ $p(\lambda)=c_0 \lambda^0 + ... + c_n \lambda^n$ _be a polynomial on the interval_ $[a,b]$, _where_ $c_0$, ..., $c_n$ _are real numbers and_ $c_n$ _is not zero. If $p$ has a maximum absolute value of 1 or less, _then_ $\Vert p^{(2)}\Vert\le (b-a)^2 n^2 (n^2-1)/3$.
 
 An error bound for $H_{n,m}$ can also be written as:
 
@@ -811,7 +811,7 @@ Also:
 
 - Is it helpful to introduce the concept of functions of bounded variation in this article?
 
-Those are not all the possible ways this article can be improved.
+Those are not all the possible ways this article can be improved.  If you can answer any of these improvement questions (or know of papers or books that answer them), post an issue in the [**GitHub issues page**](https://github.com/peteroupc/peteroupc.github.io/issues).  If you have found any new results on these questions, they should be published (online or otherwise) rather than communicated in private to me.
 
 <a id=License></a>
 

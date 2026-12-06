@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/exporand.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/exporand.html">
 <meta name="citation_title" content="Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions">
-<meta name="dc.date" content="2026-08-16">
-<meta name="citation_date" content="2026/08/16">
-<meta name="citation_publication_date" content="2026/08/16">
-<meta name="citation_online_date" content="2026/08/16">
+<meta name="dc.date" content="2026-12-06">
+<meta name="citation_date" content="2026/12/06">
+<meta name="citation_publication_date" content="2026/12/06">
+<meta name="citation_online_date" content="2026/12/06">
 <meta property="og:title" content="Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions">
 <meta property="og:description" content="Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions">
 <meta name="description" content="Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="partially-sampled-random-numbers-for-accurate-sampling-of-continuous-distributions">Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions</h1><p>This version of the document is dated 2026-08-16.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="partially-sampled-random-numbers-for-accurate-sampling-of-continuous-distributions">Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions</h1><p>This version of the document is dated 2026-12-06.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -516,7 +516,7 @@
     <ol>
       <li>Set <em>s</em> to <em>minv</em> if <em>dir</em> is 0, or <em>midmax</em> otherwise, then set <em>s</em> to <em>s</em>*(<em>base</em><sup><em>newdigits</em></sup>) + <em>pw</em>.</li>
       <li>Create a new uniform PSRN, <em>ret</em>.  If <em>s</em> is less than 0, set <em>s</em> to abs(1 + <em>s</em>) and set <em>ret</em>’s sign to negative.  Otherwise, set <em>ret</em>’s sign to positive.</li>
-      <li>Transfer the <em>digitcount</em> + <em>newdigits</em> least significant digits of <em>s</em> to <em>ret</em>’s fractional part, then set <em>ret</em>’s integer part to floor(<em>s</em>/<em>base</em><sup><em>digitcount</em> + <em>newdigits</em></sup>), then return <em>ret</em>.</li>
+      <li>Transfer the <em>digitcount</em> + <em>newdigits</em> least significant digits of <em>s</em> to <em>ret</em>’s fractional part, then set <em>ret</em>’s integer part to floor($s/base^{digitcount+newdigits}$), then return <em>ret</em>.</li>
     </ol>
   </li>
   <li>If <em>y</em> is greater than <em>lower</em> + 1, go to step 7. (This is a rejection event.)</li>
@@ -544,7 +544,7 @@
   <li>If <em>rvs</em> is greater than <em>innerstart</em> and less than <em>innerend</em>, then the algorithm is almost done, so do the following:
     <ol>
       <li>Create an empty uniform PSRN, call it <em>ret</em>.  If <em>rvs</em> is less than 0, set <em>rvs</em> to abs(1 + <em>rvs</em>) and set <em>ret</em>’s sign to negative.  Otherwise, set <em>ret</em>’s sign to positive.</li>
-      <li>Transfer the <em>digitcount</em> + <em>newdigits</em> least significant digits of <em>rvs</em> to <em>ret</em>’s fractional part, then set <em>ret</em>’s integer part to floor(<em>rvs</em>/<em>base</em><sup><em>digitcount</em> + <em>newdigits</em></sup>), then return <em>ret</em>.</li>
+      <li>Transfer the <em>digitcount</em> + <em>newdigits</em> least significant digits of <em>rvs</em> to <em>ret</em>’s fractional part, then set <em>ret</em>’s integer part to floor($rvs/base^{digitcount+newdigits}$), then return <em>ret</em>.</li>
     </ol>
   </li>
   <li>If <em>rvs</em> is equal to or less than <em>innerstart</em> and (<em>rvs</em>+1)/<em>ddc</em> (calculated using rational arithmetic) is less than or equal to <em>minv</em>, go to step 6.  (This is a rejection event.)</li>
@@ -1224,7 +1224,7 @@ from fractions import Fraction</p>
             r=1-r
             ii += 1</p>
 
-<h1 id="example-of-use">Example of use</h1><p>This version of the document is dated 2026-08-16.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="example-of-use">Example of use</h1><p>This version of the document is dated 2026-12-06.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 <p>def exprand(lam):
    return exprandfill(exprandnew(lam),53)*1.0/(1«53)</p>
 

@@ -2,7 +2,7 @@
 
 [**Peter Occil**](mailto:poccil14@gmail.com)
 
-This page lists questions and issues relating to my articles posted on this site.  They span topics in mathematics, probability, random numbers, programming, and image files.  Any answers to these questions will greatly improve those articles.  If you can answer any of them, post an issue in the [**GitHub issues page**](https://github.com/peteroupc/peteroupc.github.io/issues).
+This page lists questions and issues relating to my articles posted on this site.  They span topics in mathematics, probability, random numbers, programming, and image files.  Any answers to these questions will greatly improve those articles.    If you can answer any of these questions (or have found papers or books that answer them), post an issue in the [**GitHub issues page**](https://github.com/peteroupc/peteroupc.github.io/issues).  If you have found any new results on these questions, they should be published (online or otherwise) rather than communicated in private to me.
 
 <a id=Contents></a>
 

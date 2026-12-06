@@ -1,6 +1,6 @@
 # Other Open Questions on Probability
 
-This page lists certain open questions on probability.  Any answers to these questions will greatly improve my articles posted on this site.  If you can answer any of them, post an issue in the [**GitHub issues page**](https://github.com/peteroupc/peteroupc.github.io/issues).
+This page lists certain open questions on probability.  Any answers to these questions will greatly improve my articles posted on this site.  If you can answer any of these questions (or know of papers or books that answer them), post an issue in the [**GitHub issues page**](https://github.com/peteroupc/peteroupc.github.io/issues).  If you have found any new results on these questions, they should be published (online or otherwise) rather than communicated in private to me.
 
 <a id=Contents></a>
 
