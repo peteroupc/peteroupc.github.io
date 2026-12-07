@@ -2472,7 +2472,7 @@ Due to a suggestion by Michael Shoemate who suggested it was "easy to get lost" 
 
 [^17]: Mossel, Elchanan, and Yuval Peres. New coins from old: computing with unknown bias. Combinatorica, 25(6), pp.707-724, 2005. With an appendix by Christopher Hillar. [**https://doi.org/10.1007/s00493-005-0043-1**](https://doi.org/10.1007/s00493-005-0043-1)
 
-[^18]: Farouki, Rida T., and V. T. Rajan. "[**Algorithms for polynomials in Bernstein form**](https://www.sciencedirect.com/science/article/pii/0167839688900167)". Computer Aided Geometric Design 5, no. 1 (1988): 1-26. [https://doi.org/10.1016/0167-8396%2888%2990016-7](https://doi.org/10.1016/0167-8396%2888%2990016-7)
+[^18]: Farouki, Rida T., and V. T. Rajan. "[**Algorithms for polynomials in Bernstein form**](https://www.sciencedirect.com/science/article/pii/0167839688900167)". Computer Aided Geometric Design 5, no. 1 (1988): 1-26. [**https://doi.org/10.1016/0167-8396%2888%2990016-7**](https://doi.org/10.1016/0167-8396%2888%2990016-7)
 
 [^19]: Giulio Morina. Krzysztof Łatuszyński. Piotr Nayar. Alex Wendland. "[**From the Bernoulli factory to a dice enterprise via perfect sampling of Markov chains**](https://doi.org/10.1214/21-AAP1679)", Ann. Appl. Probab. 32 (1) 327 - 359, February 2022.
 
@@ -2510,9 +2510,9 @@ Due to a suggestion by Michael Shoemate who suggested it was "easy to get lost" 
 
 [^36]: Borwein, J. et al. "Continued Logarithms and Associated Continued Fractions." _Experimental Mathematics_ 26 (2017): 412 - 429.
 
-[^37]: Penaud, J.G., Roques, O., "Tirage à pile ou face de mots de Fibonacci", _Discrete Mathematics_ 256, 2002. [https://doi.org/10.1016/S0012-365X%2802%2900348-5](https://doi.org/10.1016/S0012-365X%2802%2900348-5) [https://www.sciencedirect.com/science/article/pii/S0012365X02003485?via%3Dihub](https://www.sciencedirect.com/science/article/pii/S0012365X02003485?via%3Dihub)
+[^37]: Penaud, J.G., Roques, O., "Tirage à pile ou face de mots de Fibonacci", _Discrete Mathematics_ 256, 2002. [**https://doi.org/10.1016/S0012-365X%2802%2900348-5**](https://doi.org/10.1016/S0012-365X%2802%2900348-5) [**https://www.sciencedirect.com/science/article/pii/S0012365X02003485?via%3Dihub**](https://www.sciencedirect.com/science/article/pii/S0012365X02003485?via%3Dihub)
 
-[^38]: Mendo, L., "Simulating a coin with irrational bias using rational arithmetic", Communications in Statistics-Simulation and Computation, 1-17. [https://doi.org/10.1080/03610918.2024.2425702](https://doi.org/10.1080/03610918.2024.2425702) Also: "[**Simulating a coin with irrational bias using rational arithmetic**](https://arxiv.org/abs/2010.14901)", arXiv:2010.14901 [math.PR], 2020/2021.
+[^38]: Mendo, L., "Simulating a coin with irrational bias using rational arithmetic", Communications in Statistics-Simulation and Computation, 1-17. [**https://doi.org/10.1080/03610918.2024.2425702**](https://doi.org/10.1080/03610918.2024.2425702) Also: "[**Simulating a coin with irrational bias using rational arithmetic**](https://arxiv.org/abs/2010.14901)", arXiv:2010.14901 [math.PR], 2020/2021.
 
 [^39]: Carvalho, Luiz Max, and Guido A. Moreira. "[**Adaptive truncation of infinite sums: applications to Statistics**](https://arxiv.org/abs/2202.06121)", arXiv:2202.06121 (2022).
 
@@ -2568,7 +2568,7 @@ Due to a suggestion by Michael Shoemate who suggested it was "easy to get lost" 
 
 [^65]: Dale, H., Jennings, D. & Rudolph, T. Provable quantum advantage in randomness processing. Nat Commun 6, 8203 (2015). [**https://doi.org/10.1038/ncomms9203**](https://doi.org/10.1038/ncomms9203)
 
-[^66]: Yi-Feng Tsai and Rida T. Farouki. 2001. Algorithm 812: BPOLY: An object-oriented library of numerical algorithms for polynomials in Bernstein form. ACM Trans. Math. Softw. 27, 2 (June 2001), 267–296. [https://doi.org/10.1145/383738.383743](https://doi.org/10.1145/383738.383743)
+[^66]: Yi-Feng Tsai and Rida T. Farouki. 2001. Algorithm 812: BPOLY: An object-oriented library of numerical algorithms for polynomials in Bernstein form. ACM Trans. Math. Softw. 27, 2 (June 2001), 267–296. [**https://doi.org/10.1145/383738.383743**](https://doi.org/10.1145/383738.383743)
 
 [^67]: Lee, A., Doucet, A. and Łatuszyński, K., 2014. "[**Perfect simulation using atomic regeneration with application to Sequential Monte Carlo**](https://arxiv.org/abs/1407.5770v1)", arXiv:1407.5770v1  [stat.CO].
 
@@ -2586,7 +2586,7 @@ Due to a suggestion by Michael Shoemate who suggested it was "easy to get lost" 
 
 [^74]: It can also be said that the integral (see "[**Integrals**](#Integrals)") of _x_ &minus; floor(1/_x_), where _x_ is greater than 0 but not greater than 1, equals 1 minus _&gamma;_.  See, for example, Havil, J., _Gamma: Exploring Euler's Constant_, 2003.
 
-[^75]: Fishman, Daniel, Miller, Steven J., Closed Form Continued Fraction Expansions of Special Quadratic Irrationals, International Scholarly Research Notices, 2013, 414623, 5 pages, 2013. [https://doi.org/10.1155/2013/414623](https://doi.org/10.1155/2013/414623)
+[^75]: Fishman, Daniel, Miller, Steven J., Closed Form Continued Fraction Expansions of Special Quadratic Irrationals, International Scholarly Research Notices, 2013, 414623, 5 pages, 2013. [**https://doi.org/10.1155/2013/414623**](https://doi.org/10.1155/2013/414623)
 
 [^76]: [**von Neumann, J. "Various Techniques Used in Connection with Random Digits."**](https://scholar.google.com/scholar?q=von+Neumann,+J.+Various+Techniques+Used+in+Connection+with+Random+Digits) _NBS Appl. Math. Ser._ 12, pp. 36-38, 1951.
 

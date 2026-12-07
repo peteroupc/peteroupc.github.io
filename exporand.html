@@ -2260,7 +2260,7 @@ def unifsum(x,n,v):
   <li>All these Bernstein coefficients are rational numbers, and the sampler may have to determine whether an event is true with probability equal to a Bernstein coefficient.  For rational numbers like these, it is possible to determine this exactly (using only random bits), using the <strong>ZeroOrOne</strong> method given in my <a href="https://peteroupc.github.io/randomfunc.html#Boolean_True_False_Conditions"><strong>article on randomization and sampling methods</strong></a>.</li>
   <li>The first and last piece of the PDF have predictable Bernstein coefficients.  Namely the coefficients are as follows:
     <ul>
-      <li>Piece 0: 0, 0, …, 0, 1/((<em>n</em> − 1)!), where (<em>n</em> − 1)! = 1×2×3×…×(<em>n</em>−1).</li>
+      <li>Piece 0: 0, 0, …, 0, 1/((<em>n</em> − 1)!), where (<em>n</em> − 1)! = 1 × 2×3×…×(<em>n</em>−1).</li>
       <li>Piece <em>n</em> − 1: 1/((<em>n</em> − 1)!), 0, 0, …, 0.</li>
     </ul>
   </li>
@@ -3391,10 +3391,10 @@ def contbernoullidist(b, lamda, precision=53):
       <p>More specifically, the <em>essential supremum</em>, that is, the function’s highest point in [0, 1] ignoring zero-volume, or measure-zero, sets.  However, the mode is also correct here, since discontinuous PDFs don’t admit Bernoulli factories, as required by step 2. <a href="#fnref:33" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:34">
-      <p>choose(<em>n</em>, <em>k</em>) = (1×2×3×…×<em>n</em>)/((1×…×<em>k</em>)×(1×…×(<em>n</em>−<em>k</em>))) =  <em>n</em>!/(<em>k</em>! * (<em>n</em> − <em>k</em>)!) is a <em>binomial coefficient</em>, or the number of ways to choose <em>k</em> out of <em>n</em> labeled items.  It can be calculated, for example, by calculating <em>i</em>/(<em>n</em>−<em>i</em>+1) for each integer <em>i</em> satisfying <em>n</em>−<em>k</em>+1 ≤ <em>i</em> ≤ <em>n</em>, then multiplying the results (Yannis Manolopoulos. 2002. “<a href="https://doi.org/10.1145/820127.820168"><strong>Binomial coefficient computation: recursion or iteration?</strong></a>”, SIGCSE Bull. 34, 4 (December 2002), 65–67).  For every <em>m</em>&gt;0, choose(<em>m</em>, 0) = choose(<em>m</em>, <em>m</em>) = 1 and choose(<em>m</em>, 1) = choose(<em>m</em>, <em>m</em>−1) = <em>m</em>; also, in this document, choose(<em>n</em>, <em>k</em>) is 0 when <em>k</em> is less than 0 or greater than <em>n</em>. <a href="#fnref:34" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>choose(<em>n</em>, <em>k</em>) = (1 × 2×3×…×<em>n</em>)/((1×…×<em>k</em>)×(1×…×(<em>n</em>−<em>k</em>))) =  <em>n</em>!/(<em>k</em>! * (<em>n</em> − <em>k</em>)!) is a <em>binomial coefficient</em>, or the number of ways to choose <em>k</em> out of <em>n</em> labeled items.  It can be calculated, for example, by calculating <em>i</em>/(<em>n</em>−<em>i</em>+1) for each integer <em>i</em> satisfying <em>n</em>−<em>k</em>+1 ≤ <em>i</em> ≤ <em>n</em>, then multiplying the results (Yannis Manolopoulos. 2002. “<a href="https://doi.org/10.1145/820127.820168"><strong>Binomial coefficient computation: recursion or iteration?</strong></a>”, SIGCSE Bull. 34, 4 (December 2002), 65–67).  For every <em>m</em>&gt;0, choose(<em>m</em>, 0) = choose(<em>m</em>, <em>m</em>) = 1 and choose(<em>m</em>, 1) = choose(<em>m</em>, <em>m</em>−1) = <em>m</em>; also, in this document, choose(<em>n</em>, <em>k</em>) is 0 when <em>k</em> is less than 0 or greater than <em>n</em>. <a href="#fnref:34" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:35">
-      <p><em>n</em>! = 1×2×3×…×<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1. <a href="#fnref:35" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p><em>n</em>! = 1 × 2×3×…×<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1. <a href="#fnref:35" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:37">
       <p><a href="https://scholar.google.com/scholar?q=S.+Ray,+P.S.V.+Nataraj,+A+Matrix+Method+for+Efficient+Computation+of+Bernstein+Coefficients"><strong>S. Ray, P.S.V. Nataraj, “A Matrix Method for Efficient Computation of Bernstein Coefficients”</strong></a>, <em>Reliable Computing</em> 17(1), 2012. <a href="#fnref:37" class="reversefootnote" role="doc-backlink">&#8617;</a></p>

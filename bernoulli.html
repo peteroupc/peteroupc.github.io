@@ -388,8 +388,8 @@
 <p>The rest of this page may draw from the following concepts and language from mathematics:</p>
 
 <ul>
-  <li><strong>Binomial coefficients</strong>: choose(<em>n</em>, <em>k</em>) = (1×2×3×…×<em>n</em>)/((1×…×<em>k</em>)×(1×…×(<em>n</em>−<em>k</em>))) =  <em>n</em>!/(<em>k</em>! * (<em>n</em> − <em>k</em>)!) $={n \choose k}$ is a <em>binomial coefficient</em>, or the number of ways to choose <em>k</em> out of <em>n</em> labeled items.  It can be calculated, for example, by calculating <em>i</em>/(<em>n</em>−<em>i</em>+1) for each integer <em>i</em> satisfying <em>n</em>−<em>k</em>+1 ≤ <em>i</em> ≤ <em>n</em>, then multiplying the results (Manolopoulos 2002)<sup id="fnref:7"><a href="#fn:7" class="footnote" rel="footnote" role="doc-noteref">7</a></sup>.  For every <em>m</em>&gt;0, choose(<em>m</em>, 0) = choose(<em>m</em>, <em>m</em>) = 1 and choose(<em>m</em>, 1) = choose(<em>m</em>, <em>m</em>−1) = <em>m</em>; also, in this document, choose(<em>n</em>, <em>k</em>) is 0 when <em>k</em> is less than 0 or greater than <em>n</em>.</li>
-  <li><strong>Factorials</strong>: <em>n</em>! = 1×2×3×…×<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1.</li>
+  <li><strong>Binomial coefficients</strong>: choose(<em>n</em>, <em>k</em>) = (1 × 2×3×…×<em>n</em>)/((1×…×<em>k</em>)×(1×…×(<em>n</em>−<em>k</em>))) =  <em>n</em>!/(<em>k</em>! * (<em>n</em> − <em>k</em>)!) $={n \choose k}$ is a <em>binomial coefficient</em>, or the number of ways to choose <em>k</em> out of <em>n</em> labeled items.  It can be calculated, for example, by calculating <em>i</em>/(<em>n</em>−<em>i</em>+1) for each integer <em>i</em> satisfying <em>n</em>−<em>k</em>+1 ≤ <em>i</em> ≤ <em>n</em>, then multiplying the results (Manolopoulos 2002)<sup id="fnref:7"><a href="#fn:7" class="footnote" rel="footnote" role="doc-noteref">7</a></sup>.  For every <em>m</em>&gt;0, choose(<em>m</em>, 0) = choose(<em>m</em>, <em>m</em>) = 1 and choose(<em>m</em>, 1) = choose(<em>m</em>, <em>m</em>−1) = <em>m</em>; also, in this document, choose(<em>n</em>, <em>k</em>) is 0 when <em>k</em> is less than 0 or greater than <em>n</em>.</li>
+  <li><strong>Factorials</strong>: <em>n</em>! = 1 × 2×3×…×<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1.</li>
   <li><strong>Summation notation</strong>, involving the Greek capital letter sigma (Σ), is a way to write the sum of one or more terms of similar form. For example, $\sum_{k=0}^n g(k)$ means $g(0)+g(1)+…+g(n)$, and $\sum_{k\ge 0} g(k)$ means $g(0)+g(1)+…$.</li>
 </ul>
 
@@ -1028,7 +1028,7 @@
     <tr>
       <td>exp(<em>λ</em>/4)/2.</td>
       <td><em>n</em>.</td>
-      <td>1/(<em>n</em>!×2×4<sup><em>n</em></sup>)</td>
+      <td>1/(<em>n</em>!×2 × 4<sup><em>n</em></sup>)</td>
       <td>$1/(2^{n+1})$.</td>
       <td>1/(2<sup>n</sup>×(<em>n</em>!)).</td>
     </tr>
@@ -1049,7 +1049,7 @@
     <tr>
       <td>exp(<em>λ</em>/2)/2.</td>
       <td><em>n</em>.</td>
-      <td>1/(<em>n</em>!×2×2<sup>n</sup>)</td>
+      <td>1/(<em>n</em>!×2 × 2<sup>n</sup>)</td>
       <td>$1/(2^{n+1})$.</td>
       <td>1/(<em>n</em>!).</td>
     </tr>
@@ -4160,7 +4160,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
       <p>Mossel, Elchanan, and Yuval Peres. New coins from old: computing with unknown bias. Combinatorica, 25(6), pp.707-724, 2005. With an appendix by Christopher Hillar. <a href="https://doi.org/10.1007/s00493-005-0043-1"><strong>https://doi.org/10.1007/s00493-005-0043-1</strong></a> <a href="#fnref:17" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:17:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:17:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a></p>
     </li>
     <li id="fn:18">
-      <p>Farouki, Rida T., and V. T. Rajan. “<a href="https://www.sciencedirect.com/science/article/pii/0167839688900167"><strong>Algorithms for polynomials in Bernstein form</strong></a>”. Computer Aided Geometric Design 5, no. 1 (1988): 1-26. https://doi.org/10.1016/0167-8396%2888%2990016-7 <a href="#fnref:18" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:18:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Farouki, Rida T., and V. T. Rajan. “<a href="https://www.sciencedirect.com/science/article/pii/0167839688900167"><strong>Algorithms for polynomials in Bernstein form</strong></a>”. Computer Aided Geometric Design 5, no. 1 (1988): 1-26. <a href="https://doi.org/10.1016/0167-8396%2888%2990016-7"><strong>https://doi.org/10.1016/0167-8396%2888%2990016-7</strong></a> <a href="#fnref:18" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:18:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:19">
       <p>Giulio Morina. Krzysztof Łatuszyński. Piotr Nayar. Alex Wendland. “<a href="https://doi.org/10.1214/21-AAP1679"><strong>From the Bernoulli factory to a dice enterprise via perfect sampling of Markov chains</strong></a>”, Ann. Appl. Probab. 32 (1) 327 - 359, February 2022. <a href="#fnref:19" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:19:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:19:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:19:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a></p>
@@ -4184,7 +4184,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
       <p>“<em>x</em> is odd” means that <em>x</em> is an integer and not divisible by 2.  This is true if <em>x</em> − 2×floor(<em>x</em>/2) equals 1, or if <em>x</em> is an integer and the least significant bit of abs(<em>x</em>) is 1. <a href="#fnref:25" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:25:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:25:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:25:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a> <a href="#fnref:25:4" class="reversefootnote" role="doc-backlink">&#8617;<sup>5</sup></a> <a href="#fnref:25:5" class="reversefootnote" role="doc-backlink">&#8617;<sup>6</sup></a> <a href="#fnref:25:6" class="reversefootnote" role="doc-backlink">&#8617;<sup>7</sup></a> <a href="#fnref:25:7" class="reversefootnote" role="doc-backlink">&#8617;<sup>8</sup></a> <a href="#fnref:25:8" class="reversefootnote" role="doc-backlink">&#8617;<sup>9</sup></a> <a href="#fnref:25:9" class="reversefootnote" role="doc-backlink">&#8617;<sup>10</sup></a> <a href="#fnref:25:10" class="reversefootnote" role="doc-backlink">&#8617;<sup>11</sup></a></p>
     </li>
     <li id="fn:26">
-      <p><em>n</em>! = 1×2×3×…×<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1. <a href="#fnref:26" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p><em>n</em>! = 1 × 2×3×…×<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1. <a href="#fnref:26" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:27">
       <p>“<em>x</em> is even” means that <em>x</em> is an integer and divisible by 2.  This is true if <em>x</em> − 2×floor(<em>x</em>/2) equals 0, or if <em>x</em> is an integer and the least significant bit of abs(<em>x</em>) is 0. <a href="#fnref:27" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:27:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:27:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:27:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a> <a href="#fnref:27:4" class="reversefootnote" role="doc-backlink">&#8617;<sup>5</sup></a> <a href="#fnref:27:5" class="reversefootnote" role="doc-backlink">&#8617;<sup>6</sup></a> <a href="#fnref:27:6" class="reversefootnote" role="doc-backlink">&#8617;<sup>7</sup></a> <a href="#fnref:27:7" class="reversefootnote" role="doc-backlink">&#8617;<sup>8</sup></a> <a href="#fnref:27:8" class="reversefootnote" role="doc-backlink">&#8617;<sup>9</sup></a> <a href="#fnref:27:9" class="reversefootnote" role="doc-backlink">&#8617;<sup>10</sup></a> <a href="#fnref:27:10" class="reversefootnote" role="doc-backlink">&#8617;<sup>11</sup></a></p>
@@ -4217,10 +4217,10 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
       <p>Borwein, J. et al. “Continued Logarithms and Associated Continued Fractions.” <em>Experimental Mathematics</em> 26 (2017): 412 - 429. <a href="#fnref:36" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:37">
-      <p>Penaud, J.G., Roques, O., “Tirage à pile ou face de mots de Fibonacci”, <em>Discrete Mathematics</em> 256, 2002. https://doi.org/10.1016/S0012-365X%2802%2900348-5 https://www.sciencedirect.com/science/article/pii/S0012365X02003485?via%3Dihub <a href="#fnref:37" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:37:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Penaud, J.G., Roques, O., “Tirage à pile ou face de mots de Fibonacci”, <em>Discrete Mathematics</em> 256, 2002. <a href="https://doi.org/10.1016/S0012-365X%2802%2900348-5"><strong>https://doi.org/10.1016/S0012-365X%2802%2900348-5</strong></a> <a href="https://www.sciencedirect.com/science/article/pii/S0012365X02003485?via%3Dihub"><strong>https://www.sciencedirect.com/science/article/pii/S0012365X02003485?via%3Dihub</strong></a> <a href="#fnref:37" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:37:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:38">
-      <p>Mendo, L., “Simulating a coin with irrational bias using rational arithmetic”, Communications in Statistics-Simulation and Computation, 1-17. https://doi.org/10.1080/03610918.2024.2425702 Also: “<a href="https://arxiv.org/abs/2010.14901"><strong>Simulating a coin with irrational bias using rational arithmetic</strong></a>”, arXiv:2010.14901 [math.PR], 2020/2021. <a href="#fnref:38" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:38:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:38:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:38:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a></p>
+      <p>Mendo, L., “Simulating a coin with irrational bias using rational arithmetic”, Communications in Statistics-Simulation and Computation, 1-17. <a href="https://doi.org/10.1080/03610918.2024.2425702"><strong>https://doi.org/10.1080/03610918.2024.2425702</strong></a> Also: “<a href="https://arxiv.org/abs/2010.14901"><strong>Simulating a coin with irrational bias using rational arithmetic</strong></a>”, arXiv:2010.14901 [math.PR], 2020/2021. <a href="#fnref:38" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:38:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:38:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:38:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a></p>
     </li>
     <li id="fn:39">
       <p>Carvalho, Luiz Max, and Guido A. Moreira. “<a href="https://arxiv.org/abs/2202.06121"><strong>Adaptive truncation of infinite sums: applications to Statistics</strong></a>”, arXiv:2202.06121 (2022). <a href="#fnref:39" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -4304,7 +4304,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
       <p>Dale, H., Jennings, D. &amp; Rudolph, T. Provable quantum advantage in randomness processing. Nat Commun 6, 8203 (2015). <a href="https://doi.org/10.1038/ncomms9203"><strong>https://doi.org/10.1038/ncomms9203</strong></a> <a href="#fnref:65" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:66">
-      <p>Yi-Feng Tsai and Rida T. Farouki. 2001. Algorithm 812: BPOLY: An object-oriented library of numerical algorithms for polynomials in Bernstein form. ACM Trans. Math. Softw. 27, 2 (June 2001), 267–296. https://doi.org/10.1145/383738.383743 <a href="#fnref:66" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:66:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Yi-Feng Tsai and Rida T. Farouki. 2001. Algorithm 812: BPOLY: An object-oriented library of numerical algorithms for polynomials in Bernstein form. ACM Trans. Math. Softw. 27, 2 (June 2001), 267–296. <a href="https://doi.org/10.1145/383738.383743"><strong>https://doi.org/10.1145/383738.383743</strong></a> <a href="#fnref:66" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:66:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:67">
       <p>Lee, A., Doucet, A. and Łatuszyński, K., 2014. “<a href="https://arxiv.org/abs/1407.5770v1"><strong>Perfect simulation using atomic regeneration with application to Sequential Monte Carlo</strong></a>”, arXiv:1407.5770v1  [stat.CO]. <a href="#fnref:67" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -4331,7 +4331,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
       <p>It can also be said that the integral (see “<a href="#Integrals"><strong>Integrals</strong></a>”) of <em>x</em> − floor(1/<em>x</em>), where <em>x</em> is greater than 0 but not greater than 1, equals 1 minus <em>γ</em>.  See, for example, Havil, J., <em>Gamma: Exploring Euler’s Constant</em>, 2003. <a href="#fnref:74" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:75">
-      <p>Fishman, Daniel, Miller, Steven J., Closed Form Continued Fraction Expansions of Special Quadratic Irrationals, International Scholarly Research Notices, 2013, 414623, 5 pages, 2013. https://doi.org/10.1155/2013/414623 <a href="#fnref:75" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Fishman, Daniel, Miller, Steven J., Closed Form Continued Fraction Expansions of Special Quadratic Irrationals, International Scholarly Research Notices, 2013, 414623, 5 pages, 2013. <a href="https://doi.org/10.1155/2013/414623"><strong>https://doi.org/10.1155/2013/414623</strong></a> <a href="#fnref:75" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:76">
       <p><a href="https://scholar.google.com/scholar?q=von+Neumann,+J.+Various+Techniques+Used+in+Connection+with+Random+Digits"><strong>von Neumann, J. “Various Techniques Used in Connection with Random Digits.”</strong></a> <em>NBS Appl. Math. Ser.</em> 12, pp. 36-38, 1951. <a href="#fnref:76" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:76:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
