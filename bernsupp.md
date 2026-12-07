@@ -64,8 +64,8 @@ The following terms can describe a function $f(x)$, specifically how "well-behav
 
 - A _continuous_ function $f$ has the property that there is a function $h(x, \epsilon)$ (where $x$ is in $f$'s domain and $\epsilon>0$), such that $f(x)$ and $f(y)$ are less than $\epsilon$ apart whenever $x$ and $y$ are in $f$'s domain and less than $h(x, \epsilon)$ apart.<br>Roughly speaking, for each $x$ in $f$'s domain, $f(x)$ and $f(y)$ are "close" if $x$ and $y$ are "close" and belong in the domain.
 - If $f$ is continuous, its [**_derivative_**](https://mathworld.wolfram.com/Derivative.html) is the instantaneous rate of change in $f(\lambda)$ with respect to its variable $\lambda$.  A derivative is, roughly speaking, a "slope" function or "velocity" function or "instantaneous-rate-of-change" function.  The derivative (or _first derivative_) is denoted $f'$ or $f^{(1)}$.  The _second derivative_ ("slope-of-slope") of $f$, denoted $f''$ or $f^{(2)}$, is the derivative of $f'$; the _third derivative_, denoted $f^{(3)}$, is the derivative of $f''$; and so on.  The _0-th derivative_ of a function $f$ is $f$ itself and denoted $f^{(0)}$.
-- A [**_Hölder continuous_**](https://en.wikipedia.org/wiki/Hölder_condition) function (with _M_ being the _Hölder constant_ and _&alpha;_ being the _Hölder exponent_) is a continuous function _f_ such that _f_(_x_) and _f_(_y_) are no more than _M_\*_&delta;_<sup>_&alpha;_</sup> apart whenever _x_ and _y_ are in the function's domain and no more than _&delta;_ apart.<br>Here, _&alpha;_ satisfies 0 &lt; _&alpha;_ &le; 1.<br>Roughly speaking, the function's "steepness" is no greater than that of _M_\*_x_<sup>_&alpha;_</sup>.
-- A _Lipschitz continuous_ function with constant _L_ (the _Lipschitz constant_) is Hölder continuous with Hölder exponent 1 and Hölder constant _L_.<br>Roughly speaking, the function's "steepness" is no greater than that of _L_\*_x_.<br>If the function has a derivative on its domain, _L_ can be the maximum of the absolute value of that derivative.
+- A [**_Hölder continuous_**](https://en.wikipedia.org/wiki/Hölder_condition) function (with _M_ being the _Hölder constant_ and _&alpha;_ being the _Hölder exponent_) is a continuous function _f_ such that _f_(_x_) and _f_(_y_) are no more than _M_&times;_&delta;_<sup>_&alpha;_</sup> apart whenever _x_ and _y_ are in the function's domain and no more than _&delta;_ apart.<br>Here, _&alpha;_ satisfies 0 &lt; _&alpha;_ &le; 1.<br>Roughly speaking, the function's "steepness" is no greater than that of _M_&times;_x_<sup>_&alpha;_</sup>.
+- A _Lipschitz continuous_ function with constant _L_ (the _Lipschitz constant_) is Hölder continuous with Hölder exponent 1 and Hölder constant _L_.<br>Roughly speaking, the function's "steepness" is no greater than that of _L_&times;_x_.<br>If the function has a derivative on its domain, _L_ can be the maximum of the absolute value of that derivative.
 - A _convex_ function $f$ has the property that $f((x+y)/2) \le (f(x)+f(y))/2$ whenever $x$, $y$, and $(x+y)/2$ are in the function's domain.<br>Roughly speaking, if the function's "slope" never goes down, then it's convex.
 - A _concave_ function $f$ has the property that $f((x+y)/2) \ge (f(x)+f(y))/2$ whenever $x$, $y$, and $(x+y)/2$ are in the function's domain.<br>Roughly speaking, if the function's "slope" never goes up, then it's concave.
 - A function $f$ is _bounded_ if there are two numbers $a$ and $b$ such that $a\le f(x)\le b$ whenever $x$ is in the function's domain.
@@ -122,13 +122,13 @@ The rest of this section assumes _f_(_&lambda;_) is not a constant.  For example
 
 For every integer _n_ that's a power of 2:
 
-- _D_(_n_) = _m_\*(2/7)<sup>_&alpha;_/2</sup>/((2<sup>_&alpha;_/2</sup>&minus;1)\*_n_<sup>_&alpha;_/2</sup>).
+- _D_(_n_) = _m_&times;(2/7)<sup>_&alpha;_/2</sup>/((2<sup>_&alpha;_/2</sup>&minus;1)&times;_n_<sup>_&alpha;_/2</sup>).
 - **fbelow**(_n_, _k_) = _f_(_k_/_n_) if _f_ is concave; otherwise, min(**fbelow**(4,0), **fbelow**(4,1), ..., **fbelow**(4,4)) if _n_ < 4; otherwise, _f_(_k_/_n_) &minus; _D_(_n_).
 - **fabove**(_n_, _k_) = _f_(_k_/_n_) if _f_ is convex; otherwise, max(**fabove**(4,0), **fabove**(4,1), ..., **fabove**(4,4)) if _n_ < 4; otherwise, _f_(_k_/_n_) + _D_(_n_).
 
 > **Notes:**
 >
-> 1. If _&alpha;_ is 1, _D_(_n_) can be _m_\*322613/(250000\*sqrt(_n_)), which is an upper bound.  If _&alpha;_ is 1/2, _D_(_n_) can be _m_\*154563/(40000\*_n_<sup>1/4</sup>), which is an upper bound.
+> 1. If _&alpha;_ is 1, _D_(_n_) can be _m_&times;322613/(250000&times;sqrt(_n_)), which is an upper bound.  If _&alpha;_ is 1/2, _D_(_n_) can be _m_&times;154563/(40000&times;_n_<sup>1/4</sup>), which is an upper bound.
 > 2. The function $f(x)=\min(\lambda t, 1-\epsilon)$, where $\epsilon\ge 0$ and $t\ge 1$, is Lipschitz continuous with Lipschitz constant _t_.  Because $f$ is linear between 0 and 1/_t_, ways to build polynomials that converge to this kind of function were discussed by Thomas and Blanchet (2012)[^2] [^3] and Nacu & Peres (2005)[^1] [^4].
 
 **Functions with a Lipschitz-continuous derivative.** The following method, proved in the appendix, implements **fabove** and **fbelow** if _f_(_&lambda;_)&mdash;
@@ -141,8 +141,8 @@ For every integer _n_ that's a power of 2:
 
 Let _m_ be the Lipschitz constant of _f_'s derivative, or a greater number than that constant.  Then for every integer _n_ that's a power of 2:
 
-- For every $n$ such that **fbelow**(_n_,_k_) is 0 or greater for every _k_, **fbelow**(_n_, _k_) = _f_(_k_/_n_) if _f_ is concave; otherwise, min(**fbelow**(4,0), **fbelow**(4,1), ..., **fbelow**(4,4)) if _n_ < 4; otherwise,  _f_(_k_/_n_) &minus; _m_/(7\*_n_).  For every other $n$, **fbelow**(_n_,_k_) = 0.
-- For every $n$ such that **fabove**(_n_,_k_) is 1 or less for every _k_, **fabove**(_n_, _k_) = _f_(_k_/_n_) if _f_ is convex; otherwise, max(**fabove**(4,0), **fabove**(4,1), ..., **fabove**(4,4)) if _n_ < 4; otherwise, _f_(_k_/_n_) + _m_/(7\*_n_).  For every other $n$, **fabove**(_n_,_k_) = 1.
+- For every $n$ such that **fbelow**(_n_,_k_) is 0 or greater for every _k_, **fbelow**(_n_, _k_) = _f_(_k_/_n_) if _f_ is concave; otherwise, min(**fbelow**(4,0), **fbelow**(4,1), ..., **fbelow**(4,4)) if _n_ < 4; otherwise,  _f_(_k_/_n_) &minus; _m_/(7&times;_n_).  For every other $n$, **fbelow**(_n_,_k_) = 0.
+- For every $n$ such that **fabove**(_n_,_k_) is 1 or less for every _k_, **fabove**(_n_, _k_) = _f_(_k_/_n_) if _f_ is convex; otherwise, max(**fabove**(4,0), **fabove**(4,1), ..., **fabove**(4,4)) if _n_ < 4; otherwise, _f_(_k_/_n_) + _m_/(7&times;_n_).  For every other $n$, **fabove**(_n_,_k_) = 1.
 
 **Certain functions that equal 0 at 0.** This approach involves transforming the function _f_ so that it no longer equals 0 at the point 0.  This can be done by dividing _f_ by a function (`High`(_&lambda;_)) that "dominates" _f_ everywhere on the closed unit interval.  Unlike for the original function, there might be a polynomial-building scheme described earlier in this section for the transformed function.
 
@@ -175,8 +175,8 @@ then _f_ can be simulated using the following algorithm:
 >
 > **Examples:**
 >
-> 1. If _f_(_&lambda;_) = (sinh(_&lambda;_)+cosh(_&lambda;_)&minus;1)/4, then _f_ is less than or equal to `High`(_&lambda;_) = _&lambda;_, so _g_(_&lambda;_) is 1/4 if _&lambda;_ = 0, and (exp(_&lambda;_) &minus; 1)/(4\*_&lambda;_) otherwise.  The following code in Python that uses the SymPy computer algebra library computes this example: `fx = (sinh(x)+cosh(x)-1)/4; h = x; pprint(Piecewise((limit(fx/h,x,0), Eq(x,0)), ((fx/h).simplify(), True)))`.
-> 2. If _f_(_&lambda;_) = cosh(_&lambda;_) &minus; 1, then _f_ is less than or equal to `High`(_&lambda;_) = _&lambda;_, so _g_(_&lambda;_) is 0 if _&lambda;_ = 0, and (cosh(_&lambda;_)&minus;1)/_&lambda;_ otherwise.  Now, since _g_(0) = 0, find new functions _g_ and `High` based on the current _g_.  The current _g_ is less than or equal to `High`(_&lambda;_) = _&lambda;_\*3\*(2&minus;_&lambda;_)/5 (a degree-2 polynomial that has Bernstein coefficients [0, 6/10, 6/10]), so _G_(_&lambda;_) = 5/12 if _&lambda;_ = 0, and &minus;(5\*cosh(_&lambda;_) &minus; 5)/(3\*_&lambda;_<sup>2</sup>\*(_&lambda;_&minus;2)) otherwise. Also, $0\lt G(\lambda)\lt 1$ for every $\lambda$ on the closed unit interval, resulting in the following algorithm:
+> 1. If _f_(_&lambda;_) = (sinh(_&lambda;_)+cosh(_&lambda;_)&minus;1)/4, then _f_ is less than or equal to `High`(_&lambda;_) = _&lambda;_, so _g_(_&lambda;_) is 1/4 if _&lambda;_ = 0, and (exp(_&lambda;_) &minus; 1)/(4&times;_&lambda;_) otherwise.  The following code in Python that uses the SymPy computer algebra library computes this example: `fx = (sinh(x)+cosh(x)-1)/4; h = x; pprint(Piecewise((limit(fx/h,x,0), Eq(x,0)), ((fx/h).simplify(), True)))`.
+> 2. If _f_(_&lambda;_) = cosh(_&lambda;_) &minus; 1, then _f_ is less than or equal to `High`(_&lambda;_) = _&lambda;_, so _g_(_&lambda;_) is 0 if _&lambda;_ = 0, and (cosh(_&lambda;_)&minus;1)/_&lambda;_ otherwise.  Now, since _g_(0) = 0, find new functions _g_ and `High` based on the current _g_.  The current _g_ is less than or equal to `High`(_&lambda;_) = _&lambda;_&times;3&times;(2&minus;_&lambda;_)/5 (a degree-2 polynomial that has Bernstein coefficients [0, 6/10, 6/10]), so _G_(_&lambda;_) = 5/12 if _&lambda;_ = 0, and &minus;(5&times;cosh(_&lambda;_) &minus; 5)/(3&times;_&lambda;_<sup>2</sup>&times;(_&lambda;_&minus;2)) otherwise. Also, $0\lt G(\lambda)\lt 1$ for every $\lambda$ on the closed unit interval, resulting in the following algorithm:
 >
 >     1. (Simulate `High`.) Flip the input coin.  If it returns 0, return 0.
 >     2. (Simulate `High`.) Flip the input coin twice.  If both flips return 0, return 0.  Otherwise, with probability 4/10 (that is, 1 minus 6/10), return 0.
@@ -204,7 +204,7 @@ Now, if _r_(_&lambda;_) is continuous on the closed unit interval, then _f_ can 
 > 1. Quick proof: Rewrite $f=\text{High}\cdot(q\cdot1+(1-q)\cdot(1-r))+(1-\text{High})\cdot0$.
 > 2. `High`(_&lambda;_) is allowed to equal 1 if the _r_(.) in step 3 is allowed to equal 0 at 0.
 >
-> **Example:** If _f_(_&lambda;_) = (1&minus;exp(_&lambda;_))/(1&minus;exp(1)), then _f_ is less than or equal to `High`(_&lambda;_) = _&lambda;_, and greater than or equal to `Low`(_&lambda;_) = _&lambda;_<sup>2</sup>.  As a result, _q_(_&lambda;_) = _&lambda;_, and _r_(_&lambda;_) = (2 &minus; exp(1))/(1 &minus; exp(1)) if _&lambda;_ = 0; 1/(exp(1)&minus;1) if _&lambda;_ = 1; and (&minus;_&lambda;_\*(1 &minus; exp(1)) &minus; exp(_&lambda;_) + 1)/(_&lambda;_\*(1 &minus; exp(1))\*(_&lambda;_ &minus; 1)) otherwise.  This can be computed using the following code in Python that uses the SymPy computer algebra library: `fx=(1-exp(x))/(1-exp(1)); high=x; low=x**2; q=(low/high); r=(1-fx/high)/(1-q); r=Piecewise((limit(r, x, 0), Eq(x,0)), (limit(r,x,1),Eq(x,1)), (r,True)).simplify(); pprint(r)`.
+> **Example:** If _f_(_&lambda;_) = (1&minus;exp(_&lambda;_))/(1&minus;exp(1)), then _f_ is less than or equal to `High`(_&lambda;_) = _&lambda;_, and greater than or equal to `Low`(_&lambda;_) = _&lambda;_<sup>2</sup>.  As a result, _q_(_&lambda;_) = _&lambda;_, and _r_(_&lambda;_) = (2 &minus; exp(1))/(1 &minus; exp(1)) if _&lambda;_ = 0; 1/(exp(1)&minus;1) if _&lambda;_ = 1; and (&minus;_&lambda;_&times;(1 &minus; exp(1)) &minus; exp(_&lambda;_) + 1)/(_&lambda;_&times;(1 &minus; exp(1))&times;(_&lambda;_ &minus; 1)) otherwise.  This can be computed using the following code in Python that uses the SymPy computer algebra library: `fx=(1-exp(x))/(1-exp(1)); high=x; low=x**2; q=(low/high); r=(1-fx/high)/(1-q); r=Piecewise((limit(r, x, 0), Eq(x,0)), (limit(r,x,1),Eq(x,1)), (r,True)).simplify(); pprint(r)`.
 
 **Other functions that equal 0 or 1 at the endpoint 0, 1, or both.** The table below accounts for these Bernoulli factory functions:
 
@@ -300,7 +300,7 @@ An **approximate Bernoulli factory** for a function _f_(_&lambda;_) is a Bernoul
 
 Usually _g_ is a polynomial, but can also be a rational function (ratio of polynomials) or another function with an easy-to-implement Bernoulli factory algorithm.
 
-Meanwhile, _f_(_&lambda;_) can be any function that maps the closed unit interval to itself, even if it isn't continuous or a factory function (examples include the "step function" 0 if _&lambda;_ < 1/2 and 1 otherwise, or the function 2\*min(_&lambda;_, 1 &minus; _&lambda;_)).  If the function is continuous, it can be approximated arbitrarily well by an approximate Bernoulli factory (as a result of the so-called "Weierstrass approximation theorem"), but generally not if the function is discontinuous.
+Meanwhile, _f_(_&lambda;_) can be any function that maps the closed unit interval to itself, even if it isn't continuous or a factory function (examples include the "step function" 0 if _&lambda;_ < 1/2 and 1 otherwise, or the function 2&times;min(_&lambda;_, 1 &minus; _&lambda;_)).  If the function is continuous, it can be approximated arbitrarily well by an approximate Bernoulli factory (as a result of the so-called "Weierstrass approximation theorem"), but generally not if the function is discontinuous.
 
 To build an approximate Bernoulli factory with a polynomial:
 
@@ -329,7 +329,7 @@ To build an approximate Bernoulli factory with a polynomial:
 >
 > 1. More sophisticated ways to implement steps 2 and 3 are found in the section "[**Certain Polynomials**](https://peteroupc.github.io/bernoulli.html)" in the main article "Bernoulli Factory Algorithms".
 > 2. There are other kinds of functions, besides polynomials and rational functions, that serve to approximate continuous functions.  But many of them work poorly as approximate Bernoulli factory functions because their lack of "smoothness" means there is no simple Bernoulli factory for them.  For example, a _spline_, which is a continuous function made up of a finite number of polynomial pieces, is generally not "smooth" at the points where the spline's pieces meet.
-> 3. Bias and variance are the two sources of error in a randomized estimation algorithm.  Let _g_(_&lambda;_) be an approximation of _f_(_&lambda;_). The original Bernoulli factory for _f_, if it exists, has bias 0 and variance _f_(_&lambda;_)\*(1&minus;_f_(_&lambda;_)), but the approximate Bernoulli factory has bias _g_(_&lambda;_) &minus; _f_(_&lambda;_) and variance _g_(_&lambda;_)\*(1&minus;_g_(_&lambda;_)). ("Variance reduction" methods are outside the scope of this document.)  An estimation algorithm's _mean squared error_ equals variance plus square of bias.
+> 3. Bias and variance are the two sources of error in a randomized estimation algorithm.  Let _g_(_&lambda;_) be an approximation of _f_(_&lambda;_). The original Bernoulli factory for _f_, if it exists, has bias 0 and variance _f_(_&lambda;_)&times;(1&minus;_f_(_&lambda;_)), but the approximate Bernoulli factory has bias _g_(_&lambda;_) &minus; _f_(_&lambda;_) and variance _g_(_&lambda;_)&times;(1&minus;_g_(_&lambda;_)). ("Variance reduction" methods are outside the scope of this document.)  An estimation algorithm's _mean squared error_ equals variance plus square of bias.
 > 4. There are two known approximations to the linear function $f(\lambda) = 2\lambda$ using a polynomial in Bernstein form of degree $n$ that maps the open interval (0, 1) to itself.  In each case, if _g_(_&lambda;_) is that polynomial and if $0\le\lambda\le 1/2$, then the error in approximating _f_(_&lambda;_) is no greater than 1&minus;_g_(1/2).
 >     - In Henderson and Glynn (2003, Remark 4\)[^12], the polynomial's _j_<sup>th</sup> Bernstein coefficient (starting at 0) is min($2j/n$, $1-1/n$).  The polynomial _g_ can be computed with the SymPy computer algebra library as follows: `from sympy.stats import *; g=2*E( Min(sum(Bernoulli(("B%d" % (i)),z) for i in range(n))/n,(S(1)-S(1)/n)/2))`.
 >     - In Nacu and Peres (2005, section 6\)[^1], the polynomial's _j_<sup>th</sup> Bernstein coefficient (starting at 0) is min($2j/n$, 1). It corresponds to the following algorithm: Flip the input coin _n_ times or until the ratio of "heads" to "flips" becomes at least 1/2, whichever comes first, then if _n_ flips were made without the ratio becoming at least 1/2, return 0; otherwise, return 1.
@@ -344,7 +344,7 @@ The following table summarizes the rate of simulation (in terms of the number of
 
 - _&lambda;_, the unknown probability of heads, is _&epsilon;_ or greater and (1&minus;_&epsilon;_) or less for some _&epsilon;_ &gt; 0.
 - The simulation makes use of a _fair coin_ (a coin that shows 1 or 0 with equal probability) in addition to input coin flips.
-- _&Delta;_(_n_, _r_, _&lambda;_) = max(sqrt(_&lambda;_\*(1&minus;_&lambda;_)/_n_),1/_n_)<sup>_r_</sup>.
+- _&Delta;_(_n_, _r_, _&lambda;_) = max(sqrt(_&lambda;_&times;(1&minus;_&lambda;_)/_n_),1/_n_)<sup>_r_</sup>.
 
 |   Property of simulation   |   Property of _f_
   ------------- |  ------------------------
@@ -354,7 +354,7 @@ The following table summarizes the rate of simulation (in terms of the number of
 | Requires more than _n_ flips with at most a probability proportional to _&Delta;_(_n_, _r_ + 1, _&lambda;_), for integer _r_ &ge; 0 and every _&lambda;_, and for large-enough _n_. (The greater _r_ is, the faster the simulation.) | Only if _f_ has an _r_-th derivative that is continuous and in the Zygmund class (see note later) (Holtz et al. 2011, Theorem 13\)[^15]. |
 | Requires more than _n_ flips with at most a probability proportional to _&Delta;_(_n_, _&alpha;_, _&lambda;_), for noninteger _&alpha;_ &gt; 0 and every _&lambda;_, and for large-enough _n_. (The greater _&alpha;_ is, the faster the simulation.) | If and only if _f_ has an _r_-th derivative that is Hölder continuous with Hölder exponent (_&alpha;_ &minus; _r_) or greater, where _r_ = floor(_&alpha;_) (Holtz et al. 2011, Theorem 8\)[^15]. Assumes _f_ is bounded away from 0 and 1. |
 | "Fast simulation" (requires more than _n_ flips with a probability that decays exponentially or faster as _n_ gets large).  Also known as "strongly realizable" by Flajolet et al. (2010\)[^13]. | If and only if _f_ is analytic at every point in its domain (see note later) (Nacu and Peres 2005\)[^1].   |
-| Average number of flips greater than or equal to (_f&prime;_(_&lambda;_))<sup>2</sup>\*_&lambda;_\*(1&minus;_&lambda;_)/(_f_(_&lambda;_)\*(1&minus;_f_(_&lambda;_))), where _f&prime;_ is the first derivative of _f_.  | Whenever _f_ admits a fast simulation (Mendo 2019\)[^14]. |
+| Average number of flips greater than or equal to (_f&prime;_(_&lambda;_))<sup>2</sup>&times;_&lambda;_&times;(1&minus;_&lambda;_)/(_f_(_&lambda;_)&times;(1&minus;_f_(_&lambda;_))), where _f&prime;_ is the first derivative of _f_.  | Whenever _f_ admits a fast simulation (Mendo 2019\)[^14]. |
 
 > **Note:** A function $f(\lambda)$ is:
 >
@@ -373,7 +373,7 @@ The following table summarizes the rate of simulation (in terms of the number of
 
 [^2]: Thomas, A.C., Blanchet, J., "[**A Practical Implementation of the Bernoulli Factory**](https://arxiv.org/abs/1106.2508v3)", arXiv:1106.2508v3  [stat.AP], 2012.
 
-[^3]: Thomas and Blanchet (2012) dealt with building polynomials that approach piecewise linear functions "fast".  Their strategy for $f(\lambda)=\min(mult\times\lambda, 1-2\varepsilon)$ is to first compute a low-degree polynomial $P$ satisfying $P(0)=0$ and otherwise greater than $f$, and then compute further polynomials of increasing degree that each come between $f$ and the previous polynomial and satisfy the consistency requirement. These polynomials approach $f$ rapidly when $\lambda$ is near 0, and extremely slowly when $\lambda$ is near 1. In their strategy, **fbelow(_n_, _k_)** is min((_k_/_n_)\*_mult_, 1&minus;_&epsilon;_), and **fabove(_n_, _k_)** is min((_k_/_n_)\*_y_/_x_,_y_), where:<br>(1): _x_ = &minus;((_y_&minus;(1&minus;_&epsilon;_))/_&epsilon;_)<sup>5</sup>/_mult_ + _y_/_mult_. (This formula doesn't appear in their paper, but in the [**supplemental source code**](https://github.com/acthomasca/rberfac/blob/main/rberfac-public-2.R) uploaded by A. C. Thomas after I asked for that source code.)<br>(2): _y_ satisfies 0&lt;_y_&lt;1 and is chosen so that the degree-_n_ polynomial is between $f$ and the previous polynomial and meets the consistency requirement. The supplemental source code seems to choose _y_ in an _ad hoc_ manner.<br>(3): _n_ is the polynomial's degree.
+[^3]: Thomas and Blanchet (2012) dealt with building polynomials that approach piecewise linear functions "fast".  Their strategy for $f(\lambda)=\min(mult\times\lambda, 1-2\varepsilon)$ is to first compute a low-degree polynomial $P$ satisfying $P(0)=0$ and otherwise greater than $f$, and then compute further polynomials of increasing degree that each come between $f$ and the previous polynomial and satisfy the consistency requirement. These polynomials approach $f$ rapidly when $\lambda$ is near 0, and extremely slowly when $\lambda$ is near 1. In their strategy, **fbelow(_n_, _k_)** is min((_k_/_n_)&times;_mult_, 1&minus;_&epsilon;_), and **fabove(_n_, _k_)** is min((_k_/_n_)&times;_y_/_x_,_y_), where:<br>(1): _x_ = &minus;((_y_&minus;(1&minus;_&epsilon;_))/_&epsilon;_)<sup>5</sup>/_mult_ + _y_/_mult_. (This formula doesn't appear in their paper, but in the [**supplemental source code**](https://github.com/acthomasca/rberfac/blob/main/rberfac-public-2.R) uploaded by A. C. Thomas after I asked for that source code.)<br>(2): _y_ satisfies 0&lt;_y_&lt;1 and is chosen so that the degree-_n_ polynomial is between $f$ and the previous polynomial and meets the consistency requirement. The supplemental source code seems to choose _y_ in an _ad hoc_ manner.<br>(3): _n_ is the polynomial's degree.
 
 [^4]: In Nacu and Peres (2005), the following polynomial sequences were suggested to simulate $\min(2\lambda, 1-2\varepsilon)$ (using the algorithms from the section "General Factory Functions" in "[**Bernoulli Factory Algorithms**](https://peteroupc.github.io/bernoulli.html)"), provided $\varepsilon \lt 1/8$, where _n_ is a power of 2.  However, with these sequences, each simulation will require an extraordinary number of input coin flips. **fbelow(_n_, _k_)** = $\min(2(k/n), 1-2\varepsilon)$. **fabove(_n_, _k_)** = $\min(2(k/n), 1-2\varepsilon)$ + $\frac{2\times\max(0, k/n+3\varepsilon - 1/2)}{\varepsilon(2-\sqrt{2})}$ $\sqrt{2/n}$ + $\frac{72\times\max(0,k/n-1/9)}{1-\exp(-2\times\varepsilon^2)} \exp(-2n\times\varepsilon^2)$.
 
@@ -425,7 +425,7 @@ The following table summarizes the rate of simulation (in terms of the number of
 
 [^28]: Dorian Popa, Ioan Raşa, "On the stability of some classical operators from approximation theory", _Expositiones Mathematicae_ 31(3), 2013, [**https://doi.org/10.1016/j.exmath.2013.01.007**](https://doi.org/10.1016/j.exmath.2013.01.007) [**https://www.sciencedirect.com/science/article/pii/S072308691300008X**](https://www.sciencedirect.com/science/article/pii/S072308691300008X)
 
-[^29]: choose(_n_, _k_) = (1\*2\*3\*...\*_n_)/((1\*...\*_k_)\*(1\*...\*(_n_&minus;_k_))) =  _n_!/(_k_! * (_n_ &minus; _k_)!) $={n \choose k}$ is a _binomial coefficient_, or the number of ways to choose _k_ out of _n_ labeled items.  It can be calculated, for example, by calculating _i_/(_n_&minus;_i_+1) for each integer _i_ satisfying _n_&minus;_k_+1 &le; _i_ &le; _n_, then multiplying the results (Yannis Manolopoulos. 2002. "Binomial coefficient computation: recursion or iteration?", SIGCSE Bull. 34, 4 (December 2002), 65–67. DOI: [**https://doi.org/10.1145/820127.820168**](https://doi.org/10.1145/820127.820168)).  For every _m_>0, choose(_m_, 0) = choose(_m_, _m_) = 1 and choose(_m_, 1) = choose(_m_, _m_&minus;1) = _m_; also, in this document, choose(_n_, _k_) is 0 when _k_ is less than 0 or greater than _n_.<br>_n_! = 1\*2\*3\*...\*_n_ is also known as _n_ factorial; in this document, (0!) = 1.
+[^29]: choose(_n_, _k_) = (1 &times; 2&times;3&times;...&times;_n_)/((1&times;...&times;_k_)&times;(1&times;...&times;(_n_&minus;_k_))) =  _n_!/(_k_! * (_n_ &minus; _k_)!) $={n \choose k}$ is a _binomial coefficient_, or the number of ways to choose _k_ out of _n_ labeled items.  It can be calculated, for example, by calculating _i_/(_n_&minus;_i_+1) for each integer _i_ satisfying _n_&minus;_k_+1 &le; _i_ &le; _n_, then multiplying the results (Yannis Manolopoulos. 2002. "Binomial coefficient computation: recursion or iteration?", SIGCSE Bull. 34, 4 (December 2002), 65–67. DOI: [**https://doi.org/10.1145/820127.820168**](https://doi.org/10.1145/820127.820168)).  For every _m_>0, choose(_m_, 0) = choose(_m_, _m_) = 1 and choose(_m_, 1) = choose(_m_, _m_&minus;1) = _m_; also, in this document, choose(_n_, _k_) is 0 when _k_ is less than 0 or greater than _n_.<br>_n_! = 1 &times; 2&times;3&times;...&times;_n_ is also known as _n_ factorial; in this document, (0!) = 1.
 
 [^30]: [**Kantorovich, L.V., "Some remarks on the approximation of functions by means of polynomials with integer coefficients"**](https://scholar.google.com/scholar?q=Kantorovich,+L.V.,+Some+remarks+on+the+approximation+of+functions+by+means+of+polynomials+with+integer+coefficients), 1931.
 
@@ -521,14 +521,14 @@ Functions continuous except possibly at one point &rarr; Continuous functions &r
 | Function _f_(_&lambda;_)\: | Hölder exponent (_&alpha;_) and an upper bound of the Hölder constant (_L_)\: | Notes |
  --- | --- | --- |
 |$\lambda^z\cdot t$. | _&alpha;_=_z_.<br>_L_=abs(_t_). | $0\lt z\le 1$, $t\ne 0$. |
-|$\lambda^z\cdot t$. | _&alpha;_=1 (Lipschitz continuous).<br>_L_=_z_\*abs(_t_). | $z\ge 1$, $t$ is a real number. |
+|$\lambda^z\cdot t$. | _&alpha;_=1 (Lipschitz continuous).<br>_L_=_z_&times;abs(_t_). | $z\ge 1$, $t$ is a real number. |
 |$\lambda^{1/3}/4 + \lambda^{2/3}$/5. | _&alpha;_=1/3.<br>_L_=9/20. |  _&alpha;_ is the minimum of Hölder exponents, min(1/3, 2/3), and _L_ is the sum of Hölder constants, 1/4+1/5. |
 |$1/2-(1-2\lambda)^{z}/2$ if $\lambda<1/2$ and $1/2+(2\lambda-1)^{z}/2$ otherwise. | _&alpha;_=_z_.<br>_L_=$2^z/2$. | $0\lt z\le 1$.  In this example, $f$ has a "vertical" slope at 1/2, unless _z_ is 1. |
 |$3/4-\sqrt{\lambda(1-\lambda)}$. | _&alpha;_=1/2.<br>_L_=1. | Has a "vertical" slope at 0 and 1. |
 | Continuous and **piecewise linear**. | _&alpha;_=1.<br>_L_ is the greatest absolute value of the slope among all pieces' slopes. | _f_(_&lambda;_) is _piecewise linear_ if it's made up of multiple linear functions defined on a finite number of "pieces", or nonempty subintervals, that together make up $f$'s domain (in this case, the closed unit interval). |
 | Piecewise linear; equals 0 at 0, 3/4 at 2/3 and 1/4 at 1, and these points are connected by linear functions. | _&alpha;_=1.<br>_L_ = 1.5. | _L_ = $\max(\text{abs}((3/4-0)/(2/3))$, $\text{abs}((1/4-3/4)/(1/3)))$.<br>Concave because the first piece's slope is greater than the second piece's. |
-| min(_&lambda;_\*_mult_, 1&minus;_&epsilon;_). | _&alpha;_=1.<br>_L_ = _mult_. | _mult_ &gt; 0, _&epsilon;_ &gt; 0.  Piecewise linear; equals 0 at 0, 1&minus;_&epsilon;_ at (1&minus;_&epsilon;_)/_mult_, and 1&minus;_&epsilon;_ at 1.<br>_L_=max(_mult_, 0).<br>Concave. |
-| 1/10 if _&lambda;_ is 0; &minus;1/(2\*ln(_&lambda;_/2)) + 1/10 otherwise. | Not Hölder continuous. | Has a slope near 0 that's steeper than every "nth" root. |
+| min(_&lambda;_&times;_mult_, 1&minus;_&epsilon;_). | _&alpha;_=1.<br>_L_ = _mult_. | _mult_ &gt; 0, _&epsilon;_ &gt; 0.  Piecewise linear; equals 0 at 0, 1&minus;_&epsilon;_ at (1&minus;_&epsilon;_)/_mult_, and 1&minus;_&epsilon;_ at 1.<br>_L_=max(_mult_, 0).<br>Concave. |
+| 1/10 if _&lambda;_ is 0; &minus;1/(2&times;ln(_&lambda;_/2)) + 1/10 otherwise. | Not Hölder continuous. | Has a slope near 0 that's steeper than every "nth" root. |
 
 > **Note:** A Hölder-continuous function with Hölder exponent _&alpha;_ and Hölder constant _L_ is also Hölder continuous with Hölder exponent _&beta;_ and Hölder constant no more than _L_, where 0 &lt; _&beta;_ &lt; _&alpha;_.
 
@@ -551,7 +551,7 @@ The following example, which uses the SymPy computer algebra library, plots $\ma
 | $\sin(z\lambda)/4+1/2$. | _&alpha;_=1.<br>_L_ = $(z^2)/4$. | Continuous second derivative; _L_ is an upper bound of its absolute value, namely abs($-\sin(z\lambda)\cdot z^2/4$). $z>0$. |
 | _&lambda;_<sup>2</sup>/2 + 1/10 if _&lambda;_ &le; 1/2; _&lambda;_/2 &minus; 1/40 otherwise. | _&alpha;_=1.<br>_L_ = 1. | Lipschitz-continuous derivative, with Lipschitz constant 1. |
 | exp(&minus;_&lambda;_). | _&alpha;_=1.<br>_L_ = 1. | Lipschitz-continuous derivative, with Lipschitz constant 1.[^16] |
-| _&lambda;_/2 if _&lambda;_ &le; 1/2; (4\*_&lambda;_ &minus; 1)/(8\*_&lambda;_) otherwise. |_&alpha;_=1.<br>_L_=1.| Concave. Lipschitz-continuous derivative with Lipschitz constant 2. |
+| _&lambda;_/2 if _&lambda;_ &le; 1/2; (4&times;_&lambda;_ &minus; 1)/(8&times;_&lambda;_) otherwise. |_&alpha;_=1.<br>_L_=1.| Concave. Lipschitz-continuous derivative with Lipschitz constant 2. |
 
 <a id=Results_Used_in_Approximate_Bernoulli_Factories></a>
 
@@ -680,7 +680,7 @@ Some of the results rely on properties of random variables.  For a random variab
 
 Lemma 6(i) of Nacu and Peres (2005\)[^1] finds a bound involving hypergeometric random variables that is essential in polynomial-building schemes.  This part of the lemma can be applied to continuous functions beyond just Lipschitz-continuous functions.  This includes the larger class of _Hölder-continuous_ functions (see "[**Definitions**](#Definitions)").
 
-**Lemma 2.** _Let f(&lambda;) be a continuous function that maps the closed unit interval to itself, let X be a hypergeometric(2\*n, k, n) random variable, and let $n$ be a positive integer._
+**Lemma 2.** _Let f(&lambda;) be a continuous function that maps the closed unit interval to itself, let X be a hypergeometric(2&times;n, k, n) random variable, and let $n$ be a positive integer._
 
 1. _Let $\omega(\delta)$ be a modulus of continuity of $f$.  If $\omega$ is continuous and concave, then the expression&mdash;_
 
@@ -688,23 +688,23 @@ Lemma 6(i) of Nacu and Peres (2005\)[^1] finds a bound involving hypergeometric 
 
     _is less than or equal to each of the following:_
 
-    - _&omega;(sqrt(1/(8\*n&minus;4)))._
-    - _&omega;(sqrt(1/(7\*n))) if n&ge;4._
-    - _&omega;(sqrt(1/(2\*n)))._
-    - _&omega;(sqrt( (k/(2\*n)) \* (1&minus;k/(2\*n)) / (2\*n&minus;1) ))._
+    - _&omega;(sqrt(1/(8&times;n&minus;4)))._
+    - _&omega;(sqrt(1/(7&times;n))) if n&ge;4._
+    - _&omega;(sqrt(1/(2&times;n)))._
+    - _&omega;(sqrt( (k/(2&times;n)) &times; (1&minus;k/(2&times;n)) / (2&times;n&minus;1) ))._
 2. _If $f$ is Hölder continuous with Hölder constant M or less and with Hölder exponent &alpha; such that 0 < &alpha; &le; 1, then the expression (1) is less than or equal to&mdash;_
-    - _M\*(1/(2\*n))$^{\alpha/2}$,_
-    - _M\*(1/(7\*n))$^{\alpha/2}$ if n&ge;4, and_
-    - _M\*(1/(8\*n&minus;4))$^{\alpha/2}$._
+    - _M&times;(1/(2&times;n))$^{\alpha/2}$,_
+    - _M&times;(1/(7&times;n))$^{\alpha/2}$ if n&ge;4, and_
+    - _M&times;(1/(8&times;n&minus;4))$^{\alpha/2}$._
 3. _If $f$ has a derivative that is Hölder continuous with Hölder constant M or less and with Hölder exponent &alpha;, then the expression (1) is less than or equal to&mdash;_
-    - _(M/2)\*(1/(7\*n))$^{(1+\alpha)/2}$ if n&ge;4, and_
-    - _(M/2)\*(1/(8\*n&minus;4))$^{(1+\alpha)/2}$._
+    - _(M/2)&times;(1/(7&times;n))$^{(1+\alpha)/2}$ if n&ge;4, and_
+    - _(M/2)&times;(1/(8&times;n&minus;4))$^{(1+\alpha)/2}$._
 
 _Proof._ Note that $\mathbb{E}[X/n] = k/(2n)$, and $\tau_2[X/n]\le (k/(2n))\cdot(1-k/(2n))/(2n-1)))\le 1/(8n-4)$.   Through Lemma 5 of "[**Notes on Approximation Theory**](https://peteroupc.github.io/approxtheory.html), there is a positive linear operator $L(f)(\lambda)$ = $\mathbb{E}[f(X/n)]$ with $\lambda=\mathbb{E}[X/n]=k/(2n)$.  Parts 1 and 2 then follow from inequalities 2 and 3 of Lemma 2 of that article, using more or less tight bounds for $\tau_2[X/n]$.  Part 3 follows from inequality 6 of the same lemma, plugging in estimates for the variance of $X/n$ found in part 1. &#x25a1;
 
 > **Notes:**
 >
-> 1. A hypergeometric(2 \* _n_, _k_, _n_) random variable is the number of "good" balls out of _k_ balls taken uniformly at random, all at once, from a bag containing 2 \* _n_ balls, _n_ of which are "good".
+> 1. A hypergeometric(2 &times; _n_, _k_, _n_) random variable is the number of "good" balls out of _k_ balls taken uniformly at random, all at once, from a bag containing 2 &times; _n_ balls, _n_ of which are "good".
 > 2. Parts 1 through 3 exploit a tighter bound on the variance of $X/n$ than the bound given in Nacu and Peres (2005, Lemma 6(i) and 6(ii), respectively\)[^1].
 > 3. All continuous functions that map the closed unit interval to itself, including all of them that admit a Bernoulli factory, have a modulus of continuity.  The proof of part 1 remains valid even if _&omega;_(0) > 0, because the bounds proved remain correct even if _&omega;_ is overestimated.  Certain functions have a simple modulus of continuity; for details, see Remark 2 of "[**Notes on Approximation Theory**](https://peteroupc.github.io/approxtheory.html)".
 > 4. This lemma does not assume $n$ is an integer power of 2.
@@ -723,8 +723,8 @@ _where $n$ is admissible.  If the series &eta;(n) converges to a finite value fo
 
 _If the scheme is valid in the sense just given, then there are also polynomials $g_n$ and $h_n$ for each integer $n\gt 1$ that is neither admissible nor less than $n_0$, whose Bernstein coefficients are **fbelow** and **fabove** as before, where:_
 
-- _**fbelow**(n, k) = (k/n)\***fbelow**(n&minus;1, max(0, k&minus;1)) + ((n&minus;k)/n)\***fbelow**(n&minus;1, min(n&minus;1, k)), and_
-- _**fabove**(n, k) = (k/n)\***fabove**(n&minus;1, max(0, k&minus;1)) + ((n&minus;k)/n)\***fabove**(n&minus;1, min(n&minus;1, k)),_
+- _**fbelow**(n, k) = (k/n)&times;**fbelow**(n&minus;1, max(0, k&minus;1)) + ((n&minus;k)/n)&times;**fbelow**(n&minus;1, min(n&minus;1, k)), and_
+- _**fabove**(n, k) = (k/n)&times;**fabove**(n&minus;1, max(0, k&minus;1)) + ((n&minus;k)/n)&times;**fabove**(n&minus;1, min(n&minus;1, k)),_
 
 _The polynomials $g_n$ and $h_n$ satisfy:_
 
@@ -768,7 +768,7 @@ Condition (iii) of Proposition 3 is mostly ensured by item 2 of Theorem 1.  The 
 
 Condition (iv) of Proposition 3 is mostly ensured by item 3 of Theorem 1.  For _n_=$n_1$, condition (iv) is maintained by noting that the degree-$n_1$ polynomial's Bernstein coefficients must be bounded by 0 and 1 by condition (i) so they will likewise be bounded by those of the lower and upper polynomials of degree less than $n_1$, and those polynomials are the constant 0 and the constant 1, respectively, as are their Bernstein coefficients. Finally, for values of $n$ that are neither admissible nor less than $n_0$, defining $g_n = g_{n-1}$ and $h_n = h_{n-1}$ maintains condition (iv) by Remark B of Nacu and Peres (2005)[^1].  &#x25a1;
 
-> **Note:** The last condition of Proposition 3, condition (ii), says **fabove**(_n_, _k_)\*choose(_n_,_k_) and **fbelow**(_n_, _k_)\*choose(_n_,_k_) must be integers. [^29] But Proposition 3 assumes only the biased coin and no other randomness is used, and that the coin doesn't show heads every time or tails every time.  Therefore, $f(0)$, if it exists, must be an integer, and the same is true for $f(1), so that condition (ii) is redundant with condition (iii) due to a result that goes back to Kantorovich (1931)[^30]; see also Remark C of Nacu and Peres (2005)[^1].
+> **Note:** The last condition of Proposition 3, condition (ii), says **fabove**(_n_, _k_)&times;choose(_n_,_k_) and **fbelow**(_n_, _k_)&times;choose(_n_,_k_) must be integers. [^29] But Proposition 3 assumes only the biased coin and no other randomness is used, and that the coin doesn't show heads every time or tails every time.  Therefore, $f(0)$, if it exists, must be an integer, and the same is true for $f(1), so that condition (ii) is redundant with condition (iii) due to a result that goes back to Kantorovich (1931)[^30]; see also Remark C of Nacu and Peres (2005)[^1].
 
 **Corollary 1.** _Let f(&lambda;) be continuous on the closed unit interval and have a minimum greater than 0 and a maximum less than 1. If that function is Hölder continuous with Hölder constant M or less and Hölder exponent $\alpha$, then each of the following schemes is valid in the sense of Theorem 1:_
 
@@ -783,7 +783,7 @@ _If $f$ is Lipschitz continuous with Lipschitz constant M or less, then each of 
 _Proof._ Because $f$ is Hölder continuous, it admits the modulus of continuity $\omega(x)=Mx^{\alpha}$.  By part 1 of lemma 2:
 
 - For each integer $n\ge 1$ that's a power of 2 ($n_0=1$ in Theorem 1; such integers are admissible under that theorem), $\phi(n)=\omega(\sqrt{1/(2n)})=M (1/(2n))^{\alpha/2}$ can be taken for each such integer $n$, and thus $\eta(n)=D(n)=\frac{M}{((2^{\alpha/2}-1) n^{\alpha/2}}$ (where $\eta(n)$ is as in Theorem 1).
-- For each integer $n\ge 4$ that's a power of 2 ($n_0=4$ in Theorem 1; such integers are admissible under that theorem), $\phi(n)=\omega(\sqrt{1/(2n)})=M (1/(7n))^{\alpha/2}$ can be taken for each such integer $n$, and thus $\eta(n)=$ M\*(2/7)$^{\alpha/2}$/((2$^{\alpha/2}$&minus;1)\*n$^{\alpha/2}$).
+- For each integer $n\ge 4$ that's a power of 2 ($n_0=4$ in Theorem 1; such integers are admissible under that theorem), $\phi(n)=\omega(\sqrt{1/(2n)})=M (1/(7n))^{\alpha/2}$ can be taken for each such integer $n$, and thus $\eta(n)=$ M&times;(2/7)$^{\alpha/2}$/((2$^{\alpha/2}$&minus;1)&times;n$^{\alpha/2}$).
 
 In both cases $\eta(n)$ is finite and converges to 0 as $n$ increases.
 
@@ -791,7 +791,7 @@ The first and second schemes then follow from Theorem 1. The third and fourth sc
 
 > **Notes:**
 >
-> 1. For specific values of _&alpha;_, the equation _D_(_n_) = _D_(2 \* _n_) + _&phi;_(_n_) can be solved via linear recurrences; an example for _&alpha;_ = 1/2 is the following code in Python that uses the SymPy computer algebra library: `alpha=(S(1)/2); rsolve(Eq(f(n), f(n+1)+z*(1/(2*2**n))**(alpha/2)), f(n)).subs(n,ln(n,2)).simplify()`.  Trying different values of _&alpha;_ suggested the following formula for Hölder-continuous functions with _&alpha;_ of 1/_j_ or greater: (_M_\* $\sum_{i=0}^{2j-1} 2^{i/(2j)}$)/_n_<sup>1/(2\*_j_)</sup> = _M_ / ((2<sup>1/(2\*_j_)</sup>&minus;1)\*_n_<sup>1/(2\*_j_)</sup>); and generalizing the latter expression led to the term in the theorem.
+> 1. For specific values of _&alpha;_, the equation _D_(_n_) = _D_(2 &times; _n_) + _&phi;_(_n_) can be solved via linear recurrences; an example for _&alpha;_ = 1/2 is the following code in Python that uses the SymPy computer algebra library: `alpha=(S(1)/2); rsolve(Eq(f(n), f(n+1)+z*(1/(2*2**n))**(alpha/2)), f(n)).subs(n,ln(n,2)).simplify()`.  Trying different values of _&alpha;_ suggested the following formula for Hölder-continuous functions with _&alpha;_ of 1/_j_ or greater: (_M_&times; $\sum_{i=0}^{2j-1} 2^{i/(2j)}$)/_n_<sup>1/(2&times;_j_)</sup> = _M_ / ((2<sup>1/(2&times;_j_)</sup>&minus;1)&times;_n_<sup>1/(2&times;_j_)</sup>); and generalizing the latter expression led to the term in the theorem.
 > 2. The third scheme given here is a special case of Theorem 1 that was already found by Nacu and Peres (2005\)[^1].
 > 3. A scheme $n_0=1$ and $\eta(n)$ equal to the maximum of $\text{abs}(B_n(f)(\lambda)-f(\lambda))$, where $0\le\lambda\le 1$ and $B_n(f)$ is the degree-$n$ Bernstein polynomial of $f$, does not work, even if $f$ is convex.  A scheme $n_0=1$ and $\eta(n) = \text{abs}(B_n(f)(1/2)-f(1/2))$ also does not work, even if $f$ is convex and symmetric about 1/2.  In both cases, Jessica Taylor on November 3, 2026 let me know of a counterexample involving the convex function $f(\lambda)=1/2 + (\lambda-1/2)^2$, and Ma and Zhang (2026, section 1)[^31] extended this counterexample to a broader family of convex functions.
 
@@ -884,7 +884,7 @@ Take the following statement:
 >
 > $$\text{or }\sum_{i=0}^n \left(W_{2n}\left(\frac{k}{2n}\right) - W_n\left(\frac{i}{n}\right)\right)\sigma_{n,k,i}\ge -\frac{C_1M}{n^{r/2}},$$
 >
-> holds true for each integer $n\ge 1$ that's a power of 2 and whenever $0\le k\le 2n$.  Here, $\sigma_{n,k,i} = {n\choose i}{n\choose {k-i}}/{2n \choose k}$ is the probability that a hypergeometric(2\*_n_, _k_, _n_) random variable equals _i_.
+> holds true for each integer $n\ge 1$ that's a power of 2 and whenever $0\le k\le 2n$.  Here, $\sigma_{n,k,i} = {n\choose i}{n\choose {k-i}}/{2n \choose k}$ is the probability that a hypergeometric(2&times;_n_, _k_, _n_) random variable equals _i_.
 >
 > $C_0$ or $C_1$ may depend on $r$ and the sequence $W_n$, but not on $f$, $\lambda$, or $n$. When $C_0$ or $C_1$ exists, find a good upper bound for it.
 
@@ -991,7 +991,7 @@ The following example uses the results earlier in this appendix to build a polyn
 
 Let _f_(_&lambda;_) = 0 if _&lambda;_ is 0, and $1/(\ln(\lambda/\exp(3)))^2$ otherwise. (This function is not Hölder continuous; its slope is exponentially steep at the point 0.)  Then the following scheme is valid in the sense of Theorem 1:
 
-- _&eta;_(_k_) = &Phi;(1, 2, (ln(_k_)+ln(7)+6)/ln(2))\*4/ln(2)<sup>2</sup>.
+- _&eta;_(_k_) = &Phi;(1, 2, (ln(_k_)+ln(7)+6)/ln(2))&times;4/ln(2)<sup>2</sup>.
 - **fbelow**(n, k) = $f(k/n)$
 - **fabove**(n, k) = max(**fabove**(4,0), **fabove**(4,1), ..., **fabove**(4,4)) if n < 4; otherwise, f(_k_/_n_) +  _&eta;_(_n_).
 
@@ -999,13 +999,13 @@ Where &Phi;(.) is a function called the _Lerch transcendent_.
 
 The first step is to find a concave modulus of continuity of _f_ (called _&omega;_(_h_)).  Because _f_ is strictly increasing and concave, and because $f(0)$ = 0, _&omega;_(_h_) = _f_(_h_) can be taken for _&omega;_.
 
-Now, plugging sqrt(1/(7\*_n_)) into _&omega;_ leads to the following for Theorem 2 (assuming _n_&ge;0):
+Now, plugging sqrt(1/(7&times;_n_)) into _&omega;_ leads to the following for Theorem 2 (assuming _n_&ge;0):
 
 - _&phi;_(_n_) = 1/(ln(sqrt(7/_n_)/7)&minus;3)<sup>2</sup>.
 
 Now, by applying Theorem 1, compute _&eta;_(_k_) by substituting _n_ with 2<sup>_n_</sup>, summing over all integers starting with $k$, and substituting _k_ with ln(_k_)/ln(2).  _&eta;_ converges, resulting in:
 
-- _&eta;_(_k_) = &Phi;(1, 2, (ln(_k_)+ln(7)+6)/ln(2))\*4/ln(2)<sup>2</sup>,
+- _&eta;_(_k_) = &Phi;(1, 2, (ln(_k_)+ln(7)+6)/ln(2))&times;4/ln(2)<sup>2</sup>,
 
 where &Phi;(.) is the Lerch transcendent.  This _&eta;_ matches the _&eta;_ given in the scheme above.  That scheme then follows from Theorems 1 and 2, as well as from part 1 of Proposition 1 because _f_ is concave.
 
@@ -1169,7 +1169,7 @@ A related topic is a Bernoulli factory that takes a coin with unknown probabilit
 
 Obviously, any single-output Bernoulli factory can produce multiple outputs by running itself multiple times.  But for some functions _f_, it may be that producing multiple outputs at a time may use fewer input coin flips than producing one output multiple times.
 
-Let _a_ and _b_ be real numbers satisfying 0 < _a_ < _b_ < 1, such as _a_=1/100, _b_=99/100.  Define the _entropy bound_ as _h_(_f_(_&lambda;_))/_h_(_&lambda;_) where _h_(_x_) = &minus;_x_\*ln(_x_)&minus;(1&minus;_x_)\*ln(1&minus;_x_) is related to the Shannon entropy function.  The question is:
+Let _a_ and _b_ be real numbers satisfying 0 < _a_ < _b_ < 1, such as _a_=1/100, _b_=99/100.  Define the _entropy bound_ as _h_(_f_(_&lambda;_))/_h_(_&lambda;_) where _h_(_x_) = &minus;_x_&times;ln(_x_)&minus;(1&minus;_x_)&times;ln(1&minus;_x_) is related to the Shannon entropy function.  The question is:
 
 _When the probability &lambda; is such that a &le; &lambda; &le; b, is there a multiple-output Bernoulli factory for f(&lambda;) with an expected (“long-run average”) number of input coin flips per sample that is arbitrarily close to the entropy bound?  Call such a Bernoulli factory an **optimal factory**._
 
@@ -1190,7 +1190,7 @@ This algorithm, though, doesn't count as an _optimal factory_, and Peres describ
     - Generate a fair coin using the method given later in this section.  If that bit is zero, output 0, then repeat this step unless the desired number of outputs has been generated.  If the bit is 1, flip the input coin and output the result.
 2. Otherwise, do the following:
     1. Generate a fair coin using the method given later in this section, call it _fc_.  Then flip the input coin and call the result _bc_.
-    2. Output _fc_\*_bc_.
+    2. Output _fc_&times;_bc_.
     3. (The following steps pass "unused" randomness to the extractor in a specific way to ensure correctness.) If _fc_ is 0, and _bc_ is 1, append 0 to extractor 2's input bits.
     4. If _fc_ and _bc_ are both 0, append 1 then 1 to extractor 2's input bits.
     5. If _fc_ is 1 and _bc_ is 0, append 1 then 0 to extractor 2's input bits.
@@ -1202,22 +1202,22 @@ Inspired by Peres's result with _&lambda;_/2, the following algorithm is propose
 - every _d_\[_i_\] is less than or equal to the corresponding _e_\[_i_\], and
 - each _d_\[_i_\] and each _e_\[_i_\] is a nonnegative integer.
 
-The algorithm is a modified version of the "block simulation" in Mossel and Peres (2005, Proposition 2.5\)[^45], which also "extracts" residual randomness with the help of six asymptotically optimal randomness extractors.  In the algorithm, let _r_ be an integer such that, for every integer _i_ in \[0, _k_], _e_\[_i_\] < choose(_k_, _i_)\*choose(2\*_r_, _r_).
+The algorithm is a modified version of the "block simulation" in Mossel and Peres (2005, Proposition 2.5\)[^45], which also "extracts" residual randomness with the help of six asymptotically optimal randomness extractors.  In the algorithm, let _r_ be an integer such that, for every integer _i_ in \[0, _k_], _e_\[_i_\] < choose(_k_, _i_)&times;choose(2&times;_r_, _r_).
 
 1. Set _iter_ to 0.
 2. Flip the input coin _k_ times.  Then build a bitstring _B1_ consisting of the coin flip results in the order they occurred.  Let _i_ be the number of ones in _B1_.
-3. Generate 2\*_r_ fair-coin flips using the method given later in this section.  (Rather than flipping the input coin 2\*_r_ times, as in the algorithm of Proposition 2.5.)  Then build a bitstring _B2_ consisting of the coin flip results in the order they occurred.
+3. Generate 2&times;_r_ fair-coin flips using the method given later in this section.  (Rather than flipping the input coin 2&times;_r_ times, as in the algorithm of Proposition 2.5.)  Then build a bitstring _B2_ consisting of the coin flip results in the order they occurred.
 4. If the number of ones in _B2_ is other than _r_: Translate _B1_ + _B2_ to an integer under mapping 1, then pass that number to extractor 2 (&dagger;), then add 1 to _iter_, then go to step 2.
 5. Translate _B1_ + _B2_ to an integer under mapping 2, call the integer _&beta;_.  If _&beta;_ < _d_\[_i_\], pass _&beta;_ to extractor 3, then pass _iter_ to extractor 6, then give out a 1.  Otherwise, if _&beta;_ < _e_\[_i_\], pass _&beta;_ &minus; _d_\[_i_\] to extractor 4, then pass _iter_ to extractor 6, then give out a 0.  Otherwise, pass _&beta;_ &minus; _e_\[_i_\] to extractor 5, then add 1 to _iter_, then go to step 2.
 
 The mappings used in this algorithm are as follows:
 
 1. A one-to-one mapping between&mdash;
-    - bitstrings of length _k_ + 2\*_r_ with fewer or greater than _r_ ones among the last 2\*_r_ bits, and
-    - the integers in [0, 2<sup>_k_</sup> \* (2<sup>2\*_r_</sup> &minus; choose(2\*_r_, _r_))).
+    - bitstrings of length _k_ + 2&times;_r_ with fewer or greater than _r_ ones among the last 2&times;_r_ bits, and
+    - the integers in [0, 2<sup>_k_</sup> &times; (2<sup>2&times;_r_</sup> &minus; choose(2&times;_r_, _r_))).
 2. A one-to-one mapping between&mdash;
-    - bitstrings of length _k_ + 2\*_r_ with exactly _i_ ones among the first _k_ bits and exactly _r_ ones among the remaining bits, and
-    - the integers in [0, choose(_k_, _i_)\*choose(2\*_r_, _r_)).
+    - bitstrings of length _k_ + 2&times;_r_ with exactly _i_ ones among the first _k_ bits and exactly _r_ ones among the remaining bits, and
+    - the integers in [0, choose(_k_, _i_)&times;choose(2&times;_r_, _r_)).
 
 In this algorithm, a fair coin flip is generated as follows.  Let _m_ be an even integer that is 32 or greater (in general, the greater _m_ is, the more efficient the overall algorithm is in terms of coin flips).
 
@@ -1227,10 +1227,10 @@ In this algorithm, a fair coin flip is generated as follows.  Let _m_ be an even
 
 Now consider the last paragraph of Proposition 2.5.  If the input coin were flipped in step 2, the probability of&mdash;
 
-- giving out 1 in the algorithm's last step would be _P1_ = _&lambda;_<sup>_r_</sup>\*(1&minus;_&lambda;_)<sup>_r_</sup>\*_D_(_&lambda;_), and
-- giving out either 0 or 1 in that step would be _P01_ = _&lambda;_<sup>_r_</sup>\*(1&minus;_&lambda;_)<sup>_r_</sup>\*_E_(_&lambda;_),
+- giving out 1 in the algorithm's last step would be _P1_ = _&lambda;_<sup>_r_</sup>&times;(1&minus;_&lambda;_)<sup>_r_</sup>&times;_D_(_&lambda;_), and
+- giving out either 0 or 1 in that step would be _P01_ = _&lambda;_<sup>_r_</sup>&times;(1&minus;_&lambda;_)<sup>_r_</sup>&times;_E_(_&lambda;_),
 
-so that the algorithm would simulate _f_(_&lambda;_) = _P1_ / _P01_.  Observe that the _&lambda;_<sup>_r_</sup>\*(1&minus;_&lambda;_)<sup>_r_</sup> cancels out in the division.  Thus, we could replace flips of the input coin with fair coin flips and still simulate _f_(_&lambda;_); the _&lambda;_<sup>_r_</sup>\*(1&minus;_&lambda;_)<sup>_r_</sup> above would then be (1/2)<sup>2\*_r_</sup>.
+so that the algorithm would simulate _f_(_&lambda;_) = _P1_ / _P01_.  Observe that the _&lambda;_<sup>_r_</sup>&times;(1&minus;_&lambda;_)<sup>_r_</sup> cancels out in the division.  Thus, we could replace flips of the input coin with fair coin flips and still simulate _f_(_&lambda;_); the _&lambda;_<sup>_r_</sup>&times;(1&minus;_&lambda;_)<sup>_r_</sup> above would then be (1/2)<sup>2&times;_r_</sup>.
 
 While this algorithm is coin-flip-efficient, it is not believed to be an optimal factory, at least not without more work.  In particular, a bigger savings of input coin flips could occur if _f_(_&lambda;_) maps each value _a_ or greater and _b_ or less to a small range of values, so that the algorithm could, for example, generate a uniform random variate between 0 and 1 using fair coin flips and see whether that variate lies outside that range of values &mdash; and thus produce a sample from _f_(_&lambda;_) without flipping the input coin again.
 
@@ -1247,7 +1247,7 @@ The following summarizes what can be established about these algebraic functions
 - sqrt(_&lambda;_) can be simulated.
 - Every rational function with rational Bernstein coefficients that maps the open interval (0, 1) to itself can be simulated.
 - If _f_(_&lambda;_) can be simulated, so can any Bernstein-form polynomial in the variable _f_(_&lambda;_) with Bernstein coefficients that can be simulated.
-- If _f_(_&lambda;_) and _g_(_&lambda;_) can be simulated, so can _f_(_&lambda;_)\*_g_(_&lambda;_), _f_(_g_(_&lambda;_)), and _g_(_f_(_&lambda;_)).
+- If _f_(_&lambda;_) and _g_(_&lambda;_) can be simulated, so can _f_(_&lambda;_)&times;_g_(_&lambda;_), _f_(_g_(_&lambda;_)), and _g_(_f_(_&lambda;_)).
 - If a full-domain pushdown automaton (defined later) can generate words of a given length with a given probability (a _probability distribution_ of word lengths), then the probability generating function for that distribution can be simulated, as well as for that distribution conditioned on a finite set or periodic infinite set of word lengths (for example, all odd word lengths only).
 - If a stochastic context-free grammar (defined later) can generate a probability distribution of word lengths, and terminates with probability 1, then the probability generating function for that distribution can be simulated.
 - Every quadratic irrational number between 0 and 1 can be simulated.
@@ -1273,7 +1273,7 @@ The following definitions are used in this section:
 2. A _full-domain pushdown automaton_ means a pushdown automaton that terminates with probability 1 given a coin with probability of heads _&lambda;_, for every _&lambda;_ greater than 0 and less than 1.
 3. **PDA** is the class of functions _f_(_&lambda;_) that satisfy 0<_f_(_&lambda;_)<1 whenever 0<_&lambda;_<1, and can be simulated by a full-domain pushdown automaton.  **PDA** also includes the constant functions 0 and 1.
 4. **ALGRAT** is the class of functions that satisfy 0<_f_(_&lambda;_)<1 whenever 0<_&lambda;_<1, are continuous, and are algebraic over the rational numbers (they satisfy a nonzero polynomial system whose "power" coefficients are rational numbers; specifically, there is a nonzero polynomial _P_(_x_, _y_) in two variables and whose "power" coefficients are rational numbers, such that _P_(_x_, _f_(_x_)) = 0 for every _x_ in the domain of _f_). **ALGRAT** also includes the constant functions 0 and 1.
-5. A _probability generating function_ has the form _p_<sub>0</sub>\*_&lambda;_<sup>0</sup> + _p_<sub>1</sub>\*_&lambda;_<sup>1</sup> + ..., where _p_<sub>_i_</sub> is the probability of getting _i_.
+5. A _probability generating function_ has the form _p_<sub>0</sub>&times;_&lambda;_<sup>0</sup> + _p_<sub>1</sub>&times;_&lambda;_<sup>1</sup> + ..., where _p_<sub>_i_</sub> is the probability of getting _i_.
 
 > **Notes:**
 >
@@ -1325,11 +1325,11 @@ Because of Lemma 1A, it's possible to label each left-hand side of a pushdown au
 
 _Proof Sketch_: This corresponds to a two-stage pushdown automaton that follows the algorithm of Goyal and Sigman (2012)[^7]\: The first stage counts the number of "heads" shown when flipping the f(&lambda;) coin, and the second stage flips another coin that has success probability _a_\[_i_\], where _i_ is the number of "heads". The automaton's transitions take advantage of Lemma 1A.  &#x25a1;
 
-**Proposition 1:** _If f(&lambda;) and g(&lambda;) are functions in the class **PDA**, then so is their product, namely f(&lambda;)\*g(&lambda;)._
+**Proposition 1:** _If f(&lambda;) and g(&lambda;) are functions in the class **PDA**, then so is their product, namely f(&lambda;)&times;g(&lambda;)._
 
 _Proof:_ Special case of Proposition 1A with _n_=1, _f_(_&lambda;_)=_f_(_&lambda;_), _a_\[0]=0 (using Lemma 1B), and _a_\[1]=_g_(_&lambda;_).  &#x25a1;
 
-**Corollary 1A:** _If f(&lambda;), g(&lambda;), and h(&lambda;) are functions in the class **PDA**, then so is f(&lambda;)\*g(&lambda;) + (1&minus;f(&lambda;))\*h(&lambda;)._
+**Corollary 1A:** _If f(&lambda;), g(&lambda;), and h(&lambda;) are functions in the class **PDA**, then so is f(&lambda;)&times;g(&lambda;) + (1&minus;f(&lambda;))&times;h(&lambda;)._
 
 _Proof:_ Special case of Proposition 1A with _n_=1, _f_(_&lambda;_)=_f_(_&lambda;_), _a_\[0]=_h_(_&lambda;_), and _a_\[1]=_g_(_&lambda;_).  &#x25a1;
 
@@ -1380,12 +1380,12 @@ _Proof Sketch:_ In the equivalent pushdown automaton:
 Here, _X_ is the stack symbol EMPTY if _X_ is the grammar's starting nonterminal. Now, assuming the automaton is full-domain, the rest of the result follows easily.   For a single-letter alphabet, the grammar corresponds to a system of polynomial equations, one for each rule in the grammar, as follows:
 
 - _X_ &rarr; _a_ becomes _X_ = 1 if _a_ is the empty string (_&epsilon;_), or _X_ =  _&lambda;_ otherwise.
-- For each nonterminal _X_, all _n_ rules of the form _X_ &rarr;<sub>_p_<sub>_i_</sub></sub> (_a_<sub>_i_</sub>, _Y_<sub>_i_</sub>) become the equation _X_ = _p_<sub>1</sub>\*_&lambda;_<sub>1</sub>\*_Y_<sub>1</sub> + _p_<sub>2</sub>\*_&lambda;_<sub>2</sub>\*_Y_<sub>2</sub> + ... + _p_<sub>_n_</sub>\*_&lambda;_<sub>_n_</sub>\*_Y_<sub>_n_</sub>, where _&lambda;_<sub>_i_</sub> is either 1 if _a_<sub>_i_</sub> is _&epsilon;_, or _&lambda;_ otherwise.
-- _X_ &rarr; (_Y_, _Z_) becomes _X_ = _Y_\*_Z_.
+- For each nonterminal _X_, all _n_ rules of the form _X_ &rarr;<sub>_p_<sub>_i_</sub></sub> (_a_<sub>_i_</sub>, _Y_<sub>_i_</sub>) become the equation _X_ = _p_<sub>1</sub>&times;_&lambda;_<sub>1</sub>&times;_Y_<sub>1</sub> + _p_<sub>2</sub>&times;_&lambda;_<sub>2</sub>&times;_Y_<sub>2</sub> + ... + _p_<sub>_n_</sub>&times;_&lambda;_<sub>_n_</sub>&times;_Y_<sub>_n_</sub>, where _&lambda;_<sub>_i_</sub> is either 1 if _a_<sub>_i_</sub> is _&epsilon;_, or _&lambda;_ otherwise.
+- _X_ &rarr; (_Y_, _Z_) becomes _X_ = _Y_&times;_Z_.
 
 Solving this system for the grammar's starting nonterminal, and applying Proposition 4, leads to the _probability generating function_ for the grammar's word distribution.  (See also Flajolet et al. 2010[^51], Icard 2020[^52].) &#x25a1;
 
-> **Example:** The stochastic context-free grammar&mdash;<br>_X_ &rarr;<sub>1/2</sub> (_a_, _X1_),<br>_X1_ &rarr; (_X_, _X2_),<br>_X2_ &rarr; (_X_, _X_),<br>_X_ &rarr;<sub>1/2</sub> (_a_, _X3_),<br>_X3_ &rarr; _&epsilon;_,<br>which encodes ternary trees (Flajolet et al. 2010)[^51], corresponds to the equation _X_ = (1/2) \* _&lambda;_\*_X_\*_X_\*_X_ + (1/2)\*_&lambda;_\*1, and solving this equation for _X_ leads to the probability generating function for such trees, which is a complicated expression.
+> **Example:** The stochastic context-free grammar&mdash;<br>_X_ &rarr;<sub>1/2</sub> (_a_, _X1_),<br>_X1_ &rarr; (_X_, _X2_),<br>_X2_ &rarr; (_X_, _X_),<br>_X_ &rarr;<sub>1/2</sub> (_a_, _X3_),<br>_X3_ &rarr; _&epsilon;_,<br>which encodes ternary trees (Flajolet et al. 2010)[^51], corresponds to the equation _X_ = (1/2) &times; _&lambda;_&times;_X_&times;_X_&times;_X_ + (1/2)&times;_&lambda;_&times;1, and solving this equation for _X_ leads to the probability generating function for such trees, which is a complicated expression.
 >
 > **Notes:**
 >
@@ -1394,8 +1394,8 @@ Solving this system for the grammar's starting nonterminal, and applying Proposi
 > 2. If a pushdown automaton simulates the function _f_(_&lambda;_), then _f_ corresponds to a special system of equations, built as follows (Mossel and Peres 2005)[^45]; see also Esparza et al. (2004)[^53].  For each state of the automaton (call the state _en_), include the following equations in the system based on the automaton's transition rules:
 >
 >     - (_st_, _p_, _sy_) &rarr; (_s2_, {}) becomes either _&alpha;_<sub>_st_,_sy_,_en_</sub> = _p_ if _s2_ is _en_, or _&alpha;_<sub>_st_,_sy_,_en_</sub> = 0 otherwise.
->     - (_st_, _p_, _sy_) &rarr; (_s2_, {_sy1_}) becomes _&alpha;_<sub>_st_,_sy_,_en_</sub> = _p_ \* _&alpha;_<sub>_s2_,_sy1_,_en_</sub>.
->     - (_st_, _p_, _sy_) &rarr; (_s2_, {_sy1_, _sy2_}) becomes _&alpha;_<sub>_st_,_sy_,_en_</sub> = _p_\*_&alpha;_<sub>_s2_,_sy2_,_&sigma;[1]_</sub>\*_&alpha;_<sub>_&sigma;[1]_,_sy1_,_en_</sub> + ... + _p_\*_&alpha;_<sub>_s2_,_sy2_,_&sigma;[n]_</sub>\*_&alpha;_<sub>_&sigma;[n]_,_sy1_,_en_</sub>, where _&sigma;[i]_ is one of the machine's _n_ states.
+>     - (_st_, _p_, _sy_) &rarr; (_s2_, {_sy1_}) becomes _&alpha;_<sub>_st_,_sy_,_en_</sub> = _p_ &times; _&alpha;_<sub>_s2_,_sy1_,_en_</sub>.
+>     - (_st_, _p_, _sy_) &rarr; (_s2_, {_sy1_, _sy2_}) becomes _&alpha;_<sub>_st_,_sy_,_en_</sub> = _p_&times;_&alpha;_<sub>_s2_,_sy2_,_&sigma;[1]_</sub>&times;_&alpha;_<sub>_&sigma;[1]_,_sy1_,_en_</sub> + ... + _p_&times;_&alpha;_<sub>_s2_,_sy2_,_&sigma;[n]_</sub>&times;_&alpha;_<sub>_&sigma;[n]_,_sy1_,_en_</sub>, where _&sigma;[i]_ is one of the machine's _n_ states.
 >
 >     (Here, _p_ is the probability of using the specified transition rule; the special value HEADS becomes _&lambda;_, and the special value TAILS becomes 1&minus;_&lambda;_.)  Now, each time multiple equations have the same left-hand side, combine them into one equation with the same left-hand side, but with the sum of their right-hand sides.  Then, for every variable of the form _&alpha;_<sub>_a_,_b_,_c_</sub> not yet present in the system, include the equation _&alpha;_<sub>_a_,_b_,_c_</sub> = 0.  Then, for each final state _fs_ that returns 1, solve the system for the variable _&alpha;_<sub>START,EMPTY,_fs_</sub> (where START is the automaton's starting state) to get a solution (a function) that maps the open interval (0, 1) to itself. (Each solve can produce multiple solutions, but only one of them will map that open interval to itself assuming every _p_ is either HEADS or TAILS.) Finally, add all the solutions to get _f_(_&lambda;_).
 >

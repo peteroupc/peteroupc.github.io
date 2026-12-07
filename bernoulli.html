@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/bernoulli.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/bernoulli.html">
 <meta name="citation_title" content="Bernoulli Factory Algorithms">
-<meta name="dc.date" content="2026-11-15">
-<meta name="citation_date" content="2026/11/15">
-<meta name="citation_publication_date" content="2026/11/15">
-<meta name="citation_online_date" content="2026/11/15">
+<meta name="dc.date" content="2026-12-07">
+<meta name="citation_date" content="2026/12/07">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_online_date" content="2026/12/07">
 <meta property="og:title" content="Bernoulli Factory Algorithms">
 <meta property="og:description" content="This page catalogs algorithms to turn unfair coins into differently unfair coins, also known as _Bernoulli factories_.  It provides step-by-step instructions to help programmers implement these Bernoulli factory algorithms.  This page also contains algorithms to exactly sample probabilities that are irrational numbers, using only fair coin flips, which is related to the Bernoulli factory problem. This page is devoted to methods that _exactly_ sample a given probability without introducing new errors, assuming &quot;truly random&quot; numbers are available.  The page links to a Python module that implements several Bernoulli factories.">
 <meta name="description" content="This page catalogs algorithms to turn unfair coins into differently unfair coins, also known as _Bernoulli factories_.  It provides step-by-step instructions to help programmers implement these Bernoulli factory algorithms.  This page also contains algorithms to exactly sample probabilities that are irrational numbers, using only fair coin flips, which is related to the Bernoulli factory problem. This page is devoted to methods that _exactly_ sample a given probability without introducing new errors, assuming &quot;truly random&quot; numbers are available.  The page links to a Python module that implements several Bernoulli factories.">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="bernoulli-factory-algorithms">Bernoulli Factory Algorithms</h1><p>This version of the document is dated 2026-11-15.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="bernoulli-factory-algorithms">Bernoulli Factory Algorithms</h1><p>This version of the document is dated 2026-12-07.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -117,14 +117,14 @@
         <ul>
           <li><a href="#ExpMinus_exp_minus__z"><strong>ExpMinus (exp(−<em>z</em>))</strong></a></li>
           <li><a href="#LogisticExp_1_minus_expit__z__2_prec"><strong>LogisticExp (1 − expit(<em>z</em>/2<sup><em>prec</em></sup>))</strong></a></li>
-          <li><a href="#exp_minus___lambda____z"><strong>exp(−(<em>λ</em> * <em>z</em>))</strong></a></li>
+          <li><a href="#exp_minus___lambda___times__z"><strong>exp(−(<em>λ</em> × <em>z</em>))</strong></a></li>
           <li><a href="#exp_minus_exp__m____lambda"><strong>exp(−exp(<em>m</em> + <em>λ</em>))</strong></a></li>
           <li><a href="#exp_minus__m____lambda____k"><strong>exp(−(<em>m</em> + <em>λ</em>)<sup><em>k</em></sup>)</strong></a></li>
           <li><a href="#exp___lambda___1_minus___lambda"><strong>exp(<em>λ</em>)*(1−<em>λ</em>)</strong></a></li>
           <li><a href="#1_minus_exp_minus__m____lambda____m____lambda"><strong>(1 − exp(−(<em>m</em> + <em>λ</em>))) / (<em>m</em> + <em>λ</em>)</strong></a></li>
           <li><a href="#expit__z__or_1_minus_1_1_exp__z__or_exp__z__1_exp__z__or_1_1_exp_minus__z"><strong>expit(<em>z</em>) or 1−1/(1+exp(<em>z</em>)) or exp(<em>z</em>)/(1+exp(<em>z</em>)) or 1/(1+exp(−<em>z</em>))</strong></a></li>
-          <li><a href="#expit__z__2_minus_1_or_tanh__z__2_or_exp__z__minus_1_exp__z__1"><strong>expit(<em>z</em>)*2 − 1 or tanh(<em>z</em>/2) or (exp(<em>z</em>)−1)/(exp(<em>z</em>)+1)</strong></a></li>
-          <li><a href="#lambda___exp__z____lambda___exp__z__1_minus___lambda___or___lambda___exp__z__1___lambda___exp__z__minus_1"><strong><em>λ</em>*exp(<em>z</em>) / (<em>λ</em>*exp(<em>z</em>) + (1 − <em>λ</em>)) or <em>λ</em>*exp(<em>z</em>) / (1 + <em>λ</em>*(exp(<em>z</em>) − 1))</strong></a></li>
+          <li><a href="#expit__z__times_2_minus_1_or_tanh__z__2_or_exp__z__minus_1_exp__z__1"><strong>expit(<em>z</em>)×2 − 1 or tanh(<em>z</em>/2) or (exp(<em>z</em>)−1)/(exp(<em>z</em>)+1)</strong></a></li>
+          <li><a href="#lambda___times_exp__z____lambda___times_exp__z__1_minus___lambda___or___lambda___times_exp__z__1___lambda___times_exp__z__minus_1"><strong><em>λ</em>×exp(<em>z</em>) / (<em>λ</em>×exp(<em>z</em>) + (1 − <em>λ</em>)) or <em>λ</em>×exp(<em>z</em>) / (1 + <em>λ</em>×(exp(<em>z</em>) − 1))</strong></a></li>
           <li><a href="#1_exp__z__minus__w__1_exp__z"><strong>(1 + exp(<em>z</em> − <em>w</em>)) / (1 + exp(<em>z</em>))</strong></a></li>
           <li><a href="#1_2_m_k_lambda_or_exp_k_lambda_cdot_ln_2_m"><strong>$1/(2^{m(k+\lambda)})$ or exp($-(k+\lambda)\cdot\ln(2^m)$)</strong></a></li>
           <li><a href="#1_2_x_y_cdot_lambda_or_exp_lambda_cdot_ln_2_x_y"><strong>$1/(2^{(x/y)\cdot\lambda})$ or exp($-\lambda\cdot\ln(2^{x/y})$)</strong></a></li>
@@ -138,14 +138,14 @@
           <li><a href="#1_1___lambda"><strong>1/(1+<em>λ</em>)</strong></a></li>
           <li><a href="#1_2_minus___lambda"><strong>1/(2 − <em>λ</em>)</strong></a></li>
           <li><a href="#1_1__m____lambda___2"><strong>1/(1+(<em>m</em>+<em>λ</em>)<sup>2</sup>)</strong></a></li>
-          <li><a href="#1_1__x___y____lambda"><strong>1 / (1 + (<em>x</em>/<em>y</em>)*<em>λ</em>)</strong></a></li>
+          <li><a href="#1_1__x___y__times___lambda"><strong>1 / (1 + (<em>x</em>/<em>y</em>)×<em>λ</em>)</strong></a></li>
           <li><a href="#lambda_x_y"><strong>$\lambda^{x/y}$</strong></a></li>
           <li><a href="#sqrt___lambda"><strong>sqrt(<em>λ</em>)</strong></a></li>
           <li><a href="#arctan___lambda_____lambda"><strong>arctan(<em>λ</em>) /<em>λ</em></strong></a></li>
           <li><a href="#arctan___lambda_____pi"><strong>arctan(<em>λ</em>) /<em>π</em></strong></a></li>
           <li><a href="#arctan___lambda"><strong>arctan(<em>λ</em>)</strong></a></li>
           <li><a href="#cos___lambda"><strong>cos(<em>λ</em>)</strong></a></li>
-          <li><a href="#sin___lambda___sqrt__c____lambda___sqrt__c"><strong>sin(<em>λ</em>*sqrt(<em>c</em>)) / (<em>λ</em>*sqrt(<em>c</em>))</strong></a></li>
+          <li><a href="#sin___lambda___times_sqrt__c____lambda___times_sqrt__c"><strong>sin(<em>λ</em>×sqrt(<em>c</em>)) / (<em>λ</em>×sqrt(<em>c</em>))</strong></a></li>
           <li><a href="#sin___lambda"><strong>sin(<em>λ</em>)</strong></a></li>
           <li><a href="#ln_1___lambda"><strong>ln(1+<em>λ</em>)</strong></a></li>
           <li><a href="#ln__c____lambda____c____lambda"><strong>ln(<em>c</em>+<em>λ</em>)/(<em>c</em>+<em>λ</em>)</strong></a></li>
@@ -178,13 +178,13 @@
           <li><a href="#sqrt_2_minus_1"><strong>sqrt(2) − 1</strong></a></li>
           <li><a href="#1_sqrt_2"><strong>1/sqrt(2)</strong></a></li>
           <li><a href="#tanh_1_2_or_exp_1_minus_1_exp_1_1"><strong>tanh(1/2) or (exp(1) − 1) / (exp(1) + 1)</strong></a></li>
-          <li><a href="#arctan__x___y___y___x"><strong>arctan(<em>x</em>/<em>y</em>) * <em>y</em>/<em>x</em></strong></a></li>
+          <li><a href="#arctan__x___y__times__y___x"><strong>arctan(<em>x</em>/<em>y</em>) × <em>y</em>/<em>x</em></strong></a></li>
           <li><a href="#pi___12"><strong><em>π</em> / 12</strong></a></li>
           <li><a href="#pi___4"><strong><em>π</em> / 4</strong></a></li>
           <li><a href="#pi___4_minus_1_2_or___pi___minus_2_4"><strong><em>π</em>/4 − 1/2 or (<em>π</em> − 2)/4</strong></a></li>
           <li><a href="#pi___minus_3_4"><strong>(<em>π</em> − 3)/4</strong></a></li>
           <li><a href="#pi___minus_3"><strong><em>π</em> − 3</strong></a></li>
-          <li><a href="#4_3___pi"><strong>4/(3*<em>π</em>)</strong></a></li>
+          <li><a href="#4_3_times___pi"><strong>4/(3×<em>π</em>)</strong></a></li>
           <li><a href="#1___pi"><strong>1 / <em>π</em></strong></a></li>
           <li><a href="#a___b___z"><strong>(<em>a</em>/<em>b</em>)<sup><em>z</em></sup></strong></a></li>
           <li><a href="#1_exp_1__c__minus_2"><strong>1/(exp(1) + <em>c</em> − 2)</strong></a></li>
@@ -193,7 +193,7 @@
           <li><a href="#erf__x__erf_1"><strong>erf(<em>x</em>)/erf(1)</strong></a></li>
           <li><a href="#Ratio_of_Lower_Gamma_Functions_gamma__m___x__gamma__m__1"><strong>Ratio of Lower Gamma Functions (γ(<em>m</em>, <em>x</em>)/γ(<em>m</em>, 1)).</strong></a></li>
           <li><a href="#Euler_ndash_Mascheroni_constant___gamma"><strong>Euler–Mascheroni constant <em>γ</em></strong></a></li>
-          <li><a href="#exp_minus__x___y___z___t"><strong>exp(−<em>x</em>/<em>y</em>) * <em>z</em>/<em>t</em></strong></a></li>
+          <li><a href="#exp_minus__x___y__times__z___t"><strong>exp(−<em>x</em>/<em>y</em>) × <em>z</em>/<em>t</em></strong></a></li>
           <li><a href="#Certain_Numbers_Based_on_the_Golden_Ratio"><strong>Certain Numbers Based on the Golden Ratio</strong></a></li>
           <li><a href="#ln_1__y___z"><strong>ln(1+<em>y</em>/<em>z</em>)</strong></a></li>
           <li><a href="#ln___pi_____pi"><strong>ln(<em>π</em>)/<em>π</em></strong></a></li>
@@ -213,7 +213,7 @@
       <li><a href="#Correctness_Proof_for_the_Continued_Logarithm_Simulation_Algorithm"><strong>Correctness Proof for the Continued Logarithm Simulation Algorithm</strong></a></li>
       <li><a href="#Correctness_Proof_for_Continued_Fraction_Simulation_Algorithm_3"><strong>Correctness Proof for Continued Fraction Simulation Algorithm 3</strong></a></li>
       <li><a href="#Proof_of_the_General_Martingale_Algorithm"><strong>Proof of the General Martingale Algorithm</strong></a></li>
-      <li><a href="#Algorithm_for_sin___lambda_____pi___2"><strong>Algorithm for sin(<em>λ</em>*<em>π</em>/2)</strong></a></li>
+      <li><a href="#Algorithm_for_sin___lambda___times___pi___2"><strong>Algorithm for sin(<em>λ</em>×<em>π</em>/2)</strong></a></li>
       <li><a href="#Probabilities_Arising_from_Certain_Permutations"><strong>Probabilities Arising from Certain Permutations</strong></a></li>
       <li><a href="#Derivation_of_an_Algorithm_for___pi___4"><strong>Derivation of an Algorithm for <em>π</em> / 4</strong></a></li>
       <li><a href="#Sketch_of_Derivation_of_the_Algorithm_for_1___pi"><strong>Sketch of Derivation of the Algorithm for 1 / <em>π</em></strong></a></li>
@@ -315,22 +315,22 @@
       <td>No, for same reason.</td>
     </tr>
     <tr>
-      <td>(<em>λ</em>+<em>λ</em>*sin(1/<em>λ</em>)+exp(−1/<em>λ</em>))/4.</td>
+      <td>(<em>λ</em>+<em>λ</em>×sin(1/<em>λ</em>)+exp(−1/<em>λ</em>))/4.</td>
       <td>0&lt;<em>λ</em>&lt;1</td>
       <td>No, for same reason.</td>
     </tr>
     <tr>
-      <td>(<em>λ</em>+<em>λ</em>*sin(1/<em>λ</em>)+exp(−1/<em>λ</em>))/4.</td>
+      <td>(<em>λ</em>+<em>λ</em>×sin(1/<em>λ</em>)+exp(−1/<em>λ</em>))/4.</td>
       <td>0&lt;<em>λ</em>&lt;1</td>
       <td>No, for same reason.</td>
     </tr>
     <tr>
-      <td><em>λ</em>*min(1/<em>λ</em>−floor(1/<em>λ</em>),1-(1/<em>λ</em>−floor(1/<em>λ</em>)))+exp(−1/<em>λ</em>).</td>
+      <td><em>λ</em>×min(1/<em>λ</em>−floor(1/<em>λ</em>),1-(1/<em>λ</em>−floor(1/<em>λ</em>)))+exp(−1/<em>λ</em>).</td>
       <td>0&lt;<em>λ</em>&lt;1</td>
       <td>No, for same reason.</td>
     </tr>
     <tr>
-      <td>(<em>λ</em>*abs(sin(1/<em>λ</em>))<sup><em>α</em></sup>+exp(−1/<em>λ</em>))/4, where <em>α</em>&gt;0.</td>
+      <td>(<em>λ</em>×abs(sin(1/<em>λ</em>))<sup><em>α</em></sup>+exp(−1/<em>λ</em>))/4, where <em>α</em>&gt;0.</td>
       <td>0&lt;<em>λ</em>&lt;1</td>
       <td>No, for same reason.</td>
     </tr>
@@ -388,8 +388,8 @@
 <p>The rest of this page may draw from the following concepts and language from mathematics:</p>
 
 <ul>
-  <li><strong>Binomial coefficients</strong>: choose(<em>n</em>, <em>k</em>) = (1*2*3*…*<em>n</em>)/((1*…*<em>k</em>)*(1*…*(<em>n</em>−<em>k</em>))) =  <em>n</em>!/(<em>k</em>! * (<em>n</em> − <em>k</em>)!) $={n \choose k}$ is a <em>binomial coefficient</em>, or the number of ways to choose <em>k</em> out of <em>n</em> labeled items.  It can be calculated, for example, by calculating <em>i</em>/(<em>n</em>−<em>i</em>+1) for each integer <em>i</em> satisfying <em>n</em>−<em>k</em>+1 ≤ <em>i</em> ≤ <em>n</em>, then multiplying the results (Manolopoulos 2002)<sup id="fnref:7"><a href="#fn:7" class="footnote" rel="footnote" role="doc-noteref">7</a></sup>.  For every <em>m</em>&gt;0, choose(<em>m</em>, 0) = choose(<em>m</em>, <em>m</em>) = 1 and choose(<em>m</em>, 1) = choose(<em>m</em>, <em>m</em>−1) = <em>m</em>; also, in this document, choose(<em>n</em>, <em>k</em>) is 0 when <em>k</em> is less than 0 or greater than <em>n</em>.</li>
-  <li><strong>Factorials</strong>: <em>n</em>! = 1*2*3*…*<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1.</li>
+  <li><strong>Binomial coefficients</strong>: choose(<em>n</em>, <em>k</em>) = (1×2×3×…×<em>n</em>)/((1×…×<em>k</em>)×(1×…×(<em>n</em>−<em>k</em>))) =  <em>n</em>!/(<em>k</em>! * (<em>n</em> − <em>k</em>)!) $={n \choose k}$ is a <em>binomial coefficient</em>, or the number of ways to choose <em>k</em> out of <em>n</em> labeled items.  It can be calculated, for example, by calculating <em>i</em>/(<em>n</em>−<em>i</em>+1) for each integer <em>i</em> satisfying <em>n</em>−<em>k</em>+1 ≤ <em>i</em> ≤ <em>n</em>, then multiplying the results (Manolopoulos 2002)<sup id="fnref:7"><a href="#fn:7" class="footnote" rel="footnote" role="doc-noteref">7</a></sup>.  For every <em>m</em>&gt;0, choose(<em>m</em>, 0) = choose(<em>m</em>, <em>m</em>) = 1 and choose(<em>m</em>, 1) = choose(<em>m</em>, <em>m</em>−1) = <em>m</em>; also, in this document, choose(<em>n</em>, <em>k</em>) is 0 when <em>k</em> is less than 0 or greater than <em>n</em>.</li>
+  <li><strong>Factorials</strong>: <em>n</em>! = 1×2×3×…×<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1.</li>
   <li><strong>Summation notation</strong>, involving the Greek capital letter sigma (Σ), is a way to write the sum of one or more terms of similar form. For example, $\sum_{k=0}^n g(k)$ means $g(0)+g(1)+…+g(n)$, and $\sum_{k\ge 0} g(k)$ means $g(0)+g(1)+…$.</li>
 </ul>
 
@@ -490,9 +490,9 @@
   <p><strong>Examples:</strong></p>
 
   <ol>
-    <li>Take the following function discussed in Thomas and Blanchet (2012)<sup id="fnref:13"><a href="#fn:13" class="footnote" rel="footnote" role="doc-noteref">13</a></sup>: (1−4*(<em>λ</em>−1/2)<sup>2</sup>)*<em>c</em>, where 0 &lt; <em>c</em> &lt; 1.  This is a quadratic function (a polynomial of degree 2) that can be rewritten as −4*<em>c</em>*<em>λ</em><sup>2</sup>+4*<em>c</em>*<em>λ</em>, so that this <em>power form</em> has <em>power coefficients</em> (0, 4*<em>c</em>, −4*<em>c</em>) and a degree (<em>n</em>) of 2. Rewriting the polynomial from power form to Bernstein form (such as via the matrix method by Ray and Nataraj (2012)<sup id="fnref:14"><a href="#fn:14" class="footnote" rel="footnote" role="doc-noteref">14</a></sup>) leads to Bernstein coefficients (0, 2*<em>c</em>, 0).  Thus, for this polynomial, <em>a</em>[0] is 0,  <em>a</em>[1] is 2*<em>c</em>, and  <em>a</em>[2] is 0.  Thus:
+    <li>Take the following function discussed in Thomas and Blanchet (2012)<sup id="fnref:13"><a href="#fn:13" class="footnote" rel="footnote" role="doc-noteref">13</a></sup>: (1−4×(<em>λ</em>−1/2)<sup>2</sup>)×<em>c</em>, where 0 &lt; <em>c</em> &lt; 1.  This is a quadratic function (a polynomial of degree 2) that can be rewritten as −4×<em>c</em>×<em>λ</em><sup>2</sup>+4×<em>c</em>×<em>λ</em>, so that this <em>power form</em> has <em>power coefficients</em> (0, 4×<em>c</em>, −4×<em>c</em>) and a degree (<em>n</em>) of 2. Rewriting the polynomial from power form to Bernstein form (such as via the matrix method by Ray and Nataraj (2012)<sup id="fnref:14"><a href="#fn:14" class="footnote" rel="footnote" role="doc-noteref">14</a></sup>) leads to Bernstein coefficients (0, 2×<em>c</em>, 0).  Thus, for this polynomial, <em>a</em>[0] is 0,  <em>a</em>[1] is 2×<em>c</em>, and  <em>a</em>[2] is 0.  Thus:
       <ul>
-        <li>If 0 &lt; <em>c</em> ≤ 1/2, this function can be simulated as follows: “Flip the input coin twice.  If exactly one of the flips returns 1, return a number that is 1 with probability 2*<em>c</em> and 0 otherwise.  Otherwise, return 0.”</li>
+        <li>If 0 &lt; <em>c</em> ≤ 1/2, this function can be simulated as follows: “Flip the input coin twice.  If exactly one of the flips returns 1, return a number that is 1 with probability 2×<em>c</em> and 0 otherwise.  Otherwise, return 0.”</li>
         <li>If 1/2 &lt; <em>c</em> &lt; 1, the algorithm requires rewriting the polynomial to Bernstein form, then elevating the degree of the rewritten polynomial enough times to bring its Bernstein coefficients in the closed unit interval; the required degree approaches infinity as <em>c</em> approaches 1.<sup id="fnref:15"><a href="#fn:15" class="footnote" rel="footnote" role="doc-noteref">15</a></sup></li>
       </ul>
     </li>
@@ -502,7 +502,7 @@
 
 <p> </p>
 
-<p><strong>Multiple coins.</strong> Niazadeh et al. (2021)<sup id="fnref:16"><a href="#fn:16" class="footnote" rel="footnote" role="doc-noteref">16</a></sup> describes monomials (involving one or more coins) of the form <em>λ</em>[1]<sup><em>a</em>[1]</sup> * (1−<em>λ</em>[1])<sup><em>b</em>[1]</sup>*<em>λ</em>[2]<sup><em>a</em>[2]</sup> * (1−<em>λ</em>[2])<sup><em>b</em>[2]</sup>* … * <em>λ</em>[<em>n</em>]<sup><em>a</em>[<em>n</em>]</sup> * (1−<em>λ</em>[<em>n</em>])<sup><em>b</em>[<em>n</em>]</sup>, where there are <em>n</em> coins, <em>λ</em>[<em>i</em>] is the probability of heads of coin <em>i</em>, and <em>a</em>[<em>i</em>] ≥ 0 and <em>b</em>[<em>i</em>] ≥ 0 are parameters for coin <em>i</em> (specifically, of <em>a</em>+<em>b</em> flips, the first <em>a</em> flips must return heads and the rest must return tails to succeed).</p>
+<p><strong>Multiple coins.</strong> Niazadeh et al. (2021)<sup id="fnref:16"><a href="#fn:16" class="footnote" rel="footnote" role="doc-noteref">16</a></sup> describes monomials (involving one or more coins) of the form <em>λ</em>[1]<sup><em>a</em>[1]</sup> × (1−<em>λ</em>[1])<sup><em>b</em>[1]</sup>×<em>λ</em>[2]<sup><em>a</em>[2]</sup> × (1−<em>λ</em>[2])<sup><em>b</em>[2]</sup>× … × <em>λ</em>[<em>n</em>]<sup><em>a</em>[<em>n</em>]</sup> × (1−<em>λ</em>[<em>n</em>])<sup><em>b</em>[<em>n</em>]</sup>, where there are <em>n</em> coins, <em>λ</em>[<em>i</em>] is the probability of heads of coin <em>i</em>, and <em>a</em>[<em>i</em>] ≥ 0 and <em>b</em>[<em>i</em>] ≥ 0 are parameters for coin <em>i</em> (specifically, of <em>a</em>+<em>b</em> flips, the first <em>a</em> flips must return heads and the rest must return tails to succeed).</p>
 
 <ol>
   <li>For each <em>i</em> in [1, <em>n</em>]:
@@ -514,14 +514,14 @@
   <li>Return 1.</li>
 </ol>
 
-<p>The same paper also describes polynomials that are weighted sums of this kind of monomials, namely polynomials of the form <em>P</em> = $\sum_{j=1}^k$ <em>c</em>[<em>j</em>]*<em>M</em>[<em>j</em>](<strong><em>λ</em></strong>), where there are <em>k</em> monomials, <em>M</em>[<em>j</em>](.) identifies monomial <em>j</em>, <strong><em>λ</em></strong> identifies the coins’ probabilities of heads, and <em>c</em>[<em>j</em>] ≥ 0 is the weight for monomial <em>j</em>.</p>
+<p>The same paper also describes polynomials that are weighted sums of this kind of monomials, namely polynomials of the form <em>P</em> = $\sum_{j=1}^k$ <em>c</em>[<em>j</em>]×<em>M</em>[<em>j</em>](<strong><em>λ</em></strong>), where there are <em>k</em> monomials, <em>M</em>[<em>j</em>](.) identifies monomial <em>j</em>, <strong><em>λ</em></strong> identifies the coins’ probabilities of heads, and <em>c</em>[<em>j</em>] ≥ 0 is the weight for monomial <em>j</em>.</p>
 
 <p>Let <em>C</em> be the sum of all <em>c</em>[<em>j</em>].  To simulate the probability <em>P</em>/<em>C</em>, choose one of the monomials with probability proportional to its weight (see “<a href="https://peteroupc.github.io/randomfunc.html#Weighted_Choice_With_Replacement"><strong>Weighted Choice With Replacement</strong></a>”), then run the algorithm above on that monomial (see also “<a href="#Convex_Combinations"><strong>Convex Combinations</strong></a>”, later).</p>
 
 <p>The following is a special case:</p>
 
 <ul>
-  <li>If there is only one coin, the polynomials <em>P</em> are in Bernstein form if <em>c</em>[<em>j</em>] is <em>α</em>[<em>j</em>]*choose(<em>k</em>−1, <em>j</em>−1) where <em>α</em>[<em>j</em>] is 0 or greater, but not greater than 1, and if <em>a</em>[1] = <em>j</em>−1 and <em>b</em>[1] = <em>k</em>−<em>j</em> for each monomial <em>j</em>.</li>
+  <li>If there is only one coin, the polynomials <em>P</em> are in Bernstein form if <em>c</em>[<em>j</em>] is <em>α</em>[<em>j</em>]×choose(<em>k</em>−1, <em>j</em>−1) where <em>α</em>[<em>j</em>] is 0 or greater, but not greater than 1, and if <em>a</em>[1] = <em>j</em>−1 and <em>b</em>[1] = <em>k</em>−<em>j</em> for each monomial <em>j</em>.</li>
 </ul>
 
 <p><a id="Certain_Rational_Functions"></a></p>
@@ -568,7 +568,7 @@
     <li>In the formulas above, <em>e</em>[<em>i</em>] can be replaced with choose(<em>n</em>,<em>i</em>).  In that case, the algorithm will simulate a polynomial equal to <em>D</em>, and the values <em>d</em>[0], …, <em>d</em>[<em>n</em>] are the polynomial’s coefficients in <em>homogeneous form</em>, also known as <em>scaled Bernstein form</em> (Farouki and Rajan 1988)<sup id="fnref:18"><a href="#fn:18" class="footnote" rel="footnote" role="doc-noteref">18</a></sup>.</li>
   </ol>
 
-  <p><strong>Example</strong>: Take the function <em>f</em>(<em>λ</em>) = 1/(<em>λ</em>−2)<sup>2</sup>.  This is a rational function, in this case a ratio of two polynomials that are both nonnegative on the closed unit interval.  One algorithm to simulate this function follows.<br />(1) Flip the input coin twice, and let <em>heads</em> be the number of times the coin returned 1 this way.<br />(2) Depending on <em>heads</em>, choose 0, 1, or 2 with probability proportional to the following weights: <em>heads</em>=0 → [3, 1, 0], <em>heads</em>=1 → [1, 1, 2], <em>heads</em>=2 → [0, 1, 3]; if 0 or 1 is chosen this way, return it; otherwise, go to step 1.<br />Here is how <em>f</em> was prepared to derive this algorithm:<br />(1) Take the numerator 1, and the denominator (<em>λ</em>−2)<sup>2</sup>.  Rewrite the denominator as 1*<em>λ</em><sup>2</sup> − 4*<em>λ</em> + 4.<br />(2) Rewrite the numerator and denominator into homogeneous polynomials (polynomials whose terms have the same degree) of degree 2; see the “homogenizing” section in “<a href="#Preparing_Rational_Functions"><strong>Preparing Rational Functions</strong></a>”.  The result has homogeneous coefficients (1, 2, 1) and (4, 4, 1) respectively.<br />(3) Divide both polynomials (actually their homogeneous coefficients) by the same value so that both polynomials are 1 or less.  An easy (but not always best) choice is to divide them by their maximum homogeneous coefficient, which is 4 in this case.  The result is <em>d</em> = (1/4, 1/2, 1/4), <em>e</em> = (1, 1, 1/4).<br />(4) Prepare the weights as given in step 2 of the original algorithm.  The result is [3/4, 1/4, 0], [1/2, 1/2, 1], and [0, 1/4, 3/4], for different counts of heads.  Because the weights in this case are multiples of 1/4, they can be simplified to integers without affecting the algorithm: [3, 1, 0], [1, 1, 2], [0, 1, 3], respectively.</p>
+  <p><strong>Example</strong>: Take the function <em>f</em>(<em>λ</em>) = 1/(<em>λ</em>−2)<sup>2</sup>.  This is a rational function, in this case a ratio of two polynomials that are both nonnegative on the closed unit interval.  One algorithm to simulate this function follows.<br />(1) Flip the input coin twice, and let <em>heads</em> be the number of times the coin returned 1 this way.<br />(2) Depending on <em>heads</em>, choose 0, 1, or 2 with probability proportional to the following weights: <em>heads</em>=0 → [3, 1, 0], <em>heads</em>=1 → [1, 1, 2], <em>heads</em>=2 → [0, 1, 3]; if 0 or 1 is chosen this way, return it; otherwise, go to step 1.<br />Here is how <em>f</em> was prepared to derive this algorithm:<br />(1) Take the numerator 1, and the denominator (<em>λ</em>−2)<sup>2</sup>.  Rewrite the denominator as 1×<em>λ</em><sup>2</sup> − 4×<em>λ</em> + 4.<br />(2) Rewrite the numerator and denominator into homogeneous polynomials (polynomials whose terms have the same degree) of degree 2; see the “homogenizing” section in “<a href="#Preparing_Rational_Functions"><strong>Preparing Rational Functions</strong></a>”.  The result has homogeneous coefficients (1, 2, 1) and (4, 4, 1) respectively.<br />(3) Divide both polynomials (actually their homogeneous coefficients) by the same value so that both polynomials are 1 or less.  An easy (but not always best) choice is to divide them by their maximum homogeneous coefficient, which is 4 in this case.  The result is <em>d</em> = (1/4, 1/2, 1/4), <em>e</em> = (1, 1, 1/4).<br />(4) Prepare the weights as given in step 2 of the original algorithm.  The result is [3/4, 1/4, 0], [1/2, 1/2, 1], and [0, 1/4, 3/4], for different counts of heads.  Because the weights in this case are multiples of 1/4, they can be simplified to integers without affecting the algorithm: [3, 1, 0], [1, 1, 2], [0, 1, 3], respectively.</p>
 </blockquote>
 
 <p><strong>“Dice Enterprise” special case.</strong> The following algorithm implements a special case of the “Dice Enterprise” method of Morina et al. (2022)<sup id="fnref:19"><a href="#fn:19" class="footnote" rel="footnote" role="doc-noteref">19</a></sup>.  The algorithm returns one of <em>m</em> outcomes (namely <em>X</em>, an integer in [0, <em>m</em>)) with probability <em>P</em><sub><em>X</em></sub>(<em>λ</em>) / (<em>P</em><sub>0</sub>(<em>λ</em>) + <em>P</em><sub>1</sub>(<em>λ</em>) + … + <em>P</em><sub><em>m</em>−1</sub>(<em>λ</em>)), where <em>λ</em> is the input coin’s probability of heads and <em>m</em> is 2 or greater.  Specifically, the probability is a <em>rational function</em>, or ratio of polynomials.  Here, all the <em>P</em><sub><em>k</em></sub>(<em>λ</em>) are in the form of polynomials as follows:</p>
@@ -623,7 +623,7 @@
     <li>If <em>R</em>[<em>j</em>] = choose(<em>n</em>, <em>j</em>), steps 1 through 5 have the same effect as counting the number of ones from <em>n</em> input coin flips (which would be stored in <em>state1</em> in this case), but unfortunately, these steps wouldn’t be more efficient.  In this case, <em>PA</em> is equivalent to “1 if <em>state</em> is greater than floor(<em>n</em>/2), and <em>state</em>/(<em>n</em>+1−<em>state</em>) otherwise”, and <em>PB</em> is equivalent to “1 if <em>state</em> is less than floor(<em>n</em>/2), and (<em>n</em>−<em>state</em>)/(<em>state</em>+1) otherwise”.</li>
   </ol>
 
-  <p><strong>Example:</strong> Let <em>P</em><sub>0</sub>(<em>λ</em>) = 2*<em>λ</em>*(1−<em>λ</em>) and <em>P</em><sub>1</sub>(<em>λ</em>) = (4*<em>λ</em>*(1−<em>λ</em>))<sup>2</sup>/2.  The goal is to produce 1 with probability <em>P</em><sub>1</sub>(<em>λ</em>) / (<em>P</em><sub>0</sub>(<em>λ</em>) + <em>P</em><sub>1</sub>(<em>λ</em>)). <a href="#Preparing_Rational_Functions"><strong>Preparing this function</strong></a> (along with noting that the maximum degree is <em>n</em> = 4) results in the coefficient sums <em>R</em> = (0, 2, 12, 2, 0).  Since <em>R</em> begins and ends with 0, step 2 of the algorithm sets <em>state1</em> and <em>state2</em>, respectively, to the position of the first or last nonzero item, namely 1 or 3.  (Alternatively, because <em>R</em> begins and ends with 0, a third polynomial is included, namely the constant <em>P</em><sub>2</sub>(<em>λ</em>) = 0.001, so that the new coefficient sums would be <em>R′</em> = (0.001, 10.004, 12.006, 2.004, 0.001) [formed by adding 0.001*choose(<em>n</em>, <em>i</em>) to the sum at <em>i</em>, starting at <em>i</em> = 0].  Now run the algorithm using <em>R′</em>, and if it returns 2 [meaning that the constant polynomial was chosen], try again until the algorithm no longer returns 2.)</p>
+  <p><strong>Example:</strong> Let <em>P</em><sub>0</sub>(<em>λ</em>) = 2×<em>λ</em>×(1−<em>λ</em>) and <em>P</em><sub>1</sub>(<em>λ</em>) = (4×<em>λ</em>×(1−<em>λ</em>))<sup>2</sup>/2.  The goal is to produce 1 with probability <em>P</em><sub>1</sub>(<em>λ</em>) / (<em>P</em><sub>0</sub>(<em>λ</em>) + <em>P</em><sub>1</sub>(<em>λ</em>)). <a href="#Preparing_Rational_Functions"><strong>Preparing this function</strong></a> (along with noting that the maximum degree is <em>n</em> = 4) results in the coefficient sums <em>R</em> = (0, 2, 12, 2, 0).  Since <em>R</em> begins and ends with 0, step 2 of the algorithm sets <em>state1</em> and <em>state2</em>, respectively, to the position of the first or last nonzero item, namely 1 or 3.  (Alternatively, because <em>R</em> begins and ends with 0, a third polynomial is included, namely the constant <em>P</em><sub>2</sub>(<em>λ</em>) = 0.001, so that the new coefficient sums would be <em>R′</em> = (0.001, 10.004, 12.006, 2.004, 0.001) [formed by adding 0.001×choose(<em>n</em>, <em>i</em>) to the sum at <em>i</em>, starting at <em>i</em> = 0].  Now run the algorithm using <em>R′</em>, and if it returns 2 [meaning that the constant polynomial was chosen], try again until the algorithm no longer returns 2.)</p>
 </blockquote>
 
 <p><a id="Certain_Power_Series"></a></p>
@@ -975,7 +975,7 @@
     <li>Set <em>i</em> to 2 and <em>v</em> to 1 − (<em>m</em>+1)/2.</li>
     <li>While <em>i</em> is less than <em>m</em>:
       <ol>
-        <li><strong>Get the <em>i</em><sup>th</sup> Bernoulli number</strong>, call it <em>b</em>.  Add <em>b</em>*choose(<em>m</em>+1, <em>i</em>) to <em>v</em>.</li>
+        <li><strong>Get the <em>i</em><sup>th</sup> Bernoulli number</strong>, call it <em>b</em>.  Add <em>b</em>×choose(<em>m</em>+1, <em>i</em>) to <em>v</em>.</li>
         <li>Add 2 to <em>i</em>.</li>
       </ol>
     </li>
@@ -1000,7 +1000,7 @@
 <p>For this particular function:</p>
 
 <ul>
-  <li>Step 1 of <strong>Algorithm 2</strong> can read: “(1a.) Generate numbers that are each 1 or 0 with equal probability until a zero is generated this way, then set <em>n</em> to the number of ones generated this way; (1b.) Set <em>n</em> to 2*<em>n</em> + 2.”</li>
+  <li>Step 1 of <strong>Algorithm 2</strong> can read: “(1a.) Generate numbers that are each 1 or 0 with equal probability until a zero is generated this way, then set <em>n</em> to the number of ones generated this way; (1b.) Set <em>n</em> to 2×<em>n</em> + 2.”</li>
   <li>In step 2, <em>P</em> is $a_n/w(n) = \frac{1}{n!} / \frac{1}{2^{n-2}} = \frac{2^{n/2}}{n!}$ for each allowed $n$.</li>
   <li>In step 3, $g(\lambda)$ is simply $\lambda$.</li>
 </ul>
@@ -1020,7 +1020,7 @@
   <tbody>
     <tr>
       <td>cosh(<em>λ</em>)−1.</td>
-      <td>2*<em>n</em> + 2.</td>
+      <td>2×<em>n</em> + 2.</td>
       <td>1/(<em>n</em>!).</td>
       <td>1/(2<sup>(n−2)/2+1</sup>).</td>
       <td>2<sup>n/2</sup>/(<em>n</em>!).</td>
@@ -1028,49 +1028,49 @@
     <tr>
       <td>exp(<em>λ</em>/4)/2.</td>
       <td><em>n</em>.</td>
-      <td>1/(<em>n</em>!*2*4<sup><em>n</em></sup>)</td>
+      <td>1/(<em>n</em>!×2×4<sup><em>n</em></sup>)</td>
       <td>$1/(2^{n+1})$.</td>
-      <td>1/(2<sup>n</sup>*(<em>n</em>!)).</td>
+      <td>1/(2<sup>n</sup>×(<em>n</em>!)).</td>
     </tr>
     <tr>
       <td>exp(<em>λ</em>)/4.</td>
       <td><em>n</em>.</td>
-      <td>1/(<em>n</em>!*4).</td>
+      <td>1/(<em>n</em>!×4).</td>
       <td>$1/(2^{n+1})$.</td>
       <td>2<sup>n−1</sup>/(<em>n</em>!).</td>
     </tr>
     <tr>
       <td>exp(<em>λ</em>)/6.</td>
       <td><em>n</em>.</td>
-      <td>1/(<em>n</em>!*6).</td>
+      <td>1/(<em>n</em>!×6).</td>
       <td>$1/(2^{n+1})$.</td>
-      <td>2<sup>n</sup>/(3*(<em>n</em>!)).</td>
+      <td>2<sup>n</sup>/(3×(<em>n</em>!)).</td>
     </tr>
     <tr>
       <td>exp(<em>λ</em>/2)/2.</td>
       <td><em>n</em>.</td>
-      <td>1/(<em>n</em>!*2*2<sup>n</sup>)</td>
+      <td>1/(<em>n</em>!×2×2<sup>n</sup>)</td>
       <td>$1/(2^{n+1})$.</td>
       <td>1/(<em>n</em>!).</td>
     </tr>
     <tr>
       <td>(exp(<em>λ</em>)−1)/2.</td>
       <td><em>n</em> + 1.</td>
-      <td>1/((<em>n</em>+1)!*4).</td>
+      <td>1/((<em>n</em>+1)!×4).</td>
       <td>1/(2<sup>n</sup>).</td>
       <td>2<sup>n−1</sup>/(<em>n</em>!).</td>
     </tr>
     <tr>
       <td>sinh(<em>λ</em>)/2</td>
-      <td>2*<em>n</em> + 1.</td>
-      <td>1/(<em>n</em>!*2).</td>
+      <td>2×<em>n</em> + 1.</td>
+      <td>1/(<em>n</em>!×2).</td>
       <td>1/(2<sup>(<em>n</em>−1)/2+1</sup>).</td>
       <td>2<sup>(<em>n</em>−1)/2</sup>/(<em>n</em>!).</td>
     </tr>
     <tr>
       <td>cosh(<em>λ</em>)/2</td>
-      <td>2*<em>n</em>.</td>
-      <td>1/(<em>n</em>!*2).</td>
+      <td>2×<em>n</em>.</td>
+      <td>1/(<em>n</em>!×2).</td>
       <td>1/(2<sup>n/2+1</sup>).</td>
       <td>2<sup>n/2</sup>/(<em>n</em>!).</td>
     </tr>
@@ -1097,25 +1097,25 @@
       <td>exp(<em>λ</em>)/4.</td>
       <td><em>φ</em>(<em>λ</em>) − <em>D</em>.</td>
       <td><em>n</em>.</td>
-      <td>(1/4−<em>D</em>)*2 or (<em>φ</em>(0)−<em>D</em>)*2 if <em>n</em> = 0;<br />2<sup>n−1</sup>/(<em>n</em>!) otherwise.</td>
+      <td>(1/4−<em>D</em>)×2 or (<em>φ</em>(0)−<em>D</em>)×2 if <em>n</em> = 0;<br />2<sup>n−1</sup>/(<em>n</em>!) otherwise.</td>
     </tr>
     <tr>
       <td>exp(<em>λ</em>)/6.</td>
       <td><em>φ</em>(<em>λ</em>) − <em>D</em>.</td>
       <td><em>n</em>.</td>
-      <td>(1/6−<em>D</em>)*2 if <em>n</em> = 0;<br />2<sup>n</sup>/(3*(<em>n</em>!)) otherwise.</td>
+      <td>(1/6−<em>D</em>)×2 if <em>n</em> = 0;<br />2<sup>n</sup>/(3×(<em>n</em>!)) otherwise.</td>
     </tr>
     <tr>
       <td>exp(<em>λ</em>/2)/2.</td>
       <td><em>φ</em>(<em>λ</em>) − <em>D</em>.</td>
       <td><em>n</em>.</td>
-      <td>(1/2−<em>D</em>)*2 if <em>n</em> = 0;<br />1/(<em>n</em>!) otherwise.</td>
+      <td>(1/2−<em>D</em>)×2 if <em>n</em> = 0;<br />1/(<em>n</em>!) otherwise.</td>
     </tr>
     <tr>
       <td>cosh(<em>λ</em>)/4.</td>
       <td><em>φ</em>(<em>λ</em>) − <em>D</em>.</td>
-      <td>2*<em>n</em>.</td>
-      <td>(1/4−<em>D</em>)*2 if <em>n</em> = 0;<br />2<sup>n/2</sup>/(2*(<em>n</em>!)) otherwise.</td>
+      <td>2×<em>n</em>.</td>
+      <td>(1/4−<em>D</em>)×2 if <em>n</em> = 0;<br />2<sup>n/2</sup>/(2×(<em>n</em>!)) otherwise.</td>
     </tr>
   </tbody>
 </table>
@@ -1160,8 +1160,8 @@
   <li>(The remaining steps are now done repeatedly until the algorithm finishes by returning a value.) Flip the input coin <em>t</em> times, where <em>t</em> is <em>degree</em> − <em>lastdegree</em>.  For each time the coin returns 1 this way, add 1 to <em>ones</em>.</li>
   <li>Calculate <em>ℓ</em> and <em>u</em> as follows:
     <ol>
-      <li>Define <strong>FB</strong>(<em>a</em>, <em>b</em>) as follows: Let <em>c</em> be choose(<em>a</em>, <em>b</em>). (Optionally, multiply <em>c</em> by 2<sup><em>a</em></sup>; see note 3.)  Calculate <strong>fbelow</strong>(<em>a</em>, <em>b</em>) as lower and upper bounds <em>LB</em> and <em>UB</em> that are accurate enough that floor(<em>LB</em>*<em>c</em>) = floor(<em>UB</em>*<em>c</em>), then return floor(<em>LB</em>*<em>c</em>)/<em>c</em>.</li>
-      <li>Define <strong>FA</strong>(<em>a</em>, <em>b</em>) as follows: Let <em>c</em> be choose(<em>a</em>, <em>b</em>). (Optionally, multiply <em>c</em> by 2<sup><em>a</em></sup>; see note 3.)  Calculate <strong>fabove</strong>(<em>a</em>, <em>b</em>) as lower and upper bounds <em>LB</em> and <em>UB</em> that are accurate enough that ceil(<em>LB</em>*<em>c</em>) = ceil(<em>UB</em>*<em>c</em>), then return ceil(<em>LB</em>*<em>c</em>)/<em>c</em>.</li>
+      <li>Define <strong>FB</strong>(<em>a</em>, <em>b</em>) as follows: Let <em>c</em> be choose(<em>a</em>, <em>b</em>). (Optionally, multiply <em>c</em> by 2<sup><em>a</em></sup>; see note 3.)  Calculate <strong>fbelow</strong>(<em>a</em>, <em>b</em>) as lower and upper bounds <em>LB</em> and <em>UB</em> that are accurate enough that floor(<em>LB</em>×<em>c</em>) = floor(<em>UB</em>×<em>c</em>), then return floor(<em>LB</em>×<em>c</em>)/<em>c</em>.</li>
+      <li>Define <strong>FA</strong>(<em>a</em>, <em>b</em>) as follows: Let <em>c</em> be choose(<em>a</em>, <em>b</em>). (Optionally, multiply <em>c</em> by 2<sup><em>a</em></sup>; see note 3.)  Calculate <strong>fabove</strong>(<em>a</em>, <em>b</em>) as lower and upper bounds <em>LB</em> and <em>UB</em> that are accurate enough that ceil(<em>LB</em>×<em>c</em>) = ceil(<em>UB</em>×<em>c</em>), then return ceil(<em>LB</em>×<em>c</em>)/<em>c</em>.</li>
       <li>Set <em>ℓ</em> to <strong>FB</strong>(<em>degree</em>, <em>ones</em>) and set <em>u</em> to <strong>FA</strong>(<em>degree</em>, <em>ones</em>).</li>
     </ol>
   </li>
@@ -1169,11 +1169,11 @@
   <li>If <em>degree</em> is greater than <em>startdegree</em>:
     <ol>
       <li>Let <em>nh</em> be choose(<em>degree</em>, <em>ones</em>), and let <em>k</em> be min(<em>lastdegree</em>, <em>ones</em>).</li>
-      <li>Set <em>LS</em> to $\sum_{j=0}^k$ <strong>FB</strong>(<em>lastdegree</em>,<em>j</em>)*choose(<em>degree</em>−<em>lastdegree</em>, <em>ones</em>−<em>j</em>)*choose(<em>lastdegree</em>,<em>j</em>)/<em>nh</em>.</li>
-      <li>Set <em>us</em> to $\sum_{j=0}^k$ <strong>FA</strong>(<em>lastdegree</em>,<em>j</em>)*choose(<em>degree</em>−<em>lastdegree</em>, <em>ones</em>−<em>j</em>)*choose(<em>lastdegree</em>,<em>j</em>)/<em>nh</em>.</li>
+      <li>Set <em>LS</em> to $\sum_{j=0}^k$ <strong>FB</strong>(<em>lastdegree</em>,<em>j</em>)×choose(<em>degree</em>−<em>lastdegree</em>, <em>ones</em>−<em>j</em>)×choose(<em>lastdegree</em>,<em>j</em>)/<em>nh</em>.</li>
+      <li>Set <em>us</em> to $\sum_{j=0}^k$ <strong>FA</strong>(<em>lastdegree</em>,<em>j</em>)×choose(<em>degree</em>−<em>lastdegree</em>, <em>ones</em>−<em>j</em>)×choose(<em>lastdegree</em>,<em>j</em>)/<em>nh</em>.</li>
     </ol>
   </li>
-  <li>Let <em>m</em> be (<em>ut</em>−<em>LT</em>)/(<em>us</em>−<em>LS</em>).  Set <em>LT</em> to <em>LT</em>+(<em>ℓ</em>−<em>LS</em>)*<em>m</em>, and set <em>ut</em> to <em>ut</em>−(<em>us</em>−<em>u</em>)*<em>m</em>.</li>
+  <li>Let <em>m</em> be (<em>ut</em>−<em>LT</em>)/(<em>us</em>−<em>LS</em>).  Set <em>LT</em> to <em>LT</em>+(<em>ℓ</em>−<em>LS</em>)×<em>m</em>, and set <em>ut</em> to <em>ut</em>−(<em>us</em>−<em>u</em>)×<em>m</em>.</li>
   <li>If <em>ret</em> is less than (or equal to) <em>LT</em>, return 1.  If <em>ret</em> is less than <em>ut</em>, go to the next step.  If neither is the case, return 0.  (If <em>ret</em> is a uniform PSRN, these comparisons should be done via the <strong>URandLessThanReal algorithm</strong>, which is described in my <a href="https://peteroupc.github.io/exporand.html"><strong>article on PSRNs</strong></a>.)</li>
   <li>(Find the next pair of polynomials and restart the loop.) Set <em>lastdegree</em> to <em>degree</em>, then increase <em>degree</em> so that the next pair of polynomials has degree equal to a higher value of <em>degree</em> and gets closer to the target function (for example, multiply <em>degree</em> by 2).  Then, go to step 5.</li>
 </ol>
@@ -1333,7 +1333,7 @@
 <p>A method to sample a probability equal to a polynomial’s root appears in a French-language article by Penaud and Roques (2002)<sup id="fnref:37"><a href="#fn:37" class="footnote" rel="footnote" role="doc-noteref">37</a></sup>.  The following is an implementation of that method, using the discussion in the paper’s section 1 and Algorithm 2, and incorporates a correction to Algorithm 2.  The algorithm takes a polynomial as follows:</p>
 
 <ul>
-  <li>It has the form <em>P</em>(<em>x</em>) = <em>a</em>[0]*<em>x</em><sup>0</sup> + <em>a</em>[1]*<em>x</em><sup>1</sup> + … + <em>a</em>[<em>n</em>]*<em>x</em><sup><em>n</em></sup>, where <em>a</em>[<em>i</em>], the <em>power coefficients</em>, are all rational numbers, and 0 ≤ <em>x</em> ≤ 1.</li>
+  <li>It has the form <em>P</em>(<em>x</em>) = <em>a</em>[0]×<em>x</em><sup>0</sup> + <em>a</em>[1]×<em>x</em><sup>1</sup> + … + <em>a</em>[<em>n</em>]×<em>x</em><sup><em>n</em></sup>, where <em>a</em>[<em>i</em>], the <em>power coefficients</em>, are all rational numbers, and 0 ≤ <em>x</em> ≤ 1.</li>
   <li>It equals 0 (has a <em>root</em>) at exactly one point, and that point is greater than 0 and less than 1.</li>
 </ul>
 
@@ -1344,7 +1344,7 @@
   <li>Do the following process repeatedly, until this algorithm returns a value:
     <ol>
       <li>Generate 1 or 0 with equal probability, call it <em>z</em>.</li>
-      <li>Set <em>t</em> to (<em>r</em>*2+1)/<em>d</em>.</li>
+      <li>Set <em>t</em> to (<em>r</em>×2+1)/<em>d</em>.</li>
       <li>If <em>P</em>(0) &gt; 0:
         <ol>
           <li>If <em>z</em> is 1 and <em>P</em>(<em>t</em>) is less than 0, return 0.</li>
@@ -1357,7 +1357,7 @@
           <li>If <em>z</em> is 0 and <em>P</em>(<em>t</em>) is less than 0, return 1.</li>
         </ol>
       </li>
-      <li>Set <em>r</em> to <em>r</em>*2+<em>z</em>, then multiply <em>d</em> by 2.</li>
+      <li>Set <em>r</em> to <em>r</em>×2+<em>z</em>, then multiply <em>d</em> by 2.</li>
     </ol>
   </li>
 </ol>
@@ -1433,7 +1433,7 @@
   <p><strong>Examples</strong>:</p>
 
   <ul>
-    <li>Let <em>f</em>(<em>λ</em>) = cosh(1)−1, namely, the hyperbolic cosine, minus 1, of 1.  This function can be rewritten as a sum required by the first algorithm in this section, namely <em>f</em>’s <em>Taylor series</em> at 0.  Then this algorithm can be used with <em>a</em>[<em>i</em>] = 1/(((<em>i</em>+1)*2)!) and <em>err</em>[<em>i</em>] = 2/((((<em>i</em>+1)*2)+1)!). <sup id="fnref:41"><a href="#fn:41" class="footnote" rel="footnote" role="doc-noteref">41</a></sup></li>
+    <li>Let <em>f</em>(<em>λ</em>) = cosh(1)−1, namely, the hyperbolic cosine, minus 1, of 1.  This function can be rewritten as a sum required by the first algorithm in this section, namely <em>f</em>’s <em>Taylor series</em> at 0.  Then this algorithm can be used with <em>a</em>[<em>i</em>] = 1/(((<em>i</em>+1)×2)!) and <em>err</em>[<em>i</em>] = 2/((((<em>i</em>+1)×2)+1)!). <sup id="fnref:41"><a href="#fn:41" class="footnote" rel="footnote" role="doc-noteref">41</a></sup></li>
     <li>Logarithms can form the basis of efficient algorithms to simulate the probability <em>z</em> = choose(<em>n</em>, <em>k</em>)/2<sup>n</sup> when <em>n</em> can be very large (for example, as large as 2<sup>30</sup>), without relying on floating-point arithmetic.  In this example, the trivial algorithm for choose(<em>n</em>, <em>k</em>), a binomial coefficient, will generally require a growing amount of storage that depends on <em>n</em> and <em>k</em>. On the other hand, any constant can be simulated using up to two fair coin flips on average, and even slightly less than that for the constants at hand here (Kozen 2014)<sup id="fnref:42"><a href="#fn:42" class="footnote" rel="footnote" role="doc-noteref">42</a></sup>.  Instead of calculating binomial coefficients directly, a series can be calculated that sums to that coefficient’s logarithm, such as ln(choose(<em>n</em>, <em>k</em>)), which is economical in space even for large <em>n</em> and <em>k</em>.  Then the algorithm above can be used with that series to simulate the probability <em>z</em>. See also an appendix in (Bringmann et al. 2014)<sup id="fnref:43"><a href="#fn:43" class="footnote" rel="footnote" role="doc-noteref">43</a></sup>.</li>
   </ul>
 </blockquote>
@@ -1503,10 +1503,10 @@
   <p><strong>Examples:</strong></p>
 
   <ol>
-    <li>Generate <em>X</em>, a Poisson random variate with mean <em>μ</em>, then flip the input coin.  With probability 1/(1+<em>X</em>), return the result of the coin flip; otherwise, return 0.  This corresponds to <em>g</em>(<em>i</em>) being the Poisson probabilities and the coin for <em>h</em><sub><em>i</em></sub> returning 1 with probability 1/(1+<em>i</em>), and 0 otherwise.  The probability that this method returns 1 is <strong>E</strong>[1/(1+<em>X</em>)], or (exp(<em>μ</em>)−1)/(exp(<em>μ</em>)*<em>μ</em>).</li>
-    <li>(Wästlund 1999)<sup id="fnref:10:2"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>: Generate a Poisson random variate <em>X</em> with mean 1, then flip the input coin <em>X</em> times.  Return 0 if any of the flips returns 1, or 1 otherwise.  This is a Bernoulli factory for exp(−<em>λ</em>), and corresponds to <em>g</em>(<em>i</em>) being the Poisson probabilities, namely 1/(<em>i</em>!*exp(1)), and <em>h</em><sub><em>i</em></sub>() being (1−<em>λ</em>)<sup><em>i</em></sup>.</li>
-    <li>Generate <em>X</em>, a Poisson random variate with mean <em>μ</em>, run the <strong>ExpMinus</strong> algorithm with <em>z</em> = <em>X</em>, and return the result.  The probability of returning 1 this way is <strong>E</strong>[exp(−<em>X</em>)], or exp(<em>μ</em>*exp(−1)−<em>μ</em>).  The following Python code uses the computer algebra library SymPy to find this probability: <code>from sympy.stats import *; E(exp(-Poisson('P', x))).simplify()</code>.</li>
-    <li>A multivariate Bernoulli factory (Huber 2016)<sup id="fnref:44"><a href="#fn:44" class="footnote" rel="footnote" role="doc-noteref">44</a></sup> of the form <em>R</em> = <em>C</em><sub>0</sub>*<em>λ</em><sub>0</sub> + <em>C</em><sub>1</sub>*<em>λ</em><sub>1</sub> + … + <em>C</em><sub><em>m</em>−1</sub>*<em>λ</em><sub><em>m</em>−1</sub>, where <em>C</em><sub><em>i</em></sub> are known constants greater than 0,  <em>ϵ</em> &gt; 0, and <em>R</em> ≤ 1 − <em>ϵ</em>: Choose an integer in [0, <em>m</em>) uniformly at random, call it <em>i</em>, then run a linear Bernoulli factory for (<em>m</em>*<em>C</em><sub><em>i</em></sub>)*<em>λ</em><sub><em>i</em></sub>.  This differs from Huber’s suggestion of “thinning” a random process driven by multiple input coins.</li>
+    <li>Generate <em>X</em>, a Poisson random variate with mean <em>μ</em>, then flip the input coin.  With probability 1/(1+<em>X</em>), return the result of the coin flip; otherwise, return 0.  This corresponds to <em>g</em>(<em>i</em>) being the Poisson probabilities and the coin for <em>h</em><sub><em>i</em></sub> returning 1 with probability 1/(1+<em>i</em>), and 0 otherwise.  The probability that this method returns 1 is <strong>E</strong>[1/(1+<em>X</em>)], or (exp(<em>μ</em>)−1)/(exp(<em>μ</em>)×<em>μ</em>).</li>
+    <li>(Wästlund 1999)<sup id="fnref:10:2"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>: Generate a Poisson random variate <em>X</em> with mean 1, then flip the input coin <em>X</em> times.  Return 0 if any of the flips returns 1, or 1 otherwise.  This is a Bernoulli factory for exp(−<em>λ</em>), and corresponds to <em>g</em>(<em>i</em>) being the Poisson probabilities, namely 1/(<em>i</em>!×exp(1)), and <em>h</em><sub><em>i</em></sub>() being (1−<em>λ</em>)<sup><em>i</em></sup>.</li>
+    <li>Generate <em>X</em>, a Poisson random variate with mean <em>μ</em>, run the <strong>ExpMinus</strong> algorithm with <em>z</em> = <em>X</em>, and return the result.  The probability of returning 1 this way is <strong>E</strong>[exp(−<em>X</em>)], or exp(<em>μ</em>×exp(−1)−<em>μ</em>).  The following Python code uses the computer algebra library SymPy to find this probability: <code>from sympy.stats import *; E(exp(-Poisson('P', x))).simplify()</code>.</li>
+    <li>A multivariate Bernoulli factory (Huber 2016)<sup id="fnref:44"><a href="#fn:44" class="footnote" rel="footnote" role="doc-noteref">44</a></sup> of the form <em>R</em> = <em>C</em><sub>0</sub>×<em>λ</em><sub>0</sub> + <em>C</em><sub>1</sub>×<em>λ</em><sub>1</sub> + … + <em>C</em><sub><em>m</em>−1</sub>×<em>λ</em><sub><em>m</em>−1</sub>, where <em>C</em><sub><em>i</em></sub> are known constants greater than 0,  <em>ϵ</em> &gt; 0, and <em>R</em> ≤ 1 − <em>ϵ</em>: Choose an integer in [0, <em>m</em>) uniformly at random, call it <em>i</em>, then run a linear Bernoulli factory for (<em>m</em>×<em>C</em><sub><em>i</em></sub>)×<em>λ</em><sub><em>i</em></sub>.  This differs from Huber’s suggestion of “thinning” a random process driven by multiple input coins.</li>
     <li><strong>Probability generating function</strong> (PGF) (Dughmi et al. 2021)<sup id="fnref:45"><a href="#fn:45" class="footnote" rel="footnote" role="doc-noteref">45</a></sup>. Generates heads with probability <strong>E</strong>[<em>λ</em><sup><em>X</em></sup>], that is, the expected value (“long-run average”) of <em>λ</em><sup><em>X</em></sup>.  <strong>E</strong>[<em>λ</em><sup><em>X</em></sup>] is the PGF for the distribution of <em>X</em>.  The algorithm follows: (1) Generate a random integer <em>X</em> in some way; (2) Flip the input coin until the flip returns 0 or the coin is flipped <em>X</em> times, whichever comes first.  Return 1 if all the coin flips, including the last, returned 1 (or if <em>X</em> is 0); or return 0 otherwise.</li>
     <li>Assume <em>X</em> is the number of fair coin flips that show 0 (tails) before the first 1 (heads) is generated.  Then <em>g</em>(<em>n</em>) = $1/(2^{n+1})$.</li>
     <li>
@@ -1575,7 +1575,7 @@
 
   <ol>
     <li>The <em>Bernoulli Race</em> (Dughmi et al. 2021)<sup id="fnref:45:1"><a href="#fn:45" class="footnote" rel="footnote" role="doc-noteref">45</a></sup> is a special case of this algorithm with <em>g</em>(<em>k</em>) = 1 for every <em>k</em>. Say there are <em>n</em> coins, then choose one of them uniformly at random and flip that coin. If the flip returns 1, return <em>X</em>; otherwise, repeat this algorithm.  This algorithm chooses a random coin based on its probability of heads.</li>
-    <li>If <em>S</em> is defined to be the integers [0, <em>r</em>] or a subset of them and replace step 3 with “If <em>i</em> is in the set <em>S</em>, return 1.  Otherwise, return 0.”, the algorithm returns 1 with probability $\sum_{k\text{ in }S} \phi_k$, and 0 otherwise.  In that case, the modified algorithm has the so-called “die-coin algorithm” of Agrawal et al. (2023, Appendix D)<sup id="fnref:49"><a href="#fn:49" class="footnote" rel="footnote" role="doc-noteref">49</a></sup> as a special case with—<br /><em>g</em>(<em>k</em>) = <em>c</em><sup><em>k</em></sup>*<em>d</em><sup><em>r</em>−<em>k</em></sup>,<br /><em>h</em><sub><em>k</em></sub>(<em>λ</em>, <em>μ</em>) = <em>λ</em><sup><em>k</em></sup>*<em>μ</em><sup><em>r</em>−<em>k</em></sup> (for the following algorithm: flip the <em>λ</em> coin <em>k</em> times and the <em>μ</em> coin <em>r</em>−<em>k</em> times; return 1 if all flips return 1, or 0 otherwise), and<br /><em>S</em> is the set of integers that are 1 or greater and <em>r</em> or less,<br />where <em>c</em>≥0, <em>d</em>≥0, and <em>λ</em> and <em>μ</em> are the probabilities of heads of two input coins.  In that paper, <em>c</em>, <em>d</em>, <em>λ</em>, and <em>μ</em> correspond to <em>c</em><sub><em>y</em></sub>, <em>c</em><sub><em>x</em></sub>, <em>p</em><sub><em>y</em></sub>, and <em>p</em><sub><em>x</em></sub>, respectively.</li>
+    <li>If <em>S</em> is defined to be the integers [0, <em>r</em>] or a subset of them and replace step 3 with “If <em>i</em> is in the set <em>S</em>, return 1.  Otherwise, return 0.”, the algorithm returns 1 with probability $\sum_{k\text{ in }S} \phi_k$, and 0 otherwise.  In that case, the modified algorithm has the so-called “die-coin algorithm” of Agrawal et al. (2023, Appendix D)<sup id="fnref:49"><a href="#fn:49" class="footnote" rel="footnote" role="doc-noteref">49</a></sup> as a special case with—<br /><em>g</em>(<em>k</em>) = <em>c</em><sup><em>k</em></sup>×<em>d</em><sup><em>r</em>−<em>k</em></sup>,<br /><em>h</em><sub><em>k</em></sub>(<em>λ</em>, <em>μ</em>) = <em>λ</em><sup><em>k</em></sup>×<em>μ</em><sup><em>r</em>−<em>k</em></sup> (for the following algorithm: flip the <em>λ</em> coin <em>k</em> times and the <em>μ</em> coin <em>r</em>−<em>k</em> times; return 1 if all flips return 1, or 0 otherwise), and<br /><em>S</em> is the set of integers that are 1 or greater and <em>r</em> or less,<br />where <em>c</em>≥0, <em>d</em>≥0, and <em>λ</em> and <em>μ</em> are the probabilities of heads of two input coins.  In that paper, <em>c</em>, <em>d</em>, <em>λ</em>, and <em>μ</em> correspond to <em>c</em><sub><em>y</em></sub>, <em>c</em><sub><em>x</em></sub>, <em>p</em><sub><em>y</em></sub>, and <em>p</em><sub><em>x</em></sub>, respectively.</li>
     <li>Although not noted in the Schmon paper, the <em>r</em> in the algorithm can be infinity (see also Wästlund 1999, Theorem 2.7<sup id="fnref:10:3"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>).  In that case, Step 1 is changed to say “Choose an integer 0 or greater at random with probability <em>g</em>(<em>k</em>) for integer <em>k</em>.  Call the chosen integer <em>i</em>.”  As an example, step 1 can sample from a Poisson distribution, which can take on any integer 0 or greater.</li>
   </ol>
 </blockquote>
@@ -1658,7 +1658,7 @@
 
 \[{X\alpha\choose X}\cdot(\beta-1)^{X\cdot \alpha-X} (1/\beta)^{X\cdot \alpha-X} = {X\alpha\choose X}\cdot(1-1/\beta)^{X\cdot \alpha-X}.\]
 
-      <p>Then step 2 of the algorithm can be done as follows: “2. Run a Bernoulli factory algorithm for <code>Coin</code>(<em>λ</em>), <em>X</em> * <em>α</em> times, and set <em>y</em> to the number of runs that return 1 this way, then return 1 if <em>y</em> equals <em>X</em>, or 0 otherwise.”  If <em>α</em> = 2 and <em>β</em> = 2 (or <code>Coin</code>(<em>λ</em>) = 1/2), then this expresses the <em>square-root construction</em> sqrt(1 − <em>λ</em>), mentioned in the Flajolet et al. paper.  If <em>α</em> is 1, the modified algorithm simulates the following probability: (<em>λ</em>−1)/(<em>λ</em>*<code>Coin</code>(<em>λ</em>)−1).  If <em>α</em>=2, the probability is $(1-\lambda)/\sqrt{1+4\lambda\mathtt{Coin}(\lambda)(\mathtt{Coin}(\lambda)-1)}$.<br />Interestingly, I have found that if <em>α</em> is 2 or greater, the probability simplifies to involve a hypergeometric function.  Specifically, if <code>Coin</code>(<em>λ</em>) = 1/<em>β</em>, the probability becomes—</p>
+      <p>Then step 2 of the algorithm can be done as follows: “2. Run a Bernoulli factory algorithm for <code>Coin</code>(<em>λ</em>), <em>X</em> * <em>α</em> times, and set <em>y</em> to the number of runs that return 1 this way, then return 1 if <em>y</em> equals <em>X</em>, or 0 otherwise.”  If <em>α</em> = 2 and <em>β</em> = 2 (or <code>Coin</code>(<em>λ</em>) = 1/2), then this expresses the <em>square-root construction</em> sqrt(1 − <em>λ</em>), mentioned in the Flajolet et al. paper.  If <em>α</em> is 1, the modified algorithm simulates the following probability: (<em>λ</em>−1)/(<em>λ</em>×<code>Coin</code>(<em>λ</em>)−1).  If <em>α</em>=2, the probability is $(1-\lambda)/\sqrt{1+4\lambda\mathtt{Coin}(\lambda)(\mathtt{Coin}(\lambda)-1)}$.<br />Interestingly, I have found that if <em>α</em> is 2 or greater, the probability simplifies to involve a hypergeometric function.  Specifically, if <code>Coin</code>(<em>λ</em>) = 1/<em>β</em>, the probability becomes—</p>
 
 \[f(\lambda)=(1-\lambda)\times_{\alpha-1} F_{\alpha-2} \left(\frac{1}{\alpha},\frac{2}{\alpha},...,\frac{\alpha-1}{\alpha}; \frac{1}{\alpha-1},\frac{2}{\alpha-1},...,\frac{\alpha-2}{\alpha-1}; \lambda\frac{\alpha^\alpha}{(\alpha-1)^{\alpha-1}2^{\alpha}}\right),\]
 
@@ -1791,12 +1791,12 @@
       <td>Uses VNS with sorted sequences, and the <em>μ</em> coin.  Return 1 if VNS returns 0, and 0 otherwise.</td>
     </tr>
     <tr>
-      <td>(1−<em>λ</em>)*exp(<em>λ</em>)</td>
+      <td>(1−<em>λ</em>)×exp(<em>λ</em>)</td>
       <td>0 ≤ <em>λ</em> &lt; 1</td>
       <td>Uses VNS with sorted sequences, and the <em>λ</em> coin.  Return 1 if VNS finishes in one iteration, and 0 otherwise.</td>
     </tr>
     <tr>
-      <td><em>λ</em>*exp(1−<em>λ</em>)</td>
+      <td><em>λ</em>×exp(1−<em>λ</em>)</td>
       <td>0 &lt; <em>λ</em> ≤ 1</td>
       <td>Uses VNS with sorted sequences, and the <em>μ</em> coin.  Return 1 if VNS finishes in one iteration, and 0 otherwise.</td>
     </tr>
@@ -1811,12 +1811,12 @@
       <td>Uses VNS with single-cycle sequences, and the <em>μ</em> coin.  Return 1 if VNS returns <strong>1</strong>, and 0 otherwise.</td>
     </tr>
     <tr>
-      <td>(1−<em>λ</em>)*ln(1/(1−<em>λ</em>))</td>
+      <td>(1−<em>λ</em>)×ln(1/(1−<em>λ</em>))</td>
       <td>0 ≤ <em>λ</em> &lt; 1</td>
       <td>Uses VNS with single-cycle  sequences, and the <em>λ</em> coin.  Return 1 if VNS finishes in one iteration, and 0 otherwise.</td>
     </tr>
     <tr>
-      <td><em>λ</em>*ln(1/<em>λ</em>)</td>
+      <td><em>λ</em>×ln(1/<em>λ</em>)</td>
       <td>0 &lt; <em>λ</em> ≤ 1</td>
       <td>Uses VNS with single-cycle sequences, and the <em>μ</em> coin.  Return 1 if VNS finishes in one iteration, and 0 otherwise.</td>
     </tr>
@@ -1826,7 +1826,7 @@
       <td>Uses VNS with <strong>alternating even-sized</strong> sequences, and the <em>λ</em> coin.  Return 1 if VNS returns <strong>0</strong>, and 0 otherwise.</td>
     </tr>
     <tr>
-      <td>(1−<em>λ</em>)/cos(<em>λ</em>) = (1−<em>λ</em>)*sec(<em>λ</em>)</td>
+      <td>(1−<em>λ</em>)/cos(<em>λ</em>) = (1−<em>λ</em>)×sec(<em>λ</em>)</td>
       <td>0 ≤ <em>λ</em> &lt; 1</td>
       <td>Uses VNS with alternating even-sized sequences, and the <em>λ</em> coin.  Return 1 if VNS finishes in one iteration, and 0 otherwise.</td>
     </tr>
@@ -1836,7 +1836,7 @@
       <td>Uses VNS with <strong>alternating odd-sized</strong> sequences, and the <em>λ</em> coin.  Return 1 if VNS returns <strong>1</strong>, and 0 otherwise.</td>
     </tr>
     <tr>
-      <td>(1−<em>λ</em>)*tan(<em>λ</em>)</td>
+      <td>(1−<em>λ</em>)×tan(<em>λ</em>)</td>
       <td>0 ≤ <em>λ</em> &lt; 1</td>
       <td>Uses VNS with alternating odd-sized sequences, and the <em>λ</em> coin.  Return 1 if VNS finishes in one iteration, and 0 otherwise.</td>
     </tr>
@@ -1934,8 +1934,8 @@
 <ol>
   <li>As a rational number, namely <em>x</em>/<em>y</em> where <em>x</em>≥0 and <em>y</em>&gt;0 are integers.</li>
   <li>As an integer and fractional part, namely <em>m</em> + <em>ν</em> where $m$ is zero or a positive integer and <em>ν</em> (0 ≤ <em>ν</em> ≤ 1) is the probability of heads of a coin.  (Specifically, the “coin” must implement a Bernoulli factory algorithm that returns 1 [or outputs heads] with probability equal to the fractional part <em>ν</em>.<sup id="fnref:55"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">55</a></sup>)</li>
-  <li>As a finite sum of positive numbers, each of which can be written as in case 1, case 2, or case 4.  For example, if <em>z</em> = π, it can be written as a sum of four numbers, each of which is (π / 4), that is, <em>m</em> = 0 and <em>ν</em> = (π / 4).  (This case makes use of the identity exp(−(<em>b</em>+<em>c</em>)) = exp(−<em>b</em>) * exp(−<em>c</em>).  Here, π/4 has a not-so-trivial Bernoulli factory algorithm described in this article.)</li>
-  <li>As the expression <em>ρ</em>*(<em>m</em>+<em>ν</em>), where <em>m</em> and <em>ν</em> are described in case 2, and where <em>ρ</em> (0 ≤ <em>ρ</em> ≤ 1) is the probability of heads of another coin.</li>
+  <li>As a finite sum of positive numbers, each of which can be written as in case 1, case 2, or case 4.  For example, if <em>z</em> = π, it can be written as a sum of four numbers, each of which is (π / 4), that is, <em>m</em> = 0 and <em>ν</em> = (π / 4).  (This case makes use of the identity exp(−(<em>b</em>+<em>c</em>)) = exp(−<em>b</em>) × exp(−<em>c</em>).  Here, π/4 has a not-so-trivial Bernoulli factory algorithm described in this article.)</li>
+  <li>As the expression <em>ρ</em>×(<em>m</em>+<em>ν</em>), where <em>m</em> and <em>ν</em> are described in case 2, and where <em>ρ</em> (0 ≤ <em>ρ</em> ≤ 1) is the probability of heads of another coin.</li>
 </ol>
 
 <p>The <strong>ExpMinus</strong> algorithm is as follows.  To flip a coin with probability of heads of exp(−<em>z</em>):</p>
@@ -1944,9 +1944,9 @@
   <li>In case 1, use the following algorithm (Canonne et al. (2020)<sup id="fnref:56"><a href="#fn:56" class="footnote" rel="footnote" role="doc-noteref">56</a></sup>) <sup id="fnref:57"><a href="#fn:57" class="footnote" rel="footnote" role="doc-noteref">57</a></sup>:
     <ol>
       <li>Special case: If <em>x</em> is 0, return 1. (This is because the probability becomes <code>exp(0) = 1</code>.)</li>
-      <li>If <code>x &gt; y</code> (so <em>x</em>/<em>y</em> is greater than 1), call this algorithm (recursively) <code>floor(x/y)</code> times with <em>x</em> = <em>y</em> = 1 and once with <em>x</em> = <em>x</em> − floor(<em>x</em>/<em>y</em>) * <em>y</em> and <em>y</em> = <em>y</em>.  Return 1 if all these calls return 1; otherwise, return 0.</li>
+      <li>If <code>x &gt; y</code> (so <em>x</em>/<em>y</em> is greater than 1), call this algorithm (recursively) <code>floor(x/y)</code> times with <em>x</em> = <em>y</em> = 1 and once with <em>x</em> = <em>x</em> − floor(<em>x</em>/<em>y</em>) × <em>y</em> and <em>y</em> = <em>y</em>.  Return 1 if all these calls return 1; otherwise, return 0.</li>
       <li>Set <em>r</em> to 1 and <em>i</em> to 1.</li>
-      <li>Return <em>r</em> with probability (<em>y</em> * <em>i</em> − <em>x</em>) / (<em>y</em> * <em>i</em>).</li>
+      <li>Return <em>r</em> with probability (<em>y</em> × <em>i</em> − <em>x</em>) / (<em>y</em> × <em>i</em>).</li>
       <li>Set <em>r</em> to 1 − <em>r</em>, add 1 to <em>i</em>, and go to step 4.</li>
     </ol>
 
@@ -1956,16 +1956,16 @@
       <li>If <em>x</em> is 0, return 1.  Otherwise, generate <em>N</em>, a Poisson random variate with mean <em>x</em>/<em>y</em> (see “<a href="https://peteroupc.github.io/randomfunc.html#Poisson_Distribution"><strong>Poisson Distribution</strong></a>” for one way to do this), and return a number that is 1 if <em>N</em> is 0, or 0 otherwise.</li>
     </ul>
   </li>
-  <li>In case 2, use case 2 of the <strong>algorithm for exp(−(<em>λ</em> * <em>z</em>))</strong> with parameter <em>z</em> = <em>m</em> + <em>ν</em>, where <em>λ</em> represents a coin that always returns 1.</li>
+  <li>In case 2, use case 2 of the <strong>algorithm for exp(−(<em>λ</em> × <em>z</em>))</strong> with parameter <em>z</em> = <em>m</em> + <em>ν</em>, where <em>λ</em> represents a coin that always returns 1.</li>
   <li>In case 3, rewrite the <em>z</em> parameter as a sum of positive numbers.  For each number, run either case 1, case 2, or case 4 (depending on how the number is written) of the <strong>ExpMinus</strong> algorithm with that number as the parameter.  If any of these runs returns 0, return 0; otherwise, return 1.  (See also (Canonne et al. 2020)<sup id="fnref:56:1"><a href="#fn:56" class="footnote" rel="footnote" role="doc-noteref">56</a></sup>.)</li>
-  <li>In case 4, use case 2 of the <strong>algorithm for exp(−(<em>λ</em> * <em>z</em>))</strong> with parameter <em>z</em> = <em>m</em> + <em>ν</em>, where <em>λ</em> represents the coin for <em>ρ</em>.</li>
+  <li>In case 4, use case 2 of the <strong>algorithm for exp(−(<em>λ</em> × <em>z</em>))</strong> with parameter <em>z</em> = <em>m</em> + <em>ν</em>, where <em>λ</em> represents the coin for <em>ρ</em>.</li>
 </ul>
 
 <blockquote>
   <p><strong>Examples:</strong> The <strong>ExpMinus</strong> algorithm with the following parameters can be implemented as follows:</p>
 
   <ul>
-    <li>Parameter <em>π</em>:  Run the <strong>algorithm for exp(−(<em>λ</em> * <em>z</em>))</strong>, four times, with parameter <em>z</em> = 0 + <em>ν</em>, where <em>ν</em> is a Bernoulli factory for (<em>π</em>/4), and <em>λ</em> represents a coin that always returns 1.  If any of these runs returns 0, return 0; otherwise, return 1.</li>
+    <li>Parameter <em>π</em>:  Run the <strong>algorithm for exp(−(<em>λ</em> × <em>z</em>))</strong>, four times, with parameter <em>z</em> = 0 + <em>ν</em>, where <em>ν</em> is a Bernoulli factory for (<em>π</em>/4), and <em>λ</em> represents a coin that always returns 1.  If any of these runs returns 0, return 0; otherwise, return 1.</li>
     <li>Parameter 3: Run case 1 of the algorithm where <em>x</em>=3 and <em>y</em>=1.</li>
     <li>Parameter 7/5: Run case 1 of the algorithm where <em>x</em>=7 and <em>y</em>=5.</li>
   </ul>
@@ -1987,12 +1987,12 @@
 <p>The <strong>LogisticExp</strong> algorithm is as follows.  To flip a coin with probability of heads of 1/(1+exp(<em>z</em>/2<sup><em>prec</em></sup>)) = 1 − expit(<em>λ</em>/2<sup><em>prec</em></sup>):</p>
 
 <ul>
-  <li>Run the <strong>algorithm for expit(<em>λ</em>*<em>z</em>)</strong> where <em>z</em> = <em>z</em>, and where <em>λ</em> represents a coin that returns a number that is 1 with probability 1/(2<sup><em>prec</em></sup>) or 0 otherwise.  Return 1 minus the result of that run (leading to <strong>1 − expit(<em>λ</em>*<em>z</em>)</strong>).</li>
+  <li>Run the <strong>algorithm for expit(<em>λ</em>×<em>z</em>)</strong> where <em>z</em> = <em>z</em>, and where <em>λ</em> represents a coin that returns a number that is 1 with probability 1/(2<sup><em>prec</em></sup>) or 0 otherwise.  Return 1 minus the result of that run (leading to <strong>1 − expit(<em>λ</em>×<em>z</em>)</strong>).</li>
 </ul>
 
-<p><a id="exp_minus___lambda____z"></a></p>
+<p><a id="exp_minus___lambda___times__z"></a></p>
 
-<h4 id="expminuslambda--z">exp(−(<em>λ</em> * <em>z</em>))</h4>
+<h4 id="expminuslambda-times-z">exp(−(<em>λ</em> × <em>z</em>))</h4>
 
 <p>In the following algorithm:</p>
 
@@ -2004,11 +2004,11 @@
 <p>The algorithm follows.</p>
 
 <ul>
-  <li>In case 1 (<em>z</em> = <em>x</em>/<em>y</em>) (see also algorithm for exp(−((1−<em>λ</em>)<sup>1</sup> * <em>c</em>)) in “Other Factory Functions”):
+  <li>In case 1 (<em>z</em> = <em>x</em>/<em>y</em>) (see also algorithm for exp(−((1−<em>λ</em>)<sup>1</sup> × <em>c</em>)) in “Other Factory Functions”):
     <ol>
       <li>Special case: If <em>x</em> is 0, return 1.</li>
       <li>Generate <em>N</em>, a Poisson random variate with mean <em>x</em>/<em>y</em>.  (See “<a href="https://peteroupc.github.io/randomfunc.html#Poisson_Distribution"><strong>Poisson Distribution</strong></a>” for one way to do this.)</li>
-      <li>Flip the <em>λ</em> input coin until a flip returns 1 or the coin is flipped <em>N</em> times, whichever comes first.  Return 0 if <em>N</em> is greater than 0 and any of the flips, including the last, returns 1.  Otherwise, return 1. (The flips transform a Poisson variate with mean <em>x</em>/<em>y</em> to one with mean <em>λ</em>*<em>x</em>/<em>y</em>; see (Devroye 1986, p. 487)<sup id="fnref:31:1"><a href="#fn:31" class="footnote" rel="footnote" role="doc-noteref">31</a></sup>.)</li>
+      <li>Flip the <em>λ</em> input coin until a flip returns 1 or the coin is flipped <em>N</em> times, whichever comes first.  Return 0 if <em>N</em> is greater than 0 and any of the flips, including the last, returns 1.  Otherwise, return 1. (The flips transform a Poisson variate with mean <em>x</em>/<em>y</em> to one with mean <em>λ</em>×<em>x</em>/<em>y</em>; see (Devroye 1986, p. 487)<sup id="fnref:31:1"><a href="#fn:31" class="footnote" rel="footnote" role="doc-noteref">31</a></sup>.)</li>
     </ol>
   </li>
   <li>In case 2 (<em>z</em> = <em>m</em> + <em>ν</em>):
@@ -2133,14 +2133,14 @@
   <p><strong>Note</strong>:</p>
 
   <ol>
-    <li>This algorithm can be used to simulate <strong>expit(<em>λ</em>* <em>z</em>)</strong>, where <em>λ</em> is the probability of heads of an input coin, with 0 ≤ <em>λ</em> ≤ 1, except it runs the <strong>algorithm for exp(−(<em>λ</em> * <em>z</em>))</strong> instead of the <strong>ExpMinus</strong> algorithm.</li>
+    <li>This algorithm can be used to simulate <strong>expit(<em>λ</em>× <em>z</em>)</strong>, where <em>λ</em> is the probability of heads of an input coin, with 0 ≤ <em>λ</em> ≤ 1, except it runs the <strong>algorithm for exp(−(<em>λ</em> × <em>z</em>))</strong> instead of the <strong>ExpMinus</strong> algorithm.</li>
     <li>expit(<em>z</em>) = (tanh(<em>z</em>/2)+1)/2.  <code>tanh</code> is the hyperbolic tangent function.</li>
   </ol>
 </blockquote>
 
-<p><a id="expit__z__2_minus_1_or_tanh__z__2_or_exp__z__minus_1_exp__z__1"></a></p>
+<p><a id="expit__z__times_2_minus_1_or_tanh__z__2_or_exp__z__minus_1_exp__z__1"></a></p>
 
-<h4 id="expitz2-minus-1-or-tanhz2-or-expzminus1expz1">expit(<em>z</em>)*2 − 1 or tanh(<em>z</em>/2) or (exp(<em>z</em>)−1)/(exp(<em>z</em>)+1)</h4>
+<h4 id="expitztimes2-minus-1-or-tanhz2-or-expzminus1expz1">expit(<em>z</em>)×2 − 1 or tanh(<em>z</em>/2) or (exp(<em>z</em>)−1)/(exp(<em>z</em>)+1)</h4>
 
 <p>In this algorithm, <em>z</em> is 0 or greater and is written in one of the ways described in the <a href="#ExpMinus_exp_minus__z"><strong>“ExpMinus” section</strong></a>.  <code>tanh</code> is the hyperbolic tangent function.</p>
 
@@ -2157,9 +2157,9 @@
   <p><strong>Note:</strong> Follows from observing that tanh(<em>z</em>/2) = (<em>d</em> + (1 − <em>μ</em>)) / (<em>c</em> + <em>μ</em>), where <em>μ</em> = exp(−<em>z</em>), <em>d</em> = 0, and <em>c</em> = 1.  (See <strong>algorithm for (<em>d</em> + <em>μ</em>) / (<em>c</em> + <em>λ</em>)</strong>.)</p>
 </blockquote>
 
-<p><a id="lambda___exp__z____lambda___exp__z__1_minus___lambda___or___lambda___exp__z__1___lambda___exp__z__minus_1"></a></p>
+<p><a id="lambda___times_exp__z____lambda___times_exp__z__1_minus___lambda___or___lambda___times_exp__z__1___lambda___times_exp__z__minus_1"></a></p>
 
-<h4 id="lambdaexpz--lambdaexpz--1-minus-lambda-or-lambdaexpz--1--lambdaexpz-minus-1"><em>λ</em>*exp(<em>z</em>) / (<em>λ</em>*exp(<em>z</em>) + (1 − <em>λ</em>)) or <em>λ</em>*exp(<em>z</em>) / (1 + <em>λ</em>*(exp(<em>z</em>) − 1))</h4>
+<h4 id="lambdatimesexpz--lambdatimesexpz--1-minus-lambda-or-lambdatimesexpz--1--lambdatimesexpz-minus-1"><em>λ</em>×exp(<em>z</em>) / (<em>λ</em>×exp(<em>z</em>) + (1 − <em>λ</em>)) or <em>λ</em>×exp(<em>z</em>) / (1 + <em>λ</em>×(exp(<em>z</em>) − 1))</h4>
 
 <p>In this algorithm:</p>
 
@@ -2218,7 +2218,7 @@
 <p>This new algorithm uses the base-2 logarithm <em>k</em> + <em>λ</em> and is useful when this logarithm is very large.  In this algorithm, $k$ is zero or a positive integer, and $m$ is zero or a positive integer.</p>
 
 <ol>
-  <li>(Factor function in two parts.  First, simulate 1/(2<sup><em>mk</em></sup>).) If <em>k</em> &gt; 0, generate numbers that are each 1 or 0 with equal probability until <em>k</em>*<em>m</em> many bits or the number 0 was generated this way, whichever comes first.  If zero was generated this way, return 0.</li>
+  <li>(Factor function in two parts.  First, simulate 1/(2<sup><em>mk</em></sup>).) If <em>k</em> &gt; 0, generate numbers that are each 1 or 0 with equal probability until <em>k</em>×<em>m</em> many bits or the number 0 was generated this way, whichever comes first.  If zero was generated this way, return 0.</li>
   <li>(Rest of algorithm simulates $1/(2^{m\lambda})$.) Create an input coin <em>μ</em> that does the following: “Flip the input coin, then run the <strong>algorithm for ln(1+<em>y</em>/<em>z</em>)</strong> (given later) with <em>y</em>/<em>z</em> = 1/1.  If both the call and the flip return 1, return 1.  Otherwise, return 0.” (Simulates $\ln(2) \lambda$.)</li>
   <li>Run the <strong>ExpMinus</strong> algorithm, with parameter 0 + <em>μ</em> (using the <em>μ</em> input coin), <em>m</em> times.  If any of the runs returns 0, return 0.  Otherwise, return 1.</li>
 </ol>
@@ -2231,7 +2231,7 @@
 
 <ol>
   <li>Special case: If <em>x</em> is 0, return 1.</li>
-  <li>Let <em>c</em> = ceil(<em>x</em>/<em>y</em>). Create an input coin <em>μ</em> that does the following: “Flip the input coin, then run the <strong>algorithm for ln(1+<em>y</em>/<em>z</em>)</strong> (given later) with <em>y</em>/<em>z</em> = 1/1.  If both the call and the flip return 1, return a number that is 1 with probability <em>x</em>/(<em>y</em>*<em>c</em>) and 0 otherwise.  Otherwise, return 0.” (Simulates $\ln(2) \frac{xy}{c} \lambda$.)</li>
+  <li>Let <em>c</em> = ceil(<em>x</em>/<em>y</em>). Create an input coin <em>μ</em> that does the following: “Flip the input coin, then run the <strong>algorithm for ln(1+<em>y</em>/<em>z</em>)</strong> (given later) with <em>y</em>/<em>z</em> = 1/1.  If both the call and the flip return 1, return a number that is 1 with probability <em>x</em>/(<em>y</em>×<em>c</em>) and 0 otherwise.  Otherwise, return 0.” (Simulates $\ln(2) \frac{xy}{c} \lambda$.)</li>
   <li>Run the <strong>ExpMinus</strong> algorithm, with parameter 0 + <em>μ</em> (using the <em>μ</em> input coin), <em>c</em> times.  If any of the runs returns 0, return 0.  Otherwise, return 1.</li>
 </ol>
 
@@ -2284,7 +2284,7 @@
 </ol>
 
 <blockquote>
-  <p><strong>Note</strong>: A quick proof this algorithm works: Let <em>x</em> be the desired probability.  Then—<br /><em>x</em> = (<em>c</em> / (1 + <em>c</em>)) * (<em>d</em>/<em>c</em>) +<br />(1−<em>c</em> / (1 + <em>c</em>)) * (<em>λ</em>*0 + (1−<em>λ</em>)*<em>x</em>),<br />and solving for <em>x</em> leads to <em>x</em>=<em>d</em>/(<em>c</em>+<em>λ</em>).</p>
+  <p><strong>Note</strong>: A quick proof this algorithm works: Let <em>x</em> be the desired probability.  Then—<br /><em>x</em> = (<em>c</em> / (1 + <em>c</em>)) × (<em>d</em>/<em>c</em>) +<br />(1−<em>c</em> / (1 + <em>c</em>)) × (<em>λ</em>×0 + (1−<em>λ</em>)×<em>x</em>),<br />and solving for <em>x</em> leads to <em>x</em>=<em>d</em>/(<em>c</em>+<em>λ</em>).</p>
 </blockquote>
 
 <p><a id="d____mu____c____lambda"></a></p>
@@ -2374,13 +2374,13 @@
 <p>This is a rational function (ratio of two polynomials) with variable <em>λ</em>, and this rational function admits the following algorithm.  In this algorithm, <em>m</em> must be an integer 0 or greater, and <em>λ</em> is the unknown heads probability of a coin.</p>
 
 <ol>
-  <li>Let <em>d</em> be the three-item list [1, 2, 1] (for numerator 1).  Let <em>e</em> be the three-item list [1+m<sup>2</sup>, 2*(1+m<sup>2</sup>+m), 1+m<sup>2</sup>+2*m+1] (for denominator).  Find the highest number in <em>e</em>, then divide each item in <em>d</em> and in <em>e</em> by that number (using rational arithmetic).</li>
+  <li>Let <em>d</em> be the three-item list [1, 2, 1] (for numerator 1).  Let <em>e</em> be the three-item list [1+m<sup>2</sup>, 2×(1+m<sup>2</sup>+m), 1+m<sup>2</sup>+2×m+1] (for denominator).  Find the highest number in <em>e</em>, then divide each item in <em>d</em> and in <em>e</em> by that number (using rational arithmetic).</li>
   <li>Run the first algorithm for <a href="https://peteroupc.github.io/bernoulli.html#Certain_Rational_Functions"><strong>rational functions</strong></a> in “Bernoulli Factory Algorithms”, with <em>n</em> = 2, and with <em>d</em> and <em>e</em> given earlier.</li>
 </ol>
 
-<p><a id="1_1__x___y____lambda"></a></p>
+<p><a id="1_1__x___y__times___lambda"></a></p>
 
-<h4 id="xylambda">1 / (1 + (<em>x</em>/<em>y</em>)*<em>λ</em>)</h4>
+<h4 id="xytimeslambda">1 / (1 + (<em>x</em>/<em>y</em>)×<em>λ</em>)</h4>
 
 <p>Another special case of the two-coin algorithm.  In this algorithm, <em>x</em>/<em>y</em> must be 0 or greater.</p>
 
@@ -2392,7 +2392,7 @@
 <blockquote>
   <p><strong>Note:</strong> In this special case of the two-coin algorithm, <em>β</em>=1, <em>c</em>=1, <em>d</em>=<em>x</em>/<em>y</em>, old <em>λ</em> equals 1, and <em>μ</em> equals new <em>λ</em>.</p>
 
-  <p><strong>Example</strong>:  <strong><em>μ</em> / (1 + (<em>x</em>/<em>y</em>)*<em>λ</em>)</strong> (takes two input coins that simulate <em>λ</em> or <em>μ</em>, respectively): Run the <strong>algorithm for 1 / (1 + (<em>x</em>/<em>y</em>)*<em>λ</em>)</strong> using the <em>λ</em> input coin.  If it returns 0, return 0.  Otherwise, flip the <em>μ</em> input coin and return the result.</p>
+  <p><strong>Example</strong>:  <strong><em>μ</em> / (1 + (<em>x</em>/<em>y</em>)×<em>λ</em>)</strong> (takes two input coins that simulate <em>λ</em> or <em>μ</em>, respectively): Run the <strong>algorithm for 1 / (1 + (<em>x</em>/<em>y</em>)×<em>λ</em>)</strong> using the <em>λ</em> input coin.  If it returns 0, return 0.  Otherwise, flip the <em>μ</em> input coin and return the result.</p>
 </blockquote>
 
 <p><a id="lambda_x_y"></a></p>
@@ -2406,7 +2406,7 @@
   <li>If <em>x</em>/<em>y</em> is equal to 1, flip the input coin and return the result.</li>
   <li>If <em>x</em>/<em>y</em> is greater than 1:
     <ol>
-      <li>Set <em>ipart</em> to floor(<em>x</em>/<em>y</em>) and <em>fpart</em> to rem(<em>x</em>, <em>y</em>) (equivalent to <em>x</em> - <em>y</em>*floor(<em>x</em>/<em>y</em>)).</li>
+      <li>Set <em>ipart</em> to floor(<em>x</em>/<em>y</em>) and <em>fpart</em> to rem(<em>x</em>, <em>y</em>) (equivalent to <em>x</em> - <em>y</em>×floor(<em>x</em>/<em>y</em>)).</li>
       <li>If <em>fpart</em> is greater than 0, subtract 1 from <em>ipart</em>, then call this algorithm recursively with <em>x</em> = floor(<em>fpart</em>/2) and <em>y</em> = <em>y</em>, then call this algorithm, again recursively, with <em>x</em> = <em>fpart</em> − floor(<em>fpart</em>/2) and <em>y</em> = <em>y</em>. Return 0 if either call returns 0.  (This is done rather than the more obvious approach in order to avoid calling this algorithm with fractional parts very close to 0, because the algorithm runs much more slowly than for fractional parts closer to 1.)</li>
       <li>If <em>ipart</em> is 1 or greater, flip the input coin <em>ipart</em> many times.  Return 0 if any of these flips returns 1.</li>
       <li>Return 1.</li>
@@ -2416,7 +2416,7 @@
   <li>Do the following process repeatedly, until this algorithm returns a value:
     <ol>
       <li>Flip the input coin; if it returns 1, return 1.</li>
-      <li>With probability <em>x</em>/(<em>y</em>*<em>i</em>), return 0. (Note: <em>x</em>/(<em>y</em>*<em>i</em>) = (<em>x</em>/<em>y</em>) * (1/<em>i</em>).)</li>
+      <li>With probability <em>x</em>/(<em>y</em>×<em>i</em>), return 0. (Note: <em>x</em>/(<em>y</em>×<em>i</em>) = (<em>x</em>/<em>y</em>) × (1/<em>i</em>).)</li>
       <li>Add 1 to <em>i</em>.</li>
     </ol>
   </li>
@@ -2441,7 +2441,7 @@
   <li>Set <em>i</em> to 1.  Then do the following process repeatedly, until this algorithm returns a value:
     <ol>
       <li>Flip the input coin. If it returns 1, return 1.</li>
-      <li>With probability 1/(<em>i</em>*2), return 0.</li>
+      <li>With probability 1/(<em>i</em>×2), return 0.</li>
       <li>Add 1 to <em>i</em> and go to step 1.</li>
     </ol>
   </li>
@@ -2492,9 +2492,9 @@
 
 <p>This function can be rewritten as a power series expansion.  To simulate it, use the <strong>general martingale algorithm</strong> (see “<a href="#Certain_Power_Series"><strong>Certain Power Series</strong></a>”), with $g(\lambda)=\lambda$, and with $d_0 = 1$ and power coefficients $a_i = (-1)^{i/2} / (i!)$ if $i$ is even<sup id="fnref:27:4"><a href="#fn:27" class="footnote" rel="footnote" role="doc-noteref">27</a></sup> and 0 otherwise.</p>
 
-<p><a id="sin___lambda___sqrt__c____lambda___sqrt__c"></a></p>
+<p><a id="sin___lambda___times_sqrt__c____lambda___times_sqrt__c"></a></p>
 
-<h4 id="sinlambdasqrtc--lambdasqrtc">sin(<em>λ</em>*sqrt(<em>c</em>)) / (<em>λ</em>*sqrt(<em>c</em>))</h4>
+<h4 id="sinlambdatimessqrtc--lambdatimessqrtc">sin(<em>λ</em>×sqrt(<em>c</em>)) / (<em>λ</em>×sqrt(<em>c</em>))</h4>
 
 <p>This function can be rewritten as a power series expansion.  To simulate it, use the <strong>general martingale algorithm</strong> (see “<a href="#Certain_Power_Series"><strong>Certain Power Series</strong></a>”), with $g(\lambda)=\lambda$, and with $d_0 = 1$ and power coefficients $a_i = \frac{ (-1)^{i/2} c^{i/2}}{(i+1)!}$ if $i$ is even<sup id="fnref:27:5"><a href="#fn:27" class="footnote" rel="footnote" role="doc-noteref">27</a></sup> and 0 otherwise.  In this algorithm, <em>c</em> must be a rational number in the interval (0, 6].</p>
 
@@ -2505,7 +2505,7 @@
 <p>Equals the previous function times <em>λ</em>, with <em>c</em> = 1.</p>
 
 <ul>
-  <li>Flip the input coin.  If it returns 0, return 0.  Otherwise, run the algorithm for <strong>sin(<em>λ</em>*sqrt(<em>c</em>)) / (<em>λ</em>*sqrt(<em>c</em>))</strong> with <em>c</em> = 1, then return the result.</li>
+  <li>Flip the input coin.  If it returns 0, return 0.  Otherwise, run the algorithm for <strong>sin(<em>λ</em>×sqrt(<em>c</em>)) / (<em>λ</em>×sqrt(<em>c</em>))</strong> with <em>c</em> = 1, then return the result.</li>
 </ul>
 
 <p><a id="ln_1___lambda"></a></p>
@@ -2543,7 +2543,7 @@
 </ol>
 
 <blockquote>
-  <p><strong>Note:</strong> This algorithm is based on the <a href="https://peteroupc.github.io/bernoulli.html#Flajolet_s_Probability_Simulation_Schemes"><strong>von Neumann schema</strong></a> with the single-cycle permutation class.  In this case, given a coin that shows heads with probability <em>z</em>, the schema will terminate in one iteration with probability (1−<em>z</em>)*ln(1/(1−<em>z</em>)).  (In step 2 of the algorithm, returning 0 means that the von Neumann schema would require another iteration.) Thus, if the coin shows heads with probability 1 − <em>z</em>, the one-iteration probability is <em>z</em>*ln(1/<em>z</em>), so if the coin shows heads with probability 1 − 1/(<em>m</em>+<em>z</em>), the one-iteration probability is (1/(<em>m</em>+<em>z</em>))*ln(1/(1/(<em>m</em>+<em>z</em>))) = ln(<em>m</em>+<em>z</em>)/(<em>m</em>+<em>z</em>).</p>
+  <p><strong>Note:</strong> This algorithm is based on the <a href="https://peteroupc.github.io/bernoulli.html#Flajolet_s_Probability_Simulation_Schemes"><strong>von Neumann schema</strong></a> with the single-cycle permutation class.  In this case, given a coin that shows heads with probability <em>z</em>, the schema will terminate in one iteration with probability (1−<em>z</em>)×ln(1/(1−<em>z</em>)).  (In step 2 of the algorithm, returning 0 means that the von Neumann schema would require another iteration.) Thus, if the coin shows heads with probability 1 − <em>z</em>, the one-iteration probability is <em>z</em>×ln(1/<em>z</em>), so if the coin shows heads with probability 1 − 1/(<em>m</em>+<em>z</em>), the one-iteration probability is (1/(<em>m</em>+<em>z</em>))×ln(1/(1/(<em>m</em>+<em>z</em>))) = ln(<em>m</em>+<em>z</em>)/(<em>m</em>+<em>z</em>).</p>
 </blockquote>
 
 <p><a id="arcsin___lambda___sqrt_1_minus___lambda__2_minus_1"></a></p>
@@ -2607,15 +2607,15 @@
 
 <ol>
   <li>(Random walk.) Generate numbers that are each 1 or 0 with equal probability until more zeros than ones are generated this way for the first time.  Then set <em>m</em> to (<em>n</em>−1)/2+1, where <em>n</em> is how many numbers were generated this way.</li>
-  <li>(Build a degree-_m_*2 polynomial equivalent to (4*<em>λ</em>*(1−<em>λ</em>))<sup><em>m</em></sup>/2.) Let <em>z</em> be (4<sup><em>m</em></sup>/2)/choose(<em>m</em>*2,<em>m</em>).  Define a polynomial of degree <em>m</em>*2 whose (<em>m</em>*2)+1 Bernstein coefficients are all zero except the <em>m</em><sup>th</sup> Bernstein coefficient (starting at 0), whose value is <em>z</em>.  Elevate the degree of this polynomial enough times so that all its Bernstein coefficients are 1 or less (degree elevation increases the polynomial’s degree without changing its shape or position; see the derivation at the end of this section).  Let <em>d</em> be the new polynomial’s degree.</li>
+  <li>(Build a degree-_m_×2 polynomial equivalent to (4×<em>λ</em>×(1−<em>λ</em>))<sup><em>m</em></sup>/2.) Let <em>z</em> be (4<sup><em>m</em></sup>/2)/choose(<em>m</em>×2,<em>m</em>).  Define a polynomial of degree <em>m</em>×2 whose (<em>m</em>×2)+1 Bernstein coefficients are all zero except the <em>m</em><sup>th</sup> Bernstein coefficient (starting at 0), whose value is <em>z</em>.  Elevate the degree of this polynomial enough times so that all its Bernstein coefficients are 1 or less (degree elevation increases the polynomial’s degree without changing its shape or position; see the derivation at the end of this section).  Let <em>d</em> be the new polynomial’s degree.</li>
   <li>(Simulate the polynomial, whose degree is <em>d</em> (Goyal and Sigman 2012)<sup id="fnref:8:3"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup>.) Flip the input coin <em>d</em> times and set <em>h</em> to the number of ones generated this way.  Let <em>a</em> be the <em>h</em><sup>th</sup> Bernstein coefficient (starting at 0) of the new polynomial.  With probability <em>a</em>, return 1.  Otherwise, return 0.</li>
 </ol>
 
-<p>I suspected that the required degree <em>d</em> would be floor(<em>m</em>*2/3)+1, as described in the appendix.  With help from the <a href="https://mathoverflow.net/questions/381419"><strong>MathOverflow community</strong></a>, steps 2 and 3 of the algorithm above can be described more efficiently as follows:</p>
+<p>I suspected that the required degree <em>d</em> would be floor(<em>m</em>×2/3)+1, as described in the appendix.  With help from the <a href="https://mathoverflow.net/questions/381419"><strong>MathOverflow community</strong></a>, steps 2 and 3 of the algorithm above can be described more efficiently as follows:</p>
 
 <ul>
-  <li>(2.) Let <em>r</em> be floor(<em>m</em>*2/3)+1, and let <em>d</em> be <em>m</em>*2+<em>r</em>.</li>
-  <li>(3.) (Simulate the polynomial, whose degree is <em>d</em>.) Flip the input coin <em>d</em> times and set <em>h</em> to the number of ones generated this way.  Let <em>a</em> be (1/2) * 2<sup><em>m</em>*2</sup>*choose(<em>r</em>,<em>h</em>−<em>m</em>)/choose(<em>d</em>, <em>h</em>) (the polynomial’s <em>h</em><sup>th</sup> Bernstein coefficient starting at 0; the first term is 1/2 because the polynomial being simulated has the value 1/2 at the point 1/2).  With probability <em>a</em>, return 1.  Otherwise, return 0.</li>
+  <li>(2.) Let <em>r</em> be floor(<em>m</em>×2/3)+1, and let <em>d</em> be <em>m</em>×2+<em>r</em>.</li>
+  <li>(3.) (Simulate the polynomial, whose degree is <em>d</em>.) Flip the input coin <em>d</em> times and set <em>h</em> to the number of ones generated this way.  Let <em>a</em> be (1/2) × 2<sup><em>m</em>×2</sup>×choose(<em>r</em>,<em>h</em>−<em>m</em>)/choose(<em>d</em>, <em>h</em>) (the polynomial’s <em>h</em><sup>th</sup> Bernstein coefficient starting at 0; the first term is 1/2 because the polynomial being simulated has the value 1/2 at the point 1/2).  With probability <em>a</em>, return 1.  Otherwise, return 0.</li>
 </ul>
 
 <p>The min(<em>λ</em>, 1−<em>λ</em>) algorithm can be used to simulate certain other piecewise linear functions with three breakpoints, and algorithms for those functions are shown in the following table.  In the table, <em>μ</em> is the unknown probability of heads of a second input coin, and <em>ν</em> is the unknown probability of heads of a third input coin.</p>
@@ -2629,7 +2629,7 @@
   </thead>
   <tbody>
     <tr>
-      <td>0 at 0; <em>ν</em>/2 at 1/2; and <em>ν</em>*<em>μ</em> at 1.</td>
+      <td>0 at 0; <em>ν</em>/2 at 1/2; and <em>ν</em>×<em>μ</em> at 1.</td>
       <td>Flip the <em>ν</em> input coin.  If it returns 0, return 0.  Otherwise, flip the <em>μ</em> input coin.  If it returns 1, flip the <em>λ</em> input coin and return the result.  Otherwise, run the algorithm for min(<em>λ</em>, 1−<em>λ</em>) using the <em>λ</em> input coin, and return the result of that run.</td>
     </tr>
     <tr>
@@ -2660,23 +2660,23 @@
 </table>
 
 <blockquote>
-  <p><strong>Example:</strong> Let $f$ be $\lambda/2$ if $\lambda\le 1/2$, and $1/2-\lambda/2$ otherwise.  Then use the algorithm for 0 at 0; <em>ν</em>/2 at 1/2; and <em>ν</em>*<em>μ</em> at 1, where <em>ν</em> is a coin that returns 1 with probability 1/2 and 0 otherwise, and <em>μ</em> is a coin that always returns 0.</p>
+  <p><strong>Example:</strong> Let $f$ be $\lambda/2$ if $\lambda\le 1/2$, and $1/2-\lambda/2$ otherwise.  Then use the algorithm for 0 at 0; <em>ν</em>/2 at 1/2; and <em>ν</em>×<em>μ</em> at 1, where <em>ν</em> is a coin that returns 1 with probability 1/2 and 0 otherwise, and <em>μ</em> is a coin that always returns 0.</p>
 
   <p><strong>Note:</strong> The following explains how the algorithm is derived. The function min(<em>λ</em>, 1/2) can be rewritten as <em>A</em> + <em>B</em> where—</p>
 
   <ul>
-    <li><em>A</em>  = (1/2) * <em>λ</em>, and</li>
-    <li><em>B</em> = (1/2) * min(<em>λ</em>, 1−<em>λ</em>)<br />  = (1/2) * ((1−sqrt(1−4*<em>λ</em>*(1−<em>λ</em>)))/2)<br />  = (1/2) * $\sum_{k\ge 1} h_k(\lambda)$,</li>
+    <li><em>A</em>  = (1/2) × <em>λ</em>, and</li>
+    <li><em>B</em> = (1/2) × min(<em>λ</em>, 1−<em>λ</em>)<br />  = (1/2) × ((1−sqrt(1−4×<em>λ</em>×(1−<em>λ</em>)))/2)<br />  = (1/2) × $\sum_{k\ge 1} h_k(\lambda)$,</li>
   </ul>
 
   <p>revealing that the function is a <a href="#Convex_Combinations"><strong>convex combination</strong></a>, and <em>B</em> is itself a convex combination where—</p>
 
   <ul>
-    <li><em>g</em>(<em>k</em>) = choose(2*<em>k</em>,<em>k</em>)/((2*<em>k</em>−1)*2<sup>2*<em>k</em></sup>), and</li>
-    <li><em>h</em><sub><em>k</em></sub>(<em>λ</em>) = (4*<em>λ</em>*(1−<em>λ</em>))<sup><em>k</em></sup> / 2 = (<em>λ</em>*(1−<em>λ</em>))<sup><em>k</em></sup> * 4<sup><em>k</em></sup> / 2</li>
+    <li><em>g</em>(<em>k</em>) = choose(2×<em>k</em>,<em>k</em>)/((2×<em>k</em>−1)×2<sup>2*<em>k</em></sup>), and</li>
+    <li><em>h</em><sub><em>k</em></sub>(<em>λ</em>) = (4×<em>λ</em>×(1−<em>λ</em>))<sup><em>k</em></sup> / 2 = (<em>λ</em>×(1−<em>λ</em>))<sup><em>k</em></sup> * 4<sup><em>k</em></sup> / 2</li>
   </ul>
 
-  <p>(see also Wästlund (1999)<sup id="fnref:10:4"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>; Dale et al. (2015)<sup id="fnref:65"><a href="#fn:65" class="footnote" rel="footnote" role="doc-noteref">65</a></sup>).  The right-hand side of <em>h</em>, which is the polynomial built in step 3 of the algorithm for min(<em>λ</em>, 1−<em>λ</em>), is a polynomial of degree <em>k</em>*2 with Bernstein coefficients—</p>
+  <p>(see also Wästlund (1999)<sup id="fnref:10:4"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>; Dale et al. (2015)<sup id="fnref:65"><a href="#fn:65" class="footnote" rel="footnote" role="doc-noteref">65</a></sup>).  The right-hand side of <em>h</em>, which is the polynomial built in step 3 of the algorithm for min(<em>λ</em>, 1−<em>λ</em>), is a polynomial of degree <em>k</em>×2 with Bernstein coefficients—</p>
 
   <ul>
     <li><em>z</em> = (4<sup><em>v</em></sup>/2) / choose(<em>v</em>*2,<em>v</em>) at <em>v</em>=<em>k</em>, and</li>
@@ -2690,7 +2690,7 @@
     <li>Create a list of <em>d</em>+<em>r</em>+1 Bernstein coefficients, all zeros.</li>
     <li>For each integer <em>i</em> satisfying 0 ≤ <em>i</em> ≤ <em>d</em>+<em>r</em>:
       <ul>
-        <li>If max(0, <em>i</em>−<em>r</em>) ≤ <em>d</em>/2 and if <em>d</em>/2 ≤ min(<em>d</em>, <em>i</em>), set the <em>i</em><sup>th</sup> Bernstein coefficient (starting at 0) to <em>z</em>*<em>c</em>*choose(<em>r</em>,<em>i</em>−<em>d</em>/2)* / choose(<em>d</em>+<em>r</em>, <em>i</em>).</li>
+        <li>If max(0, <em>i</em>−<em>r</em>) ≤ <em>d</em>/2 and if <em>d</em>/2 ≤ min(<em>d</em>, <em>i</em>), set the <em>i</em><sup>th</sup> Bernstein coefficient (starting at 0) to <em>z</em>×<em>c</em>×choose(<em>r</em>,<em>i</em>−<em>d</em>/2)× / choose(<em>d</em>+<em>r</em>, <em>i</em>).</li>
       </ul>
     </li>
     <li>If all the Bernstein coefficients are 1 or less, return them.  Otherwise, add <em>d</em>/2 to <em>r</em> and go to step 2.</li>
@@ -2825,7 +2825,7 @@
 </ol>
 
 <blockquote>
-  <p><strong>Note:</strong> For approximate methods to simulate <em>λ</em>*(<em>x</em>/<em>y</em>), see the page “<a href="https://peteroupc.github.io/bernsupp.html"><strong>Supplemental Notes for Bernoulli Factory Algorithms</strong></a>”.</p>
+  <p><strong>Note:</strong> For approximate methods to simulate <em>λ</em>×(<em>x</em>/<em>y</em>), see the page “<a href="https://peteroupc.github.io/bernsupp.html"><strong>Supplemental Notes for Bernoulli Factory Algorithms</strong></a>”.</p>
 </blockquote>
 
 <p><a id="lambda____x___y___i"></a></p>
@@ -2994,23 +2994,23 @@
       <td>(<em>z</em>≥0 is written as described in <a href="#ExpMinus_exp_minus__z"><strong>“ExpMinus” section</strong></a>; <em>c</em>≥1 is a rational number.)<br />Create <em>μ</em> coin for <strong>ExpMinus</strong> algorithm with parameter <em>z</em>.<br />Run algorithm for <strong><em>d</em> / (<em>c</em> + <em>λ</em>)</strong> with <em>d</em>=1, <em>c</em>=<em>c</em>, and <em>λ</em> being the <em>μ</em> coin.</td>
     </tr>
     <tr>
-      <td>1/(2<sup><em>k</em> + <em>λ</em></sup>) or<br />exp(−(<em>k</em> + <em>λ</em>)*ln(2))</td>
-      <td>(<em>λ</em> is unknown heads probability of a coin.  $k$ is zero or a positive integer.)<br />Run algorithm <strong>1/(2<sup><em>m</em>*(<em>k</em> + <em>λ</em></sup>))</strong> with <em>k</em>=<em>k</em> and <em>m</em>=1.</td>
+      <td>1/(2<sup><em>k</em> + <em>λ</em></sup>) or<br />exp(−(<em>k</em> + <em>λ</em>)×ln(2))</td>
+      <td>(<em>λ</em> is unknown heads probability of a coin.  $k$ is zero or a positive integer.)<br />Run algorithm <strong>1/(2<sup><em>m</em>×(<em>k</em> + <em>λ</em></sup>))</strong> with <em>k</em>=<em>k</em> and <em>m</em>=1.</td>
     </tr>
     <tr>
-      <td>1−exp(− <em>z</em>) = (exp(<em>z</em>)−1) * exp(−<em>z</em>) = (exp(<em>z</em>)−1) / exp(<em>z</em>)</td>
+      <td>1−exp(− <em>z</em>) = (exp(<em>z</em>)−1) × exp(−<em>z</em>) = (exp(<em>z</em>)−1) / exp(<em>z</em>)</td>
       <td>(<em>z</em>≥0 is written as described in <a href="#ExpMinus_exp_minus__z"><strong>“ExpMinus” section</strong></a>.)<br />Run <strong>ExpMinus</strong> algorithm with parameter <em>z</em>, and return 1 minus the result.</td>
     </tr>
     <tr>
-      <td>exp(−((1−<em>λ</em>)<sup>1</sup> * <em>c</em>))</td>
+      <td>exp(−((1−<em>λ</em>)<sup>1</sup> × <em>c</em>))</td>
       <td>((Dughmi et al. 2021)<sup id="fnref:45:2"><a href="#fn:45" class="footnote" rel="footnote" role="doc-noteref">45</a></sup>; applies an exponential weight—here, <em>c</em>—to an input coin.  <em>λ</em> is unknown heads probability of a coin.)<br />(1) If <em>c</em> is 0, return 1.<br />(2) Generate <em>N</em>, a Poisson random variate with mean <em>c</em>.<br />(3) Flip the input coin until the flip returns 0 or the coin is flipped <em>N</em> times, whichever comes first, then return a number that is 1 if <em>N</em> is 0 or all of the coin flips (including the last) return 1, or 0 otherwise.</td>
     </tr>
     <tr>
-      <td>exp(<em>λ</em><sup>2</sup>) − <em>λ</em>*exp(<em>λ</em><sup>2</sup>)</td>
+      <td>exp(<em>λ</em><sup>2</sup>) − <em>λ</em>×exp(<em>λ</em><sup>2</sup>)</td>
       <td>(<em>λ</em> is unknown heads probability of a coin.)<br />Run <strong>general martingale algorithm</strong> with $g(\lambda)=\lambda$, $d_0=1$, and $a_i=\frac{(-1)^i}{(\text{floor}(i/2))!}$.</td>
     </tr>
     <tr>
-      <td>1 − 1 / (1+(<em>μ</em>*<em>λ</em>/(1 − <em>μ</em>)) =<br />(<em>μ</em>*<em>λ</em>/(1 − <em>μ</em>) / (1+(<em>μ</em>*<em>λ</em>/(1 − <em>μ</em>))</td>
+      <td>1 − 1 / (1+(<em>μ</em>×<em>λ</em>/(1 − <em>μ</em>)) =<br />(<em>μ</em>×<em>λ</em>/(1 − <em>μ</em>) / (1+(<em>μ</em>×<em>λ</em>/(1 − <em>μ</em>))</td>
       <td>(Special case of <strong>logistic Bernoulli factory</strong>; 0 ≤ <em>λ</em> ≤ 1, 0 ≤ <em>μ</em> &lt; 1, and both are unknown heads probabilities of two coins.)<br />(1) Flip the <em>μ</em> coin.  If it returns 0, return 0. (Coin samples probability <em>μ</em>/(<em>μ</em> + (1 − <em>μ</em>)) = <em>μ</em>.) <br />(2) Flip the <em>λ</em> coin.  If it returns 1, return 1.  Otherwise, go to step 1.</td>
     </tr>
     <tr>
@@ -3027,10 +3027,10 @@
     </tr>
     <tr>
       <td>exp(<em>z</em>)/(1+exp(<em>z</em>))<sup>2</sup></td>
-      <td>(Equals expit(<em>z</em>)*(1−expit(<em>z</em>)). <em>z</em> is described in “expit(<em>z</em>)” section.)<br />Run the algorithm for <strong>expit(<em>z</em>)</strong> twice, with <em>m</em>=0. If the first run returns 1 and the second returns 0, return 1.  Otherwise, return 0.</td>
+      <td>(Equals expit(<em>z</em>)×(1−expit(<em>z</em>)). <em>z</em> is described in “expit(<em>z</em>)” section.)<br />Run the algorithm for <strong>expit(<em>z</em>)</strong> twice, with <em>m</em>=0. If the first run returns 1 and the second returns 0, return 1.  Otherwise, return 0.</td>
     </tr>
     <tr>
-      <td><em>ν</em> * 1 + (1 − <em>ν</em>) * <em>μ</em> = <em>ν</em> + <em>μ</em> − (<em>ν</em>*<em>μ</em>)</td>
+      <td><em>ν</em> * 1 + (1 − <em>ν</em>) * <em>μ</em> = <em>ν</em> + <em>μ</em> − (<em>ν</em>×<em>μ</em>)</td>
       <td>(<em>Logical OR</em>. Flajolet et al., 2010<sup id="fnref:2:18"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>.  Special case of <em>ν</em> * <em>λ</em> + (1 − <em>ν</em>) * <em>μ</em> with <em>λ</em> = 1. <em>ν</em> and <em>μ</em> are unknown heads probabilities of two coins.)<br />Flip the <em>ν</em> input coin and the <em>μ</em> input coin.  Return 1 if either flip returns 1, and 0 otherwise.</td>
     </tr>
     <tr>
@@ -3042,11 +3042,11 @@
       <td>(<em>Logical AND</em> or <em>Product</em>. Flajolet et al., 2010<sup id="fnref:2:20"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>.  Special case of <em>ν</em> * <em>λ</em> + (1 − <em>ν</em>) * <em>μ</em> with <em>μ</em> = 0. <em>ν</em> and <em>λ</em> are unknown heads probabilities of two coins.)<br />Flip the <em>ν</em> input coin and the <em>λ</em> input coin.  Return 1 if both flips return 1, and 0 otherwise.</td>
     </tr>
     <tr>
-      <td>(<em>λ</em> + <em>μ</em>)/2 = (1/2)*<em>λ</em> + (1/2)*<em>μ</em></td>
+      <td>(<em>λ</em> + <em>μ</em>)/2 = (1/2)×<em>λ</em> + (1/2)×<em>μ</em></td>
       <td>(<em>Mean</em>. Nacu and Peres 2005, proposition 14(iii)<sup id="fnref:1:8"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>; Flajolet et al., 2010<sup id="fnref:2:21"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>.  Special case of <em>ν</em> * <em>λ</em> + (1 − <em>ν</em>) * <em>μ</em> with <em>ν</em> = 1/2. <em>λ</em> and <em>μ</em> are unknown heads probabilities of two coins.)<br /> Generate 1 or 0 with equal probability.  If 1 was generated this way, flip the <em>λ</em> input coin and return the result.  Otherwise, flip the <em>μ</em> input coin and return the result.</td>
     </tr>
     <tr>
-      <td>(1+<em>λ</em>)/2 = (1/2) + (1/2)*<em>λ</em></td>
+      <td>(1+<em>λ</em>)/2 = (1/2) + (1/2)×<em>λ</em></td>
       <td>(<em>λ</em> is unknown heads probability of a coin.)<br />Generate 1 or 0 with equal probability.  If that bit is 1, return 1.  Otherwise, flip the input coin and return the result.</td>
     </tr>
     <tr>
@@ -3058,7 +3058,7 @@
       <td>(<em>λ</em> is unknown heads probability of a coin.)<br />Run algorithm for <strong>ln(1+<em>λ</em>)</strong>, then return 1 minus the result.<sup id="fnref:71"><a href="#fn:71" class="footnote" rel="footnote" role="doc-noteref">71</a></sup></td>
     </tr>
     <tr>
-      <td>sin(sqrt(<em>λ</em>)*sqrt(<em>c</em>)) / (sqrt(<em>λ</em>)*sqrt(<em>c</em>))</td>
+      <td>sin(sqrt(<em>λ</em>)×sqrt(<em>c</em>)) / (sqrt(<em>λ</em>)×sqrt(<em>c</em>))</td>
       <td>(<em>c</em> is a rational number; 0 &lt; <em>c</em> ≤ 6.  <em>λ</em> is unknown heads probability of a coin.)<br />Run <strong>general martingale algorithm</strong> with $g(\lambda)=\lambda$, and with $d_0 = 1$ and power coefficients $a_i = \frac{ (-1)^{i} c^{i}}{(i+i+1)!}$.</td>
     </tr>
     <tr>
@@ -3079,15 +3079,15 @@
     </tr>
     <tr>
       <td>exp(1)/4</td>
-      <td>Generate numbers that are each 1 or 0 with equal probability until a zero is generated this way, then set <em>n</em> to the number of ones generated this way.<br />Set <em>n</em> to 2*<em>n</em> + 2.<br />With probability 2<sup>n−1</sup>/(<em>n</em>!), return 1.  Otherwise return 0.</td>
+      <td>Generate numbers that are each 1 or 0 with equal probability until a zero is generated this way, then set <em>n</em> to the number of ones generated this way.<br />Set <em>n</em> to 2×<em>n</em> + 2.<br />With probability 2<sup>n−1</sup>/(<em>n</em>!), return 1.  Otherwise return 0.</td>
     </tr>
     <tr>
-      <td><em>r</em>*<em>λ</em> − <em>r</em> + <em>r</em>*exp(−<em>λ</em>)</td>
+      <td><em>r</em>×<em>λ</em> − <em>r</em> + <em>r</em>×exp(−<em>λ</em>)</td>
       <td>(<em>r</em> is a rational number greater than 0, but not greater than 2.  <em>λ</em> is the unknown heads probability of a coin.)<br />Run the <strong>general martingale algorithm</strong> with $g(\lambda) = \lambda$, and with $d_0 = r/2$  and power coefficients $a_i = \frac{r}{(i)!} (-1)^i$ if $i\ge 2$ and $a_i=0$ otherwise.</td>
     </tr>
     <tr>
-      <td><em>r</em>*exp(−1) = <em>r</em>/exp(1)</td>
-      <td>(<em>r</em> is a rational number; 0≤<em>r</em>≤2.)<br />If <em>r</em>=0, return 0.  If <em>r</em>=2, run algorithm for <strong><em>d</em> / (<em>c</em> + <em>λ</em>)</strong> with <em>d</em>=<em>n</em> and <em>c</em>=2.  If 0&lt;<em>r</em>&lt;2, run algorithm for <strong><em>c</em>*<em>λ</em> − <em>c</em> + <em>c</em>*exp(−<em>λ</em>)</strong> with <em>r</em>=<em>r</em> and <em>λ</em> being a coin that always returns 1.</td>
+      <td><em>r</em>×exp(−1) = <em>r</em>/exp(1)</td>
+      <td>(<em>r</em> is a rational number; 0≤<em>r</em>≤2.)<br />If <em>r</em>=0, return 0.  If <em>r</em>=2, run algorithm for <strong><em>d</em> / (<em>c</em> + <em>λ</em>)</strong> with <em>d</em>=<em>n</em> and <em>c</em>=2.  If 0&lt;<em>r</em>&lt;2, run algorithm for <strong><em>c</em>×<em>λ</em> − <em>c</em> + <em>c</em>×exp(−<em>λ</em>)</strong> with <em>r</em>=<em>r</em> and <em>λ</em> being a coin that always returns 1.</td>
     </tr>
     <tr>
       <td><em>λ</em>/(2−<em>λ</em>) = (<em>λ</em>/2)/(1−(<em>λ</em>/2))</td>
@@ -3119,12 +3119,12 @@ kind of irrational number.</p>
 </ol>
 
 <blockquote>
-  <p><strong>Note:</strong> The following is a running time analysis of this algorithm.  A similar analysis to the one below can be used to find the expected (“long-run average”) time complexity of many Bernoulli factory algorithms.  Let <strong>E</strong>[<em>N</em>] be the expected (“long-run average”) number of “fair coin flips” generated by the algorithm.  Then, since each bit is independent, <strong>E</strong>[<em>N</em>] = 2*<em>φ</em> as shown next.</p>
+  <p><strong>Note:</strong> The following is a running time analysis of this algorithm.  A similar analysis to the one below can be used to find the expected (“long-run average”) time complexity of many Bernoulli factory algorithms.  Let <strong>E</strong>[<em>N</em>] be the expected (“long-run average”) number of “fair coin flips” generated by the algorithm.  Then, since each bit is independent, <strong>E</strong>[<em>N</em>] = 2×<em>φ</em> as shown next.</p>
 
   <ul>
     <li>Each iteration stops the algorithm with probability <em>p</em> = (1/2) + (1−(1/2)) * (1/<em>φ</em>) (1/2 for the initial bit and 1/<em>φ</em> for the recursive run; (1−(1/2)) because the (1/2) is being subtracted earlier on the right-hand side from 1).</li>
     <li>Thus, the expected number of iterations is <strong>E</strong>[<em>T</em>] = 1/<em>p</em> by a well-known rejection sampling argument, since the algorithm doesn’t depend on iteration counts.</li>
-    <li>Each iteration uses 1 * (1/2) + (1 + <strong>E</strong>[<em>N</em>]) * (1/2) bits on average, so the whole algorithm uses <strong>E</strong>[<em>N</em>] = (1 * (1/2) + (1 + <strong>E</strong>[<em>N</em>]) * (1/2)) * <strong>E</strong>[<em>T</em>] bits on average (each iteration consumes either 1 bit with probability 1/2, or (1 + <strong>E</strong>[<em>N</em>]) bits with probability 1/2). This equation has the solution <strong>E</strong>[<em>N</em>] = 1 + sqrt(5) = 2*<em>φ</em>.</li>
+    <li>Each iteration uses 1 * (1/2) + (1 + <strong>E</strong>[<em>N</em>]) * (1/2) bits on average, so the whole algorithm uses <strong>E</strong>[<em>N</em>] = (1 * (1/2) + (1 + <strong>E</strong>[<em>N</em>]) * (1/2)) * <strong>E</strong>[<em>T</em>] bits on average (each iteration consumes either 1 bit with probability 1/2, or (1 + <strong>E</strong>[<em>N</em>]) bits with probability 1/2). This equation has the solution <strong>E</strong>[<em>N</em>] = 1 + sqrt(5) = 2×<em>φ</em>.</li>
   </ul>
 
   <p>Also, on average, half of these flips (<em>φ</em>) show 1 and half show 0, since the algorithm’s only randomness comes from “fair coin flips”.</p>
@@ -3165,9 +3165,9 @@ kind of irrational number.</p>
   <li>Do a separate run of the currently running algorithm, but with <em>k</em> = <em>k</em> + 4.  If the separate run returns 1, return 0.  Otherwise, go to step 1.</li>
 </ol>
 
-<p><a id="arctan__x___y___y___x"></a></p>
+<p><a id="arctan__x___y__times__y___x"></a></p>
 
-<h4 id="arctanxy--yx">arctan(<em>x</em>/<em>y</em>) * <em>y</em>/<em>x</em></h4>
+<h4 id="arctanxy-times-yx">arctan(<em>x</em>/<em>y</em>) × <em>y</em>/<em>x</em></h4>
 
 <p>(Flajolet et al., 2010)<sup id="fnref:2:22"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>:</p>
 
@@ -3206,8 +3206,8 @@ kind of irrational number.</p>
 <p>Three algorithms:</p>
 
 <ul>
-  <li>First algorithm (Flajolet et al., 2010)<sup id="fnref:2:23"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>: Generate a random integer <em>n</em> satisfying 0 ≤ <em>n</em> ≤ 5, call it <em>n</em>.  If <em>n</em> is less than 3, return the result of the <strong>algorithm for arctan(<em>x</em>/<em>y</em>) * <em>y</em>/<em>x</em></strong> with <em>x</em>=1 and <em>y</em>=2.  Otherwise, if <em>n</em> is 3, return 0.  Otherwise, return the result of the <strong>algorithm for arctan(<em>x</em>/<em>y</em>) * <em>y</em>/<em>x</em></strong> with <em>x</em>=1 and <em>y</em>=3.</li>
-  <li>Second algorithm (since arctan(1) = <em>π</em> / 4): Run the second <strong>algorithm for arctan(<em>x</em>/<em>y</em>) * <em>y</em>/<em>x</em></strong> with <em>x</em>=1 and <em>y</em>=1.</li>
+  <li>First algorithm (Flajolet et al., 2010)<sup id="fnref:2:23"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>: Generate a random integer <em>n</em> satisfying 0 ≤ <em>n</em> ≤ 5, call it <em>n</em>.  If <em>n</em> is less than 3, return the result of the <strong>algorithm for arctan(<em>x</em>/<em>y</em>) × <em>y</em>/<em>x</em></strong> with <em>x</em>=1 and <em>y</em>=2.  Otherwise, if <em>n</em> is 3, return 0.  Otherwise, return the result of the <strong>algorithm for arctan(<em>x</em>/<em>y</em>) × <em>y</em>/<em>x</em></strong> with <em>x</em>=1 and <em>y</em>=3.</li>
+  <li>Second algorithm (since arctan(1) = <em>π</em> / 4): Run the second <strong>algorithm for arctan(<em>x</em>/<em>y</em>) × <em>y</em>/<em>x</em></strong> with <em>x</em>=1 and <em>y</em>=1.</li>
   <li>Third algorithm: See the appendix.</li>
 </ul>
 
@@ -3217,7 +3217,7 @@ kind of irrational number.</p>
   <li>Set <em>S</em> to 2.  Then set <em>c1</em> and <em>c2</em> to 0.</li>
   <li>Do the following process repeatedly, until the algorithm returns a value:
     <ol>
-      <li>Set <em>c1</em> to 2*<em>c1</em> plus either 1 or 0 with equal probability.  Then, set <em>c2</em> to 2*<em>c2</em> plus either 1 or 0 with equal probability.</li>
+      <li>Set <em>c1</em> to 2×<em>c1</em> plus either 1 or 0 with equal probability.  Then, set <em>c2</em> to 2×<em>c2</em> plus either 1 or 0 with equal probability.</li>
       <li>If ((<em>c1</em>+1)<sup>2</sup> + (<em>c2</em>+1)<sup>2</sup>) &lt; <em>S</em><sup>2</sup>, return 1.  (Point is inside the quarter disk, whose area is <em>π</em>/4.)</li>
       <li>If ((<em>c1</em>)<sup>2</sup> + (<em>c2</em>)<sup>2</sup>) &gt; <em>S</em><sup>2</sup>, return 0.  (Point is outside the quarter disk.)</li>
       <li>Multiply <em>S</em> by 2.</li>
@@ -3235,7 +3235,7 @@ kind of irrational number.</p>
   <li>Set <em>S</em> to 2.  Then set <em>c1</em> and <em>c2</em> to 0.</li>
   <li>Do the following process repeatedly, until the algorithm returns a value:
     <ol>
-      <li>Set <em>c1</em> to 2*<em>c1</em> plus either 1 or 0 with equal probability.  Then, set <em>c2</em> to 2*<em>c2</em> plus either 1 or 0 with equal probability.</li>
+      <li>Set <em>c1</em> to 2×<em>c1</em> plus either 1 or 0 with equal probability.  Then, set <em>c2</em> to 2×<em>c2</em> plus either 1 or 0 with equal probability.</li>
       <li>Set <em>diamond</em> to <em>MAYBE</em> and <em>disk</em> to <em>MAYBE</em>.</li>
       <li>If ((<em>c1</em>+1) + (<em>c2</em>+1)) &lt; <em>S</em>, set <em>diamond</em> to <em>YES</em>.</li>
       <li>If ((<em>c1</em>) + (<em>c2</em>)) &gt; <em>S</em>, set <em>diamond</em> to <em>NO</em>.</li>
@@ -3260,7 +3260,7 @@ kind of irrational number.</p>
   <li>Multiply <em>S</em> by 2.</li>
   <li>(Sample the modified quarter disk.) Do the following process repeatedly, until the algorithm returns a value:
     <ol>
-      <li>Set <em>c1</em> to 2*<em>c1</em> plus either 1 or 0 with equal probability.  Then, set <em>c2</em> to 2*<em>c2</em> plus either 1 or 0 with equal probability.</li>
+      <li>Set <em>c1</em> to 2×<em>c1</em> plus either 1 or 0 with equal probability.  Then, set <em>c2</em> to 2×<em>c2</em> plus either 1 or 0 with equal probability.</li>
       <li>If ((<em>c1</em>+1)<sup>2</sup> + (<em>c2</em>+1)<sup>2</sup>) &lt; <em>S</em><sup>2</sup>, return 1.  (Point is inside the quarter disk, whose area is <em>π</em>/4.)</li>
       <li>If ((<em>c1</em>)<sup>2</sup> + (<em>c2</em>)<sup>2</sup>) &gt; <em>S</em><sup>2</sup>, return 0.  (Point is outside the quarter disk.)</li>
       <li>Multiply <em>S</em> by 2.</li>
@@ -3286,7 +3286,7 @@ kind of irrational number.</p>
   <li>Set <em>S</em> to 64.</li>
   <li>(Sample the modified quarter disk.) Do the following process repeatedly, until the algorithm returns a value:
     <ol>
-      <li>Set <em>c1</em> to 2*<em>c1</em> plus either 1 or 0 with equal probability.  Then, set <em>c2</em> to 2*<em>c2</em> plus either 1 or 0 with equal probability.</li>
+      <li>Set <em>c1</em> to 2×<em>c1</em> plus either 1 or 0 with equal probability.  Then, set <em>c2</em> to 2×<em>c2</em> plus either 1 or 0 with equal probability.</li>
       <li>If ((<em>c1</em>+1)<sup>2</sup> + (<em>c2</em>+1)<sup>2</sup>) &lt; <em>S</em><sup>2</sup>, return 1.  (Point is inside the quarter disk, whose area is <em>π</em>/4.)</li>
       <li>If ((<em>c1</em>)<sup>2</sup> + (<em>c2</em>)<sup>2</sup>) &gt; <em>S</em><sup>2</sup>, return 0.  (Point is outside the quarter disk.)</li>
       <li>Multiply <em>S</em> by 2.</li>
@@ -3298,17 +3298,17 @@ kind of irrational number.</p>
   <p><strong>Note:</strong> Only a limited set of (<em>c1</em>, <em>c2</em>) pairs, including (0, 0) and (0, 1), will pass step 2 of this algorithm.  Thus it may be more efficient to choose one of them uniformly at random, rather than do step 2 as shown.  If (0, 0) or (0, 1) is chosen this way, the algorithm returns 1.</p>
 </blockquote>
 
-<p><a id="4_3___pi"></a></p>
+<p><a id="4_3_times___pi"></a></p>
 
-<h4 id="pi">4/(3*<em>π</em>)</h4>
+<h4 id="timespi">4/(3×<em>π</em>)</h4>
 
-<p>Given that the point (<em>x</em>, <em>y</em>) has positive coordinates and lies inside a disk of radius 1 centered at (0, 0), the mean value of <em>x</em> is 4/(3*<em>π</em>). This leads to the following algorithm to sample that probability:</p>
+<p>Given that the point (<em>x</em>, <em>y</em>) has positive coordinates and lies inside a disk of radius 1 centered at (0, 0), the mean value of <em>x</em> is 4/(3×<em>π</em>). This leads to the following algorithm to sample that probability:</p>
 
 <ol>
   <li>Set <em>S</em> to 2.  Then set <em>c1</em> and <em>c2</em> to 0.</li>
   <li>Do the following process repeatedly, until the algorithm returns a value:
     <ol>
-      <li>Set <em>c1</em> to 2*<em>c1</em> plus either 1 or 0 with equal probability.  Then, set <em>c2</em> to 2*<em>c2</em> plus either 1 or 0 with equal probability.</li>
+      <li>Set <em>c1</em> to 2×<em>c1</em> plus either 1 or 0 with equal probability.  Then, set <em>c2</em> to 2×<em>c2</em> plus either 1 or 0 with equal probability.</li>
       <li>If ((<em>c1</em>+1)<sup>2</sup> + (<em>c2</em>+1)<sup>2</sup>) &lt; <em>S</em><sup>2</sup>, do the following.  (Point is inside the quarter disk, whose area is <em>π</em>/4.  Now <em>c1</em>, the point’s x-coordinate, is treated as a uniform random variate between <em>c1</em>/<em>S</em> and (<em>c1</em>+1)/<em>S</em>, and the following substeps return 1 with probability equal to that variate.)
         <ol>
           <li>Generate <em>z</em>, a uniform random integer in the interval [0, <em>S</em>).  If <em>z</em> is less than <em>c1</em>, return 1.  If <em>z</em> is greater than <em>c1</em>, return 0.</li>
@@ -3322,12 +3322,12 @@ kind of irrational number.</p>
 </ol>
 
 <blockquote>
-  <p><strong>Note:</strong> The mean value 4/(3*<em>π</em>) can be derived as follows.  The relative probability that <em>x</em> is “close” to <em>z</em>, where $0\le z \le 1$, is <em>p</em>(<em>z</em>) = sqrt(1 − <em>z</em>*<em>z</em>).  Now find the integral of <em>z</em>*<em>p</em>(<em>z</em>)/<em>c</em> (where <em>c</em>=<em>π</em>/4 is the integral of <em>p</em>(<em>z</em>) on the closed unit interval); see “<a href="#Integrals"><strong>Integrals</strong></a>”.  The result is the mean value 4/(3*<em>π</em>).  The following code in the Python programming language prints this mean value using the SymPy computer algebra library: <code>p=sqrt(1-z*z); c=integrate(p,(z,0,1)); print(integrate(z*p/c,(z,0,1)));</code>.</p>
+  <p><strong>Note:</strong> The mean value 4/(3×<em>π</em>) can be derived as follows.  The relative probability that <em>x</em> is “close” to <em>z</em>, where $0\le z \le 1$, is <em>p</em>(<em>z</em>) = sqrt(1 − <em>z</em>×<em>z</em>).  Now find the integral of <em>z</em>×<em>p</em>(<em>z</em>)/<em>c</em> (where <em>c</em>=<em>π</em>/4 is the integral of <em>p</em>(<em>z</em>) on the closed unit interval); see “<a href="#Integrals"><strong>Integrals</strong></a>”.  The result is the mean value 4/(3×<em>π</em>).  The following code in the Python programming language prints this mean value using the SymPy computer algebra library: <code>p=sqrt(1-z*z); c=integrate(p,(z,0,1)); print(integrate(z*p/c,(z,0,1)));</code>.</p>
 </blockquote>
 
 <p><a id="1___pi"></a></p>
 
-<h4 id="pi-1">1 / <em>π</em></h4>
+<h4 id="pi">1 / <em>π</em></h4>
 
 <p>(Flajolet et al., 2010)<sup id="fnref:2:24"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>:</p>
 
@@ -3366,7 +3366,7 @@ kind of irrational number.</p>
       <li>If <em>x</em> is 0, return 1.  Otherwise, if <em>a</em> is 0, return 0.  Otherwise, if <em>a</em> equals <em>b</em>, return 1.</li>
       <li>If <em>x</em>/<em>y</em> is greater than 1:
         <ol>
-          <li>Set <em>ipart</em> to floor(<em>x</em>/<em>y</em>) and <em>fpart</em> to rem(<em>x</em>, <em>y</em>) (equivalent to <em>x</em> - <em>y</em>*floor(<em>x</em>/<em>y</em>)).</li>
+          <li>Set <em>ipart</em> to floor(<em>x</em>/<em>y</em>) and <em>fpart</em> to rem(<em>x</em>, <em>y</em>) (equivalent to <em>x</em> - <em>y</em>×floor(<em>x</em>/<em>y</em>)).</li>
           <li>If <em>fpart</em> is greater than 0, subtract 1 from <em>ipart</em>, then call this algorithm recursively with <em>x</em> = floor(<em>fpart</em>/2) and <em>y</em> = <em>y</em>, then call this algorithm, again recursively, with <em>x</em> = <em>fpart</em> − floor(<em>fpart</em>/2) and <em>y</em> = <em>y</em>. Return 0 if either call returns 0.  (This is done rather than the more obvious approach in order to avoid calling this algorithm with fractional parts very close to 0, because the algorithm runs much more slowly than for fractional parts closer to 1.)</li>
           <li>If <em>ipart</em> is 1 or greater, generate at random a number that is 1 with probability <em>a</em><sup><em>ipart</em></sup>/<em>b</em><sup><em>ipart</em></sup> or 0 otherwise. (Or generate, at random, <em>ipart</em> many numbers that are each 1 with probability <em>a</em>/<em>b</em> or 0 otherwise, then multiply them all into one number.)  If that number is 0, return 0.</li>
           <li>Return 1.</li>
@@ -3409,7 +3409,7 @@ kind of irrational number.</p>
 <ul>
   <li>Do the following process repeatedly until this run of the algorithm returns a value:
     <ol>
-      <li>If <em>pos</em> is divisible by 3 (that is, if rem(<em>pos</em>, 3) equals 0): Let <em>k</em> be (<em>pos</em>/3)*2.  With probability <em>k</em>/(1+<em>k</em>), return a number that is 1 with probability 1/<em>k</em> and 0 otherwise.</li>
+      <li>If <em>pos</em> is divisible by 3 (that is, if rem(<em>pos</em>, 3) equals 0): Let <em>k</em> be (<em>pos</em>/3)×2.  With probability <em>k</em>/(1+<em>k</em>), return a number that is 1 with probability 1/<em>k</em> and 0 otherwise.</li>
       <li>If <em>pos</em> is 1: With probability <em>c</em>/(1+<em>c</em>), return a number that is 1 with probability 1/<em>c</em> and 0 otherwise.</li>
       <li>If <em>pos</em> is greater than 1 and not divisible by 3: Generate 1 or 0 with equal probability.  If 1 was generated this way, return 1.</li>
       <li>Do a separate run of the currently running algorithm, but with <em>pos</em> = <em>pos</em> + 1.  If the separate run returns 1, return 0.</li>
@@ -3466,7 +3466,7 @@ kind of irrational number.</p>
 <p>In fact, this algorithm takes advantage of a theorem related to the Forsythe method of random sampling (Forsythe 1972)<sup id="fnref:72"><a href="#fn:72" class="footnote" rel="footnote" role="doc-noteref">72</a></sup>.  See the section “<a href="#Probabilities_Arising_from_Certain_Permutations"><strong>Probabilities Arising from Certain Permutations</strong></a>” in the appendix for more information.</p>
 
 <blockquote>
-  <p><strong>Note:</strong> If the last step in the algorithm reads “Return 0” rather than “Go to step 1”, then the algorithm simulates the probability erf(<em>x</em>)*sqrt(π)/2 instead.</p>
+  <p><strong>Note:</strong> If the last step in the algorithm reads “Return 0” rather than “Go to step 1”, then the algorithm simulates the probability erf(<em>x</em>)×sqrt(π)/2 instead.</p>
 </blockquote>
 
 <p><a id="Ratio_of_Lower_Gamma_Functions_gamma__m___x__gamma__m__1"></a></p>
@@ -3499,7 +3499,7 @@ kind of irrational number.</p>
 
       <ul>
         <li><code>ECDF(x)</code>  is the probability that a uniform random variate between 0 and 1 is <em>x</em> or less, namely <em>x</em> if <em>x</em> is greater than 0 and less than 1; 0 if <em>x</em> is 0 or less; and 1 otherwise.</li>
-        <li><code>DPDF(x)</code> is the probability density function for the maximum of <em>m</em> uniform random variates between 0 and 1, namely <em>m</em>*<em>x</em><sup><em>m</em>−1</sup> if <em>x</em> is greater than 0 and less than 1, and 0 otherwise.</li>
+        <li><code>DPDF(x)</code> is the probability density function for the maximum of <em>m</em> uniform random variates between 0 and 1, namely <em>m</em>×<em>x</em><sup><em>m</em>−1</sup> if <em>x</em> is greater than 0 and less than 1, and 0 otherwise.</li>
       </ul>
     </li>
   </ol>
@@ -3517,7 +3517,7 @@ kind of irrational number.</p>
   <li>If <em>lamunq</em>+<em>ϵ</em> ≤ <em>lam</em> + 1/(2<sup><em>k</em></sup>), go to step 8.</li>
   <li>If <em>lamunq</em> &gt; <em>lam</em> + 1/(2<sup><em>k</em></sup>), go to step 8.</li>
   <li>If <em>lamunq</em> &gt; <em>lam</em> + 1/(2<sup><em>k</em>+1</sup>) and <em>lamunq</em>+<em>ϵ</em> &lt; 3/(2<sup><em>k</em>+1</sup>), go to step 8.</li>
-  <li>(This step adds a term of the infinite sum for <em>γ</em> to <em>lamunq</em>, and sets <em>ϵ</em> to an upper bound on the error that results if the infinite sum is “cut off” after summing this and the previous terms.) If <em>n</em> is 0, add 1/2 to <em>lamunq</em> and set <em>ϵ</em> to 1/2.  Otherwise, add <em>B</em>(<em>n</em>)/(2*<em>n</em>*(2*<em>n</em>+1)*(2*<em>n</em>+2)) to <em>lamunq</em> and set <em>ϵ</em> to min(<em>prev</em>, (2+<em>B</em>(<em>n</em>)+(1/<em>n</em>))/(16*<em>n</em>*<em>n</em>)), where <em>B</em>(<em>n</em>) is the minimum number of bits needed to store <em>n</em> (or the smallest integer <em>b</em>≥1 such that <em>n</em> &lt; 2<sup><em>b</em></sup>).</li>
+  <li>(This step adds a term of the infinite sum for <em>γ</em> to <em>lamunq</em>, and sets <em>ϵ</em> to an upper bound on the error that results if the infinite sum is “cut off” after summing this and the previous terms.) If <em>n</em> is 0, add 1/2 to <em>lamunq</em> and set <em>ϵ</em> to 1/2.  Otherwise, add <em>B</em>(<em>n</em>)/(2×<em>n</em>×(2×<em>n</em>+1)×(2×<em>n</em>+2)) to <em>lamunq</em> and set <em>ϵ</em> to min(<em>prev</em>, (2+<em>B</em>(<em>n</em>)+(1/<em>n</em>))/(16×<em>n</em>×<em>n</em>)), where <em>B</em>(<em>n</em>) is the minimum number of bits needed to store <em>n</em> (or the smallest integer <em>b</em>≥1 such that <em>n</em> &lt; 2<sup><em>b</em></sup>).</li>
   <li>Add 1 to <em>n</em>, then set <em>prev</em> to <em>ϵ</em>, then go to step 3.</li>
   <li>Let <em>bound</em> be <em>lam</em>+1/(2<sup><em>k</em></sup>).  If <em>lamunq</em>+<em>ϵ</em> ≤ <em>bound</em>, set <em>s</em> to 0.  Otherwise, if <em>lamunq</em> &gt; <em>bound</em>, set <em>s</em> to 2.  Otherwise, set <em>s</em> to 1.</li>
   <li>Generate 1 or 0 with equal probability.  If 1 was generated this way, go to step 2.  Otherwise, return a number that is 0 if <em>s</em> is 0; otherwise, 1 if <em>s</em> is 2; otherwise, either 1 or 0 with equal probability.</li>
@@ -3532,11 +3532,11 @@ kind of irrational number.</p>
   </ol>
 </blockquote>
 
-<p><a id="exp_minus__x___y___z___t"></a></p>
+<p><a id="exp_minus__x___y__times__z___t"></a></p>
 
-<h4 id="expminusxy--zt">exp(−<em>x</em>/<em>y</em>) * <em>z</em>/<em>t</em></h4>
+<h4 id="expminusxy-times-zt">exp(−<em>x</em>/<em>y</em>) × <em>z</em>/<em>t</em></h4>
 
-<p>This algorithm is again based on an algorithm due to Mendo (2024)<sup id="fnref:38:3"><a href="#fn:38" class="footnote" rel="footnote" role="doc-noteref">38</a></sup>.  The algorithm takes integers <em>x</em> ≥ 0, <em>y</em> &gt; 0, <em>z</em> ≥ 0, and <em>t</em> &gt; 0, such that 0 ≤ exp(−<em>x</em>/<em>y</em>) * <em>z</em>/<em>t</em> ≤ 1.</p>
+<p>This algorithm is again based on an algorithm due to Mendo (2024)<sup id="fnref:38:3"><a href="#fn:38" class="footnote" rel="footnote" role="doc-noteref">38</a></sup>.  The algorithm takes integers <em>x</em> ≥ 0, <em>y</em> &gt; 0, <em>z</em> ≥ 0, and <em>t</em> &gt; 0, such that 0 ≤ exp(−<em>x</em>/<em>y</em>) × <em>z</em>/<em>t</em> ≤ 1.</p>
 
 <ol>
   <li>If <em>z</em> is 0, return 0.  If <em>x</em> is 0, return a number that is 1 with probability <em>z</em>/<em>t</em> and 0 otherwise.</li>
@@ -3545,7 +3545,7 @@ kind of irrational number.</p>
   <li>If <em>lamunq</em>+<em>ϵ</em> ≤ <em>lam</em> + 1/(2<sup><em>k</em></sup>), go to step 9.</li>
   <li>If <em>lamunq</em> &gt; <em>lam</em> + 1/(2<sup><em>k</em></sup>), go to step 9.</li>
   <li>If <em>lamunq</em> &gt; <em>lam</em> + 1/(2<sup><em>k</em>+1</sup>) and <em>lamunq</em>+<em>ϵ</em> &lt; 3/(2<sup><em>k</em>+1</sup>), go to step 8.</li>
-  <li>(This step adds two terms of exp(−<em>x</em>/<em>y</em>)’s well-known infinite sum, multiplied by <em>z</em>/<em>t</em>, to <em>lamunq</em>, and sets <em>ϵ</em> to an upper bound on how close the current sum is to the desired probability.)  Let <em>m</em> be <em>n</em>*2.  Set <em>ϵ</em> to <em>z</em>*<em>x</em><sup><em>m</em></sup>/(<em>t</em>*(<em>m</em>!)*<em>y</em><sup><em>m</em></sup>).  If <em>m</em> is 0, add <em>z</em>*(<em>y</em>−<em>x</em>)/(<em>t</em>*<em>y</em>) to <em>lamunq</em>. Otherwise, add <em>z</em>*<em>x</em><sup><em>m</em></sup>*(<em>m</em>*<em>y</em>−<em>x</em>+<em>y</em>) / (<em>t</em>*<em>y</em><sup><em>m</em>+1</sup>*((<em>m</em>+1)!)) to <em>lamunq</em>.</li>
+  <li>(This step adds two terms of exp(−<em>x</em>/<em>y</em>)’s well-known infinite sum, multiplied by <em>z</em>/<em>t</em>, to <em>lamunq</em>, and sets <em>ϵ</em> to an upper bound on how close the current sum is to the desired probability.)  Let <em>m</em> be <em>n</em>×2.  Set <em>ϵ</em> to <em>z</em>×<em>x</em><sup><em>m</em></sup>/(<em>t</em>×(<em>m</em>!)×<em>y</em><sup><em>m</em></sup>).  If <em>m</em> is 0, add <em>z</em>×(<em>y</em>−<em>x</em>)/(<em>t</em>×<em>y</em>) to <em>lamunq</em>. Otherwise, add <em>z</em>×<em>x</em><sup><em>m</em></sup>×(<em>m</em>×<em>y</em>−<em>x</em>+<em>y</em>) / (<em>t</em>×<em>y</em><sup><em>m</em>+1</sup>×((<em>m</em>+1)!)) to <em>lamunq</em>.</li>
   <li>Add 1 to <em>n</em> and go to step 4.</li>
   <li>Let <em>bound</em> be <em>lam</em>+1/(2<sup><em>k</em></sup>).  If <em>lamunq</em>+<em>ϵ</em> ≤ <em>bound</em>, set <em>s</em> to 0.  Otherwise, if <em>lamunq</em> &gt; <em>bound</em>, set <em>s</em> to 2.  Otherwise, set <em>s</em> to 1.</li>
   <li>Generate 1 or 0 with equal probability.  If 1 was generated this way, go to step 3.  Otherwise, return a number that is 0 if <em>s</em> is 0; otherwise, 1 if <em>s</em> is 2; otherwise, either 1 or 0 with equal probability.</li>
@@ -3715,7 +3715,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
 <p>This page is devoted to <em>unbiased</em> estimators because “exact sampling” depends on an algorithm being an unbiased estimator. See also (Mossel and Peres 2005, section 4)<sup id="fnref:17:2"><a href="#fn:17" class="footnote" rel="footnote" role="doc-noteref">17</a></sup>.</p>
 
 <blockquote>
-  <p><strong>Note:</strong> Bias and variance are the two sources of error in a randomized estimation algorithm.  An unbiased estimator has no bias, but is not without error.  In the case at hand here, the variance of a Bernoulli factory for <em>f</em>(<em>λ</em>) equals <em>f</em>(<em>λ</em>) * (1−<em>f</em>(<em>λ</em>)) and can go as high as 1/4.  (“Variance reduction” methods are outside the scope of this document.)  An estimation algorithm’s <em>mean squared error</em> equals variance plus square of bias.</p>
+  <p><strong>Note:</strong> Bias and variance are the two sources of error in a randomized estimation algorithm.  An unbiased estimator has no bias, but is not without error.  In the case at hand here, the variance of a Bernoulli factory for <em>f</em>(<em>λ</em>) equals <em>f</em>(<em>λ</em>) × (1−<em>f</em>(<em>λ</em>)) and can go as high as 1/4.  (“Variance reduction” methods are outside the scope of this document.)  An estimation algorithm’s <em>mean squared error</em> equals variance plus square of bias.</p>
 </blockquote>
 
 <p><a id="Correctness_Proof_for_the_Continued_Logarithm_Simulation_Algorithm"></a></p>
@@ -3768,19 +3768,19 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
 
 <p>Moreover, if there are infinitely many nonzero power coefficients, the <em>U</em> and <em>L</em> sequences have expected values (“long-run averages”) converging to $f(\lambda)$ with probability 1; otherwise $f(\lambda)$ is a polynomial in $g(\lambda)$, and $U_n$ and $L_n$ have expected values that approach $f(\lambda)$ as $n$ gets large.  These conditions are required for the paper’s Algorithm 3 (and thus the <strong>general martingale algorithm</strong>) to be valid.</p>
 
-<p><a id="Algorithm_for_sin___lambda_____pi___2"></a></p>
+<p><a id="Algorithm_for_sin___lambda___times___pi___2"></a></p>
 
-<h3 id="algorithm-for-sinlambdapi2">Algorithm for sin(<em>λ</em>*<em>π</em>/2)</h3>
+<h3 id="algorithm-for-sinlambdatimespi2">Algorithm for sin(<em>λ</em>×<em>π</em>/2)</h3>
 
-<p>The following algorithm returns 1 with probability sin(<em>λ</em>*<em>π</em>/2) and 0 otherwise, given a coin that shows heads with probability <em>λ</em>.  However, this algorithm appears in the appendix since it requires manipulating irrational numbers, particularly numbers involving <em>π</em>.</p>
+<p>The following algorithm returns 1 with probability sin(<em>λ</em>×<em>π</em>/2) and 0 otherwise, given a coin that shows heads with probability <em>λ</em>.  However, this algorithm appears in the appendix since it requires manipulating irrational numbers, particularly numbers involving <em>π</em>.</p>
 
 <ol>
-  <li>Choose at random an integer <em>n</em> (0 or greater) with probability (<em>π</em>/2)<sup>4*<em>n</em>+2</sup>/((4*<em>n</em>+2)!) − (<em>π</em>/2)<sup>4*<em>n</em>+4</sup>/((4*<em>n</em>+4)!).</li>
-  <li>Let <em>v</em> = 16*(<em>n</em>+1)*(4*<em>n</em>+3).</li>
-  <li>Flip the input coin 4*<em>n</em>+4 times.  Let <em>tails</em> be the number of flips that returned 0 this way. (This would be the number of heads if the probability <em>λ</em> were 1 − <em>λ</em>.)</li>
-  <li>If <em>tails</em> = 4*<em>n</em>+4, return 0.</li>
-  <li>If <em>tails</em> = 4*<em>n</em>+3, return a number that is 0 with probability 8*(4*<em>n</em>+3)/(<em>v</em>−<em>π</em><sup>2</sup>) and 1 otherwise.</li>
-  <li>If <em>tails</em> = 4*<em>n</em>+2, return a number that is 0 with probability 8/(<em>v</em>−<em>π</em><sup>2</sup>) and 1 otherwise.</li>
+  <li>Choose at random an integer <em>n</em> (0 or greater) with probability (<em>π</em>/2)<sup>4×<em>n</em>+2</sup>/((4×<em>n</em>+2)!) − (<em>π</em>/2)<sup>4×<em>n</em>+4</sup>/((4×<em>n</em>+4)!).</li>
+  <li>Let <em>v</em> = 16×(<em>n</em>+1)×(4×<em>n</em>+3).</li>
+  <li>Flip the input coin 4×<em>n</em>+4 times.  Let <em>tails</em> be the number of flips that returned 0 this way. (This would be the number of heads if the probability <em>λ</em> were 1 − <em>λ</em>.)</li>
+  <li>If <em>tails</em> = 4×<em>n</em>+4, return 0.</li>
+  <li>If <em>tails</em> = 4×<em>n</em>+3, return a number that is 0 with probability 8×(4×<em>n</em>+3)/(<em>v</em>−<em>π</em><sup>2</sup>) and 1 otherwise.</li>
+  <li>If <em>tails</em> = 4×<em>n</em>+2, return a number that is 0 with probability 8/(<em>v</em>−<em>π</em><sup>2</sup>) and 1 otherwise.</li>
   <li>Return 1.</li>
 </ol>
 
@@ -3809,10 +3809,10 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
 
   <ol>
     <li>
-      <p>sin(<em>λ</em>*<em>π</em>/2) = cos((1−<em>λ</em>)*<em>π</em>/2).</p>
+      <p>sin(<em>λ</em>×<em>π</em>/2) = cos((1−<em>λ</em>)×<em>π</em>/2).</p>
     </li>
     <li>
-      <p>The problem of simulating sin(<em>λ</em>*<em>π</em>/2), it seems, was first raised by Basu (1975, p. 12)<sup id="fnref:4:1"><a href="#fn:4" class="footnote" rel="footnote" role="doc-noteref">4</a></sup>.</p>
+      <p>The problem of simulating sin(<em>λ</em>×<em>π</em>/2), it seems, was first raised by Basu (1975, p. 12)<sup id="fnref:4:1"><a href="#fn:4" class="footnote" rel="footnote" role="doc-noteref">4</a></sup>.</p>
     </li>
   </ol>
 </blockquote>
@@ -3848,7 +3848,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
     <tr>
       <td>Numbers sorted in high-to-low order</td>
       <td>Each arbitrary</td>
-      <td>(∫<sub>(−∞,∞)</sub> DPDF(<em>z</em>) * ((ECDF(<em>z</em>))<sup><em>n</em>−1</sup>/((<em>n</em>−1)!) − (ECDF(<em>z</em>))<sup><em>n</em></sup>/(<em>n</em>!)) <em>dz</em>), for every <em>n</em> &gt; 0 (see also proof of Theorem 2.1 of (Devroye 1986, Chapter IV)<sup id="fnref:31:4"><a href="#fn:31" class="footnote" rel="footnote" role="doc-noteref">31</a></sup>. DPDF and ECDF are defined later.</td>
+      <td>(∫<sub>(−∞,∞)</sub> DPDF(<em>z</em>) × ((ECDF(<em>z</em>))<sup><em>n</em>−1</sup>/((<em>n</em>−1)!) − (ECDF(<em>z</em>))<sup><em>n</em></sup>/(<em>n</em>!)) <em>dz</em>), for every <em>n</em> &gt; 0 (see also proof of Theorem 2.1 of (Devroye 1986, Chapter IV)<sup id="fnref:31:4"><a href="#fn:31" class="footnote" rel="footnote" role="doc-noteref">31</a></sup>. DPDF and ECDF are defined later.</td>
       <td>Odd is denominator of formula 1 below.</td>
     </tr>
     <tr>
@@ -3860,7 +3860,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
     <tr>
       <td>Any</td>
       <td>Arbitrary; <em>D</em> = <em>E</em></td>
-      <td>(∫<sub>[0, 1]</sub> 1 * (<em>z</em><sup><em>n</em>−1</sup>*V(<em>n</em>)/((<em>n</em>−1)!) − <em>z</em><sup><em>n</em></sup>*V(<em>n</em>+1)/(<em>n</em>!)) <em>dz</em>), for every <em>n</em> &gt; 0.  <em>V</em>(<em>n</em>) is the number of sequences of size <em>n</em> that belong in the permutation class. For this algorithm, <em>V</em>(<em>n</em>) must be greater than 0 and less than or equal to <em>n</em> factorial; this algorithm won’t work, for example, if there are 0 sequences of odd size.</td>
+      <td>(∫<sub>[0, 1]</sub> 1 × (<em>z</em><sup><em>n</em>−1</sup>×V(<em>n</em>)/((<em>n</em>−1)!) − <em>z</em><sup><em>n</em></sup>×V(<em>n</em>+1)/(<em>n</em>!)) <em>dz</em>), for every <em>n</em> &gt; 0.  <em>V</em>(<em>n</em>) is the number of sequences of size <em>n</em> that belong in the permutation class. For this algorithm, <em>V</em>(<em>n</em>) must be greater than 0 and less than or equal to <em>n</em> factorial; this algorithm won’t work, for example, if there are 0 sequences of odd size.</td>
       <td>Odd is 1 − 1 / EGF(1); even is 1/EGF(1).<br />Less than <em>k</em> is (<em>V</em>(0) − <em>V</em>(<em>k</em>)/(<em>k</em>!)) / <em>V</em>(0).  See note 3.</td>
     </tr>
   </tbody>
@@ -4002,7 +4002,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
   <ol>
     <li>9 * (<em>n</em> + 1) / (2<sup>2 * <em>n</em> + 4</sup>) is the probability that the sum of two independent random variates equals <em>n</em>, where each of the two variates expresses the number of failures before the first success and the chance of a success is 1−1/4.</li>
     <li><em>p</em><sup><em>m</em></sup> * (1 − <em>p</em>)<sup><em>n</em></sup> * choose(<em>n</em> + <em>m</em> − 1, <em>m</em> − 1) is the probability that the sum of <em>m</em> independent random variates equals <em>n</em> (a <em>negative binomial distribution</em>), where each of the <em>m</em> variates expresses the number of failures before the first success and the chance of a success is <em>p</em>.</li>
-    <li><em>p</em> * <em>f</em>(<em>z</em> − 1) + (1 − <em>p</em>) * <em>f</em>(<em>z</em>) is the probability that the sum of two independent random variates — a Bernoulli variate with mean <em>p</em> as well as an integer that equals <em>x</em> with probability <em>f</em>(<em>x</em>) — equals <em>z</em>.</li>
+    <li><em>p</em> × <em>f</em>(<em>z</em> − 1) + (1 − <em>p</em>) × <em>f</em>(<em>z</em>) is the probability that the sum of two independent random variates — a Bernoulli variate with mean <em>p</em> as well as an integer that equals <em>x</em> with probability <em>f</em>(<em>x</em>) — equals <em>z</em>.</li>
   </ol>
 </blockquote>
 
@@ -4015,13 +4015,13 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
 <p><strong>Separating.</strong> If a rational function’s numerator (<em>D</em>) and denominator (<em>E</em>) are written—</p>
 
 <ul>
-  <li>as a sum of terms of the form <em>z</em>*<em>λ</em><sup><em>i</em></sup>*(1−<em>λ</em>)<sup><em>j</em></sup>, where <em>z</em> is a real number and <em>i</em>≥0 and <em>j</em>≥0 are integers (called <em>form 1</em> in this section),</li>
+  <li>as a sum of terms of the form <em>z</em>×<em>λ</em><sup><em>i</em></sup>×(1−<em>λ</em>)<sup><em>j</em></sup>, where <em>z</em> is a real number and <em>i</em>≥0 and <em>j</em>≥0 are integers (called <em>form 1</em> in this section),</li>
 </ul>
 
 <p>then the function can be separated into two polynomials that sum to the denominator.  (Here, <em>i</em>+<em>j</em> is the term’s <em>degree</em>, and the polynomial’s degree is the highest degree among its terms.)  To do this separation, subtract the numerator from the denominator to get a new polynomial (<em>G</em>) such that <em>G</em> = <em>E</em> − <em>D</em> (or <em>D</em> + <em>G</em> = <em>E</em>).  (Then <em>D</em> and <em>G</em> are the two polynomials that will be used.) Similarly, if multiple rational functions with a common denominator are given, namely (<em>D1</em>/<em>E</em>), …, (<em>DN</em>/<em>E</em>), where <em>D1</em>, …, <em>DN</em> and <em>E</em> are written in form 1, then they can be separated into <em>N</em> + 1 polynomials by subtracting the numerators from the denominator, so that <em>G</em> = <em>E</em> − <em>D1</em> − … − <em>DN</em>.  (Then <em>D1</em>, …, <em>DN</em> and <em>G</em> are the polynomials that will be used.) To use the polynomials in the algorithm, however, they need to be <em>homogenized</em>, then <em>augmented</em>, as described next.</p>
 
 <blockquote>
-  <p><strong>Example:</strong> Take the rational function  (4*<em>λ</em><sup>1</sup>*(1−<em>λ</em>)<sup>2</sup>) /  (7 − 5*<em>λ</em><sup>1</sup>*(1−<em>λ</em>)<sup>2</sup>).  Subtracting the numerator from the denominator leads to: 7 − 1*<em>λ</em><sup>1</sup>*(1−<em>λ</em>)<sup>2</sup>.</p>
+  <p><strong>Example:</strong> Take the rational function  (4×<em>λ</em><sup>1</sup>×(1−<em>λ</em>)<sup>2</sup>) /  (7 − 5×<em>λ</em><sup>1</sup>×(1−<em>λ</em>)<sup>2</sup>).  Subtracting the numerator from the denominator leads to: 7 − 1×<em>λ</em><sup>1</sup>×(1−<em>λ</em>)<sup>2</sup>.</p>
 </blockquote>
 
 <p><strong>Homogenizing.</strong> The next step is to <em>homogenize</em> the polynomials so they have the same degree and a particular form.  For this step, choose <em>n</em> to be an integer no less than the highest degree among the polynomials.</p>
@@ -4040,38 +4040,38 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
   <li>For each integer <em>m</em> satisfying 0 ≤ <em>m</em> ≤ <em>n</em>, the new polynomial’s homogeneous coefficient at <em>m</em> is found as follows:
     <ol>
       <li>Set <em>r</em> to 0.</li>
-      <li>For each term (in the old polynomial) of the form <em>z</em>*<em>λ</em><sup><em>i</em></sup>*(1−<em>λ</em>)<sup><em>j</em></sup>:
+      <li>For each term (in the old polynomial) of the form <em>z</em>×<em>λ</em><sup><em>i</em></sup>×(1−<em>λ</em>)<sup><em>j</em></sup>:
         <ul>
-          <li>If <em>i</em> ≤ <em>m</em>, and (<em>n</em>−<em>m</em>) ≥ <em>j</em>, and <em>i</em> + <em>j</em> ≤ <em>n</em>, add <em>z</em>*choose(<em>n</em>−(<em>i</em>+<em>j</em>), (<em>n</em>−<em>m</em>)−<em>j</em>) to <em>r</em>.</li>
+          <li>If <em>i</em> ≤ <em>m</em>, and (<em>n</em>−<em>m</em>) ≥ <em>j</em>, and <em>i</em> + <em>j</em> ≤ <em>n</em>, add <em>z</em>×choose(<em>n</em>−(<em>i</em>+<em>j</em>), (<em>n</em>−<em>m</em>)−<em>j</em>) to <em>r</em>.</li>
         </ul>
       </li>
-      <li>Now, <em>r</em> is the new homogeneous coefficient (corresponding to the term <em>r</em>* <em>λ</em><sup><em>m</em></sup>*(1−<em>λ</em>)<sup><em>n</em>−<em>m</em></sup>).</li>
+      <li>Now, <em>r</em> is the new homogeneous coefficient (corresponding to the term <em>r</em>× <em>λ</em><sup><em>m</em></sup>×(1−<em>λ</em>)<sup><em>n</em>−<em>m</em></sup>).</li>
     </ol>
   </li>
 </ul>
 
-<p>If the polynomial is written in so-called “power form” as <em>c[0]</em> + <em>c[1]</em>*<em>λ</em> + <em>c[2]</em>*<em>λ</em><sup>2</sup> + … + <em>c[n]</em>*<em>λ</em><sup><em>n</em></sup>, then the method is instead as follows:</p>
+<p>If the polynomial is written in so-called “power form” as <em>c[0]</em> + <em>c[1]</em>×<em>λ</em> + <em>c[2]</em>×<em>λ</em><sup>2</sup> + … + <em>c[n]</em>×<em>λ</em><sup><em>n</em></sup>, then the method is instead as follows:</p>
 
 <ul>
   <li>For each integer <em>m</em> satisfying 0 ≤ <em>m</em> ≤ <em>n</em>, the new polynomial’s homogeneous coefficient at <em>m</em> is found as follows:
     <ol>
       <li>Set <em>r</em> to 0.</li>
-      <li>For each integer <em>i</em> satisfying 0 ≤ <em>i</em> ≤ <em>m</em>, if there is a coefficient <em>c[i]</em> (in the old polynomial), add <em>c[i]</em>*choose(<em>n</em>−<em>i</em>, <em>n</em>−<em>m</em>) to <em>r</em>.</li>
-      <li>Now, <em>r</em> is the new homogeneous coefficient (corresponding to the term <em>r</em>* <em>λ</em><sup><em>m</em></sup>*(1−<em>λ</em>)<sup><em>n</em>−<em>m</em></sup>).</li>
+      <li>For each integer <em>i</em> satisfying 0 ≤ <em>i</em> ≤ <em>m</em>, if there is a coefficient <em>c[i]</em> (in the old polynomial), add <em>c[i]</em>×choose(<em>n</em>−<em>i</em>, <em>n</em>−<em>m</em>) to <em>r</em>.</li>
+      <li>Now, <em>r</em> is the new homogeneous coefficient (corresponding to the term <em>r</em>× <em>λ</em><sup><em>m</em></sup>×(1−<em>λ</em>)<sup><em>n</em>−<em>m</em></sup>).</li>
     </ol>
   </li>
 </ul>
 
 <blockquote>
-  <p><strong>Example:</strong> Let the following polynomial be given: 3*<em>λ</em><sup>2</sup> + 10*<em>λ</em><sup>1</sup>*(1−<em>λ</em>)<sup>2</sup>.  This is a degree-3 polynomial, and the aim is to turn it into a degree-5 homogeneous polynomial.  The result becomes the sum of the terms—</p>
+  <p><strong>Example:</strong> Let the following polynomial be given: 3×<em>λ</em><sup>2</sup> + 10×<em>λ</em><sup>1</sup>×(1−<em>λ</em>)<sup>2</sup>.  This is a degree-3 polynomial, and the aim is to turn it into a degree-5 homogeneous polynomial.  The result becomes the sum of the terms—</p>
 
   <ul>
-    <li>0 * <em>λ</em><sup>0</sup>*(1−<em>λ</em>)<sup>5</sup>;</li>
-    <li>10*choose(2, 2) * <em>λ</em><sup>1</sup>*(1−<em>λ</em>)<sup>4</sup> = 10* <em>λ</em><sup>1</sup>*(1−<em>λ</em>)<sup>4</sup>;</li>
-    <li>(3*choose(3, 3) + 10*choose(2, 1)) * <em>λ</em><sup>2</sup>*(1−<em>λ</em>)<sup>3</sup> = 23* <em>λ</em><sup>2</sup>*(1−<em>λ</em>)<sup>3</sup>;</li>
-    <li>(3*choose(3, 2) + 10*choose(2, 0)) * <em>λ</em><sup>3</sup>*(1−<em>λ</em>)<sup>2</sup> = 19* <em>λ</em><sup>3</sup>*(1−<em>λ</em>)<sup>2</sup>;</li>
-    <li>3*choose(3, 1) * <em>λ</em><sup>4</sup>*(1−<em>λ</em>)<sup>1</sup> = 9* <em>λ</em><sup>4</sup>*(1−<em>λ</em>)<sup>1</sup>; and</li>
-    <li>3*choose(3, 0) * <em>λ</em><sup>5</sup>*(1−<em>λ</em>)<sup>0</sup> = 3* <em>λ</em><sup>5</sup>*(1−<em>λ</em>)<sup>0</sup>,</li>
+    <li>0 × <em>λ</em><sup>0</sup>×(1−<em>λ</em>)<sup>5</sup>;</li>
+    <li>10×choose(2, 2) × <em>λ</em><sup>1</sup>×(1−<em>λ</em>)<sup>4</sup> = 10× <em>λ</em><sup>1</sup>×(1−<em>λ</em>)<sup>4</sup>;</li>
+    <li>(3×choose(3, 3) + 10×choose(2, 1)) × <em>λ</em><sup>2</sup>×(1−<em>λ</em>)<sup>3</sup> = 23× <em>λ</em><sup>2</sup>×(1−<em>λ</em>)<sup>3</sup>;</li>
+    <li>(3×choose(3, 2) + 10×choose(2, 0)) × <em>λ</em><sup>3</sup>×(1−<em>λ</em>)<sup>2</sup> = 19× <em>λ</em><sup>3</sup>×(1−<em>λ</em>)<sup>2</sup>;</li>
+    <li>3×choose(3, 1) × <em>λ</em><sup>4</sup>×(1−<em>λ</em>)<sup>1</sup> = 9× <em>λ</em><sup>4</sup>×(1−<em>λ</em>)<sup>1</sup>; and</li>
+    <li>3×choose(3, 0) × <em>λ</em><sup>5</sup>×(1−<em>λ</em>)<sup>0</sup> = 3× <em>λ</em><sup>5</sup>×(1−<em>λ</em>)<sup>0</sup>,</li>
   </ul>
 
   <p>resulting in the homogeneous coefficients (0, 10, 23, 19, 9, 3) for the new homogeneous polynomial.</p>
@@ -4090,7 +4090,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
 <ul>
   <li>Let <em>n</em> be the polynomial’s old degree.  For each integer <em>k</em> satisfying 0 ≤ <em>k</em> ≤ <em>n</em>+1, the new polynomial’s homogeneous coefficient at <em>k</em> is found as follows:
     <ul>
-      <li>Let <em>c</em>[<em>j</em>] be the old polynomial’s <em>j</em><sup>th</sup> homogeneous coefficient (starting at 0).  Calculate <em>c</em>[<em>j</em>] * choose(1, <em>k</em>−<em>j</em>) for each integer <em>j</em> satisfying max(0, <em>k</em>−1) ≤ <em>j</em> ≤ min(<em>n</em>, <em>k</em>), then add them together.  The sum is the new homogeneous coefficient.</li>
+      <li>Let <em>c</em>[<em>j</em>] be the old polynomial’s <em>j</em><sup>th</sup> homogeneous coefficient (starting at 0).  Calculate <em>c</em>[<em>j</em>] × choose(1, <em>k</em>−<em>j</em>) for each integer <em>j</em> satisfying max(0, <em>k</em>−1) ≤ <em>j</em> ≤ min(<em>n</em>, <em>k</em>), then add them together.  The sum is the new homogeneous coefficient.</li>
     </ul>
   </li>
 </ul>
@@ -4160,7 +4160,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
       <p>Mossel, Elchanan, and Yuval Peres. New coins from old: computing with unknown bias. Combinatorica, 25(6), pp.707-724, 2005. With an appendix by Christopher Hillar. <a href="https://doi.org/10.1007/s00493-005-0043-1"><strong>https://doi.org/10.1007/s00493-005-0043-1</strong></a> <a href="#fnref:17" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:17:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:17:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a></p>
     </li>
     <li id="fn:18">
-      <p>Farouki, Rida T., and V. T. Rajan. “<a href="https://www.sciencedirect.com/science/article/pii/0167839688900167"><strong>Algorithms for polynomials in Bernstein form</strong></a>”. Computer Aided Geometric Design 5, no. 1 (1988): 1-26. <a href="#fnref:18" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:18:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Farouki, Rida T., and V. T. Rajan. “<a href="https://www.sciencedirect.com/science/article/pii/0167839688900167"><strong>Algorithms for polynomials in Bernstein form</strong></a>”. Computer Aided Geometric Design 5, no. 1 (1988): 1-26. https://doi.org/10.1016/0167-8396%2888%2990016-7 <a href="#fnref:18" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:18:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:19">
       <p>Giulio Morina. Krzysztof Łatuszyński. Piotr Nayar. Alex Wendland. “<a href="https://doi.org/10.1214/21-AAP1679"><strong>From the Bernoulli factory to a dice enterprise via perfect sampling of Markov chains</strong></a>”, Ann. Appl. Probab. 32 (1) 327 - 359, February 2022. <a href="#fnref:19" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:19:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:19:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:19:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a></p>
@@ -4181,13 +4181,13 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
       <p>Mendo, Luis. “An asymptotically optimal Bernoulli factory for certain functions that can be expressed as power series.” Stochastic Processes and their Applications 129, no. 11 (2019): 4366-4384. <a href="https://doi.org/10.1016/j.spa.2018.11.017"><strong>https://doi.org/10.1016/j.spa.2018.11.017</strong></a>  <a href="https://www.sciencedirect.com/science/article/pii/S0304414918306768"><strong>https://www.sciencedirect.com/science/article/pii/S0304414918306768</strong></a> <a href="#fnref:24" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:24:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:24:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:24:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a> <a href="#fnref:24:4" class="reversefootnote" role="doc-backlink">&#8617;<sup>5</sup></a> <a href="#fnref:24:5" class="reversefootnote" role="doc-backlink">&#8617;<sup>6</sup></a> <a href="#fnref:24:6" class="reversefootnote" role="doc-backlink">&#8617;<sup>7</sup></a> <a href="#fnref:24:7" class="reversefootnote" role="doc-backlink">&#8617;<sup>8</sup></a></p>
     </li>
     <li id="fn:25">
-      <p>“<em>x</em> is odd” means that <em>x</em> is an integer and not divisible by 2.  This is true if <em>x</em> − 2*floor(<em>x</em>/2) equals 1, or if <em>x</em> is an integer and the least significant bit of abs(<em>x</em>) is 1. <a href="#fnref:25" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:25:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:25:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:25:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a> <a href="#fnref:25:4" class="reversefootnote" role="doc-backlink">&#8617;<sup>5</sup></a> <a href="#fnref:25:5" class="reversefootnote" role="doc-backlink">&#8617;<sup>6</sup></a> <a href="#fnref:25:6" class="reversefootnote" role="doc-backlink">&#8617;<sup>7</sup></a> <a href="#fnref:25:7" class="reversefootnote" role="doc-backlink">&#8617;<sup>8</sup></a> <a href="#fnref:25:8" class="reversefootnote" role="doc-backlink">&#8617;<sup>9</sup></a> <a href="#fnref:25:9" class="reversefootnote" role="doc-backlink">&#8617;<sup>10</sup></a> <a href="#fnref:25:10" class="reversefootnote" role="doc-backlink">&#8617;<sup>11</sup></a></p>
+      <p>“<em>x</em> is odd” means that <em>x</em> is an integer and not divisible by 2.  This is true if <em>x</em> − 2×floor(<em>x</em>/2) equals 1, or if <em>x</em> is an integer and the least significant bit of abs(<em>x</em>) is 1. <a href="#fnref:25" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:25:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:25:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:25:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a> <a href="#fnref:25:4" class="reversefootnote" role="doc-backlink">&#8617;<sup>5</sup></a> <a href="#fnref:25:5" class="reversefootnote" role="doc-backlink">&#8617;<sup>6</sup></a> <a href="#fnref:25:6" class="reversefootnote" role="doc-backlink">&#8617;<sup>7</sup></a> <a href="#fnref:25:7" class="reversefootnote" role="doc-backlink">&#8617;<sup>8</sup></a> <a href="#fnref:25:8" class="reversefootnote" role="doc-backlink">&#8617;<sup>9</sup></a> <a href="#fnref:25:9" class="reversefootnote" role="doc-backlink">&#8617;<sup>10</sup></a> <a href="#fnref:25:10" class="reversefootnote" role="doc-backlink">&#8617;<sup>11</sup></a></p>
     </li>
     <li id="fn:26">
-      <p><em>n</em>! = 1*2*3*…*<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1. <a href="#fnref:26" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p><em>n</em>! = 1×2×3×…×<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1. <a href="#fnref:26" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:27">
-      <p>“<em>x</em> is even” means that <em>x</em> is an integer and divisible by 2.  This is true if <em>x</em> − 2*floor(<em>x</em>/2) equals 0, or if <em>x</em> is an integer and the least significant bit of abs(<em>x</em>) is 0. <a href="#fnref:27" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:27:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:27:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:27:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a> <a href="#fnref:27:4" class="reversefootnote" role="doc-backlink">&#8617;<sup>5</sup></a> <a href="#fnref:27:5" class="reversefootnote" role="doc-backlink">&#8617;<sup>6</sup></a> <a href="#fnref:27:6" class="reversefootnote" role="doc-backlink">&#8617;<sup>7</sup></a> <a href="#fnref:27:7" class="reversefootnote" role="doc-backlink">&#8617;<sup>8</sup></a> <a href="#fnref:27:8" class="reversefootnote" role="doc-backlink">&#8617;<sup>9</sup></a> <a href="#fnref:27:9" class="reversefootnote" role="doc-backlink">&#8617;<sup>10</sup></a> <a href="#fnref:27:10" class="reversefootnote" role="doc-backlink">&#8617;<sup>11</sup></a></p>
+      <p>“<em>x</em> is even” means that <em>x</em> is an integer and divisible by 2.  This is true if <em>x</em> − 2×floor(<em>x</em>/2) equals 0, or if <em>x</em> is an integer and the least significant bit of abs(<em>x</em>) is 0. <a href="#fnref:27" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:27:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:27:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:27:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a> <a href="#fnref:27:4" class="reversefootnote" role="doc-backlink">&#8617;<sup>5</sup></a> <a href="#fnref:27:5" class="reversefootnote" role="doc-backlink">&#8617;<sup>6</sup></a> <a href="#fnref:27:6" class="reversefootnote" role="doc-backlink">&#8617;<sup>7</sup></a> <a href="#fnref:27:7" class="reversefootnote" role="doc-backlink">&#8617;<sup>8</sup></a> <a href="#fnref:27:8" class="reversefootnote" role="doc-backlink">&#8617;<sup>9</sup></a> <a href="#fnref:27:9" class="reversefootnote" role="doc-backlink">&#8617;<sup>10</sup></a> <a href="#fnref:27:10" class="reversefootnote" role="doc-backlink">&#8617;<sup>11</sup></a></p>
     </li>
     <li id="fn:28">
       <p><a href="https://scholar.google.com/scholar?q=Flegal,+J.M.,+Herbei,+R.,+Exact+sampling+from+intractible+probability+distributions+via+a+Bernoulli+factory"><strong>Flegal, J.M., Herbei, R., “Exact sampling from intractible probability distributions via a Bernoulli factory”</strong></a>, <em>Electronic Journal of Statistics</em> 6, 10-37, 2012. <a href="#fnref:28" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -4217,10 +4217,10 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
       <p>Borwein, J. et al. “Continued Logarithms and Associated Continued Fractions.” <em>Experimental Mathematics</em> 26 (2017): 412 - 429. <a href="#fnref:36" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:37">
-      <p><a href="https://scholar.google.com/scholar?q=Penaud,+J.G.,+Roques,+O.,+Tirage+à+pile+ou+face+de+mots+de+Fibonacci"><strong>Penaud, J.G., Roques, O., “Tirage à pile ou face de mots de Fibonacci”</strong></a>, <em>Discrete Mathematics</em> 256, 2002. <a href="#fnref:37" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:37:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Penaud, J.G., Roques, O., “Tirage à pile ou face de mots de Fibonacci”, <em>Discrete Mathematics</em> 256, 2002. https://doi.org/10.1016/S0012-365X%2802%2900348-5 https://www.sciencedirect.com/science/article/pii/S0012365X02003485?via%3Dihub <a href="#fnref:37" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:37:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:38">
-      <p>Mendo, L. (2024). Simulating a coin with irrational bias using rational arithmetic. Communications in Statistics-Simulation and Computation, 1-17. Also: “<a href="https://arxiv.org/abs/2010.14901"><strong>Simulating a coin with irrational bias using rational arithmetic</strong></a>”, arXiv:2010.14901 [math.PR], 2020/2021. <a href="#fnref:38" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:38:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:38:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:38:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a></p>
+      <p>Mendo, L., “Simulating a coin with irrational bias using rational arithmetic”, Communications in Statistics-Simulation and Computation, 1-17. https://doi.org/10.1080/03610918.2024.2425702 Also: “<a href="https://arxiv.org/abs/2010.14901"><strong>Simulating a coin with irrational bias using rational arithmetic</strong></a>”, arXiv:2010.14901 [math.PR], 2020/2021. <a href="#fnref:38" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:38:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:38:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:38:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a></p>
     </li>
     <li id="fn:39">
       <p>Carvalho, Luiz Max, and Guido A. Moreira. “<a href="https://arxiv.org/abs/2202.06121"><strong>Adaptive truncation of infinite sums: applications to Statistics</strong></a>”, arXiv:2202.06121 (2022). <a href="#fnref:39" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -4304,7 +4304,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
       <p>Dale, H., Jennings, D. &amp; Rudolph, T. Provable quantum advantage in randomness processing. Nat Commun 6, 8203 (2015). <a href="https://doi.org/10.1038/ncomms9203"><strong>https://doi.org/10.1038/ncomms9203</strong></a> <a href="#fnref:65" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:66">
-      <p><a href="https://scholar.google.com/scholar?q=Tsai,+Yi-Feng,+Farouki,+R.T.,+Algorithm+812+BPOLY+An+Object-Oriented+Library+of+Numerical+Algorithms+for+Polynomials+in+Bernstei"><strong>Tsai, Yi-Feng, Farouki, R.T., “Algorithm 812: BPOLY: An Object-Oriented Library of Numerical Algorithms for Polynomials in Bernstein Form”</strong></a>, <em>ACM Trans. Math. Softw.</em> 27(2), 2001. <a href="#fnref:66" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:66:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Yi-Feng Tsai and Rida T. Farouki. 2001. Algorithm 812: BPOLY: An object-oriented library of numerical algorithms for polynomials in Bernstein form. ACM Trans. Math. Softw. 27, 2 (June 2001), 267–296. https://doi.org/10.1145/383738.383743 <a href="#fnref:66" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:66:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:67">
       <p>Lee, A., Doucet, A. and Łatuszyński, K., 2014. “<a href="https://arxiv.org/abs/1407.5770v1"><strong>Perfect simulation using atomic regeneration with application to Sequential Monte Carlo</strong></a>”, arXiv:1407.5770v1  [stat.CO]. <a href="#fnref:67" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -4331,7 +4331,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
       <p>It can also be said that the integral (see “<a href="#Integrals"><strong>Integrals</strong></a>”) of <em>x</em> − floor(1/<em>x</em>), where <em>x</em> is greater than 0 but not greater than 1, equals 1 minus <em>γ</em>.  See, for example, Havil, J., <em>Gamma: Exploring Euler’s Constant</em>, 2003. <a href="#fnref:74" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:75">
-      <p><a href="https://scholar.google.com/scholar?q=Fishman,+D.,+Miller,+S.J.,+Closed+Form+Continued+Fraction+Expansions+of+Special+Quadratic+Irrationals"><strong>Fishman, D., Miller, S.J., “Closed Form Continued Fraction Expansions of Special Quadratic Irrationals”</strong></a>, ISRN Combinatorics Vol. 2013, Article ID 414623 (2013). <a href="#fnref:75" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Fishman, Daniel, Miller, Steven J., Closed Form Continued Fraction Expansions of Special Quadratic Irrationals, International Scholarly Research Notices, 2013, 414623, 5 pages, 2013. https://doi.org/10.1155/2013/414623 <a href="#fnref:75" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:76">
       <p><a href="https://scholar.google.com/scholar?q=von+Neumann,+J.+Various+Techniques+Used+in+Connection+with+Random+Digits"><strong>von Neumann, J. “Various Techniques Used in Connection with Random Digits.”</strong></a> <em>NBS Appl. Math. Ser.</em> 12, pp. 36-38, 1951. <a href="#fnref:76" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:76:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>

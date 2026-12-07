@@ -230,8 +230,8 @@ In the case of curves and surfaces, a PSRN can't directly store the coordinates,
 
 > **Examples:**
 >
-> 1. To represent a point on the edge of a circle, a PSRN can store a random variate in the interval \[0, 2\*_&pi;_\), via the **RandUniformFromReal** method, given later, for 2\*_&pi;_ (for example, it can store an integer part of 2 and a fractional part of \[1, 3, 5\] and thus represent a number in the interval \[2.135, 2.136\]), and the number stored this way indicates the distance on the circular arc relative to its starting position.  A program that cares about the point's-, x-, and y-coordinates can then generate enough digits of the PSRN to compute an approximation of cos(_P_) and sin(_P_), respectively, to the desired accuracy, where _P_ is the number stored by the PSRN.  (However, the direct use of mathematical functions such as `cos` and `sin` is outside the scope of this document.)
-> 2. Example 1 is trivial, because each point on the interval maps evenly to a point on the circle.  But this is not true in general: an interval's or box's points don't map evenly to points on a curve or surface in general.  For example, take two PSRNs describing the u- and v-coordinates of a 3 dimensional cone's surface: \[1.135, 1.136\] for U and \[0.288, 0.289\] for V, and the cone's-coordinates are X = U\*cos(V), Y = U\*sin(V), Z = U. In this example, the PSRNs form a box that's mapped to a small part of the cone surface.  However, the points in the box don't map to the cone evenly this way, so generating enough digits to calculate X, Y, and Z to the desired accuracy will not sample uniformly from that part of the cone without more work (see Williamson (1987\)[^16] for one solution).
+> 1. To represent a point on the edge of a circle, a PSRN can store a random variate in the interval \[0, 2&times;_&pi;_\), via the **RandUniformFromReal** method, given later, for 2&times;_&pi;_ (for example, it can store an integer part of 2 and a fractional part of \[1, 3, 5\] and thus represent a number in the interval \[2.135, 2.136\]), and the number stored this way indicates the distance on the circular arc relative to its starting position.  A program that cares about the point's-, x-, and y-coordinates can then generate enough digits of the PSRN to compute an approximation of $\cos(P)$ and $\sin(P)$, respectively, to the desired accuracy, where _P_ is the number stored by the PSRN.  (However, the direct use of mathematical functions such as `cos` and `sin` is outside the scope of this document.)
+> 2. Example 1 is trivial, because each point on the interval maps evenly to a point on the circle.  But this is not true in general: an interval's or box's points don't map evenly to points on a curve or surface in general.  For example, take two PSRNs describing the u- and v-coordinates of a 3 dimensional cone's surface: \[1.135, 1.136\] for U and \[0.288, 0.289\] for V, and the cone's-coordinates are $X = U \cos(V)$, $Y = U \sin(V)$, $Z = U$. In this example, the PSRNs form a box that's mapped to a small part of the cone surface.  However, the points in the box don't map to the cone evenly this way, so generating enough digits to calculate X, Y, and Z to the desired accuracy will not sample uniformly from that part of the cone without more work (see Williamson (1987\)[^16] for one solution).
 > 3. For algorithms that sample uniformly on a general curve with arbitrary accuracy, see Chalkis et al. (2022)[^17]
 
 <a id=Relation_to_Constructive_Reals></a>
@@ -279,7 +279,7 @@ The **RandUniformInRangePositive** algorithm generates a uniformly distributed P
 3. Special case: If **bmax** is 1 and **bmin** is 0, set **a**'s sign to positive, set **a**'s integer part to 0, and return **a**.
 4. Special case: If **bmax** and **bmin** are rational numbers and each of their denominators is a power of _&beta;_, including 1 (where _&beta;_ is the desired digit base, or radix, of the uniform PSRN, such as 10 for decimal or 2 for binary), then do the following:
     1. Let _denom_ be **bmax**'s or **bmin**'s denominator, whichever is greater.
-    2. Set _c1_ to floor(**bmax**\*_denom_) and _c2_ to floor((**bmax**&minus;**bmin**)\*_denom_).
+    2. Set _c1_ to floor(**bmax**&times;_denom_) and _c2_ to floor((**bmax**&minus;**bmin**)&times;_denom_).
     3. If _c2_ is greater than 1, add to _c1_ an integer chosen uniformly at random in \[0, _c2_) \(note that _c2_ is excluded).
     4. Let _d_ be the base-_&beta;_ logarithm of _denom_ (this is equivalent to finding the minimum number of base-_&beta;_ digits needed to store _denom_ and subtracting 1). Transfer _c1_'s least significant digits to **a**'s fractional part; the variable _d_ tells how many digits to transfer to each PSRN this way. Then set **a**'s sign to positive and **a**'s integer part to floor(_c1_/_&beta;_<sup>_d_</sup>). (For example, if _&beta;_ is 10, _d_ is 3, and _c1_ is 7342, set **a**'s fractional part to \[3, 4, 2\] and **a**'s integer part to 7.)  Finally, return **a**.
 5. Calculate floor(**bmax**), and set _bmaxi_ to the result.  Likewise, calculate floor(**bmin**) and set _bmini_ to the result.
@@ -289,8 +289,8 @@ The **RandUniformInRangePositive** algorithm generates a uniformly distributed P
     - _bmini_ is equal to **bmin**, and **a**'s integer part is equal to _bmini_ and less than _bmaxi_.
 8. (We now sample **a**'s fractional part.)  Set _i_ to 0 and _istart_ to 0. ( Then, _if **bmax** is known rational:_ set _bmaxf_ to **bmax** minus _bmaxi_, and _if **bmin** is known rational_, set _bminf_ to **bmin** minus _bmini_.)
 9. (This step is not crucial for correctness, but helps improve its efficiency.  It sets **a**'s fractional part to the initial digits shared by **bmin** and **bmax**.) If **a**'s integer part is equal to _bmini_ and _bmaxi_, then do the following in a loop:
-        1. Calculate the base-_&beta;_ digit at position _i_ of **bmax**'s and **bmin**'s fractional parts, and set _dmax_ and _dmin_ to those digits, respectively. (_If **bmax** is known rational:_ Do this step by setting _dmax_ to floor(_bmaxf_\*_&beta;_) and _dmin_ to floor(_bminf_\*_&beta;_).)
-        2. If _dmin_ equals _dmax_, append _dmin_ to **a**'s fractional part, then add 1 to _i_ (and, if **bmax**, **bmin**, or both are known to be rational, set _bmaxf_ to _bmaxf_\*_&beta;_&minus;_d_ and set _bminf_ to _bminf_\*_&beta;_&minus;_d_).  Otherwise, break from this loop and set _istart_ to _i_.
+        1. Calculate the base-_&beta;_ digit at position _i_ of **bmax**'s and **bmin**'s fractional parts, and set _dmax_ and _dmin_ to those digits, respectively. (_If **bmax** is known rational:_ Do this step by setting _dmax_ to floor(_bmaxf_&times;_&beta;_) and _dmin_ to floor(_bminf_&times;_&beta;_).)
+        2. If _dmin_ equals _dmax_, append _dmin_ to **a**'s fractional part, then add 1 to _i_ (and, if **bmax**, **bmin**, or both are known to be rational, set _bmaxf_ to _bmaxf_&times;_&beta;_&minus;_d_ and set _bminf_ to _bminf_&times;_&beta;_&minus;_d_).  Otherwise, break from this loop and set _istart_ to _i_.
 10. (Ensure the fractional part is greater than **bmin**'s.) Set _i_ to _istart_, then if **a**'s integer part is equal to _bmini_:
     1. Calculate the base-_&beta;_ digit at position _i_ of **bmin**'s fractional part, and set _dmin_ to that digit.
     2. If the digit at position _i_ of **a**'s fractional part is unsampled, set the digit at that position to a base-_&beta;_ digit chosen uniformly at random (for example, if _&beta;_ is 2, this is a number that is 1 or 0 with equal probability). (Positions start at 0 where 0 is the most significant digit after the point, 1 is the next, etc.)
@@ -299,8 +299,8 @@ The **RandUniformInRangePositive** algorithm generates a uniformly distributed P
     5. Add 1 to _i_ and go to the first substep.
 11. (Ensure the fractional part is less than **bmax**'s.) Set _i_ to _istart_, then if **a**'s integer part is equal to _bmaxi_:
     1. If _bmaxi_ is 0 and not equal to **bmax**, and if **a** has no digits in its fractional part, then do the following in a loop:
-        1. Calculate the base-_&beta;_ digit at position _i_ of **bmax**'s fractional part, and set _d_ to that digit. (_If **bmax** is known rational:_ Do this step by setting _d_ to floor(_bmaxf_\*_&beta;_).)
-        2. If _d_ is 0, append a 0-digit to **a**'s fractional part, then add 1 to _i_ (and, if **bmax** is known to be rational, set _bmaxf_ to _bmaxf_\*_&beta;_&minus;_d_).  Otherwise, break from this loop.
+        1. Calculate the base-_&beta;_ digit at position _i_ of **bmax**'s fractional part, and set _d_ to that digit. (_If **bmax** is known rational:_ Do this step by setting _d_ to floor(_bmaxf_&times;_&beta;_).)
+        2. If _d_ is 0, append a 0-digit to **a**'s fractional part, then add 1 to _i_ (and, if **bmax** is known to be rational, set _bmaxf_ to _bmaxf_&times;_&beta;_&minus;_d_).  Otherwise, break from this loop.
     2. Calculate the base-_&beta;_ digit at position _i_ of **bmax**'s fractional part, and set _dmax_ to that digit. (_If **bmax** is known rational:_ Do this step by multiplying _bmaxf_ by _&beta;_, then setting _dmax_ to floor(_bmaxf_), then subtracting _dmax_ from _bmaxf_.)
     3. If the digit at position _i_ of **a**'s fractional part is unsampled, set the digit at that position to a base-_&beta;_ digit chosen uniformly at random.
     4. Let _ad_ be the digit at position _i_ of **a**'s fractional part.  Return **a** if _ad_ is less than _dmax_.
@@ -359,10 +359,10 @@ The following algorithm (**UniformAdd**) shows how to add two uniform PSRNs (**a
 2. If **a** has fewer digits in its fractional part than **b** (or vice versa), sample enough digits (by setting them to uniform random digits, such as numbers that are each 1 or 0 with equal probability if **a** and **b** store binary, or base-2, digits) so that both PSRNs' fractional parts have the same number of digits.  Now, let _digitcount_ be the number of digits in **a**'s fractional part.
 3. Let _asign_ be &minus;1 if **a**'s sign is negative, or 1 otherwise.  Let _bsign_ be &minus;1 if **b**'s sign is negative, or 1 otherwise.  Let _afp_ be **a**'s integer and fractional parts packed into an integer, as explained in the example, and let _bfp_ be **b**'s integer and fractional parts packed the same way.  (For example, if **a** represents the number 83.12344..., _afp_ is 8312344.)  Let _base_ be the base of digits stored by **a** and **b**, such as 2 for binary or 10 for decimal.
 4. Calculate the following four numbers:
-    - _afp_\*_asign_ + _bfp_\*_bsign_.
-    - _afp_\*_asign_ + (_bfp_+1)\*_bsign_.
-    - (_afp_+1)\*_asign_ + _bfp_\*_bsign_.
-    - (_afp_+1)\*_asign_ + (_bfp_+1)\*_bsign_.
+    - _afp_&times;_asign_ + _bfp_&times;_bsign_.
+    - _afp_&times;_asign_ + (_bfp_+1)&times;_bsign_.
+    - (_afp_+1)&times;_asign_ + _bfp_&times;_bsign_.
+    - (_afp_+1)&times;_asign_ + (_bfp_+1)&times;_bsign_.
 5. Set _minv_ to the minimum and _maxv_ to the maximum of the four numbers just calculated.  These are lower and upper bounds to the result of applying interval addition to the PSRNs **a** and **b**. (For example, if **a** is 0.12344... and **b** is 0.38925..., their fractional parts are added to form **c** = 0.51269...., or the interval [0.51269, 0.51271].)  However, the resulting PSRN is not uniformly distributed in its interval, and this is what the rest of this algorithm will solve, since in fact, the distribution of numbers in the interval resembles the distribution of the sum of two uniform random variates.
 6. Once the four numbers are sorted from lowest to highest, let _midmin_ be the second number in the sorted order, and let _midmax_ be the third number in that order.
 7. Set _x_ to a uniform random integer in the interval [0, _maxv_&minus;_minv_).  If _x_ < _midmin_&minus;_minv_, set _dir_ to 0 (the left side of the sum density).  Otherwise, if _x_ > _midmax_&minus;_minv_, set _dir_ to 1 (the right side of the sum density).  Otherwise, do the following:
@@ -373,7 +373,7 @@ The following algorithm (**UniformAdd**) shows how to add two uniform PSRNs (**a
 9. Set _newdigits_ to 0, then set _y_ to a uniform random integer in the interval [0, _b_).
 10. If _dir_ is 0, set _lower_ to _pw_.  Otherwise, set _lower_ to _b_&minus;1&minus;_pw_.
 11. If _y_ is less than _lower_, do the following:
-     1. Set _s_ to _minv_ if _dir_ is 0, or _midmax_ otherwise, then set _s_ to _s_\*(_base_<sup>_newdigits_</sup>) + _pw_.
+     1. Set _s_ to _minv_ if _dir_ is 0, or _midmax_ otherwise, then set _s_ to _s_&times;(_base_<sup>_newdigits_</sup>) + _pw_.
      2. Create a new uniform PSRN, _ret_.  If _s_ is less than 0, set _s_ to abs(1 + _s_) and set _ret_'s sign to negative.  Otherwise, set _ret_'s sign to positive.
      3. Transfer the _digitcount_ + _newdigits_ least significant digits of _s_ to _ret_'s fractional part, then set _ret_'s integer part to floor($s/base^{digitcount+newdigits}$), then return _ret_.
 12. If _y_ is greater than _lower_ + 1, go to step 7. (This is a rejection event.)
@@ -389,8 +389,8 @@ The following algorithm (**UniformAddRational**) shows how to add a uniform PSRN
 2. If **a** has unsampled digits before the last sampled digit in its fractional part, set each of those unsampled digits to a digit chosen uniformly at random.   Now, let _digitcount_ be the number of digits in **a**'s fractional part.
 3. Let _asign_ be &minus;1 if **a**'s sign is negative or 1 otherwise.  Let _base_ be the base of digits stored in **a**'s fractional part (such as 2 for binary or 10 for decimal).  Set _absfrac_ to abs(**b**), then set _fraction_ to _absfrac_ &minus; floor(_absfrac_).
 4. Let _afp_ be **a**'s integer and fractional parts packed into an integer, as explained in the example.  (For example, if **a** represents the number 83.12344..., _afp_ is 8312344.)  Let _asign_ be &minus;1 if
-5. Set _ddc_ to _base_<sup>_dcount_</sup>, then set _lower_ to ((_afp_\*_asign_)/_ddc_)+**b** (using rational arithmetic), then set _upper_ to (((_afp_+1)\*_asign_)/_ddc_)+**b** (again using rational arithmetic).  Set _minv_ to min(_lower_, _upper_), and set _maxv_ to min(_lower_, _upper_).
-6. Set _newdigits_ to 0, then set _b_ to 1, then set _ddc_ to _base_<sup>_dcount_</sup>, then set _mind_ to floor(abs(_minv_\*_ddc_)), then set _maxd_ to floor(abs(_maxv_\*_ddc_)). (Outer bounds): Then set _rvstart_ to _mind_&minus;1 if _minv_ is less than 0, or _mind_ otherwise, then set _rvend_ to _maxd_ if _maxv_ is less than 0, or _maxd_+1 otherwise.
+5. Set _ddc_ to _base_<sup>_dcount_</sup>, then set _lower_ to ((_afp_&times;_asign_)/_ddc_)+**b** (using rational arithmetic), then set _upper_ to (((_afp_+1)&times;_asign_)/_ddc_)+**b** (again using rational arithmetic).  Set _minv_ to min(_lower_, _upper_), and set _maxv_ to min(_lower_, _upper_).
+6. Set _newdigits_ to 0, then set _b_ to 1, then set _ddc_ to _base_<sup>_dcount_</sup>, then set _mind_ to floor(abs(_minv_&times;_ddc_)), then set _maxd_ to floor(abs(_maxv_&times;_ddc_)). (Outer bounds): Then set _rvstart_ to _mind_&minus;1 if _minv_ is less than 0, or _mind_ otherwise, then set _rvend_ to _maxd_ if _maxv_ is less than 0, or _maxd_+1 otherwise.
 7. Set _rv_ to a uniform random integer in the interval [0, _rvend_&minus;_rvstart_), then set _rvs_ to _rv_ + _rvstart_.
 8. (Inner bounds.) Set _innerstart_ to _mind_ if _minv_ is less than 0, or _mind_+1 otherwise, then set _innerend_ to _maxd_&minus;1 if _maxv_ is less than 0, or _maxd_ otherwise.
 9. If _rvs_ is greater than _innerstart_ and less than _innerend_, then the algorithm is almost done, so do the following:
@@ -398,7 +398,7 @@ The following algorithm (**UniformAddRational**) shows how to add a uniform PSRN
     2. Transfer the _digitcount_ + _newdigits_ least significant digits of _rvs_ to _ret_'s fractional part, then set _ret_'s integer part to floor($rvs/base^{digitcount+newdigits}$), then return _ret_.
 10. If _rvs_ is equal to or less than _innerstart_ and (_rvs_+1)/_ddc_ (calculated using rational arithmetic) is less than or equal to _minv_, go to step 6.  (This is a rejection event.)
 11. If _rvs_/_ddc_ (calculated using rational arithmetic) is greater than or equal to _maxv_, go to step 6.  (This is a rejection event.)
-12. Add 1 to _newdigits_, then multiply _ddc_, _rvstart_, _rv_, and _rvend_ each by _base_, then set _mind_ to floor(abs(_minv_\*_ddc_)), then set _maxd_ to floor(abs(_maxv_\*_ddc_)), then add a digit chosen uniformly at random to _rv_, then set _rvs_ to _rv_+_rvstart_, then go to step 8.
+12. Add 1 to _newdigits_, then multiply _ddc_, _rvstart_, _rv_, and _rvend_ each by _base_, then set _mind_ to floor(abs(_minv_&times;_ddc_)), then set _maxd_ to floor(abs(_maxv_&times;_ddc_)), then add a digit chosen uniformly at random to _rv_, then set _rvs_ to _rv_+_rvstart_, then go to step 8.
 
 <a id=Multiplication></a>
 
@@ -409,8 +409,8 @@ The following algorithm (**UniformMultiplyRational**) shows how to multiply a un
 1. If **a** has unsampled digits before the last sampled digit in its fractional part, set each of those unsampled digits to a digit chosen uniformly at random.   Now, let _digitcount_ be the number of digits in **a**'s fractional part.
 2. Create a uniform PSRN, call it _ret_.  Set _ret_'s sign to be &minus;1 if **a**'s sign is positive and **b** is less than 0 or if **a**'s sign is negative and **b** is 0 or greater, or 1 otherwise, then set _ret_'s integer part to 0.  Let _base_ be the base of digits stored in **a**'s fractional part (such as 2 for binary or 10 for decimal).  Set _absfrac_ to abs(**b**), then set _fraction_ to _absfrac_ &minus; floor(_absfrac_).
 3. Let _afp_ be **a**'s integer and fractional parts packed into an integer, as explained in the example.  (For example, if **a** represents the number 83.12344..., _afp_ is 8312344.)
-4. Set _dcount_ to _digitcount_, then set _ddc_ to _base_<sup>_dcount_</sup>, then set _lower_ to (_afp_/_ddc_)\*_absfrac_ (using rational arithmetic), then set _upper_ to ((_afp_+1)/_ddc_)\*_absfrac_ (again using rational arithmetic).
-5. Set _rv_ to a uniform random integer in the interval [floor(_lower_\*_ddc_), floor(_upper_\*_ddc_)).
+4. Set _dcount_ to _digitcount_, then set _ddc_ to _base_<sup>_dcount_</sup>, then set _lower_ to (_afp_/_ddc_)&times;_absfrac_ (using rational arithmetic), then set _upper_ to ((_afp_+1)/_ddc_)&times;_absfrac_ (again using rational arithmetic).
+5. Set _rv_ to a uniform random integer in the interval [floor(_lower_&times;_ddc_), floor(_upper_&times;_ddc_)).
 6. Set _rvlower_ to _rv_/_ddc_ (as a rational number), then set _rvupper_ to (_rv_+1)/_ddc_ (as a rational number).
 7. If _rvlower_ is greater than or equal to _lower_ and _rvupper_ is less than _upper_, then the algorithm is almost done, so do the following: Transfer the _dcount_ least significant digits of _rv_ to _ret_'s fractional part (note that _ret_'s fractional part stores digits from most to least significant),  then set _ret_'s integer part to floor(_rv_/_base_<sup>_dcount_</sup>), then return _ret_. (For example, if _base_ is 10, _dcount_ is 4, and _rv_ is 342978, then _ret_'s fractional part is set to \[2, 9, 7, 8\], and _ret_'s integer part is set to 34.)
 8. If _rvlower_ is greater than _upper_ or if _rvupper_ is less than _lower_, go to step 4.
@@ -418,7 +418,7 @@ The following algorithm (**UniformMultiplyRational**) shows how to multiply a un
 
 Another algorithm (**UniformMultiply**) shows how to multiply two uniform PSRNs (**a** and **b**) is given in the appendix &mdash; the algorithm is complicated and it may be simpler to instead connect PSRNs with "constructive reals" (described earlier) that implement multiplication to arbitrary precision.
 
-> **Note:** Let _b_>0, _c_&ge;0, and _d_>0 be rational numbers where _d_>_c_. To generate the product of two uniform variates, one in [0, _b_] and the other in [_c_, _d_], the following algorithm can be used.<br>(1) Generate a uniform PSRN using **RandUniformFromReal** with parameter _b_\*(_d_&minus;_c_), call it **K**;<br>(2) Get the result of **UniformAddRational** with parameters **K** and _b_\*_c_, call it **M**;<br>(3) Generate a uniform PSRN using **RandUniform** with parameter **M**; return the PSRN.<br>Broadly speaking: "generate a uniform(0, _b_\*(_d_&minus;_c_)) random variate _X_, then return a uniform(0, _X_+_b_\*_c_) random variate".  See the [**appendix**](#Uniform_of_Uniforms_Produces_a_Product_of_Uniforms) for evidence that this algorithm works, at least when _c_ = 0.
+> **Note:** Let _b_>0, _c_&ge;0, and _d_>0 be rational numbers where _d_>_c_. To generate the product of two uniform variates, one in [0, _b_] and the other in [_c_, _d_], the following algorithm can be used.<br>(1) Generate a uniform PSRN using **RandUniformFromReal** with parameter _b_&times;(_d_&minus;_c_), call it **K**;<br>(2) Get the result of **UniformAddRational** with parameters **K** and _b_&times;_c_, call it **M**;<br>(3) Generate a uniform PSRN using **RandUniform** with parameter **M**; return the PSRN.<br>Broadly speaking: "generate a uniform(0, _b_&times;(_d_&minus;_c_)) random variate _X_, then return a uniform(0, _X_+_b_&times;_c_) random variate".  See the [**appendix**](#Uniform_of_Uniforms_Produces_a_Product_of_Uniforms) for evidence that this algorithm works, at least when _c_ = 0.
 
 <a id=Reciprocal_and_Division></a>
 
@@ -431,13 +431,13 @@ The following algorithm (**UniformReciprocal**) generates 1/**a**, where **a** i
 3. If **a** has no nonzero digit in its fractional part, and has an integer part of 0, then append a digit chosen uniformly at random to **a**'s fractional part. If that digit is 0, repeat this step. (This step is crucial for correctness when both PSRNs' intervals cover the number 0, since the distribution of their product is different from the usual case.)
 4. Let _afp_ be **a**'s integer and fractional parts packed into an integer, as explained in the example.  (For example, if **a** represents the number 83.12344..., _afp_ is 8312344.)
 5. (Calculate lower and upper bounds of 1/**a**, disregarding **a**'s sign.)  Set _dcount_ to _digitcount_, then set _ddc_ to _base_<sup>_dcount_</sup>, then set _lower_ to (_ddc_/(_afp_+1)), then set _upper_ to (_ddc_/_afp_).
-6. Set _lowerdc_ to floor(_lower_\*_ddc_).  If _lowerdc_ is 0, add 1 to _dcount_, multiply _ddc_ by _base_, then repeat this step. (This step too is important for correctness.)
-7. (_rv_ represents a tight interval between the lower and upper bounds, and _rv2_ represents a uniform random variate between 0 and 1 to compare with the density function for the reciprocal.) Set _rv_ to a uniform random integer in the interval [_lowerdc_, floor(_upper_\*_ddc_)).  Set _rv2_ to a uniform random integer in the interval [0, _lowerdc_).
+6. Set _lowerdc_ to floor(_lower_&times;_ddc_).  If _lowerdc_ is 0, add 1 to _dcount_, multiply _ddc_ by _base_, then repeat this step. (This step too is important for correctness.)
+7. (_rv_ represents a tight interval between the lower and upper bounds, and _rv2_ represents a uniform random variate between 0 and 1 to compare with the density function for the reciprocal.) Set _rv_ to a uniform random integer in the interval [_lowerdc_, floor(_upper_&times;_ddc_)).  Set _rv2_ to a uniform random integer in the interval [0, _lowerdc_).
 8. (Get the bounds of the tight interval _rv_.) Set _rvlower_ to _rv_/_ddc_, then set _rvupper_ to (_rv_+1)/_ddc_.
 9. If _rvlower_ is greater than or equal to _lower_ and _rvupper_ is less than _upper_:
     1. Set _rvd_ to _lowerdc_/_ddc_, then set _rvlower2_ to _rv2_/_lowerdc_, then set _rvupper2_ to (_rv2_+1)/_lowerdc_. (_rvlower2_ and _rvupper2_ are bounds of the uniform(0, 1) variate.)
-    2. (Compare with upper bounded density: _y_<sup>2</sup>/_x_<sup>2</sup>, where _y_ is the lower bound of 1/**a** and _x_ is between the lower and upper bounds.) If _rvupper2_ is less than (_rvd_\*_rvd_)/(_rvupper_\*_rvupper_), then the algorithm is almost done, so do the following: Transfer the _dcount_ least significant digits of _rv_ to _ret_'s fractional part (note that _ret_'s fractional part stores digits from most to least significant), then set _ret_'s integer part to floor(_rv_/_base_<sup>_dcount_</sup>), then return _ret_. (For example, if _base_ is 10, _dcount_ is 4, and _rv_ is 342978, then _ret_'s fractional part is set to \[2, 9, 7, 8\], and _ret_'s integer part is set to 34.)
-    3. (Compare with lower bounded density.) If _rvlower2_ is greater than (_rvd_\*_rvd_)/(_rvlower_\*_rvlower_), then abort these substeps and go to step 5. (This is a rejection event.)
+    2. (Compare with upper bounded density: _y_<sup>2</sup>/_x_<sup>2</sup>, where _y_ is the lower bound of 1/**a** and _x_ is between the lower and upper bounds.) If _rvupper2_ is less than (_rvd_&times;_rvd_)/(_rvupper_&times;_rvupper_), then the algorithm is almost done, so do the following: Transfer the _dcount_ least significant digits of _rv_ to _ret_'s fractional part (note that _ret_'s fractional part stores digits from most to least significant), then set _ret_'s integer part to floor(_rv_/_base_<sup>_dcount_</sup>), then return _ret_. (For example, if _base_ is 10, _dcount_ is 4, and _rv_ is 342978, then _ret_'s fractional part is set to \[2, 9, 7, 8\], and _ret_'s integer part is set to 34.)
+    3. (Compare with lower bounded density.) If _rvlower2_ is greater than (_rvd_&times;_rvd_)/(_rvlower_&times;_rvlower_), then abort these substeps and go to step 5. (This is a rejection event.)
 10. If _rvlower_ is greater than _upper_ or if _rvupper_ is less than _lower_, go to step 5. (This is a rejection event.)
 11. Multiply _rv_, _rv2_, _lowerdc_, and _ddc_ each by _base_, then add 1 to _dcount_, then add a digit chosen uniformly at random to _rv_, then add a digit chosen uniformly at random to _rv2_, then go to step 8.
 
@@ -527,7 +527,7 @@ The following shows how to implement **URandLessThanReal** when **b** is a fract
 6. Set _c_ to 1 if _num_ * _pt_ >= _den_, and 0 otherwise.
 7. Set _d2_ to floor(_num_ * _pt_ / _den_).  (In base 2, this is equivalent to setting _d2_ to _c_.)
 8. If _d1_ is less than _d2_, return either 1 if **a**'s sign is positive, or 0 otherwise.  If _d1_ is greater than _d2_, return either 0 if **a**'s sign is positive, or 1 otherwise.
-9. If _c_ is 1, set _num_ to _num_ \* _pt_ &minus; _den_ \* _d2_, then multiply _den_ by _pt_.
+9. If _c_ is 1, set _num_ to _num_ &times; _pt_ &minus; _den_ &times; _d2_, then multiply _den_ by _pt_.
 10. If _num_ is 0, return either 0 if **a**'s sign is positive, or 1 otherwise.
 11. Multiply _pt_ by _base_, add 1 to _i_, and go to step 5.
 
@@ -556,7 +556,7 @@ Finally, arithmetic with PSRNs may be possible if the result of the arithmetic i
 
 **Reusing PSRNs.** The arithmetic algorithms in this section may give incorrect results if the _same PSRN_ is used more than once in different runs of these algorithms.
 
-This issue happens in general when the original sampler uses the same random variate for different purposes in the algorithm (an example is "_W_\*_Y_, (1&minus;_W_)\*_Y_", where _W_ and _Y_ are independent random variates (Devroye 1986, p. 394\)[^26]).  In this case, if one PSRN spawns additional PSRNs (so that they become _dependent_ on the first), those additional PSRNs may become inaccurate once additional digits of the first PSRN are sampled uniformly at random. (This is not always the case, but it's hard to characterize when the additional PSRNs become inaccurate this way and when not.)
+This issue happens in general when the original sampler uses the same random variate for different purposes in the algorithm (an example is "_W_&times;_Y_, (1&minus;_W_)&times;_Y_", where _W_ and _Y_ are independent random variates (Devroye 1986, p. 394\)[^26]).  In this case, if one PSRN spawns additional PSRNs (so that they become _dependent_ on the first), those additional PSRNs may become inaccurate once additional digits of the first PSRN are sampled uniformly at random. (This is not always the case, but it's hard to characterize when the additional PSRNs become inaccurate this way and when not.)
 
 This issue is easy to see for the **UniformAddRational** or **UniformMultiplyRational** algorithm when it's called more than once with the same PSRN and the same rational number:  although the same random variate ought to be returned each time, in reality different variates will be generated this way with probability 1, especially when additional digits are sampled from them afterwards.
 
@@ -1466,7 +1466,7 @@ The sampler's description has the following skeleton.
 >
 >     For example, if _f_ is (_t1_<sup>2</sup>+_t2_<sup>2</sup>&minus;1), which describes a quarter disk, **InShape** should build two intervals, namely _t1_ = \[_c1_/_S_, (_c1_+1)/_S_\] and _t2_ = \[_c2_/_S_, (_c2_+1)/_S_\], and evaluate _f_(_t1_, _t2_) using interval arithmetic.
 >
->     One thing to point out, though: If _f_ calls the exp(_x_) function where _x_ can potentially have a high absolute value, say 10000 or higher, the exp function can run a very long time in order to calculate proper bounds for the result, since the number of digits in exp(_x_) grows linearly with _x_.  In this case, it may help to transform the inequality to its logarithmic version.  For example, by applying ln(.) to each side of the inequality _y_<sup>2</sup> &le; exp(&minus;(_x_/_y_)<sup>2</sup>/2), the inequality becomes 2\*ln(_y_) &le; &minus;(_x_/_y_)<sup>2</sup>/2 and thus becomes 2\*ln(_y_) + (_x_/_y_)<sup>2</sup>/2 &le; 0 and thus becomes 4\*ln(_y_) + (_x_/_y_)<sup>2</sup> &le; 0.
+>     One thing to point out, though: If _f_ calls the exp(_x_) function where _x_ can potentially have a high absolute value, say 10000 or higher, the exp function can run a very long time in order to calculate proper bounds for the result, since the number of digits in exp(_x_) grows linearly with _x_.  In this case, it may help to transform the inequality to its logarithmic version.  For example, by applying ln(.) to each side of the inequality _y_<sup>2</sup> &le; exp(&minus;(_x_/_y_)<sup>2</sup>/2), the inequality becomes 2&times;ln(_y_) &le; &minus;(_x_/_y_)<sup>2</sup>/2 and thus becomes 2&times;ln(_y_) + (_x_/_y_)<sup>2</sup>/2 &le; 0 and thus becomes 4&times;ln(_y_) + (_x_/_y_)<sup>2</sup> &le; 0.
 > 4. If the shape is such that every axis-aligned line segment that begins in one face of the hypercube and ends in another face crosses the shape at most once, ignoring the segment's endpoints (an example is an axis-aligned quarter of a circular disk where the disk's center is (0, 0)), then **InShape** can return&mdash;
 >     - _YES_ if all the box's corners are in the shape;
 >     - _NO_ if none of the box's corners are in the shape; and
@@ -1474,7 +1474,7 @@ The sampler's description has the following skeleton.
 >
 >     If **InShape** uses rational interval arithmetic, it can build an interval per dimension _per corner_, evaluate the shape for each corner individually and with an accuracy that increases as _S_ increases, and treat a corner as inside or outside the shape only if the result of the evaluation clearly indicates that.  Using the example of a quarter disk, **InShape** can build eight intervals, namely an _x_- and _y_-interval for each of the four corners; evaluate (_x_<sup>2</sup>+_y_<sup>2</sup>&minus;1) for each corner; and return _YES_ only if all four results have upper bounds less than or equal to 0, _NO_ only if all four results have lower bounds greater than 0, and _MAYBE_ in any other case.
 > 5. If **InShape** expresses a shape in the form of a [**_signed distance function_**](https://en.wikipedia.org/wiki/Signed_distance_function), namely a function that describes the closest distance from any point in space to the shape's boundary, it can return&mdash;
->     - _YES_ if the signed distance (or an upper bound of such distance) at each of the box's corners, after dividing their coordinates by _S_, is less than or equal to &minus;_&sigma;_ (where _&sigma;_ is an upper bound for sqrt(_N_)/(_S_\*2), such as 1/_S_);
+>     - _YES_ if the signed distance (or an upper bound of such distance) at each of the box's corners, after dividing their coordinates by _S_, is less than or equal to &minus;_&sigma;_ (where _&sigma;_ is an upper bound for sqrt(_N_)/(_S_&times;2), such as 1/_S_);
 >     - _NO_ if the signed distance (or a lower bound of such distance) at each of the box's corners is greater than _&sigma;_; and
 >     - _MAYBE_ in any other case, or if the function is unsure.
 > 6. **InShape** implementations can also involve a shape's _implicit curve_ or _algebraic curve_ equation (for closed curves), its _implicit surface_ equation (for closed surfaces), or its _signed distance field_ (a quantized version of a signed distance function).
@@ -1486,9 +1486,9 @@ The sampler's description has the following skeleton.
 >
 > **Examples:**
 >
-> - The following example generates a point inside a quarter diamond (centered at (0, ..., 0), "radius" _k_ where _k_ is an integer greater than 0): Let _d1_, ..., _dN_ be _k_. Let **InShape** return _YES_ if ((_c1_+1) + ... + (_cN_+1)) < _S_\*_k_; _NO_ if (_c1_ + ... + _cN_) > _S_\*_k_; and _MAYBE_ otherwise.  For _N_=2, the acceptance rate (see note 5) is 1/2.  For a full diamond, step 5.3 in the algorithm is done for each of the _N_ dimensions.
-> - The following example generates a point inside a quarter hypersphere (centered at (0, ..., 0), radius _k_ where _k_ is an integer greater than 0): Let _d1_, ..., _dN_ be _k_. Let **InShape** return _YES_ if ((_c1_+1)<sup>2</sup> + ... + (_cN_+1)<sup>2</sup>) < (_S_\*_k_)<sup>2</sup>; _NO_ if (_c1_<sup>2</sup> + ... + _cN_<sup>2</sup>) > (_S_\*_k_)<sup>2</sup>; and _MAYBE_ otherwise.  For _N_=2, the acceptance rate (see note 5) is _&pi;_/4. For a full hypersphere with radius 1, step 5.3 in the algorithm is done for each of the _N_ dimensions.  In the case of a 2-dimensional disk, this algorithm thus adapts the well-known rejection technique of generating x- and y-coordinates until X<sup>2</sup>+Y<sup>2</sup> < 1 (for example, Devroye (1986, p. 230 ff.)[^26]).
-> - The following example generates a point inside a quarter _astroid_ (centered at (0, ..., 0), radius _k_ where _k_ is an integer greater than 0): Let _d1_, ..., _dN_ be _k_. Let **InShape** return _YES_ if ((_sk_&minus;_c1_&minus;1)<sup>2</sup> + ... + (_sk_&minus;_cN_&minus;1)<sup>2</sup>) > _sk_<sup>2</sup>; _NO_ if ((_sk_&minus;_c1_)<sup>2</sup> + ... + (_sk_&minus;_cN_)<sup>2</sup>) < _sk_<sup>2</sup>; and _MAYBE_ otherwise, where _sk_ = _S_\*_k_.  For _N_=2, the acceptance rate (see note 5) is 1 &minus; _&pi;_/4. For a full astroid, step 5.3 in the algorithm is done for each of the _N_ dimensions.
+> - The following example generates a point inside a quarter diamond (centered at (0, ..., 0), "radius" _k_ where _k_ is an integer greater than 0): Let _d1_, ..., _dN_ be _k_. Let **InShape** return _YES_ if ((_c1_+1) + ... + (_cN_+1)) < _S_&times;_k_; _NO_ if (_c1_ + ... + _cN_) > _S_&times;_k_; and _MAYBE_ otherwise.  For _N_=2, the acceptance rate (see note 5) is 1/2.  For a full diamond, step 5.3 in the algorithm is done for each of the _N_ dimensions.
+> - The following example generates a point inside a quarter hypersphere (centered at (0, ..., 0), radius _k_ where _k_ is an integer greater than 0): Let _d1_, ..., _dN_ be _k_. Let **InShape** return _YES_ if ((_c1_+1)<sup>2</sup> + ... + (_cN_+1)<sup>2</sup>) < (_S_&times;_k_)<sup>2</sup>; _NO_ if (_c1_<sup>2</sup> + ... + _cN_<sup>2</sup>) > (_S_&times;_k_)<sup>2</sup>; and _MAYBE_ otherwise.  For _N_=2, the acceptance rate (see note 5) is _&pi;_/4. For a full hypersphere with radius 1, step 5.3 in the algorithm is done for each of the _N_ dimensions.  In the case of a 2-dimensional disk, this algorithm thus adapts the well-known rejection technique of generating x- and y-coordinates until X<sup>2</sup>+Y<sup>2</sup> < 1 (for example, Devroye (1986, p. 230 ff.)[^26]).
+> - The following example generates a point inside a quarter _astroid_ (centered at (0, ..., 0), radius _k_ where _k_ is an integer greater than 0): Let _d1_, ..., _dN_ be _k_. Let **InShape** return _YES_ if ((_sk_&minus;_c1_&minus;1)<sup>2</sup> + ... + (_sk_&minus;_cN_&minus;1)<sup>2</sup>) > _sk_<sup>2</sup>; _NO_ if ((_sk_&minus;_c1_)<sup>2</sup> + ... + (_sk_&minus;_cN_)<sup>2</sup>) < _sk_<sup>2</sup>; and _MAYBE_ otherwise, where _sk_ = _S_&times;_k_.  For _N_=2, the acceptance rate (see note 5) is 1 &minus; _&pi;_/4. For a full astroid, step 5.3 in the algorithm is done for each of the _N_ dimensions.
 
 <a id=Building_an_Arbitrary_Precision_Sampler></a>
 
@@ -1540,7 +1540,7 @@ The beta sampler in this document shows one case of a general approach to simula
     - _f_(_&lambda;_) is constant on its domain, or
     - _f_(_&lambda;_) is continuous and polynomially bounded on its domain (polynomially bounded means that both _f_(_&lambda;_) and 1&minus;_f_(_&lambda;_) are greater than or equal to min(_&lambda;_<sup>_n_</sup>, (1&minus;_&lambda;_)<sup>_n_</sup>) for some integer _n_),
 
-   and they show that 2 \* _&lambda;_, where 0 &le; _&lambda;_ &lt; 1/2, is one function that does not admit a Bernoulli factory.  _f_(_&lambda;_) can be a constant, including an irrational number; see "[**Algorithms for Specific Constants**](https://peteroupc.github.io/bernoulli.html#Algorithms_for_Specific_Constants)" for ways to simulate constant probabilities.
+   and they show that 2 &times; _&lambda;_, where 0 &le; _&lambda;_ &lt; 1/2, is one function that does not admit a Bernoulli factory.  _f_(_&lambda;_) can be a constant, including an irrational number; see "[**Algorithms for Specific Constants**](https://peteroupc.github.io/bernoulli.html#Algorithms_for_Specific_Constants)" for ways to simulate constant probabilities.
 3. If the PSRN is accepted, optionally fill the PSRN with uniform random digits as necessary to give its fractional part _n_ digits (similarly to **FillGeometricBag** above), where _n_ is a precision parameter, then return the PSRN.
 
 However, the speed of this algorithm depends crucially on the mode (highest point) of _f_(_&lambda;_) with 0 &le; _&lambda;_ &le; 1.[^33]  As the mode approaches 0, the average rejection rate increases.  Effectively, this step generates a point uniformly at random in a 1 &times; 1 area in space.  If the mode is close to 0, _f_ will cover only a tiny portion of this area, so that the chance is high that the generated point will fall outside the area of _f_ and have to be rejected.
@@ -1571,7 +1571,7 @@ The following is an arbitrary-precision sampler for the Rayleigh distribution wi
 2. Run the **ExpMinus** algorithm with parameter (_k_ * 2 + 1)/_y_.  If it returns 1, go to step 3.  Otherwise, add 1 to _k_ and repeat this step.
 3. (Now, the piece located at [_k_, _k_ + 1) is sampled.)  Create a uniform PSRN with a positive sign and an integer part of 0.
 4. Set _ky_ to _k_ * _k_ / _y_.
-5. (Now simulating exp(&minus;_U_<sup>2</sup>/_y_), exp(&minus;_k_<sup>2</sup>/_y_) , exp(&minus;_U_\*_k_\*2/_y_), as well as a scaled-down version of _U_ + _k_, where _U_ is the number built up by the uniform PSRN.) Call the **ExpMinus** algorithm with parameter _k\*y_, then call the **exp(&minus;(_&lambda;_\*_z_))** with _z_ = 1/_y_ and _&lambda;_ representing a coin that does: "Run **SampleGeometricBag** on the uniform PSRN twice, and return 1 if both flips return 1, or 0 otherwise", then run the **algorithm for exp(&minus;(_&lambda;_\* _z_))** with _z_= floor(_k_ * 2 / _y_), and _&lambda;_ being a coin that does: "Run **SampleGeometricBag** on the uniform PSRN once, then return the result", then call the **subalgorithm** given later with the uniform PSRN and _k_ = _k_.  If all of these calls return 1, the uniform PSRN was accepted.  Otherwise, remove all digits from the uniform PSRN's fractional part and go to step 4.
+5. (Now simulating exp(&minus;_U_<sup>2</sup>/_y_), exp(&minus;_k_<sup>2</sup>/_y_) , exp(&minus;_U_&times;_k_&times;2/_y_), as well as a scaled-down version of _U_ + _k_, where _U_ is the number built up by the uniform PSRN.) Call the **ExpMinus** algorithm with parameter _k&times;y_, then call the **exp(&minus;(_&lambda;_&times;_z_))** with _z_ = 1/_y_ and _&lambda;_ representing a coin that does: "Run **SampleGeometricBag** on the uniform PSRN twice, and return 1 if both flips return 1, or 0 otherwise", then run the **algorithm for exp(&minus;(_&lambda;_&times; _z_))** with _z_= floor(_k_ * 2 / _y_), and _&lambda;_ being a coin that does: "Run **SampleGeometricBag** on the uniform PSRN once, then return the result", then call the **subalgorithm** given later with the uniform PSRN and _k_ = _k_.  If all of these calls return 1, the uniform PSRN was accepted.  Otherwise, remove all digits from the uniform PSRN's fractional part and go to step 4.
 7. If the uniform PSRN, call it _ret_, was accepted by step 5, set _ret_'s integer part to _k_, then optionally fill _ret_ with uniform random digits as necessary to give its fractional part the desired number of digits (similarly to **FillGeometricBag**), and return _ret_.
 
 The subalgorithm below simulates a probability equal to (_U_+_k_)/_base_<sup>_z_</sup>, where _U_ is the number built by the uniform PSRN, _base_ is the base (radix) of digits stored by that PSRN, _k_ is zero or a positive integer, and _z_ is the number of significant digits in _k_ (for this purpose, _z_ is 0 if _k_ is 0).
@@ -1724,7 +1724,7 @@ Notice the following:
 
 - All these Bernstein coefficients are rational numbers, and the sampler may have to determine whether an event is true with probability equal to a Bernstein coefficient.  For rational numbers like these, it is possible to determine this exactly (using only random bits), using the **ZeroOrOne** method given in my [**article on randomization and sampling methods**](https://peteroupc.github.io/randomfunc.html#Boolean_True_False_Conditions).
 - The first and last piece of the PDF have predictable Bernstein coefficients.  Namely the coefficients are as follows:
-    - Piece 0: 0, 0, ..., 0, 1/((_n_ &minus; 1)!), where (_n_ &minus; 1)! = 1\*2\*3\*...\*(_n_&minus;1).
+    - Piece 0: 0, 0, ..., 0, 1/((_n_ &minus; 1)!), where (_n_ &minus; 1)! = 1 &times; 2&times;3&times;...&times;(_n_&minus;1).
     - Piece _n_ &minus; 1: 1/((_n_ &minus; 1)!), 0, 0, ..., 0.
 
 If the areas of the PDF's pieces are known in advance (and SymPy makes them easy to find as the `find_areas` method shows), then the sampler could be modified as follows, since each piece is now chosen with probability proportional to the chance that a random variate there will be sampled:
@@ -1910,7 +1910,7 @@ The following is a reimplementation of an example from Devroye's book _Non-Unifo
 1. Call the **kthsmallest** algorithm with `n = 2` and `k = 2`, but without filling it with digits at the last step.  Let _ret_ be the result.
 2. Set _m_ to 1.
 3. Call the **kthsmallest** algorithm with `n = 2` and `k = 2`, but without filling it with digits at the last step.  Let _u_ be the result.
-4. With probability 4/(4\*_m_\*_m_ + 2\*_m_), call the **URandLess** algorithm with parameters _u_ and _ret_ in that order, and if that call returns 1, call the **algorithm for &pi; / 4**, described in "[**Bernoulli Factory Algorithms**](https://peteroupc.github.io/bernoulli.html)", twice, and if both of these calls return 1, add 1 to _m_ and go to step 3.  (Here, an erratum in the algorithm on page 129 of the book is incorporated.)
+4. With probability 4/(4&times;_m_&times;_m_ + 2&times;_m_), call the **URandLess** algorithm with parameters _u_ and _ret_ in that order, and if that call returns 1, call the **algorithm for &pi; / 4**, described in "[**Bernoulli Factory Algorithms**](https://peteroupc.github.io/bernoulli.html)", twice, and if both of these calls return 1, add 1 to _m_ and go to step 3.  (Here, an erratum in the algorithm on page 129 of the book is incorporated.)
 5. If _m_ is odd[^38], optionally fill _ret_ with uniform random digits as necessary to give its fractional part the desired number of digits  (similarly to **FillGeometricBag**), and return _ret_.
 6. If _m_ is even[^39], go to step 1.
 
@@ -1990,7 +1990,7 @@ The algorithm follows.
     - If _x_ is a rational number and a power of 2, this step can be implemented by generating blocks of _b_ numbers that are each 1 or 0 with equal probability until a **nonzero** block of numbers is generated this way, then setting _k_ to the number of **all-zero** blocks of numbers generated this way.
     - If _x_ is a uniform PSRN, this step is implemented as follows: Run the first subalgorithm (later in this section) repeatedly until a run returns 0.  Set _k_ to the number of runs that returned 1 this way.
 2. (The rest of the algorithm samples the fractional part.) Create _f_, a uniform PSRN with a positive sign, an empty fractional part, and an integer part of 0.
-3. Create a _&mu;_ input coin that does the following: "Call **SampleGeometricBag** on _f_, then run the **algorithm for ln(1+_y_/_z_)** (given in "Bernoulli Factory Algorithms") with _y_/_z_ = 1/1.  If both calls return 1, return 1.  Otherwise, return 0." (This simulates the probability _&lambda;_ = _f_\*ln(2).)   Then:
+3. Create a _&mu;_ input coin that does the following: "Call **SampleGeometricBag** on _f_, then run the **algorithm for ln(1+_y_/_z_)** (given in "Bernoulli Factory Algorithms") with _y_/_z_ = 1/1.  If both calls return 1, return 1.  Otherwise, return 0." (This simulates the probability _&lambda;_ = _f_&times;ln(2).)   Then:
     - If _x_ is a rational number, but not a power of 2, also create a _&nu;_ input coin that does the following: "Call **SampleGeometricBag** on _f_, then run the **algorithm for ln(1 + _y_/_z_)** with _y_/_z_ = (_x_&minus;2<sup>_b_</sup>)/2<sup>_b_</sup>.  If both calls return 1, return 1.  Otherwise, return 0."
     - If _x_ is a uniform PSRN, also create a _&rho;_ input coin that does the following: "Return the result of the second subalgorithm (later in this section), given _x_ and _b_", and a _&nu;_ input coin that does the following: "Call **SampleGeometricBag** on _f_, then run the **algorithm for ln(1 + _&lambda;_)**, using the _&rho;_ input coin.  If both calls return 1, return 1.  Otherwise, return 0."
 4. Call the **ExpMinus** algorithm with parameter _&mu;_ (using the _&mu;_ input coin), _b_ times.  If a _&nu;_ input coin was created in step 3, run the same algorithm once, using the _&nu;_ input coin.  If all these calls return 1, accept _f_.  If _f_ is accepted this way, set _f_'s integer part to _k_, then optionally fill _f_ with uniform random digits as necessary to give its fractional part the desired number of digits (similarly to **FillGeometricBag**), then return _f_.
@@ -2002,7 +2002,7 @@ The following generator for the **rate ln(2)** is a special case of the previous
 
 1. (Samples the integer part of the random variate.  This will be geometrically distributed with parameter 1/2.) Generate numbers that are each 1 or 0 with equal probability until a zero is generated this way.  Set _k_ to the number of ones generated this way.
 2. (The rest of the algorithm samples the fractional part.) Create _f_, a uniform PSRN with integer part 0 and a positive sign.
-3. Create an input coin that does the following: "Call **SampleGeometricBag** on _f_, then run the **algorithm for ln(1+_y_/_z_)** (given in "Bernoulli Factory Algorithms") with _y_/_z_ = 1/1.  If both calls return 1, return 1.  Otherwise, return 0." (This simulates the probability _&lambda;_ = _f_\*ln(2).)
+3. Create an input coin that does the following: "Call **SampleGeometricBag** on _f_, then run the **algorithm for ln(1+_y_/_z_)** (given in "Bernoulli Factory Algorithms") with _y_/_z_ = 1/1.  If both calls return 1, return 1.  Otherwise, return 0." (This simulates the probability _&lambda;_ = _f_&times;ln(2).)
 4. Run the **ExpMinus** algorithm with parameter _&lambda;_, using the input coin from the previous step.  If the call returns 1, accept _f_.  If _f_ is accepted this way, set _f_'s integer part to _k_, then optionally fill _f_ with uniform random digits as necessary to give its fractional part the desired number of digits (similarly to **FillGeometricBag**), then return _f_.
 5. If _f_ was not accepted by the previous step, go to step 2.
 
@@ -2080,8 +2080,8 @@ The following example generates a point inside a quarter [**_rectellipse_**](htt
 Use the algorithm in "[**Uniform Distribution Inside N-Dimensional Shapes**](#Uniform_Distribution_Inside_N_Dimensional_Shapes)", except:
 
 - Let **InShape** return&mdash;
-    - _YES_ if (_&sigma;_\*_x1_\*_y1_)<sup>2</sup>/(_d1_\*_d2_)<sup>2</sup> &minus; (_x2_/_d1_)<sup>2</sup> &minus; (_y2_/_d2_)<sup>2</sup> + 1 > 0,
-    - _NO_ if (_&sigma;_\*_x2_\*_y2_)<sup>2</sup>/(_d1_\*_d2_)<sup>2</sup> &minus; (_x1_/_d1_)<sup>2</sup> &minus; (_y1_/_d2_)<sup>2</sup> + 1 < 0, and
+    - _YES_ if (_&sigma;_&times;_x1_&times;_y1_)<sup>2</sup>/(_d1_&times;_d2_)<sup>2</sup> &minus; (_x2_/_d1_)<sup>2</sup> &minus; (_y2_/_d2_)<sup>2</sup> + 1 > 0,
+    - _NO_ if (_&sigma;_&times;_x2_&times;_y2_)<sup>2</sup>/(_d1_&times;_d2_)<sup>2</sup> &minus; (_x1_/_d1_)<sup>2</sup> &minus; (_y1_/_d2_)<sup>2</sup> + 1 < 0, and
     - _MAYBE_ otherwise,
 
     where _x1_ = _C1_/_S_, _x2_ = (_C1_+1)/_S_, _y1_ = _C2_/_S_, and _y2_ = (_C2_+1)/_S_ (these four values define the bounds, along the X and Y dimensions, of the box passed to **InShape**).
@@ -2313,13 +2313,13 @@ The following are some additional articles I have written on the topic of random
 
 [^21]: [**Brassard, G., Devroye, L., Gravel, C., "Remote Sampling with Applications to General Entanglement Simulation"**](https://scholar.google.com/scholar?q=Brassard,+G.,+Devroye,+L.,+Gravel,+C.,+Remote+Sampling+with+Applications+to+General+Entanglement+Simulation), _Entropy_ 2019(21)(92), doi:10.3390/e21010092.
 
-[^22]: Note that _ak_ \* _&beta;_<sup>&minus;(_i_ + 1)</sup> is not just within _&beta;_<sup>&minus;(_i_ + 1)</sup> of its "true" result's absolute value, but also not more than that value.  Hence _ak_ >= _bk_ + 1 rather than _ak_ >= _bk_ + 2.
+[^22]: Note that _ak_ &times; _&beta;_<sup>&minus;(_i_ + 1)</sup> is not just within _&beta;_<sup>&minus;(_i_ + 1)</sup> of its "true" result's absolute value, but also not more than that value.  Hence _ak_ >= _bk_ + 1 rather than _ak_ >= _bk_ + 2.
 
 [^23]: A. Habibizad Navin, Fesharaki, M.N., Teshnelab, M. and Mirnia, M., 2007. "Data oriented modeling of uniform random variable: Applied approach". _World Academy Science Engineering Technology_, 21, pp.382-385.
 
 [^24]: [**Nezhad, R.F., Effatparvar, M., Rahimzadeh, M., 2013. "Designing a Universal Data-Oriented Random Number Generator"**](https://scholar.google.com/scholar?q=Nezhad,+R.F.,+Effatparvar,+M.,+Rahimzadeh,+M.,+2013.+Designing+a+Universal+Data-Oriented+Random+Number+Generator), _International Journal of Modern Education and Computer Science_ 2013(2), pp. 19-24.
 
-[^25]: In effect, for each supported integer _n_, the tree gives the probabilities of getting a value in \[_n_\*_p_, (_n_+1)\*_p_\], where _p_ is the resolution of the tree such as 1/100000.
+[^25]: In effect, for each supported integer _n_, the tree gives the probabilities of getting a value in \[_n_&times;_p_, (_n_+1)&times;_p_\], where _p_ is the resolution of the tree such as 1/100000.
 
 [^26]: Devroye, L., [**_Non-Uniform Random Variate Generation_**](http://luc.devroye.org/rnbookindex.html), 1986.
 
@@ -2337,17 +2337,17 @@ The following are some additional articles I have written on the topic of random
 
 [^33]: More specifically, the _essential supremum_, that is, the function's highest point in \[0, 1\] ignoring zero-volume, or measure-zero, sets.  However, the mode is also correct here, since discontinuous PDFs don't admit Bernoulli factories, as required by step 2.
 
-[^34]: choose(_n_, _k_) = (1\*2\*3\*...\*_n_)/((1\*...\*_k_)\*(1\*...\*(_n_&minus;_k_))) =  _n_!/(_k_! * (_n_ &minus; _k_)!) is a _binomial coefficient_, or the number of ways to choose _k_ out of _n_ labeled items.  It can be calculated, for example, by calculating _i_/(_n_&minus;_i_+1) for each integer _i_ satisfying _n_&minus;_k_+1 &le; _i_ &le; _n_, then multiplying the results (Yannis Manolopoulos. 2002. "[**Binomial coefficient computation: recursion or iteration?**](https://doi.org/10.1145/820127.820168)", SIGCSE Bull. 34, 4 (December 2002), 65–67).  For every _m_&gt;0, choose(_m_, 0) = choose(_m_, _m_) = 1 and choose(_m_, 1) = choose(_m_, _m_&minus;1) = _m_; also, in this document, choose(_n_, _k_) is 0 when _k_ is less than 0 or greater than _n_.
+[^34]: choose(_n_, _k_) = (1 &times; 2&times;3&times;...&times;_n_)/((1&times;...&times;_k_)&times;(1&times;...&times;(_n_&minus;_k_))) =  _n_!/(_k_! * (_n_ &minus; _k_)!) is a _binomial coefficient_, or the number of ways to choose _k_ out of _n_ labeled items.  It can be calculated, for example, by calculating _i_/(_n_&minus;_i_+1) for each integer _i_ satisfying _n_&minus;_k_+1 &le; _i_ &le; _n_, then multiplying the results (Yannis Manolopoulos. 2002. "[**Binomial coefficient computation: recursion or iteration?**](https://doi.org/10.1145/820127.820168)", SIGCSE Bull. 34, 4 (December 2002), 65–67).  For every _m_&gt;0, choose(_m_, 0) = choose(_m_, _m_) = 1 and choose(_m_, 1) = choose(_m_, _m_&minus;1) = _m_; also, in this document, choose(_n_, _k_) is 0 when _k_ is less than 0 or greater than _n_.
 
-[^35]: _n_! = 1\*2\*3\*...\*_n_ is also known as _n_ factorial; in this document, (0!) = 1.
+[^35]: _n_! = 1 &times; 2&times;3&times;...&times;_n_ is also known as _n_ factorial; in this document, (0!) = 1.
 
 [^36]: Goyal, V. and Sigman, K., 2012. On simulating a class of Bernstein polynomials. ACM Transactions on Modeling and Computer Simulation (TOMACS), 22(2), pp.1-5.
 
 [^37]: [**S. Ray, P.S.V. Nataraj, "A Matrix Method for Efficient Computation of Bernstein Coefficients"**](https://scholar.google.com/scholar?q=S.+Ray,+P.S.V.+Nataraj,+A+Matrix+Method+for+Efficient+Computation+of+Bernstein+Coefficients), _Reliable Computing_ 17(1), 2012.
 
-[^38]: "_x_ is odd" means that _x_ is an integer and not divisible by 2.  This is true if _x_ &minus; 2\*floor(_x_/2) equals 1, or if _x_ is an integer and the least significant bit of abs(_x_) is 1.
+[^38]: "_x_ is odd" means that _x_ is an integer and not divisible by 2.  This is true if _x_ &minus; 2&times;floor(_x_/2) equals 1, or if _x_ is an integer and the least significant bit of abs(_x_) is 1.
 
-[^39]: "_x_ is even" means that _x_ is an integer and divisible by 2.  This is true if _x_ &minus; 2\*floor(_x_/2) equals 0, or if _x_ is an integer and the least significant bit of abs(_x_) is 0.
+[^39]: "_x_ is even" means that _x_ is an integer and divisible by 2.  This is true if _x_ &minus; 2&times;floor(_x_/2) equals 0, or if _x_ is an integer and the least significant bit of abs(_x_) is 0.
 
 [^40]: [**Bringmann, K. and Friedrich, T., 2013, July. "Exact and efficient generation of geometric random variates and random graphs"**](https://scholar.google.com/scholar?q=Bringmann,+K.+and+Friedrich,+T.,+2013,+July.+Exact+and+efficient+generation+of+geometric+random+variates+and+random+graphs), in _International Colloquium on Automata, Languages, and Programming_ (pp. 267-278).
 
@@ -2433,7 +2433,7 @@ The algorithm currently works only if each PSRN's fractional part has at least o
      1. Append a digit chosen uniformly at random to **a**'s fractional part.  Do the same for **b**.
      2. If either **a** or **b** has an integer part of 0 and a fractional part with no nonzero digits, go to the previous substep.
 4. Let _afp_ be **a**'s integer and fractional parts packed into an integer, as explained in the example, and let _bfp_ be **b**'s integer and fractional parts packed the same way.  (For example, if **a** represents the number 83.12344..., _afp_ is 8312344.)  Let _digitcount_ be the number of digits in **a**'s fractional part.
-5. Calculate _n1_ = _afp_\*_bfp_, _n2_ = _afp_\*(_bfp_+1), _n3_ = (_afp_+1)\*_bfp_, and _n4_ = (_afp_+1)\*(_bfp_+1).
+5. Calculate _n1_ = _afp_&times;_bfp_, _n2_ = _afp_&times;(_bfp_+1), _n3_ = (_afp_+1)&times;_bfp_, and _n4_ = (_afp_+1)&times;(_bfp_+1).
 6. Set _minv_ to _n1_ and _maxv_ to _n2_.  Set _midmin_ to min(_n2_, _n3_) and _midmax_ to max(_n2_, _n3_).
     - <small>The numbers _minv_ and _maxv_ are lower and upper bounds to the result of applying interval multiplication to the PSRNs **a** and **b**. For example, if **a** is 0.12344... and **b** is 0.38925..., their fractional parts are added to form **c** = 0.51269...., or the interval [0.51269, 0.51271].  However, the resulting PSRN is not uniformly distributed in its interval.  In the case of multiplication the distribution is almost a trapezoid whose domain is the interval \[_minv_, _maxv_\] and whose top is delimited by _midmin_ and _midmax_. (See note 1 at the end of this section.)</small>
 7. Create a new uniform PSRN, _ret_.  If **a**'s sign is negative and **b**'s sign is negative, or vice versa, set _ret_'s sign to negative.  Otherwise, set _ret_'s sign to positive.
@@ -2444,12 +2444,12 @@ The algorithm currently works only if each PSRN's fractional part has at least o
      3. If _z_ &ge; _midmin_ &minus; _minv_ (right side), set _psrn_'s integer part to _x_ &minus; _midmax_, then run **subalgorithm 2** given later, with the parameters _maxv_, _midmax_ and _psrn_. (The subalgorithm returns 1 with probability ln(_maxv_/(_midmax_+_psrn_)).)
      4. If subalgorithm 1 or 2 returns 1, the algorithm succeeds, so do the following:
          1. Set _s_ to _ru_.
-         2. Transfer the _n_\*2 least significant digits of _s_ to _ret_'s fractional part, where _n_ is the number of digits in **a**'s fractional part.  (Note that _ret_'s fractional part stores digits from most to least significant.)
+         2. Transfer the _n_&times;2 least significant digits of _s_ to _ret_'s fractional part, where _n_ is the number of digits in **a**'s fractional part.  (Note that _ret_'s fractional part stores digits from most to least significant.)
          3. Append the digits in _psrn_'s fractional part to the end of _ret_'s fractional part.
-         4. Set _ret_'s integer part to floor(_s_/_base_<sup>_n_\*2</sup>).  (For example, if _base_ is 10, _n_\*2 is 4, and _s_ is 342978, then _ret_'s fractional part is set to \[2, 9, 7, 8\], and _ret_'s integer part is set to 34.)  Finally, return _ret_.
+         4. Set _ret_'s integer part to floor(_s_/_base_<sup>_n_&times;2</sup>).  (For example, if _base_ is 10, _n_&times;2 is 4, and _s_ is 342978, then _ret_'s fractional part is set to \[2, 9, 7, 8\], and _ret_'s integer part is set to 34.)  Finally, return _ret_.
      5. If subalgorithm 1 or 2 returns 0, abort these substeps and go to step 8.
 10. (If we reach here, we have reached the middle part of the trapezoid, which is flat and uniform.) If _n2_ > _n3_, run **subalgorithm 3** given later, with the parameter _afp_ (returns 1 with probability ln(1+1/_afp_)).  Otherwise, run **subalgorithm 3** with the parameter _bfp_ (returns 1 with probability ln(1+1/_bfp_)).  In either case, if the subalgorithm returns 0, go to step 8.
-11. (The algorithm succeeds.) Set _s_ to _minv_ + _z_, then transfer the (_n_\*2) least significant digits of _s_ to _ret_'s fractional part, then set _ret_'s integer part to floor(_s_/_base_<sup>_n_\*2</sup>), then return _ret_.
+11. (The algorithm succeeds.) Set _s_ to _minv_ + _z_, then transfer the (_n_&times;2) least significant digits of _s_ to _ret_'s fractional part, then set _ret_'s integer part to floor(_s_/_base_<sup>_n_&times;2</sup>), then return _ret_.
 
 The following subalgorithms are used by **UniformMultiply**.  They all involve the same underlying function, ln(1+_x_), with an [**algorithm**](https://peteroupc.github.io/bernoulli.html#ln_1___lambda) mentioned in the page "Bernoulli Factory Algorithms".
 
@@ -2478,12 +2478,12 @@ This section contains evidence that the algorithm given in the note in the secti
 
 The probability density function (PDF) for a uniform(_&alpha;_, _&beta;_) random variate is 1/(_&beta;_&minus;_&alpha;_) if _x_ is in [_&alpha;_, _&beta;_], and 0 elsewhere.  It will be called UPDF(_x_, _&alpha;_, _&beta;_) here.
 
-Let _K_ = _b_\*(_d_&minus;_c_).  To show the result, we find two PDFs as described later.
+Let _K_ = _b_&times;(_d_&minus;_c_).  To show the result, we find two PDFs as described later.
 
-- To find the PDF for the algorithm, find the expected value of UPDF(_x_, 0, _Z_+_b_\*_c_), where _Z_ is distributed as uniform(0, _K_).  This is done by finding the integral (area under the graph) with respect to _z_ of UPDF(_x_, 0, _z_+_b_\*_c_)\*UPDF(_z_, 0, _K_) in the interval [0, _K_\] (the set of values _Z_ can take on).  The result is `PDF1(x) = ln(b**2*c**2 - b**2*c*d + (b*c - b*d)*min(b*(-c + d), max(0, -b*c + x)))/(b*c - b*d) - ln(b**2*c**2 - b**2*c*d + b*(-c + d)*(b*c - b*d))/(b*c - b*d)`.
-- The second PDF is the PDF for the product of two uniform random variates, one in [0, _b_] and the other in [_c_, _d_].  By Rohatgi's formula (see also (Glen et al. 2004\)[^57]), it can be found by finding the integral with respect to _z_ of UPDF(_z_, 0, _b_)\*UPDF(_x_/_z_, _c_, _d_)/_z_, in the interval [0, &infin;) (noting that _z_ is never negative here).  The result is `PDF2(x) = (ln(max(c,x/b)) - ln(max(c,d,x/b)))/(b*c-b*d)`.
+- To find the PDF for the algorithm, find the expected value of UPDF(_x_, 0, _Z_+_b_&times;_c_), where _Z_ is distributed as uniform(0, _K_).  This is done by finding the integral (area under the graph) with respect to _z_ of UPDF(_x_, 0, _z_+_b_&times;_c_)&times;UPDF(_z_, 0, _K_) in the interval [0, _K_\] (the set of values _Z_ can take on).  The result is `PDF1(x) = ln(b**2*c**2 - b**2*c*d + (b*c - b*d)*min(b*(-c + d), max(0, -b*c + x)))/(b*c - b*d) - ln(b**2*c**2 - b**2*c*d + b*(-c + d)*(b*c - b*d))/(b*c - b*d)`.
+- The second PDF is the PDF for the product of two uniform random variates, one in [0, _b_] and the other in [_c_, _d_].  By Rohatgi's formula (see also (Glen et al. 2004\)[^57]), it can be found by finding the integral with respect to _z_ of UPDF(_z_, 0, _b_)&times;UPDF(_x_/_z_, _c_, _d_)/_z_, in the interval [0, &infin;) (noting that _z_ is never negative here).  The result is `PDF2(x) = (ln(max(c,x/b)) - ln(max(c,d,x/b)))/(b*c-b*d)`.
 
-Now it must be shown that `PDF1` and `PDF2` are equal whenever _x_ is in the interval (0, _b_\*_d_).  Subtracting one PDF from the other and simplifying, it is seen that:
+Now it must be shown that `PDF1` and `PDF2` are equal whenever _x_ is in the interval (0, _b_&times;_d_).  Subtracting one PDF from the other and simplifying, it is seen that:
 
 - Both PDFs are equal at least when _c_ = 0 (and when _b_, _d_, and _x_ are all greater than 0), and they are equal in all calculations so far when _b_, _c_, and _d_ are replaced with specific values.
 - The simplified difference between the PDFs has an integral equal to 0, which strongly suggests the PDFs are equal (this is not conclusive because the simplified difference can be negative).
@@ -2548,9 +2548,9 @@ The Cauchy sampler given earlier demonstrates the _ratio-of-uniforms_ technique 
 This algorithm works for every univariate (one-variable) distribution as long as&mdash;
 
 - _PDF_(_x_) (either the distribution's PDF or a function proportional to the PDF) is continuous "almost everywhere" on its domain,
-- both _PDF_(_x_) and _x_<sup>2</sup>\*_PDF_(_x_) have a maximum on that domain, and
+- both _PDF_(_x_) and _x_<sup>2</sup>&times;_PDF_(_x_) have a maximum on that domain, and
 - either&mdash;
-    - the distribution's ratio-of-uniforms shape (the transformed PDF) is covered entirely by the rectangle [0, ceil(_d1_)]&times;[0, ceil(_d2_)], where _d1_ is not less than the maximum of abs(_x_)\*sqrt(_PDF_(_x_)) on its domain, and _d2_ is not less than the maximum of sqrt(_PDF_(_x_)) on its domain, or
+    - the distribution's ratio-of-uniforms shape (the transformed PDF) is covered entirely by the rectangle [0, ceil(_d1_)]&times;[0, ceil(_d2_)], where _d1_ is not less than the maximum of abs(_x_)&times;sqrt(_PDF_(_x_)) on its domain, and _d2_ is not less than the maximum of sqrt(_PDF_(_x_)) on its domain, or
     - half of that shape is covered this way and the shape is symmetric about the v-.
 
 The algorithm follows.
@@ -2576,9 +2576,9 @@ This algorithm appears here in the appendix rather than in the main text, becaus
 >
 > **Examples:**
 >
-> 1. For the normal distribution, _PDF_ is proportional to exp(&minus;_x_<sup>2</sup>/2), so that _z_ after a logarithmic transformation (see next section) becomes 4\*ln(_v_) + (_u_/_v_)<sup>2</sup>, and since the distribution's ratio-of-uniforms shape is symmetric about the v-, the return value's sign is positive or negative with equal probability.
-> 2. For the standard lognormal distribution ([**Gibrat's distribution**](https://mathworld.wolfram.com/GibratsDistribution.html)), _PDF_(_x_) is proportional to exp(&minus;(ln(_x_))<sup>2</sup>/2)/_x_, so that _z_ after a logarithmic transformation becomes 2\*ln(_v_)&minus;(&minus;ln(_u_/_v_)<sup>2</sup>/2 &minus; ln(_u_/_v_)), and the returned PSRN has a positive sign.
-> 3. For the gamma distribution with shape parameter _a_ > 1, _PDF_(_x_) is proportional to _x_<sup>_a_&minus;1</sup>\*exp(&minus;_x_), so that _z_ after a logarithmic transformation becomes 2\*ln(_v_)&minus;(_a_&minus;1)\*ln(_u_/_v_)&minus;(_u_/_v_), or 0 if _u_ or _v_ is 0, and the returned PSRN has a positive sign.
+> 1. For the normal distribution, _PDF_ is proportional to exp(&minus;_x_<sup>2</sup>/2), so that _z_ after a logarithmic transformation (see next section) becomes 4&times;ln(_v_) + (_u_/_v_)<sup>2</sup>, and since the distribution's ratio-of-uniforms shape is symmetric about the v-, the return value's sign is positive or negative with equal probability.
+> 2. For the standard lognormal distribution ([**Gibrat's distribution**](https://mathworld.wolfram.com/GibratsDistribution.html)), _PDF_(_x_) is proportional to exp(&minus;(ln(_x_))<sup>2</sup>/2)/_x_, so that _z_ after a logarithmic transformation becomes 2&times;ln(_v_)&minus;(&minus;ln(_u_/_v_)<sup>2</sup>/2 &minus; ln(_u_/_v_)), and the returned PSRN has a positive sign.
+> 3. For the gamma distribution with shape parameter _a_ > 1, _PDF_(_x_) is proportional to _x_<sup>_a_&minus;1</sup>&times;exp(&minus;_x_), so that _z_ after a logarithmic transformation becomes 2&times;ln(_v_)&minus;(_a_&minus;1)&times;ln(_u_/_v_)&minus;(_u_/_v_), or 0 if _u_ or _v_ is 0, and the returned PSRN has a positive sign.
 
 <a id=Setting_Digits_by_Digit_Probabilities></a>
 
@@ -2610,7 +2610,7 @@ Case 2 has several special cases, including:
 - The fractional part of an exponential random variate with rate 1 (_w_ = &minus;1; (Devroye and Gravel 2020\)[^3]).
 - More general, the fractional part of an exponential variate with rate _&lambda;_ (_w_ = &minus;_&lambda;_).
 - 1 minus the fractional part of an exponential variate with rate _w_ when _w_ > 0.
-- _a_<sub>_j_</sub> = _y_<sup>_v_/2<sup>_j_</sup></sup>/(1 + _y_<sup>_v_/2<sup>_j_</sup></sup>), with _w_ = ln(_y_)\*_v_ where _y_ > 0 and _v_ are constants.
+- _a_<sub>_j_</sub> = _y_<sup>_v_/2<sup>_j_</sup></sup>/(1 + _y_<sup>_v_/2<sup>_j_</sup></sup>), with _w_ = ln(_y_)&times;_v_ where _y_ > 0 and _v_ are constants.
 
 <a id=Security_Considerations></a>
 

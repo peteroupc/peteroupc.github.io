@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/exporand.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/exporand.html">
 <meta name="citation_title" content="Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions">
-<meta name="dc.date" content="2026-12-06">
-<meta name="citation_date" content="2026/12/06">
-<meta name="citation_publication_date" content="2026/12/06">
-<meta name="citation_online_date" content="2026/12/06">
+<meta name="dc.date" content="2026-12-07">
+<meta name="citation_date" content="2026/12/07">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_online_date" content="2026/12/07">
 <meta property="og:title" content="Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions">
 <meta property="og:description" content="Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions">
 <meta name="description" content="Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="partially-sampled-random-numbers-for-accurate-sampling-of-continuous-distributions">Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions</h1><p>This version of the document is dated 2026-12-06.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="partially-sampled-random-numbers-for-accurate-sampling-of-continuous-distributions">Partially-Sampled Random Numbers for Accurate Sampling of Continuous Distributions</h1><p>This version of the document is dated 2026-12-07.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -327,8 +327,8 @@
   <p><strong>Examples:</strong></p>
 
   <ol>
-    <li>To represent a point on the edge of a circle, a PSRN can store a random variate in the interval [0, 2*<em>π</em>), via the <strong>RandUniformFromReal</strong> method, given later, for 2*<em>π</em> (for example, it can store an integer part of 2 and a fractional part of [1, 3, 5] and thus represent a number in the interval [2.135, 2.136]), and the number stored this way indicates the distance on the circular arc relative to its starting position.  A program that cares about the point’s-, x-, and y-coordinates can then generate enough digits of the PSRN to compute an approximation of cos(<em>P</em>) and sin(<em>P</em>), respectively, to the desired accuracy, where <em>P</em> is the number stored by the PSRN.  (However, the direct use of mathematical functions such as <code>cos</code> and <code>sin</code> is outside the scope of this document.)</li>
-    <li>Example 1 is trivial, because each point on the interval maps evenly to a point on the circle.  But this is not true in general: an interval’s or box’s points don’t map evenly to points on a curve or surface in general.  For example, take two PSRNs describing the u- and v-coordinates of a 3 dimensional cone’s surface: [1.135, 1.136] for U and [0.288, 0.289] for V, and the cone’s-coordinates are X = U*cos(V), Y = U*sin(V), Z = U. In this example, the PSRNs form a box that’s mapped to a small part of the cone surface.  However, the points in the box don’t map to the cone evenly this way, so generating enough digits to calculate X, Y, and Z to the desired accuracy will not sample uniformly from that part of the cone without more work (see Williamson (1987)<sup id="fnref:16"><a href="#fn:16" class="footnote" rel="footnote" role="doc-noteref">16</a></sup> for one solution).</li>
+    <li>To represent a point on the edge of a circle, a PSRN can store a random variate in the interval [0, 2×<em>π</em>), via the <strong>RandUniformFromReal</strong> method, given later, for 2×<em>π</em> (for example, it can store an integer part of 2 and a fractional part of [1, 3, 5] and thus represent a number in the interval [2.135, 2.136]), and the number stored this way indicates the distance on the circular arc relative to its starting position.  A program that cares about the point’s-, x-, and y-coordinates can then generate enough digits of the PSRN to compute an approximation of $\cos(P)$ and $\sin(P)$, respectively, to the desired accuracy, where <em>P</em> is the number stored by the PSRN.  (However, the direct use of mathematical functions such as <code>cos</code> and <code>sin</code> is outside the scope of this document.)</li>
+    <li>Example 1 is trivial, because each point on the interval maps evenly to a point on the circle.  But this is not true in general: an interval’s or box’s points don’t map evenly to points on a curve or surface in general.  For example, take two PSRNs describing the u- and v-coordinates of a 3 dimensional cone’s surface: [1.135, 1.136] for U and [0.288, 0.289] for V, and the cone’s-coordinates are $X = U \cos(V)$, $Y = U \sin(V)$, $Z = U$. In this example, the PSRNs form a box that’s mapped to a small part of the cone surface.  However, the points in the box don’t map to the cone evenly this way, so generating enough digits to calculate X, Y, and Z to the desired accuracy will not sample uniformly from that part of the cone without more work (see Williamson (1987)<sup id="fnref:16"><a href="#fn:16" class="footnote" rel="footnote" role="doc-noteref">16</a></sup> for one solution).</li>
     <li>For algorithms that sample uniformly on a general curve with arbitrary accuracy, see Chalkis et al. (2022)<sup id="fnref:17"><a href="#fn:17" class="footnote" rel="footnote" role="doc-noteref">17</a></sup></li>
   </ol>
 </blockquote>
@@ -386,7 +386,7 @@
   <li>Special case: If <strong>bmax</strong> and <strong>bmin</strong> are rational numbers and each of their denominators is a power of <em>β</em>, including 1 (where <em>β</em> is the desired digit base, or radix, of the uniform PSRN, such as 10 for decimal or 2 for binary), then do the following:
     <ol>
       <li>Let <em>denom</em> be <strong>bmax</strong>’s or <strong>bmin</strong>’s denominator, whichever is greater.</li>
-      <li>Set <em>c1</em> to floor(<strong>bmax</strong>*<em>denom</em>) and <em>c2</em> to floor((<strong>bmax</strong>−<strong>bmin</strong>)*<em>denom</em>).</li>
+      <li>Set <em>c1</em> to floor(<strong>bmax</strong>×<em>denom</em>) and <em>c2</em> to floor((<strong>bmax</strong>−<strong>bmin</strong>)×<em>denom</em>).</li>
       <li>If <em>c2</em> is greater than 1, add to <em>c1</em> an integer chosen uniformly at random in [0, <em>c2</em>) (note that <em>c2</em> is excluded).</li>
       <li>Let <em>d</em> be the base-_β_ logarithm of <em>denom</em> (this is equivalent to finding the minimum number of base-_β_ digits needed to store <em>denom</em> and subtracting 1). Transfer <em>c1</em>’s least significant digits to <strong>a</strong>’s fractional part; the variable <em>d</em> tells how many digits to transfer to each PSRN this way. Then set <strong>a</strong>’s sign to positive and <strong>a</strong>’s integer part to floor(<em>c1</em>/<em>β</em><sup><em>d</em></sup>). (For example, if <em>β</em> is 10, <em>d</em> is 3, and <em>c1</em> is 7342, set <strong>a</strong>’s fractional part to [3, 4, 2] and <strong>a</strong>’s integer part to 7.)  Finally, return <strong>a</strong>.</li>
     </ol>
@@ -401,8 +401,8 @@
   </li>
   <li>(We now sample <strong>a</strong>’s fractional part.)  Set <em>i</em> to 0 and <em>istart</em> to 0. ( Then, <em>if <strong>bmax</strong> is known rational:</em> set <em>bmaxf</em> to <strong>bmax</strong> minus <em>bmaxi</em>, and <em>if <strong>bmin</strong> is known rational</em>, set <em>bminf</em> to <strong>bmin</strong> minus <em>bmini</em>.)</li>
   <li>(This step is not crucial for correctness, but helps improve its efficiency.  It sets <strong>a</strong>’s fractional part to the initial digits shared by <strong>bmin</strong> and <strong>bmax</strong>.) If <strong>a</strong>’s integer part is equal to <em>bmini</em> and <em>bmaxi</em>, then do the following in a loop:
-     1. Calculate the base-_β_ digit at position <em>i</em> of <strong>bmax</strong>’s and <strong>bmin</strong>’s fractional parts, and set <em>dmax</em> and <em>dmin</em> to those digits, respectively. (<em>If <strong>bmax</strong> is known rational:</em> Do this step by setting <em>dmax</em> to floor(<em>bmaxf</em>*<em>β</em>) and <em>dmin</em> to floor(<em>bminf</em>*<em>β</em>).)
-     2. If <em>dmin</em> equals <em>dmax</em>, append <em>dmin</em> to <strong>a</strong>’s fractional part, then add 1 to <em>i</em> (and, if <strong>bmax</strong>, <strong>bmin</strong>, or both are known to be rational, set <em>bmaxf</em> to <em>bmaxf</em>*<em>β</em>−<em>d</em> and set <em>bminf</em> to <em>bminf</em>*<em>β</em>−<em>d</em>).  Otherwise, break from this loop and set <em>istart</em> to <em>i</em>.</li>
+     1. Calculate the base-_β_ digit at position <em>i</em> of <strong>bmax</strong>’s and <strong>bmin</strong>’s fractional parts, and set <em>dmax</em> and <em>dmin</em> to those digits, respectively. (<em>If <strong>bmax</strong> is known rational:</em> Do this step by setting <em>dmax</em> to floor(<em>bmaxf</em>×<em>β</em>) and <em>dmin</em> to floor(<em>bminf</em>×<em>β</em>).)
+     2. If <em>dmin</em> equals <em>dmax</em>, append <em>dmin</em> to <strong>a</strong>’s fractional part, then add 1 to <em>i</em> (and, if <strong>bmax</strong>, <strong>bmin</strong>, or both are known to be rational, set <em>bmaxf</em> to <em>bmaxf</em>×<em>β</em>−<em>d</em> and set <em>bminf</em> to <em>bminf</em>×<em>β</em>−<em>d</em>).  Otherwise, break from this loop and set <em>istart</em> to <em>i</em>.</li>
   <li>(Ensure the fractional part is greater than <strong>bmin</strong>’s.) Set <em>i</em> to <em>istart</em>, then if <strong>a</strong>’s integer part is equal to <em>bmini</em>:
     <ol>
       <li>Calculate the base-_β_ digit at position <em>i</em> of <strong>bmin</strong>’s fractional part, and set <em>dmin</em> to that digit.</li>
@@ -416,8 +416,8 @@
     <ol>
       <li>If <em>bmaxi</em> is 0 and not equal to <strong>bmax</strong>, and if <strong>a</strong> has no digits in its fractional part, then do the following in a loop:
         <ol>
-          <li>Calculate the base-_β_ digit at position <em>i</em> of <strong>bmax</strong>’s fractional part, and set <em>d</em> to that digit. (<em>If <strong>bmax</strong> is known rational:</em> Do this step by setting <em>d</em> to floor(<em>bmaxf</em>*<em>β</em>).)</li>
-          <li>If <em>d</em> is 0, append a 0-digit to <strong>a</strong>’s fractional part, then add 1 to <em>i</em> (and, if <strong>bmax</strong> is known to be rational, set <em>bmaxf</em> to <em>bmaxf</em>*<em>β</em>−<em>d</em>).  Otherwise, break from this loop.</li>
+          <li>Calculate the base-_β_ digit at position <em>i</em> of <strong>bmax</strong>’s fractional part, and set <em>d</em> to that digit. (<em>If <strong>bmax</strong> is known rational:</em> Do this step by setting <em>d</em> to floor(<em>bmaxf</em>×<em>β</em>).)</li>
+          <li>If <em>d</em> is 0, append a 0-digit to <strong>a</strong>’s fractional part, then add 1 to <em>i</em> (and, if <strong>bmax</strong> is known to be rational, set <em>bmaxf</em> to <em>bmaxf</em>×<em>β</em>−<em>d</em>).  Otherwise, break from this loop.</li>
         </ol>
       </li>
       <li>Calculate the base-_β_ digit at position <em>i</em> of <strong>bmax</strong>’s fractional part, and set <em>dmax</em> to that digit. (<em>If <strong>bmax</strong> is known rational:</em> Do this step by multiplying <em>bmaxf</em> by <em>β</em>, then setting <em>dmax</em> to floor(<em>bmaxf</em>), then subtracting <em>dmax</em> from <em>bmaxf</em>.)</li>
@@ -494,10 +494,10 @@
   <li>Let <em>asign</em> be −1 if <strong>a</strong>’s sign is negative, or 1 otherwise.  Let <em>bsign</em> be −1 if <strong>b</strong>’s sign is negative, or 1 otherwise.  Let <em>afp</em> be <strong>a</strong>’s integer and fractional parts packed into an integer, as explained in the example, and let <em>bfp</em> be <strong>b</strong>’s integer and fractional parts packed the same way.  (For example, if <strong>a</strong> represents the number 83.12344…, <em>afp</em> is 8312344.)  Let <em>base</em> be the base of digits stored by <strong>a</strong> and <strong>b</strong>, such as 2 for binary or 10 for decimal.</li>
   <li>Calculate the following four numbers:
     <ul>
-      <li><em>afp</em>*<em>asign</em> + <em>bfp</em>*<em>bsign</em>.</li>
-      <li><em>afp</em>*<em>asign</em> + (<em>bfp</em>+1)*<em>bsign</em>.</li>
-      <li>(<em>afp</em>+1)*<em>asign</em> + <em>bfp</em>*<em>bsign</em>.</li>
-      <li>(<em>afp</em>+1)*<em>asign</em> + (<em>bfp</em>+1)*<em>bsign</em>.</li>
+      <li><em>afp</em>×<em>asign</em> + <em>bfp</em>×<em>bsign</em>.</li>
+      <li><em>afp</em>×<em>asign</em> + (<em>bfp</em>+1)×<em>bsign</em>.</li>
+      <li>(<em>afp</em>+1)×<em>asign</em> + <em>bfp</em>×<em>bsign</em>.</li>
+      <li>(<em>afp</em>+1)×<em>asign</em> + (<em>bfp</em>+1)×<em>bsign</em>.</li>
     </ul>
   </li>
   <li>Set <em>minv</em> to the minimum and <em>maxv</em> to the maximum of the four numbers just calculated.  These are lower and upper bounds to the result of applying interval addition to the PSRNs <strong>a</strong> and <strong>b</strong>. (For example, if <strong>a</strong> is 0.12344… and <strong>b</strong> is 0.38925…, their fractional parts are added to form <strong>c</strong> = 0.51269…., or the interval [0.51269, 0.51271].)  However, the resulting PSRN is not uniformly distributed in its interval, and this is what the rest of this algorithm will solve, since in fact, the distribution of numbers in the interval resembles the distribution of the sum of two uniform random variates.</li>
@@ -514,7 +514,7 @@
   <li>If <em>dir</em> is 0, set <em>lower</em> to <em>pw</em>.  Otherwise, set <em>lower</em> to <em>b</em>−1−<em>pw</em>.</li>
   <li>If <em>y</em> is less than <em>lower</em>, do the following:
     <ol>
-      <li>Set <em>s</em> to <em>minv</em> if <em>dir</em> is 0, or <em>midmax</em> otherwise, then set <em>s</em> to <em>s</em>*(<em>base</em><sup><em>newdigits</em></sup>) + <em>pw</em>.</li>
+      <li>Set <em>s</em> to <em>minv</em> if <em>dir</em> is 0, or <em>midmax</em> otherwise, then set <em>s</em> to <em>s</em>×(<em>base</em><sup><em>newdigits</em></sup>) + <em>pw</em>.</li>
       <li>Create a new uniform PSRN, <em>ret</em>.  If <em>s</em> is less than 0, set <em>s</em> to abs(1 + <em>s</em>) and set <em>ret</em>’s sign to negative.  Otherwise, set <em>ret</em>’s sign to positive.</li>
       <li>Transfer the <em>digitcount</em> + <em>newdigits</em> least significant digits of <em>s</em> to <em>ret</em>’s fractional part, then set <em>ret</em>’s integer part to floor($s/base^{digitcount+newdigits}$), then return <em>ret</em>.</li>
     </ol>
@@ -537,8 +537,8 @@
   <li>If <strong>a</strong> has unsampled digits before the last sampled digit in its fractional part, set each of those unsampled digits to a digit chosen uniformly at random.   Now, let <em>digitcount</em> be the number of digits in <strong>a</strong>’s fractional part.</li>
   <li>Let <em>asign</em> be −1 if <strong>a</strong>’s sign is negative or 1 otherwise.  Let <em>base</em> be the base of digits stored in <strong>a</strong>’s fractional part (such as 2 for binary or 10 for decimal).  Set <em>absfrac</em> to abs(<strong>b</strong>), then set <em>fraction</em> to <em>absfrac</em> − floor(<em>absfrac</em>).</li>
   <li>Let <em>afp</em> be <strong>a</strong>’s integer and fractional parts packed into an integer, as explained in the example.  (For example, if <strong>a</strong> represents the number 83.12344…, <em>afp</em> is 8312344.)  Let <em>asign</em> be −1 if</li>
-  <li>Set <em>ddc</em> to <em>base</em><sup><em>dcount</em></sup>, then set <em>lower</em> to ((<em>afp</em>*<em>asign</em>)/<em>ddc</em>)+<strong>b</strong> (using rational arithmetic), then set <em>upper</em> to (((<em>afp</em>+1)*<em>asign</em>)/<em>ddc</em>)+<strong>b</strong> (again using rational arithmetic).  Set <em>minv</em> to min(<em>lower</em>, <em>upper</em>), and set <em>maxv</em> to min(<em>lower</em>, <em>upper</em>).</li>
-  <li>Set <em>newdigits</em> to 0, then set <em>b</em> to 1, then set <em>ddc</em> to <em>base</em><sup><em>dcount</em></sup>, then set <em>mind</em> to floor(abs(<em>minv</em>*<em>ddc</em>)), then set <em>maxd</em> to floor(abs(<em>maxv</em>*<em>ddc</em>)). (Outer bounds): Then set <em>rvstart</em> to <em>mind</em>−1 if <em>minv</em> is less than 0, or <em>mind</em> otherwise, then set <em>rvend</em> to <em>maxd</em> if <em>maxv</em> is less than 0, or <em>maxd</em>+1 otherwise.</li>
+  <li>Set <em>ddc</em> to <em>base</em><sup><em>dcount</em></sup>, then set <em>lower</em> to ((<em>afp</em>×<em>asign</em>)/<em>ddc</em>)+<strong>b</strong> (using rational arithmetic), then set <em>upper</em> to (((<em>afp</em>+1)×<em>asign</em>)/<em>ddc</em>)+<strong>b</strong> (again using rational arithmetic).  Set <em>minv</em> to min(<em>lower</em>, <em>upper</em>), and set <em>maxv</em> to min(<em>lower</em>, <em>upper</em>).</li>
+  <li>Set <em>newdigits</em> to 0, then set <em>b</em> to 1, then set <em>ddc</em> to <em>base</em><sup><em>dcount</em></sup>, then set <em>mind</em> to floor(abs(<em>minv</em>×<em>ddc</em>)), then set <em>maxd</em> to floor(abs(<em>maxv</em>×<em>ddc</em>)). (Outer bounds): Then set <em>rvstart</em> to <em>mind</em>−1 if <em>minv</em> is less than 0, or <em>mind</em> otherwise, then set <em>rvend</em> to <em>maxd</em> if <em>maxv</em> is less than 0, or <em>maxd</em>+1 otherwise.</li>
   <li>Set <em>rv</em> to a uniform random integer in the interval [0, <em>rvend</em>−<em>rvstart</em>), then set <em>rvs</em> to <em>rv</em> + <em>rvstart</em>.</li>
   <li>(Inner bounds.) Set <em>innerstart</em> to <em>mind</em> if <em>minv</em> is less than 0, or <em>mind</em>+1 otherwise, then set <em>innerend</em> to <em>maxd</em>−1 if <em>maxv</em> is less than 0, or <em>maxd</em> otherwise.</li>
   <li>If <em>rvs</em> is greater than <em>innerstart</em> and less than <em>innerend</em>, then the algorithm is almost done, so do the following:
@@ -549,7 +549,7 @@
   </li>
   <li>If <em>rvs</em> is equal to or less than <em>innerstart</em> and (<em>rvs</em>+1)/<em>ddc</em> (calculated using rational arithmetic) is less than or equal to <em>minv</em>, go to step 6.  (This is a rejection event.)</li>
   <li>If <em>rvs</em>/<em>ddc</em> (calculated using rational arithmetic) is greater than or equal to <em>maxv</em>, go to step 6.  (This is a rejection event.)</li>
-  <li>Add 1 to <em>newdigits</em>, then multiply <em>ddc</em>, <em>rvstart</em>, <em>rv</em>, and <em>rvend</em> each by <em>base</em>, then set <em>mind</em> to floor(abs(<em>minv</em>*<em>ddc</em>)), then set <em>maxd</em> to floor(abs(<em>maxv</em>*<em>ddc</em>)), then add a digit chosen uniformly at random to <em>rv</em>, then set <em>rvs</em> to <em>rv</em>+<em>rvstart</em>, then go to step 8.</li>
+  <li>Add 1 to <em>newdigits</em>, then multiply <em>ddc</em>, <em>rvstart</em>, <em>rv</em>, and <em>rvend</em> each by <em>base</em>, then set <em>mind</em> to floor(abs(<em>minv</em>×<em>ddc</em>)), then set <em>maxd</em> to floor(abs(<em>maxv</em>×<em>ddc</em>)), then add a digit chosen uniformly at random to <em>rv</em>, then set <em>rvs</em> to <em>rv</em>+<em>rvstart</em>, then go to step 8.</li>
 </ol>
 
 <p><a id="Multiplication"></a></p>
@@ -562,8 +562,8 @@
   <li>If <strong>a</strong> has unsampled digits before the last sampled digit in its fractional part, set each of those unsampled digits to a digit chosen uniformly at random.   Now, let <em>digitcount</em> be the number of digits in <strong>a</strong>’s fractional part.</li>
   <li>Create a uniform PSRN, call it <em>ret</em>.  Set <em>ret</em>’s sign to be −1 if <strong>a</strong>’s sign is positive and <strong>b</strong> is less than 0 or if <strong>a</strong>’s sign is negative and <strong>b</strong> is 0 or greater, or 1 otherwise, then set <em>ret</em>’s integer part to 0.  Let <em>base</em> be the base of digits stored in <strong>a</strong>’s fractional part (such as 2 for binary or 10 for decimal).  Set <em>absfrac</em> to abs(<strong>b</strong>), then set <em>fraction</em> to <em>absfrac</em> − floor(<em>absfrac</em>).</li>
   <li>Let <em>afp</em> be <strong>a</strong>’s integer and fractional parts packed into an integer, as explained in the example.  (For example, if <strong>a</strong> represents the number 83.12344…, <em>afp</em> is 8312344.)</li>
-  <li>Set <em>dcount</em> to <em>digitcount</em>, then set <em>ddc</em> to <em>base</em><sup><em>dcount</em></sup>, then set <em>lower</em> to (<em>afp</em>/<em>ddc</em>)*<em>absfrac</em> (using rational arithmetic), then set <em>upper</em> to ((<em>afp</em>+1)/<em>ddc</em>)*<em>absfrac</em> (again using rational arithmetic).</li>
-  <li>Set <em>rv</em> to a uniform random integer in the interval [floor(<em>lower</em>*<em>ddc</em>), floor(<em>upper</em>*<em>ddc</em>)).</li>
+  <li>Set <em>dcount</em> to <em>digitcount</em>, then set <em>ddc</em> to <em>base</em><sup><em>dcount</em></sup>, then set <em>lower</em> to (<em>afp</em>/<em>ddc</em>)×<em>absfrac</em> (using rational arithmetic), then set <em>upper</em> to ((<em>afp</em>+1)/<em>ddc</em>)×<em>absfrac</em> (again using rational arithmetic).</li>
+  <li>Set <em>rv</em> to a uniform random integer in the interval [floor(<em>lower</em>×<em>ddc</em>), floor(<em>upper</em>×<em>ddc</em>)).</li>
   <li>Set <em>rvlower</em> to <em>rv</em>/<em>ddc</em> (as a rational number), then set <em>rvupper</em> to (<em>rv</em>+1)/<em>ddc</em> (as a rational number).</li>
   <li>If <em>rvlower</em> is greater than or equal to <em>lower</em> and <em>rvupper</em> is less than <em>upper</em>, then the algorithm is almost done, so do the following: Transfer the <em>dcount</em> least significant digits of <em>rv</em> to <em>ret</em>’s fractional part (note that <em>ret</em>’s fractional part stores digits from most to least significant),  then set <em>ret</em>’s integer part to floor(<em>rv</em>/<em>base</em><sup><em>dcount</em></sup>), then return <em>ret</em>. (For example, if <em>base</em> is 10, <em>dcount</em> is 4, and <em>rv</em> is 342978, then <em>ret</em>’s fractional part is set to [2, 9, 7, 8], and <em>ret</em>’s integer part is set to 34.)</li>
   <li>If <em>rvlower</em> is greater than <em>upper</em> or if <em>rvupper</em> is less than <em>lower</em>, go to step 4.</li>
@@ -573,7 +573,7 @@
 <p>Another algorithm (<strong>UniformMultiply</strong>) shows how to multiply two uniform PSRNs (<strong>a</strong> and <strong>b</strong>) is given in the appendix — the algorithm is complicated and it may be simpler to instead connect PSRNs with “constructive reals” (described earlier) that implement multiplication to arbitrary precision.</p>
 
 <blockquote>
-  <p><strong>Note:</strong> Let <em>b</em>&gt;0, <em>c</em>≥0, and <em>d</em>&gt;0 be rational numbers where <em>d</em>&gt;<em>c</em>. To generate the product of two uniform variates, one in [0, <em>b</em>] and the other in [<em>c</em>, <em>d</em>], the following algorithm can be used.<br />(1) Generate a uniform PSRN using <strong>RandUniformFromReal</strong> with parameter <em>b</em>*(<em>d</em>−<em>c</em>), call it <strong>K</strong>;<br />(2) Get the result of <strong>UniformAddRational</strong> with parameters <strong>K</strong> and <em>b</em>*<em>c</em>, call it <strong>M</strong>;<br />(3) Generate a uniform PSRN using <strong>RandUniform</strong> with parameter <strong>M</strong>; return the PSRN.<br />Broadly speaking: “generate a uniform(0, <em>b</em>*(<em>d</em>−<em>c</em>)) random variate <em>X</em>, then return a uniform(0, <em>X</em>+<em>b</em>*<em>c</em>) random variate”.  See the <a href="#Uniform_of_Uniforms_Produces_a_Product_of_Uniforms"><strong>appendix</strong></a> for evidence that this algorithm works, at least when <em>c</em> = 0.</p>
+  <p><strong>Note:</strong> Let <em>b</em>&gt;0, <em>c</em>≥0, and <em>d</em>&gt;0 be rational numbers where <em>d</em>&gt;<em>c</em>. To generate the product of two uniform variates, one in [0, <em>b</em>] and the other in [<em>c</em>, <em>d</em>], the following algorithm can be used.<br />(1) Generate a uniform PSRN using <strong>RandUniformFromReal</strong> with parameter <em>b</em>×(<em>d</em>−<em>c</em>), call it <strong>K</strong>;<br />(2) Get the result of <strong>UniformAddRational</strong> with parameters <strong>K</strong> and <em>b</em>×<em>c</em>, call it <strong>M</strong>;<br />(3) Generate a uniform PSRN using <strong>RandUniform</strong> with parameter <strong>M</strong>; return the PSRN.<br />Broadly speaking: “generate a uniform(0, <em>b</em>×(<em>d</em>−<em>c</em>)) random variate <em>X</em>, then return a uniform(0, <em>X</em>+<em>b</em>×<em>c</em>) random variate”.  See the <a href="#Uniform_of_Uniforms_Produces_a_Product_of_Uniforms"><strong>appendix</strong></a> for evidence that this algorithm works, at least when <em>c</em> = 0.</p>
 </blockquote>
 
 <p><a id="Reciprocal_and_Division"></a></p>
@@ -588,14 +588,14 @@
   <li>If <strong>a</strong> has no nonzero digit in its fractional part, and has an integer part of 0, then append a digit chosen uniformly at random to <strong>a</strong>’s fractional part. If that digit is 0, repeat this step. (This step is crucial for correctness when both PSRNs’ intervals cover the number 0, since the distribution of their product is different from the usual case.)</li>
   <li>Let <em>afp</em> be <strong>a</strong>’s integer and fractional parts packed into an integer, as explained in the example.  (For example, if <strong>a</strong> represents the number 83.12344…, <em>afp</em> is 8312344.)</li>
   <li>(Calculate lower and upper bounds of 1/<strong>a</strong>, disregarding <strong>a</strong>’s sign.)  Set <em>dcount</em> to <em>digitcount</em>, then set <em>ddc</em> to <em>base</em><sup><em>dcount</em></sup>, then set <em>lower</em> to (<em>ddc</em>/(<em>afp</em>+1)), then set <em>upper</em> to (<em>ddc</em>/<em>afp</em>).</li>
-  <li>Set <em>lowerdc</em> to floor(<em>lower</em>*<em>ddc</em>).  If <em>lowerdc</em> is 0, add 1 to <em>dcount</em>, multiply <em>ddc</em> by <em>base</em>, then repeat this step. (This step too is important for correctness.)</li>
-  <li>(<em>rv</em> represents a tight interval between the lower and upper bounds, and <em>rv2</em> represents a uniform random variate between 0 and 1 to compare with the density function for the reciprocal.) Set <em>rv</em> to a uniform random integer in the interval [<em>lowerdc</em>, floor(<em>upper</em>*<em>ddc</em>)).  Set <em>rv2</em> to a uniform random integer in the interval [0, <em>lowerdc</em>).</li>
+  <li>Set <em>lowerdc</em> to floor(<em>lower</em>×<em>ddc</em>).  If <em>lowerdc</em> is 0, add 1 to <em>dcount</em>, multiply <em>ddc</em> by <em>base</em>, then repeat this step. (This step too is important for correctness.)</li>
+  <li>(<em>rv</em> represents a tight interval between the lower and upper bounds, and <em>rv2</em> represents a uniform random variate between 0 and 1 to compare with the density function for the reciprocal.) Set <em>rv</em> to a uniform random integer in the interval [<em>lowerdc</em>, floor(<em>upper</em>×<em>ddc</em>)).  Set <em>rv2</em> to a uniform random integer in the interval [0, <em>lowerdc</em>).</li>
   <li>(Get the bounds of the tight interval <em>rv</em>.) Set <em>rvlower</em> to <em>rv</em>/<em>ddc</em>, then set <em>rvupper</em> to (<em>rv</em>+1)/<em>ddc</em>.</li>
   <li>If <em>rvlower</em> is greater than or equal to <em>lower</em> and <em>rvupper</em> is less than <em>upper</em>:
     <ol>
       <li>Set <em>rvd</em> to <em>lowerdc</em>/<em>ddc</em>, then set <em>rvlower2</em> to <em>rv2</em>/<em>lowerdc</em>, then set <em>rvupper2</em> to (<em>rv2</em>+1)/<em>lowerdc</em>. (<em>rvlower2</em> and <em>rvupper2</em> are bounds of the uniform(0, 1) variate.)</li>
-      <li>(Compare with upper bounded density: <em>y</em><sup>2</sup>/<em>x</em><sup>2</sup>, where <em>y</em> is the lower bound of 1/<strong>a</strong> and <em>x</em> is between the lower and upper bounds.) If <em>rvupper2</em> is less than (<em>rvd</em>*<em>rvd</em>)/(<em>rvupper</em>*<em>rvupper</em>), then the algorithm is almost done, so do the following: Transfer the <em>dcount</em> least significant digits of <em>rv</em> to <em>ret</em>’s fractional part (note that <em>ret</em>’s fractional part stores digits from most to least significant), then set <em>ret</em>’s integer part to floor(<em>rv</em>/<em>base</em><sup><em>dcount</em></sup>), then return <em>ret</em>. (For example, if <em>base</em> is 10, <em>dcount</em> is 4, and <em>rv</em> is 342978, then <em>ret</em>’s fractional part is set to [2, 9, 7, 8], and <em>ret</em>’s integer part is set to 34.)</li>
-      <li>(Compare with lower bounded density.) If <em>rvlower2</em> is greater than (<em>rvd</em>*<em>rvd</em>)/(<em>rvlower</em>*<em>rvlower</em>), then abort these substeps and go to step 5. (This is a rejection event.)</li>
+      <li>(Compare with upper bounded density: <em>y</em><sup>2</sup>/<em>x</em><sup>2</sup>, where <em>y</em> is the lower bound of 1/<strong>a</strong> and <em>x</em> is between the lower and upper bounds.) If <em>rvupper2</em> is less than (<em>rvd</em>×<em>rvd</em>)/(<em>rvupper</em>×<em>rvupper</em>), then the algorithm is almost done, so do the following: Transfer the <em>dcount</em> least significant digits of <em>rv</em> to <em>ret</em>’s fractional part (note that <em>ret</em>’s fractional part stores digits from most to least significant), then set <em>ret</em>’s integer part to floor(<em>rv</em>/<em>base</em><sup><em>dcount</em></sup>), then return <em>ret</em>. (For example, if <em>base</em> is 10, <em>dcount</em> is 4, and <em>rv</em> is 342978, then <em>ret</em>’s fractional part is set to [2, 9, 7, 8], and <em>ret</em>’s integer part is set to 34.)</li>
+      <li>(Compare with lower bounded density.) If <em>rvlower2</em> is greater than (<em>rvd</em>×<em>rvd</em>)/(<em>rvlower</em>×<em>rvlower</em>), then abort these substeps and go to step 5. (This is a rejection event.)</li>
     </ol>
   </li>
   <li>If <em>rvlower</em> is greater than <em>upper</em> or if <em>rvupper</em> is less than <em>lower</em>, go to step 5. (This is a rejection event.)</li>
@@ -715,7 +715,7 @@
   <li>Set <em>c</em> to 1 if <em>num</em> * <em>pt</em> &gt;= <em>den</em>, and 0 otherwise.</li>
   <li>Set <em>d2</em> to floor(<em>num</em> * <em>pt</em> / <em>den</em>).  (In base 2, this is equivalent to setting <em>d2</em> to <em>c</em>.)</li>
   <li>If <em>d1</em> is less than <em>d2</em>, return either 1 if <strong>a</strong>’s sign is positive, or 0 otherwise.  If <em>d1</em> is greater than <em>d2</em>, return either 0 if <strong>a</strong>’s sign is positive, or 1 otherwise.</li>
-  <li>If <em>c</em> is 1, set <em>num</em> to <em>num</em> * <em>pt</em> − <em>den</em> * <em>d2</em>, then multiply <em>den</em> by <em>pt</em>.</li>
+  <li>If <em>c</em> is 1, set <em>num</em> to <em>num</em> × <em>pt</em> − <em>den</em> × <em>d2</em>, then multiply <em>den</em> by <em>pt</em>.</li>
   <li>If <em>num</em> is 0, return either 0 if <strong>a</strong>’s sign is positive, or 1 otherwise.</li>
   <li>Multiply <em>pt</em> by <em>base</em>, add 1 to <em>i</em>, and go to step 5.</li>
 </ol>
@@ -747,7 +747,7 @@
 
 <p><strong>Reusing PSRNs.</strong> The arithmetic algorithms in this section may give incorrect results if the <em>same PSRN</em> is used more than once in different runs of these algorithms.</p>
 
-<p>This issue happens in general when the original sampler uses the same random variate for different purposes in the algorithm (an example is “<em>W</em>*<em>Y</em>, (1−<em>W</em>)*<em>Y</em>”, where <em>W</em> and <em>Y</em> are independent random variates (Devroye 1986, p. 394)<sup id="fnref:26"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">26</a></sup>).  In this case, if one PSRN spawns additional PSRNs (so that they become <em>dependent</em> on the first), those additional PSRNs may become inaccurate once additional digits of the first PSRN are sampled uniformly at random. (This is not always the case, but it’s hard to characterize when the additional PSRNs become inaccurate this way and when not.)</p>
+<p>This issue happens in general when the original sampler uses the same random variate for different purposes in the algorithm (an example is “<em>W</em>×<em>Y</em>, (1−<em>W</em>)×<em>Y</em>”, where <em>W</em> and <em>Y</em> are independent random variates (Devroye 1986, p. 394)<sup id="fnref:26"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">26</a></sup>).  In this case, if one PSRN spawns additional PSRNs (so that they become <em>dependent</em> on the first), those additional PSRNs may become inaccurate once additional digits of the first PSRN are sampled uniformly at random. (This is not always the case, but it’s hard to characterize when the additional PSRNs become inaccurate this way and when not.)</p>
 
 <p>This issue is easy to see for the <strong>UniformAddRational</strong> or <strong>UniformMultiplyRational</strong> algorithm when it’s called more than once with the same PSRN and the same rational number:  although the same random variate ought to be returned each time, in reality different variates will be generated this way with probability 1, especially when additional digits are sampled from them afterwards.</p>
 
@@ -1224,7 +1224,7 @@ from fractions import Fraction</p>
             r=1-r
             ii += 1</p>
 
-<h1 id="example-of-use">Example of use</h1><p>This version of the document is dated 2026-12-06.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="example-of-use">Example of use</h1><p>This version of the document is dated 2026-12-07.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 <p>def exprand(lam):
    return exprandfill(exprandnew(lam),53)*1.0/(1«53)</p>
 
@@ -1906,7 +1906,7 @@ def exppyscore(ln,ld,ln2,ld2):
 
       <p>For example, if <em>f</em> is (<em>t1</em><sup>2</sup>+<em>t2</em><sup>2</sup>−1), which describes a quarter disk, <strong>InShape</strong> should build two intervals, namely <em>t1</em> = [<em>c1</em>/<em>S</em>, (<em>c1</em>+1)/<em>S</em>] and <em>t2</em> = [<em>c2</em>/<em>S</em>, (<em>c2</em>+1)/<em>S</em>], and evaluate <em>f</em>(<em>t1</em>, <em>t2</em>) using interval arithmetic.</p>
 
-      <p>One thing to point out, though: If <em>f</em> calls the exp(<em>x</em>) function where <em>x</em> can potentially have a high absolute value, say 10000 or higher, the exp function can run a very long time in order to calculate proper bounds for the result, since the number of digits in exp(<em>x</em>) grows linearly with <em>x</em>.  In this case, it may help to transform the inequality to its logarithmic version.  For example, by applying ln(.) to each side of the inequality <em>y</em><sup>2</sup> ≤ exp(−(<em>x</em>/<em>y</em>)<sup>2</sup>/2), the inequality becomes 2*ln(<em>y</em>) ≤ −(<em>x</em>/<em>y</em>)<sup>2</sup>/2 and thus becomes 2*ln(<em>y</em>) + (<em>x</em>/<em>y</em>)<sup>2</sup>/2 ≤ 0 and thus becomes 4*ln(<em>y</em>) + (<em>x</em>/<em>y</em>)<sup>2</sup> ≤ 0.</p>
+      <p>One thing to point out, though: If <em>f</em> calls the exp(<em>x</em>) function where <em>x</em> can potentially have a high absolute value, say 10000 or higher, the exp function can run a very long time in order to calculate proper bounds for the result, since the number of digits in exp(<em>x</em>) grows linearly with <em>x</em>.  In this case, it may help to transform the inequality to its logarithmic version.  For example, by applying ln(.) to each side of the inequality <em>y</em><sup>2</sup> ≤ exp(−(<em>x</em>/<em>y</em>)<sup>2</sup>/2), the inequality becomes 2×ln(<em>y</em>) ≤ −(<em>x</em>/<em>y</em>)<sup>2</sup>/2 and thus becomes 2×ln(<em>y</em>) + (<em>x</em>/<em>y</em>)<sup>2</sup>/2 ≤ 0 and thus becomes 4×ln(<em>y</em>) + (<em>x</em>/<em>y</em>)<sup>2</sup> ≤ 0.</p>
     </li>
     <li>If the shape is such that every axis-aligned line segment that begins in one face of the hypercube and ends in another face crosses the shape at most once, ignoring the segment’s endpoints (an example is an axis-aligned quarter of a circular disk where the disk’s center is (0, 0)), then <strong>InShape</strong> can return—
       <ul>
@@ -1919,7 +1919,7 @@ def exppyscore(ln,ld,ln2,ld2):
     </li>
     <li>If <strong>InShape</strong> expresses a shape in the form of a <a href="https://en.wikipedia.org/wiki/Signed_distance_function"><strong><em>signed distance function</em></strong></a>, namely a function that describes the closest distance from any point in space to the shape’s boundary, it can return—
       <ul>
-        <li><em>YES</em> if the signed distance (or an upper bound of such distance) at each of the box’s corners, after dividing their coordinates by <em>S</em>, is less than or equal to −<em>σ</em> (where <em>σ</em> is an upper bound for sqrt(<em>N</em>)/(<em>S</em>*2), such as 1/<em>S</em>);</li>
+        <li><em>YES</em> if the signed distance (or an upper bound of such distance) at each of the box’s corners, after dividing their coordinates by <em>S</em>, is less than or equal to −<em>σ</em> (where <em>σ</em> is an upper bound for sqrt(<em>N</em>)/(<em>S</em>×2), such as 1/<em>S</em>);</li>
         <li><em>NO</em> if the signed distance (or a lower bound of such distance) at each of the box’s corners is greater than <em>σ</em>; and</li>
         <li><em>MAYBE</em> in any other case, or if the function is unsure.</li>
       </ul>
@@ -1938,9 +1938,9 @@ def exppyscore(ln,ld,ln2,ld2):
   <p><strong>Examples:</strong></p>
 
   <ul>
-    <li>The following example generates a point inside a quarter diamond (centered at (0, …, 0), “radius” <em>k</em> where <em>k</em> is an integer greater than 0): Let <em>d1</em>, …, <em>dN</em> be <em>k</em>. Let <strong>InShape</strong> return <em>YES</em> if ((<em>c1</em>+1) + … + (<em>cN</em>+1)) &lt; <em>S</em>*<em>k</em>; <em>NO</em> if (<em>c1</em> + … + <em>cN</em>) &gt; <em>S</em>*<em>k</em>; and <em>MAYBE</em> otherwise.  For <em>N</em>=2, the acceptance rate (see note 5) is 1/2.  For a full diamond, step 5.3 in the algorithm is done for each of the <em>N</em> dimensions.</li>
-    <li>The following example generates a point inside a quarter hypersphere (centered at (0, …, 0), radius <em>k</em> where <em>k</em> is an integer greater than 0): Let <em>d1</em>, …, <em>dN</em> be <em>k</em>. Let <strong>InShape</strong> return <em>YES</em> if ((<em>c1</em>+1)<sup>2</sup> + … + (<em>cN</em>+1)<sup>2</sup>) &lt; (<em>S</em>*<em>k</em>)<sup>2</sup>; <em>NO</em> if (<em>c1</em><sup>2</sup> + … + <em>cN</em><sup>2</sup>) &gt; (<em>S</em>*<em>k</em>)<sup>2</sup>; and <em>MAYBE</em> otherwise.  For <em>N</em>=2, the acceptance rate (see note 5) is <em>π</em>/4. For a full hypersphere with radius 1, step 5.3 in the algorithm is done for each of the <em>N</em> dimensions.  In the case of a 2-dimensional disk, this algorithm thus adapts the well-known rejection technique of generating x- and y-coordinates until X<sup>2</sup>+Y<sup>2</sup> &lt; 1 (for example, Devroye (1986, p. 230 ff.)<sup id="fnref:26:5"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">26</a></sup>).</li>
-    <li>The following example generates a point inside a quarter <em>astroid</em> (centered at (0, …, 0), radius <em>k</em> where <em>k</em> is an integer greater than 0): Let <em>d1</em>, …, <em>dN</em> be <em>k</em>. Let <strong>InShape</strong> return <em>YES</em> if ((<em>sk</em>−<em>c1</em>−1)<sup>2</sup> + … + (<em>sk</em>−<em>cN</em>−1)<sup>2</sup>) &gt; <em>sk</em><sup>2</sup>; <em>NO</em> if ((<em>sk</em>−<em>c1</em>)<sup>2</sup> + … + (<em>sk</em>−<em>cN</em>)<sup>2</sup>) &lt; <em>sk</em><sup>2</sup>; and <em>MAYBE</em> otherwise, where <em>sk</em> = <em>S</em>*<em>k</em>.  For <em>N</em>=2, the acceptance rate (see note 5) is 1 − <em>π</em>/4. For a full astroid, step 5.3 in the algorithm is done for each of the <em>N</em> dimensions.</li>
+    <li>The following example generates a point inside a quarter diamond (centered at (0, …, 0), “radius” <em>k</em> where <em>k</em> is an integer greater than 0): Let <em>d1</em>, …, <em>dN</em> be <em>k</em>. Let <strong>InShape</strong> return <em>YES</em> if ((<em>c1</em>+1) + … + (<em>cN</em>+1)) &lt; <em>S</em>×<em>k</em>; <em>NO</em> if (<em>c1</em> + … + <em>cN</em>) &gt; <em>S</em>×<em>k</em>; and <em>MAYBE</em> otherwise.  For <em>N</em>=2, the acceptance rate (see note 5) is 1/2.  For a full diamond, step 5.3 in the algorithm is done for each of the <em>N</em> dimensions.</li>
+    <li>The following example generates a point inside a quarter hypersphere (centered at (0, …, 0), radius <em>k</em> where <em>k</em> is an integer greater than 0): Let <em>d1</em>, …, <em>dN</em> be <em>k</em>. Let <strong>InShape</strong> return <em>YES</em> if ((<em>c1</em>+1)<sup>2</sup> + … + (<em>cN</em>+1)<sup>2</sup>) &lt; (<em>S</em>×<em>k</em>)<sup>2</sup>; <em>NO</em> if (<em>c1</em><sup>2</sup> + … + <em>cN</em><sup>2</sup>) &gt; (<em>S</em>×<em>k</em>)<sup>2</sup>; and <em>MAYBE</em> otherwise.  For <em>N</em>=2, the acceptance rate (see note 5) is <em>π</em>/4. For a full hypersphere with radius 1, step 5.3 in the algorithm is done for each of the <em>N</em> dimensions.  In the case of a 2-dimensional disk, this algorithm thus adapts the well-known rejection technique of generating x- and y-coordinates until X<sup>2</sup>+Y<sup>2</sup> &lt; 1 (for example, Devroye (1986, p. 230 ff.)<sup id="fnref:26:5"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">26</a></sup>).</li>
+    <li>The following example generates a point inside a quarter <em>astroid</em> (centered at (0, …, 0), radius <em>k</em> where <em>k</em> is an integer greater than 0): Let <em>d1</em>, …, <em>dN</em> be <em>k</em>. Let <strong>InShape</strong> return <em>YES</em> if ((<em>sk</em>−<em>c1</em>−1)<sup>2</sup> + … + (<em>sk</em>−<em>cN</em>−1)<sup>2</sup>) &gt; <em>sk</em><sup>2</sup>; <em>NO</em> if ((<em>sk</em>−<em>c1</em>)<sup>2</sup> + … + (<em>sk</em>−<em>cN</em>)<sup>2</sup>) &lt; <em>sk</em><sup>2</sup>; and <em>MAYBE</em> otherwise, where <em>sk</em> = <em>S</em>×<em>k</em>.  For <em>N</em>=2, the acceptance rate (see note 5) is 1 − <em>π</em>/4. For a full astroid, step 5.3 in the algorithm is done for each of the <em>N</em> dimensions.</li>
   </ul>
 </blockquote>
 
@@ -2014,7 +2014,7 @@ def exppyscore(ln,ld,ln2,ld2):
       <li><em>f</em>(<em>λ</em>) is continuous and polynomially bounded on its domain (polynomially bounded means that both <em>f</em>(<em>λ</em>) and 1−<em>f</em>(<em>λ</em>) are greater than or equal to min(<em>λ</em><sup><em>n</em></sup>, (1−<em>λ</em>)<sup><em>n</em></sup>) for some integer <em>n</em>),</li>
     </ul>
 
-    <p>and they show that 2 * <em>λ</em>, where 0 ≤ <em>λ</em> &lt; 1/2, is one function that does not admit a Bernoulli factory.  <em>f</em>(<em>λ</em>) can be a constant, including an irrational number; see “<a href="https://peteroupc.github.io/bernoulli.html#Algorithms_for_Specific_Constants"><strong>Algorithms for Specific Constants</strong></a>” for ways to simulate constant probabilities.</p>
+    <p>and they show that 2 × <em>λ</em>, where 0 ≤ <em>λ</em> &lt; 1/2, is one function that does not admit a Bernoulli factory.  <em>f</em>(<em>λ</em>) can be a constant, including an irrational number; see “<a href="https://peteroupc.github.io/bernoulli.html#Algorithms_for_Specific_Constants"><strong>Algorithms for Specific Constants</strong></a>” for ways to simulate constant probabilities.</p>
   </li>
   <li>If the PSRN is accepted, optionally fill the PSRN with uniform random digits as necessary to give its fractional part <em>n</em> digits (similarly to <strong>FillGeometricBag</strong> above), where <em>n</em> is a precision parameter, then return the PSRN.</li>
 </ol>
@@ -2050,7 +2050,7 @@ def exppyscore(ln,ld,ln2,ld2):
   <li>Run the <strong>ExpMinus</strong> algorithm with parameter (<em>k</em> * 2 + 1)/<em>y</em>.  If it returns 1, go to step 3.  Otherwise, add 1 to <em>k</em> and repeat this step.</li>
   <li>(Now, the piece located at [<em>k</em>, <em>k</em> + 1) is sampled.)  Create a uniform PSRN with a positive sign and an integer part of 0.</li>
   <li>Set <em>ky</em> to <em>k</em> * <em>k</em> / <em>y</em>.</li>
-  <li>(Now simulating exp(−<em>U</em><sup>2</sup>/<em>y</em>), exp(−<em>k</em><sup>2</sup>/<em>y</em>) , exp(−<em>U</em>*<em>k</em>*2/<em>y</em>), as well as a scaled-down version of <em>U</em> + <em>k</em>, where <em>U</em> is the number built up by the uniform PSRN.) Call the <strong>ExpMinus</strong> algorithm with parameter <em>k*y</em>, then call the <strong>exp(−(<em>λ</em>*<em>z</em>))</strong> with <em>z</em> = 1/<em>y</em> and <em>λ</em> representing a coin that does: “Run <strong>SampleGeometricBag</strong> on the uniform PSRN twice, and return 1 if both flips return 1, or 0 otherwise”, then run the <strong>algorithm for exp(−(<em>λ</em>* <em>z</em>))</strong> with <em>z</em>= floor(<em>k</em> * 2 / <em>y</em>), and <em>λ</em> being a coin that does: “Run <strong>SampleGeometricBag</strong> on the uniform PSRN once, then return the result”, then call the <strong>subalgorithm</strong> given later with the uniform PSRN and <em>k</em> = <em>k</em>.  If all of these calls return 1, the uniform PSRN was accepted.  Otherwise, remove all digits from the uniform PSRN’s fractional part and go to step 4.</li>
+  <li>(Now simulating exp(−<em>U</em><sup>2</sup>/<em>y</em>), exp(−<em>k</em><sup>2</sup>/<em>y</em>) , exp(−<em>U</em>×<em>k</em>×2/<em>y</em>), as well as a scaled-down version of <em>U</em> + <em>k</em>, where <em>U</em> is the number built up by the uniform PSRN.) Call the <strong>ExpMinus</strong> algorithm with parameter <em>k×y</em>, then call the <strong>exp(−(<em>λ</em>×<em>z</em>))</strong> with <em>z</em> = 1/<em>y</em> and <em>λ</em> representing a coin that does: “Run <strong>SampleGeometricBag</strong> on the uniform PSRN twice, and return 1 if both flips return 1, or 0 otherwise”, then run the <strong>algorithm for exp(−(<em>λ</em>× <em>z</em>))</strong> with <em>z</em>= floor(<em>k</em> * 2 / <em>y</em>), and <em>λ</em> being a coin that does: “Run <strong>SampleGeometricBag</strong> on the uniform PSRN once, then return the result”, then call the <strong>subalgorithm</strong> given later with the uniform PSRN and <em>k</em> = <em>k</em>.  If all of these calls return 1, the uniform PSRN was accepted.  Otherwise, remove all digits from the uniform PSRN’s fractional part and go to step 4.</li>
   <li>If the uniform PSRN, call it <em>ret</em>, was accepted by step 5, set <em>ret</em>’s integer part to <em>k</em>, then optionally fill <em>ret</em> with uniform random digits as necessary to give its fractional part the desired number of digits (similarly to <strong>FillGeometricBag</strong>), and return <em>ret</em>.</li>
 </ol>
 
@@ -2260,7 +2260,7 @@ def unifsum(x,n,v):
   <li>All these Bernstein coefficients are rational numbers, and the sampler may have to determine whether an event is true with probability equal to a Bernstein coefficient.  For rational numbers like these, it is possible to determine this exactly (using only random bits), using the <strong>ZeroOrOne</strong> method given in my <a href="https://peteroupc.github.io/randomfunc.html#Boolean_True_False_Conditions"><strong>article on randomization and sampling methods</strong></a>.</li>
   <li>The first and last piece of the PDF have predictable Bernstein coefficients.  Namely the coefficients are as follows:
     <ul>
-      <li>Piece 0: 0, 0, …, 0, 1/((<em>n</em> − 1)!), where (<em>n</em> − 1)! = 1*2*3*…*(<em>n</em>−1).</li>
+      <li>Piece 0: 0, 0, …, 0, 1/((<em>n</em> − 1)!), where (<em>n</em> − 1)! = 1×2×3×…×(<em>n</em>−1).</li>
       <li>Piece <em>n</em> − 1: 1/((<em>n</em> − 1)!), 0, 0, …, 0.</li>
     </ul>
   </li>
@@ -2506,7 +2506,7 @@ def numerator_div(bern, numerator, intpart, bag):
   <li>Call the <strong>kthsmallest</strong> algorithm with <code>n = 2</code> and <code>k = 2</code>, but without filling it with digits at the last step.  Let <em>ret</em> be the result.</li>
   <li>Set <em>m</em> to 1.</li>
   <li>Call the <strong>kthsmallest</strong> algorithm with <code>n = 2</code> and <code>k = 2</code>, but without filling it with digits at the last step.  Let <em>u</em> be the result.</li>
-  <li>With probability 4/(4*<em>m</em>*<em>m</em> + 2*<em>m</em>), call the <strong>URandLess</strong> algorithm with parameters <em>u</em> and <em>ret</em> in that order, and if that call returns 1, call the <strong>algorithm for π / 4</strong>, described in “<a href="https://peteroupc.github.io/bernoulli.html"><strong>Bernoulli Factory Algorithms</strong></a>”, twice, and if both of these calls return 1, add 1 to <em>m</em> and go to step 3.  (Here, an erratum in the algorithm on page 129 of the book is incorporated.)</li>
+  <li>With probability 4/(4×<em>m</em>×<em>m</em> + 2×<em>m</em>), call the <strong>URandLess</strong> algorithm with parameters <em>u</em> and <em>ret</em> in that order, and if that call returns 1, call the <strong>algorithm for π / 4</strong>, described in “<a href="https://peteroupc.github.io/bernoulli.html"><strong>Bernoulli Factory Algorithms</strong></a>”, twice, and if both of these calls return 1, add 1 to <em>m</em> and go to step 3.  (Here, an erratum in the algorithm on page 129 of the book is incorporated.)</li>
   <li>If <em>m</em> is odd<sup id="fnref:38"><a href="#fn:38" class="footnote" rel="footnote" role="doc-noteref">37</a></sup>, optionally fill <em>ret</em> with uniform random digits as necessary to give its fractional part the desired number of digits  (similarly to <strong>FillGeometricBag</strong>), and return <em>ret</em>.</li>
   <li>If <em>m</em> is even<sup id="fnref:39"><a href="#fn:39" class="footnote" rel="footnote" role="doc-noteref">38</a></sup>, go to step 1.</li>
 </ol>
@@ -2602,7 +2602,7 @@ def example_4_2_1(rg, bern, precision=53):
     </ul>
   </li>
   <li>(The rest of the algorithm samples the fractional part.) Create <em>f</em>, a uniform PSRN with a positive sign, an empty fractional part, and an integer part of 0.</li>
-  <li>Create a <em>μ</em> input coin that does the following: “Call <strong>SampleGeometricBag</strong> on <em>f</em>, then run the <strong>algorithm for ln(1+<em>y</em>/<em>z</em>)</strong> (given in “Bernoulli Factory Algorithms”) with <em>y</em>/<em>z</em> = 1/1.  If both calls return 1, return 1.  Otherwise, return 0.” (This simulates the probability <em>λ</em> = <em>f</em>*ln(2).)   Then:
+  <li>Create a <em>μ</em> input coin that does the following: “Call <strong>SampleGeometricBag</strong> on <em>f</em>, then run the <strong>algorithm for ln(1+<em>y</em>/<em>z</em>)</strong> (given in “Bernoulli Factory Algorithms”) with <em>y</em>/<em>z</em> = 1/1.  If both calls return 1, return 1.  Otherwise, return 0.” (This simulates the probability <em>λ</em> = <em>f</em>×ln(2).)   Then:
     <ul>
       <li>If <em>x</em> is a rational number, but not a power of 2, also create a <em>ν</em> input coin that does the following: “Call <strong>SampleGeometricBag</strong> on <em>f</em>, then run the <strong>algorithm for ln(1 + <em>y</em>/<em>z</em>)</strong> with <em>y</em>/<em>z</em> = (<em>x</em>−2<sup><em>b</em></sup>)/2<sup><em>b</em></sup>.  If both calls return 1, return 1.  Otherwise, return 0.”</li>
       <li>If <em>x</em> is a uniform PSRN, also create a <em>ρ</em> input coin that does the following: “Return the result of the second subalgorithm (later in this section), given <em>x</em> and <em>b</em>”, and a <em>ν</em> input coin that does the following: “Call <strong>SampleGeometricBag</strong> on <em>f</em>, then run the <strong>algorithm for ln(1 + <em>λ</em>)</strong>, using the <em>ρ</em> input coin.  If both calls return 1, return 1.  Otherwise, return 0.”</li>
@@ -2621,7 +2621,7 @@ def example_4_2_1(rg, bern, precision=53):
 <ol>
   <li>(Samples the integer part of the random variate.  This will be geometrically distributed with parameter 1/2.) Generate numbers that are each 1 or 0 with equal probability until a zero is generated this way.  Set <em>k</em> to the number of ones generated this way.</li>
   <li>(The rest of the algorithm samples the fractional part.) Create <em>f</em>, a uniform PSRN with integer part 0 and a positive sign.</li>
-  <li>Create an input coin that does the following: “Call <strong>SampleGeometricBag</strong> on <em>f</em>, then run the <strong>algorithm for ln(1+<em>y</em>/<em>z</em>)</strong> (given in “Bernoulli Factory Algorithms”) with <em>y</em>/<em>z</em> = 1/1.  If both calls return 1, return 1.  Otherwise, return 0.” (This simulates the probability <em>λ</em> = <em>f</em>*ln(2).)</li>
+  <li>Create an input coin that does the following: “Call <strong>SampleGeometricBag</strong> on <em>f</em>, then run the <strong>algorithm for ln(1+<em>y</em>/<em>z</em>)</strong> (given in “Bernoulli Factory Algorithms”) with <em>y</em>/<em>z</em> = 1/1.  If both calls return 1, return 1.  Otherwise, return 0.” (This simulates the probability <em>λ</em> = <em>f</em>×ln(2).)</li>
   <li>Run the <strong>ExpMinus</strong> algorithm with parameter <em>λ</em>, using the input coin from the previous step.  If the call returns 1, accept <em>f</em>.  If <em>f</em> is accepted this way, set <em>f</em>’s integer part to <em>k</em>, then optionally fill <em>f</em> with uniform random digits as necessary to give its fractional part the desired number of digits (similarly to <strong>FillGeometricBag</strong>), then return <em>f</em>.</li>
   <li>If <em>f</em> was not accepted by the previous step, go to step 2.</li>
 </ol>
@@ -2761,8 +2761,8 @@ def example_4_2_1(rg, bern, precision=53):
 <ul>
   <li>Let <strong>InShape</strong> return—
     <ul>
-      <li><em>YES</em> if (<em>σ</em>*<em>x1</em>*<em>y1</em>)<sup>2</sup>/(<em>d1</em>*<em>d2</em>)<sup>2</sup> − (<em>x2</em>/<em>d1</em>)<sup>2</sup> − (<em>y2</em>/<em>d2</em>)<sup>2</sup> + 1 &gt; 0,</li>
-      <li><em>NO</em> if (<em>σ</em>*<em>x2</em>*<em>y2</em>)<sup>2</sup>/(<em>d1</em>*<em>d2</em>)<sup>2</sup> − (<em>x1</em>/<em>d1</em>)<sup>2</sup> − (<em>y1</em>/<em>d2</em>)<sup>2</sup> + 1 &lt; 0, and</li>
+      <li><em>YES</em> if (<em>σ</em>×<em>x1</em>×<em>y1</em>)<sup>2</sup>/(<em>d1</em>×<em>d2</em>)<sup>2</sup> − (<em>x2</em>/<em>d1</em>)<sup>2</sup> − (<em>y2</em>/<em>d2</em>)<sup>2</sup> + 1 &gt; 0,</li>
+      <li><em>NO</em> if (<em>σ</em>×<em>x2</em>×<em>y2</em>)<sup>2</sup>/(<em>d1</em>×<em>d2</em>)<sup>2</sup> − (<em>x1</em>/<em>d1</em>)<sup>2</sup> − (<em>y1</em>/<em>d2</em>)<sup>2</sup> + 1 &lt; 0, and</li>
       <li><em>MAYBE</em> otherwise,</li>
     </ul>
 
@@ -3018,7 +3018,7 @@ def contbernoullidist(b, lamda, precision=53):
     </ol>
   </li>
   <li>Let <em>afp</em> be <strong>a</strong>’s integer and fractional parts packed into an integer, as explained in the example, and let <em>bfp</em> be <strong>b</strong>’s integer and fractional parts packed the same way.  (For example, if <strong>a</strong> represents the number 83.12344…, <em>afp</em> is 8312344.)  Let <em>digitcount</em> be the number of digits in <strong>a</strong>’s fractional part.</li>
-  <li>Calculate <em>n1</em> = <em>afp</em>*<em>bfp</em>, <em>n2</em> = <em>afp</em>*(<em>bfp</em>+1), <em>n3</em> = (<em>afp</em>+1)*<em>bfp</em>, and <em>n4</em> = (<em>afp</em>+1)*(<em>bfp</em>+1).</li>
+  <li>Calculate <em>n1</em> = <em>afp</em>×<em>bfp</em>, <em>n2</em> = <em>afp</em>×(<em>bfp</em>+1), <em>n3</em> = (<em>afp</em>+1)×<em>bfp</em>, and <em>n4</em> = (<em>afp</em>+1)×(<em>bfp</em>+1).</li>
   <li>Set <em>minv</em> to <em>n1</em> and <em>maxv</em> to <em>n2</em>.  Set <em>midmin</em> to min(<em>n2</em>, <em>n3</em>) and <em>midmax</em> to max(<em>n2</em>, <em>n3</em>).
     <ul>
       <li><small>The numbers <em>minv</em> and <em>maxv</em> are lower and upper bounds to the result of applying interval multiplication to the PSRNs <strong>a</strong> and <strong>b</strong>. For example, if <strong>a</strong> is 0.12344… and <strong>b</strong> is 0.38925…, their fractional parts are added to form <strong>c</strong> = 0.51269…., or the interval [0.51269, 0.51271].  However, the resulting PSRN is not uniformly distributed in its interval.  In the case of multiplication the distribution is almost a trapezoid whose domain is the interval [<em>minv</em>, <em>maxv</em>] and whose top is delimited by <em>midmin</em> and <em>midmax</em>. (See note 1 at the end of this section.)</small></li>
@@ -3034,16 +3034,16 @@ def contbernoullidist(b, lamda, precision=53):
       <li>If subalgorithm 1 or 2 returns 1, the algorithm succeeds, so do the following:
         <ol>
           <li>Set <em>s</em> to <em>ru</em>.</li>
-          <li>Transfer the <em>n</em>*2 least significant digits of <em>s</em> to <em>ret</em>’s fractional part, where <em>n</em> is the number of digits in <strong>a</strong>’s fractional part.  (Note that <em>ret</em>’s fractional part stores digits from most to least significant.)</li>
+          <li>Transfer the <em>n</em>×2 least significant digits of <em>s</em> to <em>ret</em>’s fractional part, where <em>n</em> is the number of digits in <strong>a</strong>’s fractional part.  (Note that <em>ret</em>’s fractional part stores digits from most to least significant.)</li>
           <li>Append the digits in <em>psrn</em>’s fractional part to the end of <em>ret</em>’s fractional part.</li>
-          <li>Set <em>ret</em>’s integer part to floor(<em>s</em>/<em>base</em><sup><em>n</em>*2</sup>).  (For example, if <em>base</em> is 10, <em>n</em>*2 is 4, and <em>s</em> is 342978, then <em>ret</em>’s fractional part is set to [2, 9, 7, 8], and <em>ret</em>’s integer part is set to 34.)  Finally, return <em>ret</em>.</li>
+          <li>Set <em>ret</em>’s integer part to floor(<em>s</em>/<em>base</em><sup><em>n</em>×2</sup>).  (For example, if <em>base</em> is 10, <em>n</em>×2 is 4, and <em>s</em> is 342978, then <em>ret</em>’s fractional part is set to [2, 9, 7, 8], and <em>ret</em>’s integer part is set to 34.)  Finally, return <em>ret</em>.</li>
         </ol>
       </li>
       <li>If subalgorithm 1 or 2 returns 0, abort these substeps and go to step 8.</li>
     </ol>
   </li>
   <li>(If we reach here, we have reached the middle part of the trapezoid, which is flat and uniform.) If <em>n2</em> &gt; <em>n3</em>, run <strong>subalgorithm 3</strong> given later, with the parameter <em>afp</em> (returns 1 with probability ln(1+1/<em>afp</em>)).  Otherwise, run <strong>subalgorithm 3</strong> with the parameter <em>bfp</em> (returns 1 with probability ln(1+1/<em>bfp</em>)).  In either case, if the subalgorithm returns 0, go to step 8.</li>
-  <li>(The algorithm succeeds.) Set <em>s</em> to <em>minv</em> + <em>z</em>, then transfer the (<em>n</em>*2) least significant digits of <em>s</em> to <em>ret</em>’s fractional part, then set <em>ret</em>’s integer part to floor(<em>s</em>/<em>base</em><sup><em>n</em>*2</sup>), then return <em>ret</em>.</li>
+  <li>(The algorithm succeeds.) Set <em>s</em> to <em>minv</em> + <em>z</em>, then transfer the (<em>n</em>×2) least significant digits of <em>s</em> to <em>ret</em>’s fractional part, then set <em>ret</em>’s integer part to floor(<em>s</em>/<em>base</em><sup><em>n</em>×2</sup>), then return <em>ret</em>.</li>
 </ol>
 
 <p>The following subalgorithms are used by <strong>UniformMultiply</strong>.  They all involve the same underlying function, ln(1+<em>x</em>), with an <a href="https://peteroupc.github.io/bernoulli.html#ln_1___lambda"><strong>algorithm</strong></a> mentioned in the page “Bernoulli Factory Algorithms”.</p>
@@ -3092,14 +3092,14 @@ def contbernoullidist(b, lamda, precision=53):
 
 <p>The probability density function (PDF) for a uniform(<em>α</em>, <em>β</em>) random variate is 1/(<em>β</em>−<em>α</em>) if <em>x</em> is in [<em>α</em>, <em>β</em>], and 0 elsewhere.  It will be called UPDF(<em>x</em>, <em>α</em>, <em>β</em>) here.</p>
 
-<p>Let <em>K</em> = <em>b</em>*(<em>d</em>−<em>c</em>).  To show the result, we find two PDFs as described later.</p>
+<p>Let <em>K</em> = <em>b</em>×(<em>d</em>−<em>c</em>).  To show the result, we find two PDFs as described later.</p>
 
 <ul>
-  <li>To find the PDF for the algorithm, find the expected value of UPDF(<em>x</em>, 0, <em>Z</em>+<em>b</em>*<em>c</em>), where <em>Z</em> is distributed as uniform(0, <em>K</em>).  This is done by finding the integral (area under the graph) with respect to <em>z</em> of UPDF(<em>x</em>, 0, <em>z</em>+<em>b</em>*<em>c</em>)*UPDF(<em>z</em>, 0, <em>K</em>) in the interval [0, <em>K</em>] (the set of values <em>Z</em> can take on).  The result is <code>PDF1(x) = ln(b**2*c**2 - b**2*c*d + (b*c - b*d)*min(b*(-c + d), max(0, -b*c + x)))/(b*c - b*d) - ln(b**2*c**2 - b**2*c*d + b*(-c + d)*(b*c - b*d))/(b*c - b*d)</code>.</li>
-  <li>The second PDF is the PDF for the product of two uniform random variates, one in [0, <em>b</em>] and the other in [<em>c</em>, <em>d</em>].  By Rohatgi’s formula (see also (Glen et al. 2004)<sup id="fnref:57:1"><a href="#fn:57" class="footnote" rel="footnote" role="doc-noteref">56</a></sup>), it can be found by finding the integral with respect to <em>z</em> of UPDF(<em>z</em>, 0, <em>b</em>)*UPDF(<em>x</em>/<em>z</em>, <em>c</em>, <em>d</em>)/<em>z</em>, in the interval [0, ∞) (noting that <em>z</em> is never negative here).  The result is <code>PDF2(x) = (ln(max(c,x/b)) - ln(max(c,d,x/b)))/(b*c-b*d)</code>.</li>
+  <li>To find the PDF for the algorithm, find the expected value of UPDF(<em>x</em>, 0, <em>Z</em>+<em>b</em>×<em>c</em>), where <em>Z</em> is distributed as uniform(0, <em>K</em>).  This is done by finding the integral (area under the graph) with respect to <em>z</em> of UPDF(<em>x</em>, 0, <em>z</em>+<em>b</em>×<em>c</em>)×UPDF(<em>z</em>, 0, <em>K</em>) in the interval [0, <em>K</em>] (the set of values <em>Z</em> can take on).  The result is <code>PDF1(x) = ln(b**2*c**2 - b**2*c*d + (b*c - b*d)*min(b*(-c + d), max(0, -b*c + x)))/(b*c - b*d) - ln(b**2*c**2 - b**2*c*d + b*(-c + d)*(b*c - b*d))/(b*c - b*d)</code>.</li>
+  <li>The second PDF is the PDF for the product of two uniform random variates, one in [0, <em>b</em>] and the other in [<em>c</em>, <em>d</em>].  By Rohatgi’s formula (see also (Glen et al. 2004)<sup id="fnref:57:1"><a href="#fn:57" class="footnote" rel="footnote" role="doc-noteref">56</a></sup>), it can be found by finding the integral with respect to <em>z</em> of UPDF(<em>z</em>, 0, <em>b</em>)×UPDF(<em>x</em>/<em>z</em>, <em>c</em>, <em>d</em>)/<em>z</em>, in the interval [0, ∞) (noting that <em>z</em> is never negative here).  The result is <code>PDF2(x) = (ln(max(c,x/b)) - ln(max(c,d,x/b)))/(b*c-b*d)</code>.</li>
 </ul>
 
-<p>Now it must be shown that <code>PDF1</code> and <code>PDF2</code> are equal whenever <em>x</em> is in the interval (0, <em>b</em>*<em>d</em>).  Subtracting one PDF from the other and simplifying, it is seen that:</p>
+<p>Now it must be shown that <code>PDF1</code> and <code>PDF2</code> are equal whenever <em>x</em> is in the interval (0, <em>b</em>×<em>d</em>).  Subtracting one PDF from the other and simplifying, it is seen that:</p>
 
 <ul>
   <li>Both PDFs are equal at least when <em>c</em> = 0 (and when <em>b</em>, <em>d</em>, and <em>x</em> are all greater than 0), and they are equal in all calculations so far when <em>b</em>, <em>c</em>, and <em>d</em> are replaced with specific values.</li>
@@ -3186,10 +3186,10 @@ def contbernoullidist(b, lamda, precision=53):
 
 <ul>
   <li><em>PDF</em>(<em>x</em>) (either the distribution’s PDF or a function proportional to the PDF) is continuous “almost everywhere” on its domain,</li>
-  <li>both <em>PDF</em>(<em>x</em>) and <em>x</em><sup>2</sup>*<em>PDF</em>(<em>x</em>) have a maximum on that domain, and</li>
+  <li>both <em>PDF</em>(<em>x</em>) and <em>x</em><sup>2</sup>×<em>PDF</em>(<em>x</em>) have a maximum on that domain, and</li>
   <li>either—
     <ul>
-      <li>the distribution’s ratio-of-uniforms shape (the transformed PDF) is covered entirely by the rectangle [0, ceil(<em>d1</em>)]×[0, ceil(<em>d2</em>)], where <em>d1</em> is not less than the maximum of abs(<em>x</em>)*sqrt(<em>PDF</em>(<em>x</em>)) on its domain, and <em>d2</em> is not less than the maximum of sqrt(<em>PDF</em>(<em>x</em>)) on its domain, or</li>
+      <li>the distribution’s ratio-of-uniforms shape (the transformed PDF) is covered entirely by the rectangle [0, ceil(<em>d1</em>)]×[0, ceil(<em>d2</em>)], where <em>d1</em> is not less than the maximum of abs(<em>x</em>)×sqrt(<em>PDF</em>(<em>x</em>)) on its domain, and <em>d2</em> is not less than the maximum of sqrt(<em>PDF</em>(<em>x</em>)) on its domain, or</li>
       <li>half of that shape is covered this way and the shape is symmetric about the v-.</li>
     </ul>
   </li>
@@ -3227,9 +3227,9 @@ def contbernoullidist(b, lamda, precision=53):
   <p><strong>Examples:</strong></p>
 
   <ol>
-    <li>For the normal distribution, <em>PDF</em> is proportional to exp(−<em>x</em><sup>2</sup>/2), so that <em>z</em> after a logarithmic transformation (see next section) becomes 4*ln(<em>v</em>) + (<em>u</em>/<em>v</em>)<sup>2</sup>, and since the distribution’s ratio-of-uniforms shape is symmetric about the v-, the return value’s sign is positive or negative with equal probability.</li>
-    <li>For the standard lognormal distribution (<a href="https://mathworld.wolfram.com/GibratsDistribution.html"><strong>Gibrat’s distribution</strong></a>), <em>PDF</em>(<em>x</em>) is proportional to exp(−(ln(<em>x</em>))<sup>2</sup>/2)/<em>x</em>, so that <em>z</em> after a logarithmic transformation becomes 2*ln(<em>v</em>)−(−ln(<em>u</em>/<em>v</em>)<sup>2</sup>/2 − ln(<em>u</em>/<em>v</em>)), and the returned PSRN has a positive sign.</li>
-    <li>For the gamma distribution with shape parameter <em>a</em> &gt; 1, <em>PDF</em>(<em>x</em>) is proportional to <em>x</em><sup><em>a</em>−1</sup>*exp(−<em>x</em>), so that <em>z</em> after a logarithmic transformation becomes 2*ln(<em>v</em>)−(<em>a</em>−1)*ln(<em>u</em>/<em>v</em>)−(<em>u</em>/<em>v</em>), or 0 if <em>u</em> or <em>v</em> is 0, and the returned PSRN has a positive sign.</li>
+    <li>For the normal distribution, <em>PDF</em> is proportional to exp(−<em>x</em><sup>2</sup>/2), so that <em>z</em> after a logarithmic transformation (see next section) becomes 4×ln(<em>v</em>) + (<em>u</em>/<em>v</em>)<sup>2</sup>, and since the distribution’s ratio-of-uniforms shape is symmetric about the v-, the return value’s sign is positive or negative with equal probability.</li>
+    <li>For the standard lognormal distribution (<a href="https://mathworld.wolfram.com/GibratsDistribution.html"><strong>Gibrat’s distribution</strong></a>), <em>PDF</em>(<em>x</em>) is proportional to exp(−(ln(<em>x</em>))<sup>2</sup>/2)/<em>x</em>, so that <em>z</em> after a logarithmic transformation becomes 2×ln(<em>v</em>)−(−ln(<em>u</em>/<em>v</em>)<sup>2</sup>/2 − ln(<em>u</em>/<em>v</em>)), and the returned PSRN has a positive sign.</li>
+    <li>For the gamma distribution with shape parameter <em>a</em> &gt; 1, <em>PDF</em>(<em>x</em>) is proportional to <em>x</em><sup><em>a</em>−1</sup>×exp(−<em>x</em>), so that <em>z</em> after a logarithmic transformation becomes 2×ln(<em>v</em>)−(<em>a</em>−1)×ln(<em>u</em>/<em>v</em>)−(<em>u</em>/<em>v</em>), or 0 if <em>u</em> or <em>v</em> is 0, and the returned PSRN has a positive sign.</li>
   </ol>
 </blockquote>
 
@@ -3268,7 +3268,7 @@ def contbernoullidist(b, lamda, precision=53):
   <li>The fractional part of an exponential random variate with rate 1 (<em>w</em> = −1; (Devroye and Gravel 2020)<sup id="fnref:3:6"><a href="#fn:3" class="footnote" rel="footnote" role="doc-noteref">3</a></sup>).</li>
   <li>More general, the fractional part of an exponential variate with rate <em>λ</em> (<em>w</em> = −<em>λ</em>).</li>
   <li>1 minus the fractional part of an exponential variate with rate <em>w</em> when <em>w</em> &gt; 0.</li>
-  <li><em>a</em><sub><em>j</em></sub> = <em>y</em><sup><em>v</em>/2<sup><em>j</em></sup></sup>/(1 + <em>y</em><sup><em>v</em>/2<sup><em>j</em></sup></sup>), with <em>w</em> = ln(<em>y</em>)*<em>v</em> where <em>y</em> &gt; 0 and <em>v</em> are constants.</li>
+  <li><em>a</em><sub><em>j</em></sub> = <em>y</em><sup><em>v</em>/2<sup><em>j</em></sup></sup>/(1 + <em>y</em><sup><em>v</em>/2<sup><em>j</em></sup></sup>), with <em>w</em> = ln(<em>y</em>)×<em>v</em> where <em>y</em> &gt; 0 and <em>v</em> are constants.</li>
 </ul>
 
 <p><a id="Security_Considerations"></a></p>
@@ -3355,7 +3355,7 @@ def contbernoullidist(b, lamda, precision=53):
       <p><a href="https://scholar.google.com/scholar?q=Brassard,+G.,+Devroye,+L.,+Gravel,+C.,+Remote+Sampling+with+Applications+to+General+Entanglement+Simulation"><strong>Brassard, G., Devroye, L., Gravel, C., “Remote Sampling with Applications to General Entanglement Simulation”</strong></a>, <em>Entropy</em> 2019(21)(92), doi:10.3390/e21010092. <a href="#fnref:21" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:21:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:22">
-      <p>Note that <em>ak</em> * <em>β</em><sup>−(<em>i</em> + 1)</sup> is not just within <em>β</em><sup>−(<em>i</em> + 1)</sup> of its “true” result’s absolute value, but also not more than that value.  Hence <em>ak</em> &gt;= <em>bk</em> + 1 rather than <em>ak</em> &gt;= <em>bk</em> + 2. <a href="#fnref:22" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Note that <em>ak</em> × <em>β</em><sup>−(<em>i</em> + 1)</sup> is not just within <em>β</em><sup>−(<em>i</em> + 1)</sup> of its “true” result’s absolute value, but also not more than that value.  Hence <em>ak</em> &gt;= <em>bk</em> + 1 rather than <em>ak</em> &gt;= <em>bk</em> + 2. <a href="#fnref:22" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:23">
       <p>A. Habibizad Navin, Fesharaki, M.N., Teshnelab, M. and Mirnia, M., 2007. “Data oriented modeling of uniform random variable: Applied approach”. <em>World Academy Science Engineering Technology</em>, 21, pp.382-385. <a href="#fnref:23" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -3364,7 +3364,7 @@ def contbernoullidist(b, lamda, precision=53):
       <p><a href="https://scholar.google.com/scholar?q=Nezhad,+R.F.,+Effatparvar,+M.,+Rahimzadeh,+M.,+2013.+Designing+a+Universal+Data-Oriented+Random+Number+Generator"><strong>Nezhad, R.F., Effatparvar, M., Rahimzadeh, M., 2013. “Designing a Universal Data-Oriented Random Number Generator”</strong></a>, <em>International Journal of Modern Education and Computer Science</em> 2013(2), pp. 19-24. <a href="#fnref:24" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:25">
-      <p>In effect, for each supported integer <em>n</em>, the tree gives the probabilities of getting a value in [<em>n</em>*<em>p</em>, (<em>n</em>+1)*<em>p</em>], where <em>p</em> is the resolution of the tree such as 1/100000. <a href="#fnref:25" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>In effect, for each supported integer <em>n</em>, the tree gives the probabilities of getting a value in [<em>n</em>×<em>p</em>, (<em>n</em>+1)×<em>p</em>], where <em>p</em> is the resolution of the tree such as 1/100000. <a href="#fnref:25" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:26">
       <p>Devroye, L., <a href="http://luc.devroye.org/rnbookindex.html"><strong><em>Non-Uniform Random Variate Generation</em></strong></a>, 1986. <a href="#fnref:26" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:26:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:26:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:26:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a> <a href="#fnref:26:4" class="reversefootnote" role="doc-backlink">&#8617;<sup>5</sup></a> <a href="#fnref:26:5" class="reversefootnote" role="doc-backlink">&#8617;<sup>6</sup></a> <a href="#fnref:26:6" class="reversefootnote" role="doc-backlink">&#8617;<sup>7</sup></a> <a href="#fnref:26:7" class="reversefootnote" role="doc-backlink">&#8617;<sup>8</sup></a> <a href="#fnref:26:8" class="reversefootnote" role="doc-backlink">&#8617;<sup>9</sup></a> <a href="#fnref:26:9" class="reversefootnote" role="doc-backlink">&#8617;<sup>10</sup></a> <a href="#fnref:26:10" class="reversefootnote" role="doc-backlink">&#8617;<sup>11</sup></a> <a href="#fnref:26:11" class="reversefootnote" role="doc-backlink">&#8617;<sup>12</sup></a></p>
@@ -3391,19 +3391,19 @@ def contbernoullidist(b, lamda, precision=53):
       <p>More specifically, the <em>essential supremum</em>, that is, the function’s highest point in [0, 1] ignoring zero-volume, or measure-zero, sets.  However, the mode is also correct here, since discontinuous PDFs don’t admit Bernoulli factories, as required by step 2. <a href="#fnref:33" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:34">
-      <p>choose(<em>n</em>, <em>k</em>) = (1*2*3*…*<em>n</em>)/((1*…*<em>k</em>)*(1*…*(<em>n</em>−<em>k</em>))) =  <em>n</em>!/(<em>k</em>! * (<em>n</em> − <em>k</em>)!) is a <em>binomial coefficient</em>, or the number of ways to choose <em>k</em> out of <em>n</em> labeled items.  It can be calculated, for example, by calculating <em>i</em>/(<em>n</em>−<em>i</em>+1) for each integer <em>i</em> satisfying <em>n</em>−<em>k</em>+1 ≤ <em>i</em> ≤ <em>n</em>, then multiplying the results (Yannis Manolopoulos. 2002. “<a href="https://doi.org/10.1145/820127.820168"><strong>Binomial coefficient computation: recursion or iteration?</strong></a>”, SIGCSE Bull. 34, 4 (December 2002), 65–67).  For every <em>m</em>&gt;0, choose(<em>m</em>, 0) = choose(<em>m</em>, <em>m</em>) = 1 and choose(<em>m</em>, 1) = choose(<em>m</em>, <em>m</em>−1) = <em>m</em>; also, in this document, choose(<em>n</em>, <em>k</em>) is 0 when <em>k</em> is less than 0 or greater than <em>n</em>. <a href="#fnref:34" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>choose(<em>n</em>, <em>k</em>) = (1×2×3×…×<em>n</em>)/((1×…×<em>k</em>)×(1×…×(<em>n</em>−<em>k</em>))) =  <em>n</em>!/(<em>k</em>! * (<em>n</em> − <em>k</em>)!) is a <em>binomial coefficient</em>, or the number of ways to choose <em>k</em> out of <em>n</em> labeled items.  It can be calculated, for example, by calculating <em>i</em>/(<em>n</em>−<em>i</em>+1) for each integer <em>i</em> satisfying <em>n</em>−<em>k</em>+1 ≤ <em>i</em> ≤ <em>n</em>, then multiplying the results (Yannis Manolopoulos. 2002. “<a href="https://doi.org/10.1145/820127.820168"><strong>Binomial coefficient computation: recursion or iteration?</strong></a>”, SIGCSE Bull. 34, 4 (December 2002), 65–67).  For every <em>m</em>&gt;0, choose(<em>m</em>, 0) = choose(<em>m</em>, <em>m</em>) = 1 and choose(<em>m</em>, 1) = choose(<em>m</em>, <em>m</em>−1) = <em>m</em>; also, in this document, choose(<em>n</em>, <em>k</em>) is 0 when <em>k</em> is less than 0 or greater than <em>n</em>. <a href="#fnref:34" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:35">
-      <p><em>n</em>! = 1*2*3*…*<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1. <a href="#fnref:35" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p><em>n</em>! = 1×2×3×…×<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1. <a href="#fnref:35" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:37">
       <p><a href="https://scholar.google.com/scholar?q=S.+Ray,+P.S.V.+Nataraj,+A+Matrix+Method+for+Efficient+Computation+of+Bernstein+Coefficients"><strong>S. Ray, P.S.V. Nataraj, “A Matrix Method for Efficient Computation of Bernstein Coefficients”</strong></a>, <em>Reliable Computing</em> 17(1), 2012. <a href="#fnref:37" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:38">
-      <p>“<em>x</em> is odd” means that <em>x</em> is an integer and not divisible by 2.  This is true if <em>x</em> − 2*floor(<em>x</em>/2) equals 1, or if <em>x</em> is an integer and the least significant bit of abs(<em>x</em>) is 1. <a href="#fnref:38" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>“<em>x</em> is odd” means that <em>x</em> is an integer and not divisible by 2.  This is true if <em>x</em> − 2×floor(<em>x</em>/2) equals 1, or if <em>x</em> is an integer and the least significant bit of abs(<em>x</em>) is 1. <a href="#fnref:38" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:39">
-      <p>“<em>x</em> is even” means that <em>x</em> is an integer and divisible by 2.  This is true if <em>x</em> − 2*floor(<em>x</em>/2) equals 0, or if <em>x</em> is an integer and the least significant bit of abs(<em>x</em>) is 0. <a href="#fnref:39" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>“<em>x</em> is even” means that <em>x</em> is an integer and divisible by 2.  This is true if <em>x</em> − 2×floor(<em>x</em>/2) equals 0, or if <em>x</em> is an integer and the least significant bit of abs(<em>x</em>) is 0. <a href="#fnref:39" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:40">
       <p><a href="https://scholar.google.com/scholar?q=Bringmann,+K.+and+Friedrich,+T.,+2013,+July.+Exact+and+efficient+generation+of+geometric+random+variates+and+random+graphs"><strong>Bringmann, K. and Friedrich, T., 2013, July. “Exact and efficient generation of geometric random variates and random graphs”</strong></a>, in <em>International Colloquium on Automata, Languages, and Programming</em> (pp. 267-278). <a href="#fnref:40" class="reversefootnote" role="doc-backlink">&#8617;</a></p>

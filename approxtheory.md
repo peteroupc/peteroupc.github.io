@@ -94,7 +94,7 @@ For a linear operator $L$, they are:
 
 - "Raw moments": The values of $L(e_i)$ for each integer $i\ge 0$.
 - "Central moments": The values of $L((e_1-x)^i)$ for each integer $i\ge 0$.  If the "raw moments" $L(e_0), ..., L(e_j)$ are known, then $L((e_1-x)^j)$ is also known, thanks to proposition 5.6 of Gonska et al. (2006)[^7].
-- "Absolute moments": The values of $L(\text{abs}(e_1-x)^i)(x)$ for each integer $i\ge 0$.  When $i$ is even, $L(\text{abs}(e_1-x)^i)$ = $L((e_1-x)^i)$.
+- "Absolute moments": The values of $L((\text{abs}(e_1-x)^i))(x)$ for each integer $i\ge 0$.  When $i$ is even, $L((\text{abs}(e_1-x))^i)$ = $L((e_1-x)^i)$.
 
 Because $L$ is linear, if $L(e_i) = e_i$ for each $i$ from 0 through $j$ ($j$ is zero or a positive integer), then:
 

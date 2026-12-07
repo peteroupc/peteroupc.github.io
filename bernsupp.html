@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/bernsupp.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/bernsupp.html">
 <meta name="citation_title" content="Supplemental Notes for Bernoulli Factory Algorithms">
-<meta name="dc.date" content="2026-12-04">
-<meta name="citation_date" content="2026/12/04">
-<meta name="citation_publication_date" content="2026/12/04">
-<meta name="citation_online_date" content="2026/12/04">
+<meta name="dc.date" content="2026-12-07">
+<meta name="citation_date" content="2026/12/07">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_online_date" content="2026/12/07">
 <meta property="og:title" content="Supplemental Notes for Bernoulli Factory Algorithms">
 <meta property="og:description" content="Supplemental Notes for Bernoulli Factory Algorithms">
 <meta name="description" content="Supplemental Notes for Bernoulli Factory Algorithms">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="supplemental-notes-for-bernoulli-factory-algorithms">Supplemental Notes for Bernoulli Factory Algorithms</h1><p>This version of the document is dated 2026-12-04.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="supplemental-notes-for-bernoulli-factory-algorithms">Supplemental Notes for Bernoulli Factory Algorithms</h1><p>This version of the document is dated 2026-12-07.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -113,8 +113,8 @@
 <ul>
   <li>A <em>continuous</em> function $f$ has the property that there is a function $h(x, \epsilon)$ (where $x$ is in $f$’s domain and $\epsilon&gt;0$), such that $f(x)$ and $f(y)$ are less than $\epsilon$ apart whenever $x$ and $y$ are in $f$’s domain and less than $h(x, \epsilon)$ apart.<br />Roughly speaking, for each $x$ in $f$’s domain, $f(x)$ and $f(y)$ are “close” if $x$ and $y$ are “close” and belong in the domain.</li>
   <li>If $f$ is continuous, its <a href="https://mathworld.wolfram.com/Derivative.html"><strong><em>derivative</em></strong></a> is the instantaneous rate of change in $f(\lambda)$ with respect to its variable $\lambda$.  A derivative is, roughly speaking, a “slope” function or “velocity” function or “instantaneous-rate-of-change” function.  The derivative (or <em>first derivative</em>) is denoted $f’$ or $f^{(1)}$.  The <em>second derivative</em> (“slope-of-slope”) of $f$, denoted $f’’$ or $f^{(2)}$, is the derivative of $f’$; the <em>third derivative</em>, denoted $f^{(3)}$, is the derivative of $f’’$; and so on.  The <em>0-th derivative</em> of a function $f$ is $f$ itself and denoted $f^{(0)}$.</li>
-  <li>A <a href="https://en.wikipedia.org/wiki/Hölder_condition"><strong><em>Hölder continuous</em></strong></a> function (with <em>M</em> being the <em>Hölder constant</em> and <em>α</em> being the <em>Hölder exponent</em>) is a continuous function <em>f</em> such that <em>f</em>(<em>x</em>) and <em>f</em>(<em>y</em>) are no more than <em>M</em>*<em>δ</em><sup><em>α</em></sup> apart whenever <em>x</em> and <em>y</em> are in the function’s domain and no more than <em>δ</em> apart.<br />Here, <em>α</em> satisfies 0 &lt; <em>α</em> ≤ 1.<br />Roughly speaking, the function’s “steepness” is no greater than that of <em>M</em>*<em>x</em><sup><em>α</em></sup>.</li>
-  <li>A <em>Lipschitz continuous</em> function with constant <em>L</em> (the <em>Lipschitz constant</em>) is Hölder continuous with Hölder exponent 1 and Hölder constant <em>L</em>.<br />Roughly speaking, the function’s “steepness” is no greater than that of <em>L</em>*<em>x</em>.<br />If the function has a derivative on its domain, <em>L</em> can be the maximum of the absolute value of that derivative.</li>
+  <li>A <a href="https://en.wikipedia.org/wiki/Hölder_condition"><strong><em>Hölder continuous</em></strong></a> function (with <em>M</em> being the <em>Hölder constant</em> and <em>α</em> being the <em>Hölder exponent</em>) is a continuous function <em>f</em> such that <em>f</em>(<em>x</em>) and <em>f</em>(<em>y</em>) are no more than <em>M</em>×<em>δ</em><sup><em>α</em></sup> apart whenever <em>x</em> and <em>y</em> are in the function’s domain and no more than <em>δ</em> apart.<br />Here, <em>α</em> satisfies 0 &lt; <em>α</em> ≤ 1.<br />Roughly speaking, the function’s “steepness” is no greater than that of <em>M</em>×<em>x</em><sup><em>α</em></sup>.</li>
+  <li>A <em>Lipschitz continuous</em> function with constant <em>L</em> (the <em>Lipschitz constant</em>) is Hölder continuous with Hölder exponent 1 and Hölder constant <em>L</em>.<br />Roughly speaking, the function’s “steepness” is no greater than that of <em>L</em>×<em>x</em>.<br />If the function has a derivative on its domain, <em>L</em> can be the maximum of the absolute value of that derivative.</li>
   <li>A <em>convex</em> function $f$ has the property that $f((x+y)/2) \le (f(x)+f(y))/2$ whenever $x$, $y$, and $(x+y)/2$ are in the function’s domain.<br />Roughly speaking, if the function’s “slope” never goes down, then it’s convex.</li>
   <li>A <em>concave</em> function $f$ has the property that $f((x+y)/2) \ge (f(x)+f(y))/2$ whenever $x$, $y$, and $(x+y)/2$ are in the function’s domain.<br />Roughly speaking, if the function’s “slope” never goes up, then it’s concave.</li>
   <li>A function $f$ is <em>bounded</em> if there are two numbers $a$ and $b$ such that $a\le f(x)\le b$ whenever $x$ is in the function’s domain.</li>
@@ -189,7 +189,7 @@
 <p>For every integer <em>n</em> that’s a power of 2:</p>
 
 <ul>
-  <li><em>D</em>(<em>n</em>) = <em>m</em>*(2/7)<sup><em>α</em>/2</sup>/((2<sup><em>α</em>/2</sup>−1)*<em>n</em><sup><em>α</em>/2</sup>).</li>
+  <li><em>D</em>(<em>n</em>) = <em>m</em>×(2/7)<sup><em>α</em>/2</sup>/((2<sup><em>α</em>/2</sup>−1)×<em>n</em><sup><em>α</em>/2</sup>).</li>
   <li><strong>fbelow</strong>(<em>n</em>, <em>k</em>) = <em>f</em>(<em>k</em>/<em>n</em>) if <em>f</em> is concave; otherwise, min(<strong>fbelow</strong>(4,0), <strong>fbelow</strong>(4,1), …, <strong>fbelow</strong>(4,4)) if <em>n</em> &lt; 4; otherwise, <em>f</em>(<em>k</em>/<em>n</em>) − <em>D</em>(<em>n</em>).</li>
   <li><strong>fabove</strong>(<em>n</em>, <em>k</em>) = <em>f</em>(<em>k</em>/<em>n</em>) if <em>f</em> is convex; otherwise, max(<strong>fabove</strong>(4,0), <strong>fabove</strong>(4,1), …, <strong>fabove</strong>(4,4)) if <em>n</em> &lt; 4; otherwise, <em>f</em>(<em>k</em>/<em>n</em>) + <em>D</em>(<em>n</em>).</li>
 </ul>
@@ -198,7 +198,7 @@
   <p><strong>Notes:</strong></p>
 
   <ol>
-    <li>If <em>α</em> is 1, <em>D</em>(<em>n</em>) can be <em>m</em>*322613/(250000*sqrt(<em>n</em>)), which is an upper bound.  If <em>α</em> is 1/2, <em>D</em>(<em>n</em>) can be <em>m</em>*154563/(40000*<em>n</em><sup>1/4</sup>), which is an upper bound.</li>
+    <li>If <em>α</em> is 1, <em>D</em>(<em>n</em>) can be <em>m</em>×322613/(250000×sqrt(<em>n</em>)), which is an upper bound.  If <em>α</em> is 1/2, <em>D</em>(<em>n</em>) can be <em>m</em>×154563/(40000×<em>n</em><sup>1/4</sup>), which is an upper bound.</li>
     <li>The function $f(x)=\min(\lambda t, 1-\epsilon)$, where $\epsilon\ge 0$ and $t\ge 1$, is Lipschitz continuous with Lipschitz constant <em>t</em>.  Because $f$ is linear between 0 and 1/<em>t</em>, ways to build polynomials that converge to this kind of function were discussed by Thomas and Blanchet (2012)<sup id="fnref:2"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup> <sup id="fnref:3"><a href="#fn:3" class="footnote" rel="footnote" role="doc-noteref">3</a></sup> and Nacu &amp; Peres (2005)<sup id="fnref:1:2"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup> <sup id="fnref:4"><a href="#fn:4" class="footnote" rel="footnote" role="doc-noteref">4</a></sup>.</li>
   </ol>
 </blockquote>
@@ -219,8 +219,8 @@
 <p>Let <em>m</em> be the Lipschitz constant of <em>f</em>’s derivative, or a greater number than that constant.  Then for every integer <em>n</em> that’s a power of 2:</p>
 
 <ul>
-  <li>For every $n$ such that <strong>fbelow</strong>(<em>n</em>,<em>k</em>) is 0 or greater for every <em>k</em>, <strong>fbelow</strong>(<em>n</em>, <em>k</em>) = <em>f</em>(<em>k</em>/<em>n</em>) if <em>f</em> is concave; otherwise, min(<strong>fbelow</strong>(4,0), <strong>fbelow</strong>(4,1), …, <strong>fbelow</strong>(4,4)) if <em>n</em> &lt; 4; otherwise,  <em>f</em>(<em>k</em>/<em>n</em>) − <em>m</em>/(7*<em>n</em>).  For every other $n$, <strong>fbelow</strong>(<em>n</em>,<em>k</em>) = 0.</li>
-  <li>For every $n$ such that <strong>fabove</strong>(<em>n</em>,<em>k</em>) is 1 or less for every <em>k</em>, <strong>fabove</strong>(<em>n</em>, <em>k</em>) = <em>f</em>(<em>k</em>/<em>n</em>) if <em>f</em> is convex; otherwise, max(<strong>fabove</strong>(4,0), <strong>fabove</strong>(4,1), …, <strong>fabove</strong>(4,4)) if <em>n</em> &lt; 4; otherwise, <em>f</em>(<em>k</em>/<em>n</em>) + <em>m</em>/(7*<em>n</em>).  For every other $n$, <strong>fabove</strong>(<em>n</em>,<em>k</em>) = 1.</li>
+  <li>For every $n$ such that <strong>fbelow</strong>(<em>n</em>,<em>k</em>) is 0 or greater for every <em>k</em>, <strong>fbelow</strong>(<em>n</em>, <em>k</em>) = <em>f</em>(<em>k</em>/<em>n</em>) if <em>f</em> is concave; otherwise, min(<strong>fbelow</strong>(4,0), <strong>fbelow</strong>(4,1), …, <strong>fbelow</strong>(4,4)) if <em>n</em> &lt; 4; otherwise,  <em>f</em>(<em>k</em>/<em>n</em>) − <em>m</em>/(7×<em>n</em>).  For every other $n$, <strong>fbelow</strong>(<em>n</em>,<em>k</em>) = 0.</li>
+  <li>For every $n$ such that <strong>fabove</strong>(<em>n</em>,<em>k</em>) is 1 or less for every <em>k</em>, <strong>fabove</strong>(<em>n</em>, <em>k</em>) = <em>f</em>(<em>k</em>/<em>n</em>) if <em>f</em> is convex; otherwise, max(<strong>fabove</strong>(4,0), <strong>fabove</strong>(4,1), …, <strong>fabove</strong>(4,4)) if <em>n</em> &lt; 4; otherwise, <em>f</em>(<em>k</em>/<em>n</em>) + <em>m</em>/(7×<em>n</em>).  For every other $n$, <strong>fabove</strong>(<em>n</em>,<em>k</em>) = 1.</li>
 </ul>
 
 <p><strong>Certain functions that equal 0 at 0.</strong> This approach involves transforming the function <em>f</em> so that it no longer equals 0 at the point 0.  This can be done by dividing <em>f</em> by a function (<code>High</code>(<em>λ</em>)) that “dominates” <em>f</em> everywhere on the closed unit interval.  Unlike for the original function, there might be a polynomial-building scheme described earlier in this section for the transformed function.</p>
@@ -264,9 +264,9 @@
   <p><strong>Examples:</strong></p>
 
   <ol>
-    <li>If <em>f</em>(<em>λ</em>) = (sinh(<em>λ</em>)+cosh(<em>λ</em>)−1)/4, then <em>f</em> is less than or equal to <code>High</code>(<em>λ</em>) = <em>λ</em>, so <em>g</em>(<em>λ</em>) is 1/4 if <em>λ</em> = 0, and (exp(<em>λ</em>) − 1)/(4*<em>λ</em>) otherwise.  The following code in Python that uses the SymPy computer algebra library computes this example: <code>fx = (sinh(x)+cosh(x)-1)/4; h = x; pprint(Piecewise((limit(fx/h,x,0), Eq(x,0)), ((fx/h).simplify(), True)))</code>.</li>
+    <li>If <em>f</em>(<em>λ</em>) = (sinh(<em>λ</em>)+cosh(<em>λ</em>)−1)/4, then <em>f</em> is less than or equal to <code>High</code>(<em>λ</em>) = <em>λ</em>, so <em>g</em>(<em>λ</em>) is 1/4 if <em>λ</em> = 0, and (exp(<em>λ</em>) − 1)/(4×<em>λ</em>) otherwise.  The following code in Python that uses the SymPy computer algebra library computes this example: <code>fx = (sinh(x)+cosh(x)-1)/4; h = x; pprint(Piecewise((limit(fx/h,x,0), Eq(x,0)), ((fx/h).simplify(), True)))</code>.</li>
     <li>
-      <p>If <em>f</em>(<em>λ</em>) = cosh(<em>λ</em>) − 1, then <em>f</em> is less than or equal to <code>High</code>(<em>λ</em>) = <em>λ</em>, so <em>g</em>(<em>λ</em>) is 0 if <em>λ</em> = 0, and (cosh(<em>λ</em>)−1)/<em>λ</em> otherwise.  Now, since <em>g</em>(0) = 0, find new functions <em>g</em> and <code>High</code> based on the current <em>g</em>.  The current <em>g</em> is less than or equal to <code>High</code>(<em>λ</em>) = <em>λ</em>*3*(2−<em>λ</em>)/5 (a degree-2 polynomial that has Bernstein coefficients [0, 6/10, 6/10]), so <em>G</em>(<em>λ</em>) = 5/12 if <em>λ</em> = 0, and −(5*cosh(<em>λ</em>) − 5)/(3*<em>λ</em><sup>2</sup>*(<em>λ</em>−2)) otherwise. Also, $0\lt G(\lambda)\lt 1$ for every $\lambda$ on the closed unit interval, resulting in the following algorithm:</p>
+      <p>If <em>f</em>(<em>λ</em>) = cosh(<em>λ</em>) − 1, then <em>f</em> is less than or equal to <code>High</code>(<em>λ</em>) = <em>λ</em>, so <em>g</em>(<em>λ</em>) is 0 if <em>λ</em> = 0, and (cosh(<em>λ</em>)−1)/<em>λ</em> otherwise.  Now, since <em>g</em>(0) = 0, find new functions <em>g</em> and <code>High</code> based on the current <em>g</em>.  The current <em>g</em> is less than or equal to <code>High</code>(<em>λ</em>) = <em>λ</em>×3×(2−<em>λ</em>)/5 (a degree-2 polynomial that has Bernstein coefficients [0, 6/10, 6/10]), so <em>G</em>(<em>λ</em>) = 5/12 if <em>λ</em> = 0, and −(5×cosh(<em>λ</em>) − 5)/(3×<em>λ</em><sup>2</sup>×(<em>λ</em>−2)) otherwise. Also, $0\lt G(\lambda)\lt 1$ for every $\lambda$ on the closed unit interval, resulting in the following algorithm:</p>
 
       <ol>
         <li>(Simulate <code>High</code>.) Flip the input coin.  If it returns 0, return 0.</li>
@@ -309,7 +309,7 @@
     <li><code>High</code>(<em>λ</em>) is allowed to equal 1 if the <em>r</em>(.) in step 3 is allowed to equal 0 at 0.</li>
   </ol>
 
-  <p><strong>Example:</strong> If <em>f</em>(<em>λ</em>) = (1−exp(<em>λ</em>))/(1−exp(1)), then <em>f</em> is less than or equal to <code>High</code>(<em>λ</em>) = <em>λ</em>, and greater than or equal to <code>Low</code>(<em>λ</em>) = <em>λ</em><sup>2</sup>.  As a result, <em>q</em>(<em>λ</em>) = <em>λ</em>, and <em>r</em>(<em>λ</em>) = (2 − exp(1))/(1 − exp(1)) if <em>λ</em> = 0; 1/(exp(1)−1) if <em>λ</em> = 1; and (−<em>λ</em>*(1 − exp(1)) − exp(<em>λ</em>) + 1)/(<em>λ</em>*(1 − exp(1))*(<em>λ</em> − 1)) otherwise.  This can be computed using the following code in Python that uses the SymPy computer algebra library: <code>fx=(1-exp(x))/(1-exp(1)); high=x; low=x**2; q=(low/high); r=(1-fx/high)/(1-q); r=Piecewise((limit(r, x, 0), Eq(x,0)), (limit(r,x,1),Eq(x,1)), (r,True)).simplify(); pprint(r)</code>.</p>
+  <p><strong>Example:</strong> If <em>f</em>(<em>λ</em>) = (1−exp(<em>λ</em>))/(1−exp(1)), then <em>f</em> is less than or equal to <code>High</code>(<em>λ</em>) = <em>λ</em>, and greater than or equal to <code>Low</code>(<em>λ</em>) = <em>λ</em><sup>2</sup>.  As a result, <em>q</em>(<em>λ</em>) = <em>λ</em>, and <em>r</em>(<em>λ</em>) = (2 − exp(1))/(1 − exp(1)) if <em>λ</em> = 0; 1/(exp(1)−1) if <em>λ</em> = 1; and (−<em>λ</em>×(1 − exp(1)) − exp(<em>λ</em>) + 1)/(<em>λ</em>×(1 − exp(1))×(<em>λ</em> − 1)) otherwise.  This can be computed using the following code in Python that uses the SymPy computer algebra library: <code>fx=(1-exp(x))/(1-exp(1)); high=x; low=x**2; q=(low/high); r=(1-fx/high)/(1-q); r=Piecewise((limit(r, x, 0), Eq(x,0)), (limit(r,x,1),Eq(x,1)), (r,True)).simplify(); pprint(r)</code>.</p>
 </blockquote>
 
 <p><strong>Other functions that equal 0 or 1 at the endpoint 0, 1, or both.</strong> The table below accounts for these Bernoulli factory functions:</p>
@@ -464,7 +464,7 @@
 
 <p>Usually <em>g</em> is a polynomial, but can also be a rational function (ratio of polynomials) or another function with an easy-to-implement Bernoulli factory algorithm.</p>
 
-<p>Meanwhile, <em>f</em>(<em>λ</em>) can be any function that maps the closed unit interval to itself, even if it isn’t continuous or a factory function (examples include the “step function” 0 if <em>λ</em> &lt; 1/2 and 1 otherwise, or the function 2*min(<em>λ</em>, 1 − <em>λ</em>)).  If the function is continuous, it can be approximated arbitrarily well by an approximate Bernoulli factory (as a result of the so-called “Weierstrass approximation theorem”), but generally not if the function is discontinuous.</p>
+<p>Meanwhile, <em>f</em>(<em>λ</em>) can be any function that maps the closed unit interval to itself, even if it isn’t continuous or a factory function (examples include the “step function” 0 if <em>λ</em> &lt; 1/2 and 1 otherwise, or the function 2×min(<em>λ</em>, 1 − <em>λ</em>)).  If the function is continuous, it can be approximated arbitrarily well by an approximate Bernoulli factory (as a result of the so-called “Weierstrass approximation theorem”), but generally not if the function is discontinuous.</p>
 
 <p>To build an approximate Bernoulli factory with a polynomial:</p>
 
@@ -503,7 +503,7 @@
   <ol>
     <li>More sophisticated ways to implement steps 2 and 3 are found in the section “<a href="https://peteroupc.github.io/bernoulli.html"><strong>Certain Polynomials</strong></a>” in the main article “Bernoulli Factory Algorithms”.</li>
     <li>There are other kinds of functions, besides polynomials and rational functions, that serve to approximate continuous functions.  But many of them work poorly as approximate Bernoulli factory functions because their lack of “smoothness” means there is no simple Bernoulli factory for them.  For example, a <em>spline</em>, which is a continuous function made up of a finite number of polynomial pieces, is generally not “smooth” at the points where the spline’s pieces meet.</li>
-    <li>Bias and variance are the two sources of error in a randomized estimation algorithm.  Let <em>g</em>(<em>λ</em>) be an approximation of <em>f</em>(<em>λ</em>). The original Bernoulli factory for <em>f</em>, if it exists, has bias 0 and variance <em>f</em>(<em>λ</em>)*(1−<em>f</em>(<em>λ</em>)), but the approximate Bernoulli factory has bias <em>g</em>(<em>λ</em>) − <em>f</em>(<em>λ</em>) and variance <em>g</em>(<em>λ</em>)*(1−<em>g</em>(<em>λ</em>)). (“Variance reduction” methods are outside the scope of this document.)  An estimation algorithm’s <em>mean squared error</em> equals variance plus square of bias.</li>
+    <li>Bias and variance are the two sources of error in a randomized estimation algorithm.  Let <em>g</em>(<em>λ</em>) be an approximation of <em>f</em>(<em>λ</em>). The original Bernoulli factory for <em>f</em>, if it exists, has bias 0 and variance <em>f</em>(<em>λ</em>)×(1−<em>f</em>(<em>λ</em>)), but the approximate Bernoulli factory has bias <em>g</em>(<em>λ</em>) − <em>f</em>(<em>λ</em>) and variance <em>g</em>(<em>λ</em>)×(1−<em>g</em>(<em>λ</em>)). (“Variance reduction” methods are outside the scope of this document.)  An estimation algorithm’s <em>mean squared error</em> equals variance plus square of bias.</li>
     <li>There are two known approximations to the linear function $f(\lambda) = 2\lambda$ using a polynomial in Bernstein form of degree $n$ that maps the open interval (0, 1) to itself.  In each case, if <em>g</em>(<em>λ</em>) is that polynomial and if $0\le\lambda\le 1/2$, then the error in approximating <em>f</em>(<em>λ</em>) is no greater than 1−<em>g</em>(1/2).
       <ul>
         <li>In Henderson and Glynn (2003, Remark 4)<sup id="fnref:12"><a href="#fn:12" class="footnote" rel="footnote" role="doc-noteref">12</a></sup>, the polynomial’s <em>j</em><sup>th</sup> Bernstein coefficient (starting at 0) is min($2j/n$, $1-1/n$).  The polynomial <em>g</em> can be computed with the SymPy computer algebra library as follows: <code>from sympy.stats import *; g=2*E( Min(sum(Bernoulli(("B%d" % (i)),z) for i in range(n))/n,(S(1)-S(1)/n)/2))</code>.</li>
@@ -524,7 +524,7 @@
 <ul>
   <li><em>λ</em>, the unknown probability of heads, is <em>ε</em> or greater and (1−<em>ε</em>) or less for some <em>ε</em> &gt; 0.</li>
   <li>The simulation makes use of a <em>fair coin</em> (a coin that shows 1 or 0 with equal probability) in addition to input coin flips.</li>
-  <li><em>Δ</em>(<em>n</em>, <em>r</em>, <em>λ</em>) = max(sqrt(<em>λ</em>*(1−<em>λ</em>)/<em>n</em>),1/<em>n</em>)<sup><em>r</em></sup>.</li>
+  <li><em>Δ</em>(<em>n</em>, <em>r</em>, <em>λ</em>) = max(sqrt(<em>λ</em>×(1−<em>λ</em>)/<em>n</em>),1/<em>n</em>)<sup><em>r</em></sup>.</li>
 </ul>
 
 <table>
@@ -560,7 +560,7 @@
       <td>If and only if <em>f</em> is analytic at every point in its domain (see note later) (Nacu and Peres 2005)<sup id="fnref:1:6"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>.</td>
     </tr>
     <tr>
-      <td>Average number of flips greater than or equal to (<em>f′</em>(<em>λ</em>))<sup>2</sup>*<em>λ</em>*(1−<em>λ</em>)/(<em>f</em>(<em>λ</em>)*(1−<em>f</em>(<em>λ</em>))), where <em>f′</em> is the first derivative of <em>f</em>.</td>
+      <td>Average number of flips greater than or equal to (<em>f′</em>(<em>λ</em>))<sup>2</sup>×<em>λ</em>×(1−<em>λ</em>)/(<em>f</em>(<em>λ</em>)×(1−<em>f</em>(<em>λ</em>))), where <em>f′</em> is the first derivative of <em>f</em>.</td>
       <td>Whenever <em>f</em> admits a fast simulation (Mendo 2019)<sup id="fnref:14:1"><a href="#fn:14" class="footnote" rel="footnote" role="doc-noteref">14</a></sup>.</td>
     </tr>
   </tbody>
@@ -663,7 +663,7 @@
     </tr>
     <tr>
       <td>$\lambda^z\cdot t$.</td>
-      <td><em>α</em>=1 (Lipschitz continuous).<br /><em>L</em>=<em>z</em>*abs(<em>t</em>).</td>
+      <td><em>α</em>=1 (Lipschitz continuous).<br /><em>L</em>=<em>z</em>×abs(<em>t</em>).</td>
       <td>$z\ge 1$, $t$ is a real number.</td>
     </tr>
     <tr>
@@ -692,12 +692,12 @@
       <td><em>L</em> = $\max(\text{abs}((3/4-0)/(2/3))$, $\text{abs}((1/4-3/4)/(1/3)))$.<br />Concave because the first piece’s slope is greater than the second piece’s.</td>
     </tr>
     <tr>
-      <td>min(<em>λ</em>*<em>mult</em>, 1−<em>ε</em>).</td>
+      <td>min(<em>λ</em>×<em>mult</em>, 1−<em>ε</em>).</td>
       <td><em>α</em>=1.<br /><em>L</em> = <em>mult</em>.</td>
       <td><em>mult</em> &gt; 0, <em>ε</em> &gt; 0.  Piecewise linear; equals 0 at 0, 1−<em>ε</em> at (1−<em>ε</em>)/<em>mult</em>, and 1−<em>ε</em> at 1.<br /><em>L</em>=max(<em>mult</em>, 0).<br />Concave.</td>
     </tr>
     <tr>
-      <td>1/10 if <em>λ</em> is 0; −1/(2*ln(<em>λ</em>/2)) + 1/10 otherwise.</td>
+      <td>1/10 if <em>λ</em> is 0; −1/(2×ln(<em>λ</em>/2)) + 1/10 otherwise.</td>
       <td>Not Hölder continuous.</td>
       <td>Has a slope near 0 that’s steeper than every “nth” root.</td>
     </tr>
@@ -763,7 +763,7 @@
       <td>Lipschitz-continuous derivative, with Lipschitz constant 1.<sup id="fnref:16"><a href="#fn:16" class="footnote" rel="footnote" role="doc-noteref">16</a></sup></td>
     </tr>
     <tr>
-      <td><em>λ</em>/2 if <em>λ</em> ≤ 1/2; (4*<em>λ</em> − 1)/(8*<em>λ</em>) otherwise.</td>
+      <td><em>λ</em>/2 if <em>λ</em> ≤ 1/2; (4×<em>λ</em> − 1)/(8×<em>λ</em>) otherwise.</td>
       <td><em>α</em>=1.<br /><em>L</em>=1.</td>
       <td>Concave. Lipschitz-continuous derivative with Lipschitz constant 2.</td>
     </tr>
@@ -958,7 +958,7 @@
 
 <p>Lemma 6(i) of Nacu and Peres (2005)<sup id="fnref:1:7"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup> finds a bound involving hypergeometric random variables that is essential in polynomial-building schemes.  This part of the lemma can be applied to continuous functions beyond just Lipschitz-continuous functions.  This includes the larger class of <em>Hölder-continuous</em> functions (see “<a href="#Definitions"><strong>Definitions</strong></a>”).</p>
 
-<p><strong>Lemma 2.</strong> <em>Let f(λ) be a continuous function that maps the closed unit interval to itself, let X be a hypergeometric(2*n, k, n) random variable, and let $n$ be a positive integer.</em></p>
+<p><strong>Lemma 2.</strong> <em>Let f(λ) be a continuous function that maps the closed unit interval to itself, let X be a hypergeometric(2×n, k, n) random variable, and let $n$ be a positive integer.</em></p>
 
 <ol>
   <li>
@@ -969,23 +969,23 @@
     <p><em>is less than or equal to each of the following:</em></p>
 
     <ul>
-      <li><em>ω(sqrt(1/(8*n−4))).</em></li>
-      <li><em>ω(sqrt(1/(7*n))) if n≥4.</em></li>
-      <li><em>ω(sqrt(1/(2*n))).</em></li>
-      <li><em>ω(sqrt( (k/(2*n)) * (1−k/(2*n)) / (2*n−1) )).</em></li>
+      <li><em>ω(sqrt(1/(8×n−4))).</em></li>
+      <li><em>ω(sqrt(1/(7×n))) if n≥4.</em></li>
+      <li><em>ω(sqrt(1/(2×n))).</em></li>
+      <li><em>ω(sqrt( (k/(2×n)) × (1−k/(2×n)) / (2×n−1) )).</em></li>
     </ul>
   </li>
   <li><em>If $f$ is Hölder continuous with Hölder constant M or less and with Hölder exponent α such that 0 &lt; α ≤ 1, then the expression (1) is less than or equal to—</em>
     <ul>
-      <li><em>M*(1/(2*n))$^{\alpha/2}$,</em></li>
-      <li><em>M*(1/(7*n))$^{\alpha/2}$ if n≥4, and</em></li>
-      <li><em>M*(1/(8*n−4))$^{\alpha/2}$.</em></li>
+      <li><em>M×(1/(2×n))$^{\alpha/2}$,</em></li>
+      <li><em>M×(1/(7×n))$^{\alpha/2}$ if n≥4, and</em></li>
+      <li><em>M×(1/(8×n−4))$^{\alpha/2}$.</em></li>
     </ul>
   </li>
   <li><em>If $f$ has a derivative that is Hölder continuous with Hölder constant M or less and with Hölder exponent α, then the expression (1) is less than or equal to—</em>
     <ul>
-      <li><em>(M/2)*(1/(7*n))$^{(1+\alpha)/2}$ if n≥4, and</em></li>
-      <li><em>(M/2)*(1/(8*n−4))$^{(1+\alpha)/2}$.</em></li>
+      <li><em>(M/2)×(1/(7×n))$^{(1+\alpha)/2}$ if n≥4, and</em></li>
+      <li><em>(M/2)×(1/(8×n−4))$^{(1+\alpha)/2}$.</em></li>
     </ul>
   </li>
 </ol>
@@ -996,7 +996,7 @@
   <p><strong>Notes:</strong></p>
 
   <ol>
-    <li>A hypergeometric(2 * <em>n</em>, <em>k</em>, <em>n</em>) random variable is the number of “good” balls out of <em>k</em> balls taken uniformly at random, all at once, from a bag containing 2 * <em>n</em> balls, <em>n</em> of which are “good”.</li>
+    <li>A hypergeometric(2 × <em>n</em>, <em>k</em>, <em>n</em>) random variable is the number of “good” balls out of <em>k</em> balls taken uniformly at random, all at once, from a bag containing 2 × <em>n</em> balls, <em>n</em> of which are “good”.</li>
     <li>Parts 1 through 3 exploit a tighter bound on the variance of $X/n$ than the bound given in Nacu and Peres (2005, Lemma 6(i) and 6(ii), respectively)<sup id="fnref:1:8"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>.</li>
     <li>All continuous functions that map the closed unit interval to itself, including all of them that admit a Bernoulli factory, have a modulus of continuity.  The proof of part 1 remains valid even if <em>ω</em>(0) &gt; 0, because the bounds proved remain correct even if <em>ω</em> is overestimated.  Certain functions have a simple modulus of continuity; for details, see Remark 2 of “<a href="https://peteroupc.github.io/approxtheory.html"><strong>Notes on Approximation Theory</strong></a>”.</li>
     <li>This lemma does not assume $n$ is an integer power of 2.</li>
@@ -1026,8 +1026,8 @@
 <p><em>If the scheme is valid in the sense just given, then there are also polynomials $g_n$ and $h_n$ for each integer $n\gt 1$ that is neither admissible nor less than $n_0$, whose Bernstein coefficients are <strong>fbelow</strong> and <strong>fabove</strong> as before, where:</em></p>
 
 <ul>
-  <li><em><strong>fbelow</strong>(n, k) = (k/n)*<strong>fbelow</strong>(n−1, max(0, k−1)) + ((n−k)/n)*<strong>fbelow</strong>(n−1, min(n−1, k)), and</em></li>
-  <li><em><strong>fabove</strong>(n, k) = (k/n)*<strong>fabove</strong>(n−1, max(0, k−1)) + ((n−k)/n)*<strong>fabove</strong>(n−1, min(n−1, k)),</em></li>
+  <li><em><strong>fbelow</strong>(n, k) = (k/n)×<strong>fbelow</strong>(n−1, max(0, k−1)) + ((n−k)/n)×<strong>fbelow</strong>(n−1, min(n−1, k)), and</em></li>
+  <li><em><strong>fabove</strong>(n, k) = (k/n)×<strong>fabove</strong>(n−1, max(0, k−1)) + ((n−k)/n)×<strong>fabove</strong>(n−1, min(n−1, k)),</em></li>
 </ul>
 
 <p><em>The polynomials $g_n$ and $h_n$ satisfy:</em></p>
@@ -1079,7 +1079,7 @@
 <p>Condition (iv) of Proposition 3 is mostly ensured by item 3 of Theorem 1.  For <em>n</em>=$n_1$, condition (iv) is maintained by noting that the degree-$n_1$ polynomial’s Bernstein coefficients must be bounded by 0 and 1 by condition (i) so they will likewise be bounded by those of the lower and upper polynomials of degree less than $n_1$, and those polynomials are the constant 0 and the constant 1, respectively, as are their Bernstein coefficients. Finally, for values of $n$ that are neither admissible nor less than $n_0$, defining $g_n = g_{n-1}$ and $h_n = h_{n-1}$ maintains condition (iv) by Remark B of Nacu and Peres (2005)<sup id="fnref:1:14"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>.  □</p>
 
 <blockquote>
-  <p><strong>Note:</strong> The last condition of Proposition 3, condition (ii), says <strong>fabove</strong>(<em>n</em>, <em>k</em>)*choose(<em>n</em>,<em>k</em>) and <strong>fbelow</strong>(<em>n</em>, <em>k</em>)*choose(<em>n</em>,<em>k</em>) must be integers. <sup id="fnref:29"><a href="#fn:29" class="footnote" rel="footnote" role="doc-noteref">29</a></sup> But Proposition 3 assumes only the biased coin and no other randomness is used, and that the coin doesn’t show heads every time or tails every time.  Therefore, $f(0)$, if it exists, must be an integer, and the same is true for $f(1), so that condition (ii) is redundant with condition (iii) due to a result that goes back to Kantorovich (1931)<sup id="fnref:30"><a href="#fn:30" class="footnote" rel="footnote" role="doc-noteref">30</a></sup>; see also Remark C of Nacu and Peres (2005)<sup id="fnref:1:15"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>.</p>
+  <p><strong>Note:</strong> The last condition of Proposition 3, condition (ii), says <strong>fabove</strong>(<em>n</em>, <em>k</em>)×choose(<em>n</em>,<em>k</em>) and <strong>fbelow</strong>(<em>n</em>, <em>k</em>)×choose(<em>n</em>,<em>k</em>) must be integers. <sup id="fnref:29"><a href="#fn:29" class="footnote" rel="footnote" role="doc-noteref">29</a></sup> But Proposition 3 assumes only the biased coin and no other randomness is used, and that the coin doesn’t show heads every time or tails every time.  Therefore, $f(0)$, if it exists, must be an integer, and the same is true for $f(1), so that condition (ii) is redundant with condition (iii) due to a result that goes back to Kantorovich (1931)<sup id="fnref:30"><a href="#fn:30" class="footnote" rel="footnote" role="doc-noteref">30</a></sup>; see also Remark C of Nacu and Peres (2005)<sup id="fnref:1:15"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>.</p>
 </blockquote>
 
 <p><strong>Corollary 1.</strong> <em>Let f(λ) be continuous on the closed unit interval and have a minimum greater than 0 and a maximum less than 1. If that function is Hölder continuous with Hölder constant M or less and Hölder exponent $\alpha$, then each of the following schemes is valid in the sense of Theorem 1:</em></p>
@@ -1100,7 +1100,7 @@
 
 <ul>
   <li>For each integer $n\ge 1$ that’s a power of 2 ($n_0=1$ in Theorem 1; such integers are admissible under that theorem), $\phi(n)=\omega(\sqrt{1/(2n)})=M (1/(2n))^{\alpha/2}$ can be taken for each such integer $n$, and thus $\eta(n)=D(n)=\frac{M}{((2^{\alpha/2}-1) n^{\alpha/2}}$ (where $\eta(n)$ is as in Theorem 1).</li>
-  <li>For each integer $n\ge 4$ that’s a power of 2 ($n_0=4$ in Theorem 1; such integers are admissible under that theorem), $\phi(n)=\omega(\sqrt{1/(2n)})=M (1/(7n))^{\alpha/2}$ can be taken for each such integer $n$, and thus $\eta(n)=$ M*(2/7)$^{\alpha/2}$/((2$^{\alpha/2}$−1)*n$^{\alpha/2}$).</li>
+  <li>For each integer $n\ge 4$ that’s a power of 2 ($n_0=4$ in Theorem 1; such integers are admissible under that theorem), $\phi(n)=\omega(\sqrt{1/(2n)})=M (1/(7n))^{\alpha/2}$ can be taken for each such integer $n$, and thus $\eta(n)=$ M×(2/7)$^{\alpha/2}$/((2$^{\alpha/2}$−1)×n$^{\alpha/2}$).</li>
 </ul>
 
 <p>In both cases $\eta(n)$ is finite and converges to 0 as $n$ increases.</p>
@@ -1111,7 +1111,7 @@
   <p><strong>Notes:</strong></p>
 
   <ol>
-    <li>For specific values of <em>α</em>, the equation <em>D</em>(<em>n</em>) = <em>D</em>(2 * <em>n</em>) + <em>φ</em>(<em>n</em>) can be solved via linear recurrences; an example for <em>α</em> = 1/2 is the following code in Python that uses the SymPy computer algebra library: <code>alpha=(S(1)/2); rsolve(Eq(f(n), f(n+1)+z*(1/(2*2**n))**(alpha/2)), f(n)).subs(n,ln(n,2)).simplify()</code>.  Trying different values of <em>α</em> suggested the following formula for Hölder-continuous functions with <em>α</em> of 1/<em>j</em> or greater: (<em>M</em>* $\sum_{i=0}^{2j-1} 2^{i/(2j)}$)/<em>n</em><sup>1/(2*<em>j</em>)</sup> = <em>M</em> / ((2<sup>1/(2*<em>j</em>)</sup>−1)*<em>n</em><sup>1/(2*<em>j</em>)</sup>); and generalizing the latter expression led to the term in the theorem.</li>
+    <li>For specific values of <em>α</em>, the equation <em>D</em>(<em>n</em>) = <em>D</em>(2 × <em>n</em>) + <em>φ</em>(<em>n</em>) can be solved via linear recurrences; an example for <em>α</em> = 1/2 is the following code in Python that uses the SymPy computer algebra library: <code>alpha=(S(1)/2); rsolve(Eq(f(n), f(n+1)+z*(1/(2*2**n))**(alpha/2)), f(n)).subs(n,ln(n,2)).simplify()</code>.  Trying different values of <em>α</em> suggested the following formula for Hölder-continuous functions with <em>α</em> of 1/<em>j</em> or greater: (<em>M</em>× $\sum_{i=0}^{2j-1} 2^{i/(2j)}$)/<em>n</em><sup>1/(2×<em>j</em>)</sup> = <em>M</em> / ((2<sup>1/(2×<em>j</em>)</sup>−1)×<em>n</em><sup>1/(2×<em>j</em>)</sup>); and generalizing the latter expression led to the term in the theorem.</li>
     <li>The third scheme given here is a special case of Theorem 1 that was already found by Nacu and Peres (2005)<sup id="fnref:1:16"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>.</li>
     <li>A scheme $n_0=1$ and $\eta(n)$ equal to the maximum of $\text{abs}(B_n(f)(\lambda)-f(\lambda))$, where $0\le\lambda\le 1$ and $B_n(f)$ is the degree-$n$ Bernstein polynomial of $f$, does not work, even if $f$ is convex.  A scheme $n_0=1$ and $\eta(n) = \text{abs}(B_n(f)(1/2)-f(1/2))$ also does not work, even if $f$ is convex and symmetric about 1/2.  In both cases, Jessica Taylor on November 3, 2026 let me know of a counterexample involving the convex function $f(\lambda)=1/2 + (\lambda-1/2)^2$, and Ma and Zhang (2026, section 1)<sup id="fnref:31"><a href="#fn:31" class="footnote" rel="footnote" role="doc-noteref">31</a></sup> extended this counterexample to a broader family of convex functions.</li>
   </ol>
@@ -1217,7 +1217,7 @@
 
 \[\text{or }\sum_{i=0}^n \left(W_{2n}\left(\frac{k}{2n}\right) - W_n\left(\frac{i}{n}\right)\right)\sigma_{n,k,i}\ge -\frac{C_1M}{n^{r/2}},\]
 
-  <p>holds true for each integer $n\ge 1$ that’s a power of 2 and whenever $0\le k\le 2n$.  Here, $\sigma_{n,k,i} = {n\choose i}{n\choose {k-i}}/{2n \choose k}$ is the probability that a hypergeometric(2*<em>n</em>, <em>k</em>, <em>n</em>) random variable equals <em>i</em>.</p>
+  <p>holds true for each integer $n\ge 1$ that’s a power of 2 and whenever $0\le k\le 2n$.  Here, $\sigma_{n,k,i} = {n\choose i}{n\choose {k-i}}/{2n \choose k}$ is the probability that a hypergeometric(2×<em>n</em>, <em>k</em>, <em>n</em>) random variable equals <em>i</em>.</p>
 
   <p>$C_0$ or $C_1$ may depend on $r$ and the sequence $W_n$, but not on $f$, $\lambda$, or $n$. When $C_0$ or $C_1$ exists, find a good upper bound for it.</p>
 </blockquote>
@@ -1338,7 +1338,7 @@
 <p>Let <em>f</em>(<em>λ</em>) = 0 if <em>λ</em> is 0, and $1/(\ln(\lambda/\exp(3)))^2$ otherwise. (This function is not Hölder continuous; its slope is exponentially steep at the point 0.)  Then the following scheme is valid in the sense of Theorem 1:</p>
 
 <ul>
-  <li><em>η</em>(<em>k</em>) = Φ(1, 2, (ln(<em>k</em>)+ln(7)+6)/ln(2))*4/ln(2)<sup>2</sup>.</li>
+  <li><em>η</em>(<em>k</em>) = Φ(1, 2, (ln(<em>k</em>)+ln(7)+6)/ln(2))×4/ln(2)<sup>2</sup>.</li>
   <li><strong>fbelow</strong>(n, k) = $f(k/n)$</li>
   <li><strong>fabove</strong>(n, k) = max(<strong>fabove</strong>(4,0), <strong>fabove</strong>(4,1), …, <strong>fabove</strong>(4,4)) if n &lt; 4; otherwise, f(<em>k</em>/<em>n</em>) +  <em>η</em>(<em>n</em>).</li>
 </ul>
@@ -1347,7 +1347,7 @@
 
 <p>The first step is to find a concave modulus of continuity of <em>f</em> (called <em>ω</em>(<em>h</em>)).  Because <em>f</em> is strictly increasing and concave, and because $f(0)$ = 0, <em>ω</em>(<em>h</em>) = <em>f</em>(<em>h</em>) can be taken for <em>ω</em>.</p>
 
-<p>Now, plugging sqrt(1/(7*<em>n</em>)) into <em>ω</em> leads to the following for Theorem 2 (assuming <em>n</em>≥0):</p>
+<p>Now, plugging sqrt(1/(7×<em>n</em>)) into <em>ω</em> leads to the following for Theorem 2 (assuming <em>n</em>≥0):</p>
 
 <ul>
   <li><em>φ</em>(<em>n</em>) = 1/(ln(sqrt(7/<em>n</em>)/7)−3)<sup>2</sup>.</li>
@@ -1356,7 +1356,7 @@
 <p>Now, by applying Theorem 1, compute <em>η</em>(<em>k</em>) by substituting <em>n</em> with 2<sup><em>n</em></sup>, summing over all integers starting with $k$, and substituting <em>k</em> with ln(<em>k</em>)/ln(2).  <em>η</em> converges, resulting in:</p>
 
 <ul>
-  <li><em>η</em>(<em>k</em>) = Φ(1, 2, (ln(<em>k</em>)+ln(7)+6)/ln(2))*4/ln(2)<sup>2</sup>,</li>
+  <li><em>η</em>(<em>k</em>) = Φ(1, 2, (ln(<em>k</em>)+ln(7)+6)/ln(2))×4/ln(2)<sup>2</sup>,</li>
 </ul>
 
 <p>where Φ(.) is the Lerch transcendent.  This <em>η</em> matches the <em>η</em> given in the scheme above.  That scheme then follows from Theorems 1 and 2, as well as from part 1 of Proposition 1 because <em>f</em> is concave.</p>
@@ -1543,7 +1543,7 @@ for i in range(20):
 
 <p>Obviously, any single-output Bernoulli factory can produce multiple outputs by running itself multiple times.  But for some functions <em>f</em>, it may be that producing multiple outputs at a time may use fewer input coin flips than producing one output multiple times.</p>
 
-<p>Let <em>a</em> and <em>b</em> be real numbers satisfying 0 &lt; <em>a</em> &lt; <em>b</em> &lt; 1, such as <em>a</em>=1/100, <em>b</em>=99/100.  Define the <em>entropy bound</em> as <em>h</em>(<em>f</em>(<em>λ</em>))/<em>h</em>(<em>λ</em>) where <em>h</em>(<em>x</em>) = −<em>x</em>*ln(<em>x</em>)−(1−<em>x</em>)*ln(1−<em>x</em>) is related to the Shannon entropy function.  The question is:</p>
+<p>Let <em>a</em> and <em>b</em> be real numbers satisfying 0 &lt; <em>a</em> &lt; <em>b</em> &lt; 1, such as <em>a</em>=1/100, <em>b</em>=99/100.  Define the <em>entropy bound</em> as <em>h</em>(<em>f</em>(<em>λ</em>))/<em>h</em>(<em>λ</em>) where <em>h</em>(<em>x</em>) = −<em>x</em>×ln(<em>x</em>)−(1−<em>x</em>)×ln(1−<em>x</em>) is related to the Shannon entropy function.  The question is:</p>
 
 <p><em>When the probability λ is such that a ≤ λ ≤ b, is there a multiple-output Bernoulli factory for f(λ) with an expected (“long-run average”) number of input coin flips per sample that is arbitrarily close to the entropy bound?  Call such a Bernoulli factory an <strong>optimal factory</strong>.</em></p>
 
@@ -1571,7 +1571,7 @@ for i in range(20):
   <li>Otherwise, do the following:
     <ol>
       <li>Generate a fair coin using the method given later in this section, call it <em>fc</em>.  Then flip the input coin and call the result <em>bc</em>.</li>
-      <li>Output <em>fc</em>*<em>bc</em>.</li>
+      <li>Output <em>fc</em>×<em>bc</em>.</li>
       <li>(The following steps pass “unused” randomness to the extractor in a specific way to ensure correctness.) If <em>fc</em> is 0, and <em>bc</em> is 1, append 0 to extractor 2’s input bits.</li>
       <li>If <em>fc</em> and <em>bc</em> are both 0, append 1 then 1 to extractor 2’s input bits.</li>
       <li>If <em>fc</em> is 1 and <em>bc</em> is 0, append 1 then 0 to extractor 2’s input bits.</li>
@@ -1588,12 +1588,12 @@ for i in range(20):
   <li>each <em>d</em>[<em>i</em>] and each <em>e</em>[<em>i</em>] is a nonnegative integer.</li>
 </ul>
 
-<p>The algorithm is a modified version of the “block simulation” in Mossel and Peres (2005, Proposition 2.5)<sup id="fnref:45"><a href="#fn:45" class="footnote" rel="footnote" role="doc-noteref">45</a></sup>, which also “extracts” residual randomness with the help of six asymptotically optimal randomness extractors.  In the algorithm, let <em>r</em> be an integer such that, for every integer <em>i</em> in [0, <em>k</em>], <em>e</em>[<em>i</em>] &lt; choose(<em>k</em>, <em>i</em>)*choose(2*<em>r</em>, <em>r</em>).</p>
+<p>The algorithm is a modified version of the “block simulation” in Mossel and Peres (2005, Proposition 2.5)<sup id="fnref:45"><a href="#fn:45" class="footnote" rel="footnote" role="doc-noteref">45</a></sup>, which also “extracts” residual randomness with the help of six asymptotically optimal randomness extractors.  In the algorithm, let <em>r</em> be an integer such that, for every integer <em>i</em> in [0, <em>k</em>], <em>e</em>[<em>i</em>] &lt; choose(<em>k</em>, <em>i</em>)×choose(2×<em>r</em>, <em>r</em>).</p>
 
 <ol>
   <li>Set <em>iter</em> to 0.</li>
   <li>Flip the input coin <em>k</em> times.  Then build a bitstring <em>B1</em> consisting of the coin flip results in the order they occurred.  Let <em>i</em> be the number of ones in <em>B1</em>.</li>
-  <li>Generate 2*<em>r</em> fair-coin flips using the method given later in this section.  (Rather than flipping the input coin 2*<em>r</em> times, as in the algorithm of Proposition 2.5.)  Then build a bitstring <em>B2</em> consisting of the coin flip results in the order they occurred.</li>
+  <li>Generate 2×<em>r</em> fair-coin flips using the method given later in this section.  (Rather than flipping the input coin 2×<em>r</em> times, as in the algorithm of Proposition 2.5.)  Then build a bitstring <em>B2</em> consisting of the coin flip results in the order they occurred.</li>
   <li>If the number of ones in <em>B2</em> is other than <em>r</em>: Translate <em>B1</em> + <em>B2</em> to an integer under mapping 1, then pass that number to extractor 2 (†), then add 1 to <em>iter</em>, then go to step 2.</li>
   <li>Translate <em>B1</em> + <em>B2</em> to an integer under mapping 2, call the integer <em>β</em>.  If <em>β</em> &lt; <em>d</em>[<em>i</em>], pass <em>β</em> to extractor 3, then pass <em>iter</em> to extractor 6, then give out a 1.  Otherwise, if <em>β</em> &lt; <em>e</em>[<em>i</em>], pass <em>β</em> − <em>d</em>[<em>i</em>] to extractor 4, then pass <em>iter</em> to extractor 6, then give out a 0.  Otherwise, pass <em>β</em> − <em>e</em>[<em>i</em>] to extractor 5, then add 1 to <em>iter</em>, then go to step 2.</li>
 </ol>
@@ -1603,14 +1603,14 @@ for i in range(20):
 <ol>
   <li>A one-to-one mapping between—
     <ul>
-      <li>bitstrings of length <em>k</em> + 2*<em>r</em> with fewer or greater than <em>r</em> ones among the last 2*<em>r</em> bits, and</li>
-      <li>the integers in [0, 2<sup><em>k</em></sup> * (2<sup>2*<em>r</em></sup> − choose(2*<em>r</em>, <em>r</em>))).</li>
+      <li>bitstrings of length <em>k</em> + 2×<em>r</em> with fewer or greater than <em>r</em> ones among the last 2×<em>r</em> bits, and</li>
+      <li>the integers in [0, 2<sup><em>k</em></sup> × (2<sup>2×<em>r</em></sup> − choose(2×<em>r</em>, <em>r</em>))).</li>
     </ul>
   </li>
   <li>A one-to-one mapping between—
     <ul>
-      <li>bitstrings of length <em>k</em> + 2*<em>r</em> with exactly <em>i</em> ones among the first <em>k</em> bits and exactly <em>r</em> ones among the remaining bits, and</li>
-      <li>the integers in [0, choose(<em>k</em>, <em>i</em>)*choose(2*<em>r</em>, <em>r</em>)).</li>
+      <li>bitstrings of length <em>k</em> + 2×<em>r</em> with exactly <em>i</em> ones among the first <em>k</em> bits and exactly <em>r</em> ones among the remaining bits, and</li>
+      <li>the integers in [0, choose(<em>k</em>, <em>i</em>)×choose(2×<em>r</em>, <em>r</em>)).</li>
     </ul>
   </li>
 </ol>
@@ -1626,11 +1626,11 @@ for i in range(20):
 <p>Now consider the last paragraph of Proposition 2.5.  If the input coin were flipped in step 2, the probability of—</p>
 
 <ul>
-  <li>giving out 1 in the algorithm’s last step would be <em>P1</em> = <em>λ</em><sup><em>r</em></sup>*(1−<em>λ</em>)<sup><em>r</em></sup>*<em>D</em>(<em>λ</em>), and</li>
-  <li>giving out either 0 or 1 in that step would be <em>P01</em> = <em>λ</em><sup><em>r</em></sup>*(1−<em>λ</em>)<sup><em>r</em></sup>*<em>E</em>(<em>λ</em>),</li>
+  <li>giving out 1 in the algorithm’s last step would be <em>P1</em> = <em>λ</em><sup><em>r</em></sup>×(1−<em>λ</em>)<sup><em>r</em></sup>×<em>D</em>(<em>λ</em>), and</li>
+  <li>giving out either 0 or 1 in that step would be <em>P01</em> = <em>λ</em><sup><em>r</em></sup>×(1−<em>λ</em>)<sup><em>r</em></sup>×<em>E</em>(<em>λ</em>),</li>
 </ul>
 
-<p>so that the algorithm would simulate <em>f</em>(<em>λ</em>) = <em>P1</em> / <em>P01</em>.  Observe that the <em>λ</em><sup><em>r</em></sup>*(1−<em>λ</em>)<sup><em>r</em></sup> cancels out in the division.  Thus, we could replace flips of the input coin with fair coin flips and still simulate <em>f</em>(<em>λ</em>); the <em>λ</em><sup><em>r</em></sup>*(1−<em>λ</em>)<sup><em>r</em></sup> above would then be (1/2)<sup>2*<em>r</em></sup>.</p>
+<p>so that the algorithm would simulate <em>f</em>(<em>λ</em>) = <em>P1</em> / <em>P01</em>.  Observe that the <em>λ</em><sup><em>r</em></sup>×(1−<em>λ</em>)<sup><em>r</em></sup> cancels out in the division.  Thus, we could replace flips of the input coin with fair coin flips and still simulate <em>f</em>(<em>λ</em>); the <em>λ</em><sup><em>r</em></sup>×(1−<em>λ</em>)<sup><em>r</em></sup> above would then be (1/2)<sup>2×<em>r</em></sup>.</p>
 
 <p>While this algorithm is coin-flip-efficient, it is not believed to be an optimal factory, at least not without more work.  In particular, a bigger savings of input coin flips could occur if <em>f</em>(<em>λ</em>) maps each value <em>a</em> or greater and <em>b</em> or less to a small range of values, so that the algorithm could, for example, generate a uniform random variate between 0 and 1 using fair coin flips and see whether that variate lies outside that range of values — and thus produce a sample from <em>f</em>(<em>λ</em>) without flipping the input coin again.</p>
 
@@ -1648,7 +1648,7 @@ for i in range(20):
   <li>sqrt(<em>λ</em>) can be simulated.</li>
   <li>Every rational function with rational Bernstein coefficients that maps the open interval (0, 1) to itself can be simulated.</li>
   <li>If <em>f</em>(<em>λ</em>) can be simulated, so can any Bernstein-form polynomial in the variable <em>f</em>(<em>λ</em>) with Bernstein coefficients that can be simulated.</li>
-  <li>If <em>f</em>(<em>λ</em>) and <em>g</em>(<em>λ</em>) can be simulated, so can <em>f</em>(<em>λ</em>)*<em>g</em>(<em>λ</em>), <em>f</em>(<em>g</em>(<em>λ</em>)), and <em>g</em>(<em>f</em>(<em>λ</em>)).</li>
+  <li>If <em>f</em>(<em>λ</em>) and <em>g</em>(<em>λ</em>) can be simulated, so can <em>f</em>(<em>λ</em>)×<em>g</em>(<em>λ</em>), <em>f</em>(<em>g</em>(<em>λ</em>)), and <em>g</em>(<em>f</em>(<em>λ</em>)).</li>
   <li>If a full-domain pushdown automaton (defined later) can generate words of a given length with a given probability (a <em>probability distribution</em> of word lengths), then the probability generating function for that distribution can be simulated, as well as for that distribution conditioned on a finite set or periodic infinite set of word lengths (for example, all odd word lengths only).</li>
   <li>If a stochastic context-free grammar (defined later) can generate a probability distribution of word lengths, and terminates with probability 1, then the probability generating function for that distribution can be simulated.</li>
   <li>Every quadratic irrational number between 0 and 1 can be simulated.</li>
@@ -1683,7 +1683,7 @@ for i in range(20):
   <li>A <em>full-domain pushdown automaton</em> means a pushdown automaton that terminates with probability 1 given a coin with probability of heads <em>λ</em>, for every <em>λ</em> greater than 0 and less than 1.</li>
   <li><strong>PDA</strong> is the class of functions <em>f</em>(<em>λ</em>) that satisfy 0&lt;<em>f</em>(<em>λ</em>)&lt;1 whenever 0&lt;<em>λ</em>&lt;1, and can be simulated by a full-domain pushdown automaton.  <strong>PDA</strong> also includes the constant functions 0 and 1.</li>
   <li><strong>ALGRAT</strong> is the class of functions that satisfy 0&lt;<em>f</em>(<em>λ</em>)&lt;1 whenever 0&lt;<em>λ</em>&lt;1, are continuous, and are algebraic over the rational numbers (they satisfy a nonzero polynomial system whose “power” coefficients are rational numbers; specifically, there is a nonzero polynomial <em>P</em>(<em>x</em>, <em>y</em>) in two variables and whose “power” coefficients are rational numbers, such that <em>P</em>(<em>x</em>, <em>f</em>(<em>x</em>)) = 0 for every <em>x</em> in the domain of <em>f</em>). <strong>ALGRAT</strong> also includes the constant functions 0 and 1.</li>
-  <li>A <em>probability generating function</em> has the form <em>p</em><sub>0</sub>*<em>λ</em><sup>0</sup> + <em>p</em><sub>1</sub>*<em>λ</em><sup>1</sup> + …, where <em>p</em><sub><em>i</em></sub> is the probability of getting <em>i</em>.</li>
+  <li>A <em>probability generating function</em> has the form <em>p</em><sub>0</sub>×<em>λ</em><sup>0</sup> + <em>p</em><sub>1</sub>×<em>λ</em><sup>1</sup> + …, where <em>p</em><sub><em>i</em></sub> is the probability of getting <em>i</em>.</li>
 </ol>
 
 <blockquote>
@@ -1742,11 +1742,11 @@ for i in range(20):
 
 <p><em>Proof Sketch</em>: This corresponds to a two-stage pushdown automaton that follows the algorithm of Goyal and Sigman (2012)<sup id="fnref:7:5"><a href="#fn:7" class="footnote" rel="footnote" role="doc-noteref">7</a></sup>: The first stage counts the number of “heads” shown when flipping the f(λ) coin, and the second stage flips another coin that has success probability <em>a</em>[<em>i</em>], where <em>i</em> is the number of “heads”. The automaton’s transitions take advantage of Lemma 1A.  □</p>
 
-<p><strong>Proposition 1:</strong> <em>If f(λ) and g(λ) are functions in the class <strong>PDA</strong>, then so is their product, namely f(λ)*g(λ).</em></p>
+<p><strong>Proposition 1:</strong> <em>If f(λ) and g(λ) are functions in the class <strong>PDA</strong>, then so is their product, namely f(λ)×g(λ).</em></p>
 
 <p><em>Proof:</em> Special case of Proposition 1A with <em>n</em>=1, <em>f</em>(<em>λ</em>)=<em>f</em>(<em>λ</em>), <em>a</em>[0]=0 (using Lemma 1B), and <em>a</em>[1]=<em>g</em>(<em>λ</em>).  □</p>
 
-<p><strong>Corollary 1A:</strong> <em>If f(λ), g(λ), and h(λ) are functions in the class <strong>PDA</strong>, then so is f(λ)*g(λ) + (1−f(λ))*h(λ).</em></p>
+<p><strong>Corollary 1A:</strong> <em>If f(λ), g(λ), and h(λ) are functions in the class <strong>PDA</strong>, then so is f(λ)×g(λ) + (1−f(λ))×h(λ).</em></p>
 
 <p><em>Proof:</em> Special case of Proposition 1A with <em>n</em>=1, <em>f</em>(<em>λ</em>)=<em>f</em>(<em>λ</em>), <em>a</em>[0]=<em>h</em>(<em>λ</em>), and <em>a</em>[1]=<em>g</em>(<em>λ</em>).  □</p>
 
@@ -1804,14 +1804,14 @@ for i in range(20):
 
 <ul>
   <li><em>X</em> → <em>a</em> becomes <em>X</em> = 1 if <em>a</em> is the empty string (<em>ε</em>), or <em>X</em> =  <em>λ</em> otherwise.</li>
-  <li>For each nonterminal <em>X</em>, all <em>n</em> rules of the form <em>X</em> →<sub><em>p</em><sub><em>i</em></sub></sub> (<em>a</em><sub><em>i</em></sub>, <em>Y</em><sub><em>i</em></sub>) become the equation <em>X</em> = <em>p</em><sub>1</sub>*<em>λ</em><sub>1</sub>*<em>Y</em><sub>1</sub> + <em>p</em><sub>2</sub>*<em>λ</em><sub>2</sub>*<em>Y</em><sub>2</sub> + … + <em>p</em><sub><em>n</em></sub>*<em>λ</em><sub><em>n</em></sub>*<em>Y</em><sub><em>n</em></sub>, where <em>λ</em><sub><em>i</em></sub> is either 1 if <em>a</em><sub><em>i</em></sub> is <em>ε</em>, or <em>λ</em> otherwise.</li>
-  <li><em>X</em> → (<em>Y</em>, <em>Z</em>) becomes <em>X</em> = <em>Y</em>*<em>Z</em>.</li>
+  <li>For each nonterminal <em>X</em>, all <em>n</em> rules of the form <em>X</em> →<sub><em>p</em><sub><em>i</em></sub></sub> (<em>a</em><sub><em>i</em></sub>, <em>Y</em><sub><em>i</em></sub>) become the equation <em>X</em> = <em>p</em><sub>1</sub>×<em>λ</em><sub>1</sub>×<em>Y</em><sub>1</sub> + <em>p</em><sub>2</sub>×<em>λ</em><sub>2</sub>×<em>Y</em><sub>2</sub> + … + <em>p</em><sub><em>n</em></sub>×<em>λ</em><sub><em>n</em></sub>×<em>Y</em><sub><em>n</em></sub>, where <em>λ</em><sub><em>i</em></sub> is either 1 if <em>a</em><sub><em>i</em></sub> is <em>ε</em>, or <em>λ</em> otherwise.</li>
+  <li><em>X</em> → (<em>Y</em>, <em>Z</em>) becomes <em>X</em> = <em>Y</em>×<em>Z</em>.</li>
 </ul>
 
 <p>Solving this system for the grammar’s starting nonterminal, and applying Proposition 4, leads to the <em>probability generating function</em> for the grammar’s word distribution.  (See also Flajolet et al. 2010<sup id="fnref:51"><a href="#fn:51" class="footnote" rel="footnote" role="doc-noteref">51</a></sup>, Icard 2020<sup id="fnref:52"><a href="#fn:52" class="footnote" rel="footnote" role="doc-noteref">52</a></sup>.) □</p>
 
 <blockquote>
-  <p><strong>Example:</strong> The stochastic context-free grammar—<br /><em>X</em> →<sub>1/2</sub> (<em>a</em>, <em>X1</em>),<br /><em>X1</em> → (<em>X</em>, <em>X2</em>),<br /><em>X2</em> → (<em>X</em>, <em>X</em>),<br /><em>X</em> →<sub>1/2</sub> (<em>a</em>, <em>X3</em>),<br /><em>X3</em> → <em>ε</em>,<br />which encodes ternary trees (Flajolet et al. 2010)<sup id="fnref:51:1"><a href="#fn:51" class="footnote" rel="footnote" role="doc-noteref">51</a></sup>, corresponds to the equation <em>X</em> = (1/2) * <em>λ</em>*<em>X</em>*<em>X</em>*<em>X</em> + (1/2)*<em>λ</em>*1, and solving this equation for <em>X</em> leads to the probability generating function for such trees, which is a complicated expression.</p>
+  <p><strong>Example:</strong> The stochastic context-free grammar—<br /><em>X</em> →<sub>1/2</sub> (<em>a</em>, <em>X1</em>),<br /><em>X1</em> → (<em>X</em>, <em>X2</em>),<br /><em>X2</em> → (<em>X</em>, <em>X</em>),<br /><em>X</em> →<sub>1/2</sub> (<em>a</em>, <em>X3</em>),<br /><em>X3</em> → <em>ε</em>,<br />which encodes ternary trees (Flajolet et al. 2010)<sup id="fnref:51:1"><a href="#fn:51" class="footnote" rel="footnote" role="doc-noteref">51</a></sup>, corresponds to the equation <em>X</em> = (1/2) × <em>λ</em>×<em>X</em>×<em>X</em>×<em>X</em> + (1/2)×<em>λ</em>×1, and solving this equation for <em>X</em> leads to the probability generating function for such trees, which is a complicated expression.</p>
 
   <p><strong>Notes:</strong></p>
 
@@ -1824,8 +1824,8 @@ for i in range(20):
 
       <ul>
         <li>(<em>st</em>, <em>p</em>, <em>sy</em>) → (<em>s2</em>, {}) becomes either <em>α</em><sub><em>st</em>,<em>sy</em>,<em>en</em></sub> = <em>p</em> if <em>s2</em> is <em>en</em>, or <em>α</em><sub><em>st</em>,<em>sy</em>,<em>en</em></sub> = 0 otherwise.</li>
-        <li>(<em>st</em>, <em>p</em>, <em>sy</em>) → (<em>s2</em>, {<em>sy1</em>}) becomes <em>α</em><sub><em>st</em>,<em>sy</em>,<em>en</em></sub> = <em>p</em> * <em>α</em><sub><em>s2</em>,<em>sy1</em>,<em>en</em></sub>.</li>
-        <li>(<em>st</em>, <em>p</em>, <em>sy</em>) → (<em>s2</em>, {<em>sy1</em>, <em>sy2</em>}) becomes <em>α</em><sub><em>st</em>,<em>sy</em>,<em>en</em></sub> = <em>p</em>*<em>α</em><sub><em>s2</em>,<em>sy2</em>,<em>σ[1]</em></sub>*<em>α</em><sub><em>σ[1]</em>,<em>sy1</em>,<em>en</em></sub> + … + <em>p</em>*<em>α</em><sub><em>s2</em>,<em>sy2</em>,<em>σ[n]</em></sub>*<em>α</em><sub><em>σ[n]</em>,<em>sy1</em>,<em>en</em></sub>, where <em>σ[i]</em> is one of the machine’s <em>n</em> states.</li>
+        <li>(<em>st</em>, <em>p</em>, <em>sy</em>) → (<em>s2</em>, {<em>sy1</em>}) becomes <em>α</em><sub><em>st</em>,<em>sy</em>,<em>en</em></sub> = <em>p</em> × <em>α</em><sub><em>s2</em>,<em>sy1</em>,<em>en</em></sub>.</li>
+        <li>(<em>st</em>, <em>p</em>, <em>sy</em>) → (<em>s2</em>, {<em>sy1</em>, <em>sy2</em>}) becomes <em>α</em><sub><em>st</em>,<em>sy</em>,<em>en</em></sub> = <em>p</em>×<em>α</em><sub><em>s2</em>,<em>sy2</em>,<em>σ[1]</em></sub>×<em>α</em><sub><em>σ[1]</em>,<em>sy1</em>,<em>en</em></sub> + … + <em>p</em>×<em>α</em><sub><em>s2</em>,<em>sy2</em>,<em>σ[n]</em></sub>×<em>α</em><sub><em>σ[n]</em>,<em>sy1</em>,<em>en</em></sub>, where <em>σ[i]</em> is one of the machine’s <em>n</em> states.</li>
       </ul>
 
       <p>(Here, <em>p</em> is the probability of using the specified transition rule; the special value HEADS becomes <em>λ</em>, and the special value TAILS becomes 1−<em>λ</em>.)  Now, each time multiple equations have the same left-hand side, combine them into one equation with the same left-hand side, but with the sum of their right-hand sides.  Then, for every variable of the form <em>α</em><sub><em>a</em>,<em>b</em>,<em>c</em></sub> not yet present in the system, include the equation <em>α</em><sub><em>a</em>,<em>b</em>,<em>c</em></sub> = 0.  Then, for each final state <em>fs</em> that returns 1, solve the system for the variable <em>α</em><sub>START,EMPTY,<em>fs</em></sub> (where START is the automaton’s starting state) to get a solution (a function) that maps the open interval (0, 1) to itself. (Each solve can produce multiple solutions, but only one of them will map that open interval to itself assuming every <em>p</em> is either HEADS or TAILS.) Finally, add all the solutions to get <em>f</em>(<em>λ</em>).</p>
@@ -1965,7 +1965,7 @@ for i in range(20):
       <p>Thomas, A.C., Blanchet, J., “<a href="https://arxiv.org/abs/1106.2508v3"><strong>A Practical Implementation of the Bernoulli Factory</strong></a>”, arXiv:1106.2508v3  [stat.AP], 2012. <a href="#fnref:2" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:3">
-      <p>Thomas and Blanchet (2012) dealt with building polynomials that approach piecewise linear functions “fast”.  Their strategy for $f(\lambda)=\min(mult\times\lambda, 1-2\varepsilon)$ is to first compute a low-degree polynomial $P$ satisfying $P(0)=0$ and otherwise greater than $f$, and then compute further polynomials of increasing degree that each come between $f$ and the previous polynomial and satisfy the consistency requirement. These polynomials approach $f$ rapidly when $\lambda$ is near 0, and extremely slowly when $\lambda$ is near 1. In their strategy, <strong>fbelow(<em>n</em>, <em>k</em>)</strong> is min((<em>k</em>/<em>n</em>)*<em>mult</em>, 1−<em>ε</em>), and <strong>fabove(<em>n</em>, <em>k</em>)</strong> is min((<em>k</em>/<em>n</em>)*<em>y</em>/<em>x</em>,<em>y</em>), where:<br />(1): <em>x</em> = −((<em>y</em>−(1−<em>ε</em>))/<em>ε</em>)<sup>5</sup>/<em>mult</em> + <em>y</em>/<em>mult</em>. (This formula doesn’t appear in their paper, but in the <a href="https://github.com/acthomasca/rberfac/blob/main/rberfac-public-2.R"><strong>supplemental source code</strong></a> uploaded by A. C. Thomas after I asked for that source code.)<br />(2): <em>y</em> satisfies 0&lt;<em>y</em>&lt;1 and is chosen so that the degree-_n_ polynomial is between $f$ and the previous polynomial and meets the consistency requirement. The supplemental source code seems to choose <em>y</em> in an <em>ad hoc</em> manner.<br />(3): <em>n</em> is the polynomial’s degree. <a href="#fnref:3" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Thomas and Blanchet (2012) dealt with building polynomials that approach piecewise linear functions “fast”.  Their strategy for $f(\lambda)=\min(mult\times\lambda, 1-2\varepsilon)$ is to first compute a low-degree polynomial $P$ satisfying $P(0)=0$ and otherwise greater than $f$, and then compute further polynomials of increasing degree that each come between $f$ and the previous polynomial and satisfy the consistency requirement. These polynomials approach $f$ rapidly when $\lambda$ is near 0, and extremely slowly when $\lambda$ is near 1. In their strategy, <strong>fbelow(<em>n</em>, <em>k</em>)</strong> is min((<em>k</em>/<em>n</em>)×<em>mult</em>, 1−<em>ε</em>), and <strong>fabove(<em>n</em>, <em>k</em>)</strong> is min((<em>k</em>/<em>n</em>)×<em>y</em>/<em>x</em>,<em>y</em>), where:<br />(1): <em>x</em> = −((<em>y</em>−(1−<em>ε</em>))/<em>ε</em>)<sup>5</sup>/<em>mult</em> + <em>y</em>/<em>mult</em>. (This formula doesn’t appear in their paper, but in the <a href="https://github.com/acthomasca/rberfac/blob/main/rberfac-public-2.R"><strong>supplemental source code</strong></a> uploaded by A. C. Thomas after I asked for that source code.)<br />(2): <em>y</em> satisfies 0&lt;<em>y</em>&lt;1 and is chosen so that the degree-_n_ polynomial is between $f$ and the previous polynomial and meets the consistency requirement. The supplemental source code seems to choose <em>y</em> in an <em>ad hoc</em> manner.<br />(3): <em>n</em> is the polynomial’s degree. <a href="#fnref:3" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:4">
       <p>In Nacu and Peres (2005), the following polynomial sequences were suggested to simulate $\min(2\lambda, 1-2\varepsilon)$ (using the algorithms from the section “General Factory Functions” in “<a href="https://peteroupc.github.io/bernoulli.html"><strong>Bernoulli Factory Algorithms</strong></a>”), provided $\varepsilon \lt 1/8$, where <em>n</em> is a power of 2.  However, with these sequences, each simulation will require an extraordinary number of input coin flips. <strong>fbelow(<em>n</em>, <em>k</em>)</strong> = $\min(2(k/n), 1-2\varepsilon)$. <strong>fabove(<em>n</em>, <em>k</em>)</strong> = $\min(2(k/n), 1-2\varepsilon)$ + $\frac{2\times\max(0, k/n+3\varepsilon - 1/2)}{\varepsilon(2-\sqrt{2})}$ $\sqrt{2/n}$ + $\frac{72\times\max(0,k/n-1/9)}{1-\exp(-2\times\varepsilon^2)} \exp(-2n\times\varepsilon^2)$. <a href="#fnref:4" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -2043,7 +2043,7 @@ for i in range(20):
       <p>Dorian Popa, Ioan Raşa, “On the stability of some classical operators from approximation theory”, <em>Expositiones Mathematicae</em> 31(3), 2013, <a href="https://doi.org/10.1016/j.exmath.2013.01.007"><strong>https://doi.org/10.1016/j.exmath.2013.01.007</strong></a> <a href="https://www.sciencedirect.com/science/article/pii/S072308691300008X"><strong>https://www.sciencedirect.com/science/article/pii/S072308691300008X</strong></a> <a href="#fnref:28" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:29">
-      <p>choose(<em>n</em>, <em>k</em>) = (1*2*3*…*<em>n</em>)/((1*…*<em>k</em>)*(1*…*(<em>n</em>−<em>k</em>))) =  <em>n</em>!/(<em>k</em>! * (<em>n</em> − <em>k</em>)!) $={n \choose k}$ is a <em>binomial coefficient</em>, or the number of ways to choose <em>k</em> out of <em>n</em> labeled items.  It can be calculated, for example, by calculating <em>i</em>/(<em>n</em>−<em>i</em>+1) for each integer <em>i</em> satisfying <em>n</em>−<em>k</em>+1 ≤ <em>i</em> ≤ <em>n</em>, then multiplying the results (Yannis Manolopoulos. 2002. “Binomial coefficient computation: recursion or iteration?”, SIGCSE Bull. 34, 4 (December 2002), 65–67. DOI: <a href="https://doi.org/10.1145/820127.820168"><strong>https://doi.org/10.1145/820127.820168</strong></a>).  For every <em>m</em>&gt;0, choose(<em>m</em>, 0) = choose(<em>m</em>, <em>m</em>) = 1 and choose(<em>m</em>, 1) = choose(<em>m</em>, <em>m</em>−1) = <em>m</em>; also, in this document, choose(<em>n</em>, <em>k</em>) is 0 when <em>k</em> is less than 0 or greater than <em>n</em>.<br /><em>n</em>! = 1*2*3*…*<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1. <a href="#fnref:29" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>choose(<em>n</em>, <em>k</em>) = (1×2×3×…×<em>n</em>)/((1×…×<em>k</em>)×(1×…×(<em>n</em>−<em>k</em>))) =  <em>n</em>!/(<em>k</em>! * (<em>n</em> − <em>k</em>)!) $={n \choose k}$ is a <em>binomial coefficient</em>, or the number of ways to choose <em>k</em> out of <em>n</em> labeled items.  It can be calculated, for example, by calculating <em>i</em>/(<em>n</em>−<em>i</em>+1) for each integer <em>i</em> satisfying <em>n</em>−<em>k</em>+1 ≤ <em>i</em> ≤ <em>n</em>, then multiplying the results (Yannis Manolopoulos. 2002. “Binomial coefficient computation: recursion or iteration?”, SIGCSE Bull. 34, 4 (December 2002), 65–67. DOI: <a href="https://doi.org/10.1145/820127.820168"><strong>https://doi.org/10.1145/820127.820168</strong></a>).  For every <em>m</em>&gt;0, choose(<em>m</em>, 0) = choose(<em>m</em>, <em>m</em>) = 1 and choose(<em>m</em>, 1) = choose(<em>m</em>, <em>m</em>−1) = <em>m</em>; also, in this document, choose(<em>n</em>, <em>k</em>) is 0 when <em>k</em> is less than 0 or greater than <em>n</em>.<br /><em>n</em>! = 1×2×3×…×<em>n</em> is also known as <em>n</em> factorial; in this document, (0!) = 1. <a href="#fnref:29" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:30">
       <p><a href="https://scholar.google.com/scholar?q=Kantorovich,+L.V.,+Some+remarks+on+the+approximation+of+functions+by+means+of+polynomials+with+integer+coefficients"><strong>Kantorovich, L.V., “Some remarks on the approximation of functions by means of polynomials with integer coefficients”</strong></a>, 1931. <a href="#fnref:30" class="reversefootnote" role="doc-backlink">&#8617;</a></p>

@@ -215,9 +215,13 @@ def preparePandoc(markdown)
   markdown=markdown.gsub(/&le;/) { " $\\le$ " }
   markdown=markdown.gsub(/\\lt/) { "\\less" } # required by xelatex
   markdown=markdown.gsub(/\\gt/) { "\\greater" } # required by xelatex
+  markdown=markdown.gsub(/\\lgroup/) { "(" }
+  markdown=markdown.gsub(/\\rgroup/) { ")" }
   markdown=markdown.gsub(/&Sigma;/) { " $\\Sigma$ " }
   markdown=markdown.gsub(/_&alpha;_/) { " $\\alpha$ " }
   markdown=markdown.gsub(/_&beta;_/) { " $\\beta$ " }
+  markdown=markdown.gsub(/&beta;/) { " $\\beta$ " }
+  markdown=markdown.gsub(/\s*&times;\s*/) { " $\\times$ " }
   markdown=markdown.gsub(/&beta;/) { " $\\beta$ " }
   markdown=markdown.gsub(/_&eta;_/) { " $\\eta$ " }
   markdown=markdown.gsub(/_&phi;_/) { " $\\phi$ " }
@@ -247,6 +251,7 @@ def preparePandoc(markdown)
   markdown=markdown.gsub(/_&Gamma;_/) { " $\\Gamma$ " }
   markdown=markdown.gsub(/_&mu;_|\u03bc/) { " $\\mu$ " }
   markdown=markdown.gsub(/&#x25a1;|\u25a1/i) { " [  ] " } # TODO
+  markdown=markdown.gsub(/_&#x2113;_|_\u2113_/i) { " $l$ " }
   markdown=markdown.gsub(/&#x2113;|\u2113/i) { " $l$ " } # TODO
   markdown=markdown.gsub(/_&#x03f5;_|\u03f5/i) { " $\\epsilon$ " }
   markdown=markdown.gsub(/&#x03f5;|\u03f5/i) { " $\\epsilon$ " }
