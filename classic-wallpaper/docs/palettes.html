@@ -51,12 +51,13 @@
       <li>A 27-color palette where each color component is 0, 128, or 255.</li>
       <li>The 64 colors displayable by Enhanced Graphics Adapter (EGA) and “Tandy graphics adapter” monitors (each color component is 0, 85, 170, or 255).</li>
       <li>A 125-color palette where each color component is 0, 64, 128, 192, or 255.</li>
+      <li>A so-called “3-3-2” palette, a 256-color palette where the red and green components each take any of eight levels, and the blue component takes any of four levels. (One example is a palette where each of the red and green components is a multiple of 36 and the blue component is a multiple of 84.<sup id="fnref:7"><a href="#fn:7" class="footnote" rel="footnote" role="doc-noteref">4</a></sup>)</li>
     </ul>
   </li>
-  <li>A 255-color palette in which each color component is a multiple of 3 and each color is as follows: All components are the same; or both the green and blue components are 0; or the red component is 255 and the green and blue components are the same.<sup id="fnref:4"><a href="#fn:4" class="footnote" rel="footnote" role="doc-noteref">4</a></sup>
+  <li>A 255-color palette in which each color component is a multiple of 3 and each color is as follows: All components are the same; or both the green and blue components are 0; or the red component is 255 and the green and blue components are the same.<sup id="fnref:4"><a href="#fn:4" class="footnote" rel="footnote" role="doc-noteref">5</a></sup>
     <ul>
       <li>Essentially, the palette is made of two color gradients: one going from black to white, and another going from black to “red” (255,0,0) to white.</li>
-      <li>This palette is proposed to allow for easy “recoloring” of an image based on a so-called <em>accent color</em>: the cases just given deal with a mixture of “black” and “white”; a mixture of “black” (0,0,0) and the accent color; and a mixture of “white” (255,255,255) and the accent color.<sup id="fnref:5"><a href="#fn:5" class="footnote" rel="footnote" role="doc-noteref">5</a></sup>  An example occurs with “red” and “blue” variants of a playing card back.  For examples, see the <code>recolor()</code> and <code>recolordither()</code> methods in <a href="https://github.com/peteroupc/classic-wallpaper/blob/main/desktopwallpaper.py"><strong><code>desktopwallpaper.py</code></strong></a>.</li>
+      <li>This palette is proposed to allow for easy “recoloring” of an image based on a so-called <em>accent color</em>: the cases just given deal with a mixture of “black” and “white”; a mixture of “black” (0,0,0) and the accent color; and a mixture of “white” (255,255,255) and the accent color.<sup id="fnref:5"><a href="#fn:5" class="footnote" rel="footnote" role="doc-noteref">6</a></sup>  An example occurs with “red” and “blue” variants of a playing card back.  For examples, see the <code>recolor()</code> and <code>recolordither()</code> methods in <a href="https://github.com/peteroupc/classic-wallpaper/blob/main/desktopwallpaper.py"><strong><code>desktopwallpaper.py</code></strong></a>.</li>
     </ul>
   </li>
   <li>A palette just described, except (129, 129, 129) is replaced with (128, 128, 128); (129, 0, 0), with (128, 0, 0); and (255, 129, 129), with (255, 128, 128).</li>
@@ -69,7 +70,7 @@
   </li>
 </ul>
 
-<p>The following kinds of color palettes, taken from larger divisions of the “color cube” is within the spirit of this page, but not preferred:</p>
+<p>The following kinds of color palettes, taken from larger divisions of the “color cube”, are within the spirit of this page, but not preferred:</p>
 
 <ul>
   <li>Up to 16 colors from those displayable by original Atari ST computers and other 9-bit color displays (each color component is either 255 or a multiple of 32).</li>
@@ -82,7 +83,7 @@
 <p>The following specific color palettes are within the spirit of this page, but not preferred:</p>
 
 <ul>
-  <li>A palette of 236 gray tones (all color components the same).<sup id="fnref:6"><a href="#fn:6" class="footnote" rel="footnote" role="doc-noteref">6</a></sup></li>
+  <li>A palette of 236 gray tones (all color components the same).<sup id="fnref:6"><a href="#fn:6" class="footnote" rel="footnote" role="doc-noteref">7</a></sup></li>
   <li>A palette of 256 gray tones (all color components the same).</li>
   <li>A color palette of up to 256 colors listed in the <a href="https://lospec.com/palette-list"><strong><em>Lospec</em> palette list</strong></a>.</li>
 </ul>
@@ -92,7 +93,7 @@
 
   <ol>
     <li>The <a href="https://github.com/peteroupc/classic-wallpaper/tree/main/palettes"><strong><em>palettes</em> directory</strong></a> of this repository hosts palette files for many of the color combinations described earlier.  The palette files are designed for use in software programs for drawing, especially those devoted to pixel art.</li>
-    <li>The palette can have one or more sequences of colors that smoothly range from one color to another, to aid in achieving gradient fills or other specialized shading techniques in a <em>ramp color model</em>.  For example, a palette can have ten colors (indexed from 0 through 9) that range from black to green, and ten additional colors (indexed from 10 through 19) that range from black to red.<sup id="fnref:5:1"><a href="#fn:5" class="footnote" rel="footnote" role="doc-noteref">5</a></sup></li>
+    <li>The palette can have one or more sequences of colors that smoothly range from one color to another, to aid in achieving gradient fills or other specialized shading techniques in a <em>ramp color model</em>.  For example, a palette can have ten colors (indexed from 0 through 9) that range from black to green, and ten additional colors (indexed from 10 through 19) that range from black to red.<sup id="fnref:5:1"><a href="#fn:5" class="footnote" rel="footnote" role="doc-noteref">6</a></sup></li>
   </ol>
 </blockquote>
 
@@ -117,6 +118,9 @@
     </li>
     <li id="fn:3">
       <p>In the Windows version 3.1 system palette, “the low-intensity system color values for the VGA [driver] are different from those for the [IBM] 8514 [video driver]” (Windows 3.1 SDK, <em>Programmer’s Reference</em> Volume 1, section 23.2.2), but how exactly they differ is not set forth in any article, as far as I am aware. <a href="#fnref:3" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:7">
+      <p>For more sophisticated examples and a detailed discussion, see Dale Rogerson, “<a href="https://learn.microsoft.com/en-us/previous-versions/ms970748%28v=msdn.10%29"><strong>OpenGL II: Windows Palettes in RGBA Mode</strong></a>”, Microsoft Developer Network, Dec. 4, 1994. <a href="#fnref:7" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:4">
       <p>A similar palette could be defined in which each color is as follows: All components are the same; or both the green and blue components are 0; or the red component is 255 and the green and blue components are the same.  But this palette has 765 colors, which is much more than the 256 colors of the largest allowed palette in this list. <a href="#fnref:4" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
