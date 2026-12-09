@@ -2,13 +2,13 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/bernapprox.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/bernapprox.html">
 <meta name="citation_title" content="Approximations in Bernstein Form">
-<meta name="dc.date" content="2026-12-06">
-<meta name="citation_date" content="2026/12/06">
-<meta name="citation_publication_date" content="2026/12/06">
-<meta name="citation_online_date" content="2026/12/06">
+<meta name="dc.date" content="2026-12-09">
+<meta name="citation_date" content="2026/12/09">
+<meta name="citation_publication_date" content="2026/12/09">
+<meta name="citation_online_date" content="2026/12/09">
 <meta property="og:title" content="Approximations in Bernstein Form">
-<meta property="og:description" content="Approximations in Bernstein Form">
-<meta name="description" content="Approximations in Bernstein Form">
+<meta property="og:description" content="This page describes how to compute a Bernstein-form polynomial that comes close to a known function $f(\lambda)$ with a user-defined error tolerance.  The polynomial is often simpler to calculate than the original function.">
+<meta name="description" content="This page describes how to compute a Bernstein-form polynomial that comes close to a known function $f(\lambda)$ with a user-defined error tolerance.  The polynomial is often simpler to calculate than the original function.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://peteroupc.github.io/bernapprox.html">
 <meta property="og:site_name" content="peteroupc.github.io">
@@ -23,22 +23,24 @@
 <meta name="twitter:site" content="peteroupc.github.io">
 <meta name="twitter:title" content="Approximations in Bernstein Form">
 <meta name="twitter:url" content="https://peteroupc.github.io/bernapprox.html">
-<meta name="twitter:description" content="Approximations in Bernstein Form">
+<meta name="twitter:description" content="This page describes how to compute a Bernstein-form polynomial that comes close to a known function $f(\lambda)$ with a user-defined error tolerance.  The polynomial is often simpler to calculate than the original function.">
 <meta name="viewport" content="width=device-width"><link rel=stylesheet type="text/css" href="/style.css">
             <script type="text/x-mathjax-config"> MathJax.Hub.Config({"HTML-CSS": { availableFonts: ["STIX","TeX"], linebreaks: { automatic:true }, preferredFont: "TeX" },
                     tex2jax: { displayMath: [ ["$$","$$"], ["\\[", "\\]"] ], inlineMath: [ ["$", "$"], ["\\\\(","\\\\)"] ], processEscapes: true } });
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="approximations-in-bernstein-form">Approximations in Bernstein Form</h1><p>This version of the document is dated 2026-12-06.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="approximations-in-bernstein-form">Approximations in Bernstein Form</h1><p>This version of the document is dated 2026-12-09.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
+
+<p><strong>Abstract:</strong> This page describes how to compute a Bernstein-form polynomial that comes close to a known function $f(\lambda)$ with a user-defined error tolerance.  The polynomial is often simpler to calculate than the original function.</p>
 
 <p><a id="Introduction"></a></p>
 
 <h2 id="introduction">Introduction</h2>
 
-<p>This page describes how to compute a polynomial in Bernstein form that comes close to a known function $f(\lambda)$ with a user-defined error tolerance, so that the polynomial’s Bernstein coefficients will lie in the closed unit interval if $f$’s values do.  The polynomial is often simpler to calculate than the original function $f$ and can often be accurate enough for an application’s purposes.</p>
+<p>This page describes how to compute a polynomial in Bernstein form that comes close to a known function $f(\lambda)$ with a user-defined error tolerance, so that the polynomial’s Bernstein coefficients will lie in the closed unit interval if $f$’s values do.  In many cases, the polynomial is simpler to calculate than the original function $f$ and is accurate enough for an application’s purposes.</p>
 
 <p>The goal of these approximations is to avoid introducing transcendental and trigonometric functions to the approximation method. (Therefore, although this page also discusses approximation by so-called <em>Chebyshev interpolants</em>, that method is relegated to the appendix.)</p>
 

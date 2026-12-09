@@ -350,7 +350,7 @@ The following table summarizes the rate of simulation (in terms of the number of
   ------------- |  ------------------------
 | Requires no more than _n_ input coin flips. | If and only if _f_ can be written as a polynomial of degree _n_ with Bernstein coefficients in the closed unit interval (Goyal and Sigman 2012\)[^7]. |
 | Requires a finite number of flips on average. Also known as "realizable" by Flajolet et al. (2010\)[^13]. | Only if _f_ is Lipschitz continuous (Nacu and Peres 2005\)[^1].<br/>Whenever _f_ admits a fast simulation (Mendo 2019\)[^14].  |
-| Number of flips required, raised to power of _r_, is bounded by a finite number on average and has a tail that drops off uniformly over _f_'s domain.  | Only if _f_ has continuous _r_-th derivative (Nacu and Peres 2005\)[^1]. |
+| Number of flips required, raised to power of _r_, is bounded by a finite number on average and has a tail that drops off uniformly over _f_'s domain.[^62]  | Only if _f_ has continuous _r_-th derivative (Nacu and Peres 2005\)[^1]. |
 | Requires more than _n_ flips with at most a probability proportional to _&Delta;_(_n_, _r_ + 1, _&lambda;_), for integer _r_ &ge; 0 and every _&lambda;_, and for large-enough _n_. (The greater _r_ is, the faster the simulation.) | Only if _f_ has an _r_-th derivative that is continuous and in the Zygmund class (see note later) (Holtz et al. 2011, Theorem 13\)[^15]. |
 | Requires more than _n_ flips with at most a probability proportional to _&Delta;_(_n_, _&alpha;_, _&lambda;_), for noninteger _&alpha;_ &gt; 0 and every _&lambda;_, and for large-enough _n_. (The greater _&alpha;_ is, the faster the simulation.) | If and only if _f_ has an _r_-th derivative that is Hölder continuous with Hölder exponent (_&alpha;_ &minus; _r_) or greater, where _r_ = floor(_&alpha;_) (Holtz et al. 2011, Theorem 8\)[^15]. Assumes _f_ is bounded away from 0 and 1. |
 | "Fast simulation" (requires more than _n_ flips with a probability that decays exponentially or faster as _n_ gets large).  Also known as "strongly realizable" by Flajolet et al. (2010\)[^13]. | If and only if _f_ is analytic at every point in its domain (see note later) (Nacu and Peres 2005\)[^1].   |
@@ -490,6 +490,8 @@ The following table summarizes the rate of simulation (in terms of the number of
 [^60]: Adamczewski, Boris, and Yann Bugeaud. “On the Complexity of Algebraic Numbers I. Expansions in Integer Bases.” Annals of Mathematics 165, no. 2 (2007): 547–65. [**http://www.jstor.org/stable/20160035.**](http://www.jstor.org/stable/20160035.)
 
 [^61]: Richman, F. (2012). Algebraic functions, calculus style. Communications in Algebra, 40(7), 2671-2683. [**https://doi.org/10.1080/00927872.2011.584337**](https://doi.org/10.1080/00927872.2011.584337)
+
+[^62]: Two papers, both of which appear to involve significant help of artificial-intelligence tools, claim results on the question of functions that admit a Bernoulli factory with a finite number of flips raised to the _r_-th power: "[**Finite moments of the number of tosses in Bernoulli factories: The Besov condition is sufficient but not necessary**](https://github.com/paatai/nazarov-problems/blob/main/paper/factory-moments/main.pdf)", curated by P. Ivanisvili, Dec. 8, 2026; "[**Finite moments of nonadaptive Bernoulli factories: an exact approximation criterion**](https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/nonadaptive-bernoulli-moment-characterization/paper.en.md), Nov. 25, 2026.
 
 <a id=Appendix></a>
 

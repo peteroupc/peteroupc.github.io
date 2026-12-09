@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/bernreq.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/bernreq.html">
 <meta name="citation_title" content="Open Questions on the Bernoulli Factory Problem">
-<meta name="dc.date" content="2026-12-05">
-<meta name="citation_date" content="2026/12/05">
-<meta name="citation_publication_date" content="2026/12/05">
-<meta name="citation_online_date" content="2026/12/05">
+<meta name="dc.date" content="2026-12-09">
+<meta name="citation_date" content="2026/12/09">
+<meta name="citation_publication_date" content="2026/12/09">
+<meta name="citation_online_date" content="2026/12/09">
 <meta property="og:title" content="Open Questions on the Bernoulli Factory Problem">
 <meta property="og:description" content="Open Questions on the Bernoulli Factory Problem">
 <meta name="description" content="Open Questions on the Bernoulli Factory Problem">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="open-questions-on-the-bernoulli-factory-problem">Open Questions on the Bernoulli Factory Problem</h1><p>This version of the document is dated 2026-12-05.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="open-questions-on-the-bernoulli-factory-problem">Open Questions on the Bernoulli Factory Problem</h1><p>This version of the document is dated 2026-12-09.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -196,9 +196,9 @@
 
 <ul>
   <li>Let $f(\lambda):[0,1]\to [0,1]$ be writable as $f(\lambda)=\sum_{n\ge 0} a_n \lambda^n,$ where $a_n\ge 0$ is rational, $a_n$ is nonzero infinitely often, and $f(1)$ is irrational.  Then what are simple criteria to determine whether there is $0\lt p\lt 1$ such that $0\le a_n\le p(1-p)^n$ and, if so, to find such $p$?  Obviously, if $(a_n)$ is nowhere increasing then $1\gt p\ge a_0$.</li>
-  <li>For each $r&gt;0$, characterize the functions $f(\lambda)$ that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite.</li>
+  <li>For each $r&gt;0$, characterize the functions $f(\lambda)$ that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite.<sup id="fnref:31"><a href="#fn:31" class="footnote" rel="footnote" role="doc-noteref">26</a></sup></li>
   <li>
-    <p><a href="https://mathoverflow.net/questions/412772/from-biased-coins-to-biased-coins-as-efficiently-as-possible"><strong>Multiple-output Bernoulli factories</strong></a>: <strong>Let</strong> $f(\lambda):[a, b] \to (0, 1)$ <strong>be continuous, where</strong> $0\lt a$, $a\lt b$, $b\lt 1$.  Define the entropy bound as $h(f(\lambda))/h(\lambda),$ where $h(x)=-x \ln(x)-(1-x) \ln(1-x)$ is related to the Shannon entropy function. Then there is an algorithm that tosses heads with probability $f(\lambda)$ given a coin that shows heads with probability $\lambda$ and no other source of randomness (Keane and O’Brien 1994)<sup id="fnref:26"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">26</a></sup>.</p>
+    <p><a href="https://mathoverflow.net/questions/412772/from-biased-coins-to-biased-coins-as-efficiently-as-possible"><strong>Multiple-output Bernoulli factories</strong></a>: <strong>Let</strong> $f(\lambda):[a, b] \to (0, 1)$ <strong>be continuous, where</strong> $0\lt a$, $a\lt b$, $b\lt 1$.  Define the entropy bound as $h(f(\lambda))/h(\lambda),$ where $h(x)=-x \ln(x)-(1-x) \ln(1-x)$ is related to the Shannon entropy function. Then there is an algorithm that tosses heads with probability $f(\lambda)$ given a coin that shows heads with probability $\lambda$ and no other source of randomness (Keane and O’Brien 1994)<sup id="fnref:26"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">27</a></sup>.</p>
 
     <p>But, <strong>is there an algorithm for $f$ that produces multiple independent outputs rather than one and has an expected number of coin flips per output that is arbitrarily close to the entropy bound, uniformly for every $\lambda$ in $f$’s domain</strong>? Call such an algorithm an <em>optimal factory</em>.  (See Nacu and Peres (2005, Question 1)<sup id="fnref:5:1"><a href="#fn:5" class="footnote" rel="footnote" role="doc-noteref">5</a></sup>.)  And, does the answer change if the algorithm has access to a fair coin in addition to the biased coin?</p>
 
@@ -207,17 +207,17 @@
   <li>
     <p><a href="https://cstheory.stackexchange.com/questions/50853/from-coin-flips-to-algebraic-functions-via-pushdown-automata"><strong>Pushdown automata and algebraic functions</strong></a>: A <em>pushdown automaton</em> is a finite state machine with an unbounded stack, driven by a biased coin with an unknown probability of heads, $\lambda$. Its stack starts with a single symbol.  On each step, the machine flips the coin, then, based on the coin flip, the current state, and the top stack symbol, it moves to a new state (or keeps it unchanged) and replaces the top stack symbol with zero or more symbols. When the stack is empty, the machine stops and returns either 0 or 1 depending on the state it ends up at.</p>
 
-    <p>Let $f(\lambda)$ be continuous and map the open interval (0, 1) to itself. Mossel and Peres (2005)<sup id="fnref:27"><a href="#fn:27" class="footnote" rel="footnote" role="doc-noteref">27</a></sup> showed that a pushdown automaton can output 1 with probability $f(\lambda)$ only if $f$ is <em>algebraic over the rational numbers</em> (there is a nonzero polynomial $P(x, y)$ in two variables and whose coefficients are rational numbers, such that $P(x, f(x)) = 0$ for every $x$ in the domain of $f$).  See an <a href="https://peteroupc.github.io/bernsupp.html#Pushdown_Automata_and_Algebraic_Functions"><strong>appendix in one of my articles</strong></a> for more information on my progress on the problem.</p>
+    <p>Let $f(\lambda)$ be continuous and map the open interval (0, 1) to itself. Mossel and Peres (2005)<sup id="fnref:27"><a href="#fn:27" class="footnote" rel="footnote" role="doc-noteref">28</a></sup> showed that a pushdown automaton can output 1 with probability $f(\lambda)$ only if $f$ is <em>algebraic over the rational numbers</em> (there is a nonzero polynomial $P(x, y)$ in two variables and whose coefficients are rational numbers, such that $P(x, f(x)) = 0$ for every $x$ in the domain of $f$).  See an <a href="https://peteroupc.github.io/bernsupp.html#Pushdown_Automata_and_Algebraic_Functions"><strong>appendix in one of my articles</strong></a> for more information on my progress on the problem.</p>
 
     <p>Prove or disprove:</p>
 
     <ol>
       <li>If $f$ is algebraic over rational numbers it can be simulated by a pushdown automaton.</li>
       <li>min($\lambda$, $1-\lambda$) and $\lambda^{1/p}$, for every prime $p\ge 3$, can be simulated by a pushdown automaton.</li>
-      <li>Given that $f$ is algebraic over rational numbers, it can be simulated by a pushdown automaton if and only if its “critical exponent” is a dyadic number greater than $-1$ or has the form $-1-1/2^k$ for some integer $k\ge 1$.<sup id="fnref:28"><a href="#fn:28" class="footnote" rel="footnote" role="doc-noteref">28</a></sup></li>
+      <li>Given that $f$ is algebraic over rational numbers, it can be simulated by a pushdown automaton if and only if its “critical exponent” is a dyadic number greater than $-1$ or has the form $-1-1/2^k$ for some integer $k\ge 1$.<sup id="fnref:28"><a href="#fn:28" class="footnote" rel="footnote" role="doc-noteref">29</a></sup></li>
     </ol>
   </li>
-  <li><a href="https://mathoverflow.net/questions/448538/bounds-on-the-coin-flipping-degree"><strong>Coin-flipping degree</strong></a>: Let $p(\lambda)$ be a polynomial that maps $[0, 1]$ to itself and satisfies $0\lt p(\lambda)\lt 1$ whenever $0\lt\lambda\lt 1$.  Then its <em>coin-flipping degree</em> (Wästlund 1999)<sup id="fnref:29"><a href="#fn:29" class="footnote" rel="footnote" role="doc-noteref">29</a></sup> is the smallest value of $n$ such that $p$’s <em>Bernstein</em> coefficients of degree $n$ lie in $[0, 1]$.  Given that a polynomial’s degree is $m$ and its “standard” coefficients are integers, what are upper bounds (or even exact maximums) on its coin-flipping degree?</li>
+  <li><a href="https://mathoverflow.net/questions/448538/bounds-on-the-coin-flipping-degree"><strong>Coin-flipping degree</strong></a>: Let $p(\lambda)$ be a polynomial that maps $[0, 1]$ to itself and satisfies $0\lt p(\lambda)\lt 1$ whenever $0\lt\lambda\lt 1$.  Then its <em>coin-flipping degree</em> (Wästlund 1999)<sup id="fnref:29"><a href="#fn:29" class="footnote" rel="footnote" role="doc-noteref">30</a></sup> is the smallest value of $n$ such that $p$’s <em>Bernstein</em> coefficients of degree $n$ lie in $[0, 1]$.  Given that a polynomial’s degree is $m$ and its “standard” coefficients are integers, what are upper bounds (or even exact maximums) on its coin-flipping degree?</li>
   <li><a href="https://stats.stackexchange.com/questions/541402/what-are-relatively-simple-simulations-that-succeed-with-an-irrational-probabili"><strong>Simple simulation algorithms</strong></a>: References are sought to papers and books that describe irrational constants in the interval (0, 1) or Bernoulli factory functions (continuous functions mapping (0,1) to itself) in any of the following ways.  Ideally they should involve only rational numbers and should not compute <em>p</em>-adic digit expansions.
     <ul>
       <li>Simulation experiments that succeed with an irrational probability.</li>
@@ -244,7 +244,7 @@
   <p>Given that $f:[0,1]\to (0,1]$ is convex, the polynomials $(g_n) = (B_n(f) - \max\lbrace\text{abs}(B_n(f)(\lambda)-f(\lambda))) : 0\le\lambda\le 1\rbrace$ (where $n$ is a positive integer power of 2) are in Bernstein form of degree $n$, converge to $f$ from below, and satisfy: $(g_{2n}-g_{n})$ is a polynomial with nonnegative Bernstein coefficients once it’s rewritten to a polynomial in Bernstein form of degree exactly $2n$. The same is true for the polynomials $(g_n) = (B_n(f) - \text{abs}(B_n(f)(1/2)-f(1/2)))$, if $f$ is also symmetric about 1/2.</p>
 </blockquote>
 
-<p>…Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$, and Ma and Zhang (2026)<sup id="fnref:30"><a href="#fn:30" class="footnote" rel="footnote" role="doc-noteref">30</a></sup> extended this counterexample to a broader family of functions.</p>
+<p>…Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$, and Ma and Zhang (2026)<sup id="fnref:30"><a href="#fn:30" class="footnote" rel="footnote" role="doc-noteref">31</a></sup> extended this counterexample to a broader family of functions.</p>
 
 <p>Prove or disprove:</p>
 
@@ -253,7 +253,7 @@
     <p>Let $f:D\to [0,1]$, where $D\subseteq [0,1]$.  The following conditions are <em>necessary</em> for $f$ to be <a href="https://www.reddit.com/r/probabilitytheory/comments/1v37hc8"><strong><em>strongly simulable</em></strong></a> (see definition later):</p>
 
     <ol>
-      <li>$f$ is constant on its domain, or is continuous and polynomially bounded on its domain (<em>polynomially bounded</em> means, both $f$ and $1-f$ are not less than min($x^n$, $(1-x)^n$) for some integer $n$ (Keane and O’Brien 1994)<sup id="fnref:26:1"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">26</a></sup>), and</li>
+      <li>$f$ is constant on its domain, or is continuous and polynomially bounded on its domain (<em>polynomially bounded</em> means, both $f$ and $1-f$ are not less than min($x^n$, $(1-x)^n$) for some integer $n$ (Keane and O’Brien 1994)<sup id="fnref:26:1"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">27</a></sup>), and</li>
       <li>$f(0)$ is 0 or 1 if 0 is in $f$’s domain and $f(1)$ is 0 or 1 whenever 1 is in $f$’s domain, and</li>
       <li>if $f(0) = 0$ or $f(1) = 0$ or both, then there is a polynomial $g(x):[0,1]\to [0,1]$ with computable coefficients, such that $g(0) = f(0)$ and $g(1) = f(1)$ whenever 0 or 1, respectively, is in the domain of $f$, and such that $g(x)\gt f(x)$ for every $x$ in the domain of $f$, except at 0 and 1, and</li>
       <li>if $f(0) = 1$ or $f(1) = 1$ or both, then there is a polynomial $h(x):[0,1]\to [0,1]$ with computable coefficients, such that $h(0) = f(0)$ and $h(1) = f(1)$ whenever 0 or 1, respectively, is in the domain of $f$, and such that $h(x)\lt f(x)$ for every $x$ in the domain of f, except at 0 and 1.</li>
@@ -345,6 +345,9 @@
     </li>
     <li id="fn:25">
       <p>Adcock, B., Platte, R.B., Shadrin, A., “Optimal sampling rates for approximating analytic functions from pointwise samples”, IMA Journal of Numerical Analysis 39(3), July 2019. <a href="https://doi.org/10.1093/imanum/dry024"><strong>https://doi.org/10.1093/imanum/dry024</strong></a> <a href="#fnref:25" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:31">
+      <p>Two papers, both of which appear to involve significant help of artificial-intelligence tools, claim results on this question: “<a href="https://github.com/paatai/nazarov-problems/blob/main/paper/factory-moments/main.pdf"><strong>Finite moments of the number of tosses in Bernoulli factories: The Besov condition is sufficient but not necessary</strong></a>”, curated by P. Ivanisvili, Dec. 8, 2026; “<a href="https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/nonadaptive-bernoulli-moment-characterization/paper.en.md"><strong>Finite moments of nonadaptive Bernoulli factories: an exact approximation criterion</strong></a>, Nov. 25, 2026. <a href="#fnref:31" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:26">
       <p>Keane, M. S., and O’Brien, G. L., “A Bernoulli factory”, <em>ACM Transactions on Modeling and Computer Simulation</em> 4(2), 1994. <a href="https://doi.org/10.1145/175007.175019"><strong>https://doi.org/10.1145/175007.175019</strong></a> <a href="#fnref:26" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:26:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
