@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/bernreq.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/bernreq.html">
 <meta name="citation_title" content="Open Questions on the Bernoulli Factory Problem">
-<meta name="dc.date" content="2026-12-12">
-<meta name="citation_date" content="2026/12/12">
-<meta name="citation_publication_date" content="2026/12/12">
-<meta name="citation_online_date" content="2026/12/12">
+<meta name="dc.date" content="2026-12-13">
+<meta name="citation_date" content="2026/12/13">
+<meta name="citation_publication_date" content="2026/12/13">
+<meta name="citation_online_date" content="2026/12/13">
 <meta property="og:title" content="Open Questions on the Bernoulli Factory Problem">
 <meta property="og:description" content="Open Questions on the Bernoulli Factory Problem">
 <meta name="description" content="Open Questions on the Bernoulli Factory Problem">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="open-questions-on-the-bernoulli-factory-problem">Open Questions on the Bernoulli Factory Problem</h1><p>This version of the document is dated 2026-12-12.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="open-questions-on-the-bernoulli-factory-problem">Open Questions on the Bernoulli Factory Problem</h1><p>This version of the document is dated 2026-12-13.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -170,13 +170,23 @@
 <p>The following are some strategies for answering these questions:</p>
 
 <ul>
-  <li>~~Verify my proofs for the results on error bounds for certain polynomials in “<a href="https://peteroupc.github.io/bernapprox.html#Results_Used_in_Approximations_by_Polynomials"><strong>Results Used in Approximations By Polynomials</strong></a>”, including:~~
+  <li>
+    <s>Verify my proofs for the results on error bounds for certain polynomials in "[**Results Used in Approximations By Polynomials**](https://peteroupc.github.io/bernapprox.html#Results_Used_in_Approximations_by_Polynomials)", including:</s>
     <ul>
-      <li>~~Iterated Boolean sums (linear combinations of iterates) of Bernstein polynomials ($B_n(W_n) = f-(f-B_n(f))^k$:<sup id="fnref:24"><a href="#fn:24" class="footnote" rel="footnote" role="doc-noteref">24</a></sup> Propositions B10C and B10D.~~ <sup id="fnref:25"><a href="#fn:25" class="footnote" rel="footnote" role="doc-noteref">25</a></sup></li>
-      <li>~~Linear combinations of Bernstein polynomials (see Costabile et al. (2005)<sup id="fnref:12:1"><a href="#fn:12" class="footnote" rel="footnote" role="doc-noteref">12</a></sup>): Proposition B10.~~  <sup id="fnref:25:1"><a href="#fn:25" class="footnote" rel="footnote" role="doc-noteref">25</a></sup></li>
+      <li>
+        <s>Iterated Boolean sums (linear combinations of iterates) of Bernstein polynomials ($B_n(W_n) = f-(f-B_n(f))^k$:[^24] Propositions B10C and B10D.</s>
+        <p><sup id="fnref:25"><a href="#fn:25" class="footnote" rel="footnote" role="doc-noteref">24</a></sup></p>
+      </li>
+      <li>
+        <s>Linear combinations of Bernstein polynomials (see Costabile et al. (2005)[^12]): Proposition B10.</s>
+        <p><sup id="fnref:25:1"><a href="#fn:25" class="footnote" rel="footnote" role="doc-noteref">24</a></sup></p>
+      </li>
     </ul>
   </li>
-  <li>~~For the <em>Lorentz operator</em> studied in Holtz et al. (2011)<sup id="fnref:6:2"><a href="#fn:6" class="footnote" rel="footnote" role="doc-noteref">6</a></sup>, find the hidden constants $\theta_\alpha$, $s$, and $D$ as well as those in Lemmas 15, 17 to 22, 24, and 25 in that paper.~~  <sup id="fnref:25:2"><a href="#fn:25" class="footnote" rel="footnote" role="doc-noteref">25</a></sup></li>
+  <li>
+    <s>For the _Lorentz operator_ studied in Holtz et al. (2011)[^6], find the hidden constants $\theta_\alpha$, $s$, and $D$ as well as those in Lemmas 15, 17 to 22, 24, and 25 in that paper.</s>
+    <p><sup id="fnref:25:2"><a href="#fn:25" class="footnote" rel="footnote" role="doc-noteref">24</a></sup></p>
+  </li>
   <li>Find operators or functions of the following kinds and find explicit bounds, with no hidden constants, on the approximation error:
     <ul>
       <li>Operators that produce a degree-$n$ polynomial in Bernstein form, or a ratio of two such polynomials, such that—
@@ -185,7 +195,7 @@
           <li>$O(n^2)$ sample points are required.</li>
         </ul>
       </li>
-      <li>Operators that produce polynomials from samples at <em>rational</em> values of a function $f$ that cluster at a quadratic rate toward the endpoints (Adcock et al. 2019)<sup id="fnref:26"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">26</a></sup> (for example, values that converge to Chebyshev points $\cos(j\pi/n)$ with increasing $n$, or to Legendre points).  See also 7, 8, and 12 of Trefethen, <a href="https://www.chebfun.org/ATAP/"><strong><em>Approximation Theory and Approximation Practice</em></strong></a>, 2013.</li>
+      <li>Operators that produce polynomials from samples at <em>rational</em> values of a function $f$ that cluster at a quadratic rate toward the endpoints (Adcock et al. 2019)<sup id="fnref:26"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">25</a></sup> (for example, values that converge to Chebyshev points $\cos(j\pi/n)$ with increasing $n$, or to Legendre points).  See also 7, 8, and 12 of Trefethen, <a href="https://www.chebfun.org/ATAP/"><strong><em>Approximation Theory and Approximation Practice</em></strong></a>, 2013.</li>
     </ul>
   </li>
   <li>Find a principled way to compute an approximation of $f:[0,1]\to [0,1]$ using functions of the form $g(h(\lambda))$, where $g$ is a polynomial in Bernstein form with coefficients lying in $[0, 1]$, and $h$ is also such a polynomial or $h$ otherwise admits a simple Bernoulli factory algorithm (examples include $h=\exp(-\lambda)$ or $\sin(\lambda)$), and find explicit bounds, with no hidden constants, on the error of this approximation.</li>
@@ -197,13 +207,12 @@
 
 <ul>
   <li>Let $f(\lambda):[0,1]\to [0,1]$ be writable as $f(\lambda)=\sum_{n\ge 0} a_n \lambda^n,$ where $a_n\ge 0$ is rational, $a_n$ is nonzero infinitely often, and $f(1)$ is irrational.  Then what are simple criteria to determine whether there is $0\lt p\lt 1$ such that $0\le a_n\le p(1-p)^n$ and, if so, to find such $p$?  Obviously, if $(a_n)$ is nowhere increasing then $1\gt p\ge a_0$.</li>
-  <li>For each $r&gt;0$, characterize the functions $f(\lambda)$ that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite.<sup id="fnref:27"><a href="#fn:27" class="footnote" rel="footnote" role="doc-noteref">27</a></sup></li>
+  <li>For each $r&gt;0$, characterize the functions $f(\lambda)$ that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite.<sup id="fnref:27"><a href="#fn:27" class="footnote" rel="footnote" role="doc-noteref">26</a></sup></li>
   <li>
-    <p><a href="https://mathoverflow.net/questions/412772/from-biased-coins-to-biased-coins-as-efficiently-as-possible"><strong>Multiple-output Bernoulli factories</strong></a>: <strong>Let</strong> $f(\lambda):[a, b] \to (0, 1)$ <strong>be continuous, where</strong> $0\lt a$, $a\lt b$, $b\lt 1$.  Define the entropy bound as $h(f(\lambda))/h(\lambda),$ where $h(x)=-x \ln(x)-(1-x) \ln(1-x)$ is related to the Shannon entropy function. Then there is an algorithm that tosses heads with probability $f(\lambda)$ given a coin that shows heads with probability $\lambda$ and no other source of randomness (Keane and O’Brien 1994)<sup id="fnref:28"><a href="#fn:28" class="footnote" rel="footnote" role="doc-noteref">28</a></sup>.</p>
+    <p><a href="https://mathoverflow.net/questions/412772/from-biased-coins-to-biased-coins-as-efficiently-as-possible"><strong>Multiple-output Bernoulli factories</strong></a>: <strong>Let</strong> $f(\lambda):[a, b] \to (0, 1)$ <strong>be continuous, where</strong> $0\lt a$, $a\lt b$, $b\lt 1$.  Define the entropy bound as $h(f(\lambda))/h(\lambda),$ where $h(x)=-x \ln(x)-(1-x) \ln(1-x)$ is related to the Shannon entropy function. Then there is an algorithm that tosses heads with probability $f(\lambda)$ given a coin that shows heads with probability $\lambda$ and no other source of randomness (Keane and O’Brien 1994)<sup id="fnref:28"><a href="#fn:28" class="footnote" rel="footnote" role="doc-noteref">27</a></sup>.</p>
 
     <p>But, <strong>is there an algorithm for $f$ that produces multiple independent outputs rather than one and has an expected number of coin flips per output that is arbitrarily close to the entropy bound, uniformly for every $\lambda$ in $f$’s domain</strong>? Call such an algorithm an <em>optimal factory</em>.  (See Nacu and Peres (2005, Question 1)<sup id="fnref:5:1"><a href="#fn:5" class="footnote" rel="footnote" role="doc-noteref">5</a></sup>.)  And, does the answer change if the algorithm has access to a fair coin in addition to the biased coin?  See an <a href="https://peteroupc.github.io/bernsupp.html#Multiple_Output_Bernoulli_Factory"><strong>appendix in one of my articles</strong></a> for more information on my progress on the problem.</p>
   </li>
-  <li><a href="https://mathoverflow.net/questions/448538/bounds-on-the-coin-flipping-degree"><strong>Coin-flipping degree</strong></a>: Let $p(\lambda)$ be a polynomial that maps $[0, 1]$ to itself and satisfies $0\lt p(\lambda)\lt 1$ whenever $0\lt\lambda\lt 1$.  Then its <em>coin-flipping degree</em> (Wästlund 1999)<sup id="fnref:29"><a href="#fn:29" class="footnote" rel="footnote" role="doc-noteref">29</a></sup> is the smallest value of $n$ such that $p$’s <em>Bernstein</em> coefficients of degree $n$ lie in $[0, 1]$.  Given that a polynomial’s degree is $m$ and its “standard” coefficients are integers, what are upper bounds (or even exact maximums) on its coin-flipping degree?</li>
   <li><a href="https://stats.stackexchange.com/questions/541402/what-are-relatively-simple-simulations-that-succeed-with-an-irrational-probabili"><strong>Simple simulation algorithms</strong></a>: References are sought to papers and books that describe irrational constants in the interval (0, 1) or Bernoulli factory functions (continuous functions mapping (0,1) to itself) in any of the following ways.  Ideally they should involve only rational numbers and should not compute <em>p</em>-adic digit expansions.
     <ul>
       <li>Simulation experiments that succeed with an irrational probability.</li>
@@ -230,7 +239,7 @@
   <p>Given that $f:[0,1]\to (0,1]$ is convex, the polynomials $(g_n) = (B_n(f) - \max\lbrace\text{abs}(B_n(f)(\lambda)-f(\lambda))) : 0\le\lambda\le 1\rbrace$ (where $n$ is a positive integer power of 2) are in Bernstein form of degree $n$, converge to $f$ from below, and satisfy: $(g_{2n}-g_{n})$ is a polynomial with nonnegative Bernstein coefficients once it’s rewritten to a polynomial in Bernstein form of degree exactly $2n$. The same is true for the polynomials $(g_n) = (B_n(f) - \text{abs}(B_n(f)(1/2)-f(1/2)))$, if $f$ is also symmetric about 1/2.</p>
 </blockquote>
 
-<p>…Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$, and Ma and Zhang (2026)<sup id="fnref:30"><a href="#fn:30" class="footnote" rel="footnote" role="doc-noteref">30</a></sup> extended this counterexample to a broader family of functions.</p>
+<p>…Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$, and Ma and Zhang (2026)<sup id="fnref:29"><a href="#fn:29" class="footnote" rel="footnote" role="doc-noteref">28</a></sup> extended this counterexample to a broader family of functions.</p>
 
 <p>Prove or disprove:</p>
 
@@ -239,7 +248,7 @@
     <p>Let $f:D\to [0,1]$, where $D\subseteq [0,1]$.  The following conditions are <em>necessary</em> for $f$ to be <a href="https://www.reddit.com/r/probabilitytheory/comments/1v37hc8"><strong><em>strongly simulable</em></strong></a> (see definition later):</p>
 
     <ol>
-      <li>$f$ is constant on its domain, or is continuous and polynomially bounded on its domain (<em>polynomially bounded</em> means, both $f$ and $1-f$ are not less than min($x^n$, $(1-x)^n$) for some integer $n$ (Keane and O’Brien 1994)<sup id="fnref:28:1"><a href="#fn:28" class="footnote" rel="footnote" role="doc-noteref">28</a></sup>), and</li>
+      <li>$f$ is constant on its domain, or is continuous and polynomially bounded on its domain (<em>polynomially bounded</em> means, both $f$ and $1-f$ are not less than min($x^n$, $(1-x)^n$) for some integer $n$ (Keane and O’Brien 1994)<sup id="fnref:28:1"><a href="#fn:28" class="footnote" rel="footnote" role="doc-noteref">27</a></sup>), and</li>
       <li>$f(0)$ is 0 or 1 if 0 is in $f$’s domain and $f(1)$ is 0 or 1 whenever 1 is in $f$’s domain, and</li>
       <li>if $f(0) = 0$ or $f(1) = 0$ or both, then there is a polynomial $g(x):[0,1]\to [0,1]$ with computable coefficients, such that $g(0) = f(0)$ and $g(1) = f(1)$ whenever 0 or 1, respectively, is in the domain of $f$, and such that $g(x)\gt f(x)$ for every $x$ in the domain of $f$, except at 0 and 1, and</li>
       <li>if $f(0) = 1$ or $f(1) = 1$ or both, then there is a polynomial $h(x):[0,1]\to [0,1]$ with computable coefficients, such that $h(0) = f(0)$ and $h(1) = f(1)$ whenever 0 or 1, respectively, is in the domain of $f$, and such that $h(x)\lt f(x)$ for every $x$ in the domain of f, except at 0 and 1.</li>
@@ -273,7 +282,7 @@
       <p>Nacu, Şerban, and Yuval Peres. “<a href="https://doi.org/10.1214/105051604000000549"><strong>Fast simulation of new coins from old</strong></a>”, The Annals of Applied Probability 15, no. 1A (2005): 93-115. <a href="#fnref:5" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:5:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:6">
-      <p>Holtz, O., Nazarov, F. &amp; Peres, Y. New Coins from Old, Smoothly. Constr Approx 33, 331–363 (2011). <a href="https://doi.org/10.1007/s00365-010-9108-5"><strong>https://doi.org/10.1007/s00365-010-9108-5</strong></a> <a href="#fnref:6" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:6:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:6:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a></p>
+      <p>Holtz, O., Nazarov, F. &amp; Peres, Y. New Coins from Old, Smoothly. Constr Approx 33, 331–363 (2011). <a href="https://doi.org/10.1007/s00365-010-9108-5"><strong>https://doi.org/10.1007/s00365-010-9108-5</strong></a> <a href="#fnref:6" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:6:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:7">
       <p>The condition on nonnegative Bernstein coefficients ensures that not only the polynomials “increase” to $f(\lambda)$, but also their Bernstein coefficients.  This condition is equivalent in practice to the following statement (Nacu &amp; Peres 2005). For every integer $n\ge 1$ that’s a power of 2, $a(2n, k)\ge\mathbb{E}[a(n, X_{n,k})]= \left(\sum_{i=0}^k a(n,i) {n\choose i}{n\choose {k-i}}/{2n\choose k}\right)$, where $a(n,k)$ is the degree-$n$ polynomial’s $k$-th Bernstein coefficient, where $0\le k\le 2n$ is an integer, and where $X_{n,k}$ is a hypergeometric($2n$, $k$, $n$) random variable.  A hypergeometric($2n$, $k$, $n$) random variable is the number of “good” balls out of $k$ balls taken uniformly at random, all at once, from a bag containing $2n$ balls, $n$ of which are “good”. <a href="#fnref:7" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -291,7 +300,7 @@
       <p>Waldron, S., “<a href="https://www.sciencedirect.com/science/article/pii/S0021904508001640"><strong>Increasing the polynomial reproduction of a quasi-interpolation operator</strong></a>”, Journal of Approximation Theory 161 (2009). <a href="https://doi.org/10.1016/j.jat.2008.08.011"><strong>https://doi.org/10.1016/j.jat.2008.08.011</strong></a> <a href="#fnref:11" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:12">
-      <p>Costabile, F., Gualtieri, M.I., Serra, S., “Asymptotic expansion and extrapolation for Bernstein polynomials with applications”, BIT 36 (1996). <a href="https://doi.org/10.1007/BF01733787"><strong>https://doi.org/10.1007/BF01733787</strong></a> <a href="#fnref:12" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:12:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Costabile, F., Gualtieri, M.I., Serra, S., “Asymptotic expansion and extrapolation for Bernstein polynomials with applications”, BIT 36 (1996). <a href="https://doi.org/10.1007/BF01733787"><strong>https://doi.org/10.1007/BF01733787</strong></a> <a href="#fnref:12" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:13">
       <p>Han, Xuli. “Multi-node higher order expansions of a function.” Journal of Approximation Theory 124.2 (2003): 242-253. <a href="https://doi.org/10.1016/j.jat.2003.08.001"><strong>https://doi.org/10.1016/j.jat.2003.08.001</strong></a> <a href="#fnref:13" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -326,9 +335,6 @@
     <li id="fn:23">
       <p>Finta Z., “Bernstein type operators having 1 and $x^j$ as fixed points”, Cent. Eur. J. Math., 11 (2013), pp. 2257-2261. <a href="https://doi.org/10.2478/s11533-013-0310-0"><strong>https://doi.org/10.2478/s11533-013-0310-0</strong></a> <a href="#fnref:23" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
-    <li id="fn:24">
-      <p>If $W_n(f; 0)=f(0)$ and $W_n(f; 1)=f(1)$ for every $n$, then the inequality is automatically true when $k=0$ and $k=2n$, so that the statement has to be checked only for $0\lt k\lt 2n$.  If, in addition, $W_n$ is symmetric about 1/2, so that $W_n(f; \lambda)=W_n(f; 1-\lambda)$ whenever $0\le \lambda\le 1$, then the statement has to be checked only for $0\lt k\le n$ (since the values $\sigma_{n,k,i} = {n\choose i}{n\choose {k-i}}/{2n \choose k}$ are symmetric in that they satisfy $\sigma_{n,k,i}=\sigma_{n,k,k-i}$).<br />Special cases for this question are if $W_n = 2 f - B_n(f)$ and $r$ is 3 or 4, or $W_n = B_n(B_n(f))+3(f-B_n(f))$ and $r$ is 5 or 6; these cases correspond to the iterated Boolean sum of Bernstein polynomials: $B_n(W_n)=f-(f-B_n(f))^k$ (where the $^k$ indicates $k$-fold nesting). <a href="#fnref:24" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
-    </li>
     <li id="fn:25">
       <p>See the paper “<a href="https://hexagonmath.org/2612.01365"><strong>Positive polynomial and rational approximation for Bernoulli factories</strong></a>”, which was contributed by C. Long on Hexagon on December 12, 2026 and involved significant help of artificial intelligence. <a href="#fnref:25" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:25:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:25:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a></p>
     </li>
@@ -342,10 +348,7 @@
       <p>Keane, M. S., and O’Brien, G. L., “A Bernoulli factory”, <em>ACM Transactions on Modeling and Computer Simulation</em> 4(2), 1994. <a href="https://doi.org/10.1145/175007.175019"><strong>https://doi.org/10.1145/175007.175019</strong></a> <a href="#fnref:28" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:28:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:29">
-      <p>Wästlund, J., “<a href="https://www.math.chalmers.se/~wastlund/coinFlip.pdf"><strong>Functions arising by coin flipping</strong></a>”, 1999. <a href="#fnref:29" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
-    </li>
-    <li id="fn:30">
-      <p>Haobo Ma, Wenlin Zhang (2026). Sharp corrections for Occil’s Bernstein question: beyond Taylor’s counterexample. Mathesis, version 2. <a href="https://doi.org/10.5281/zenodo.24663756"><strong>https://doi.org/10.5281/zenodo.24663756</strong></a> <a href="#fnref:30" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Haobo Ma, Wenlin Zhang (2026). Sharp corrections for Occil’s Bernstein question: beyond Taylor’s counterexample. Mathesis, version 2. <a href="https://doi.org/10.5281/zenodo.24663756"><strong>https://doi.org/10.5281/zenodo.24663756</strong></a> <a href="#fnref:29" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>
 </div>

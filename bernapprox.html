@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/bernapprox.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/bernapprox.html">
 <meta name="citation_title" content="Approximations in Bernstein Form">
-<meta name="dc.date" content="2026-12-12">
-<meta name="citation_date" content="2026/12/12">
-<meta name="citation_publication_date" content="2026/12/12">
-<meta name="citation_online_date" content="2026/12/12">
+<meta name="dc.date" content="2026-12-13">
+<meta name="citation_date" content="2026/12/13">
+<meta name="citation_publication_date" content="2026/12/13">
+<meta name="citation_online_date" content="2026/12/13">
 <meta property="og:title" content="Approximations in Bernstein Form">
 <meta property="og:description" content="This page describes how to compute a Bernstein-form polynomial that comes close to a known function $f(\lambda)$ with a user-defined error tolerance.  The polynomial is often simpler to calculate than the original function.">
 <meta name="description" content="This page describes how to compute a Bernstein-form polynomial that comes close to a known function $f(\lambda)$ with a user-defined error tolerance.  The polynomial is often simpler to calculate than the original function.">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="approximations-in-bernstein-form">Approximations in Bernstein Form</h1><p>This version of the document is dated 2026-12-12.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="approximations-in-bernstein-form">Approximations in Bernstein Form</h1><p>This version of the document is dated 2026-12-13.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -197,16 +197,10 @@
   <li>$L_r$ is not less than $f$’s $r$-th derivative’s Lipschitz constant.</li>
 </ul>
 
+<p>| If <em>f</em>(<em>λ</em>): |  Then the following polynomial: |  Is close to <em>f</em> with the following error bound: | And a value of <em>n</em> that achieves the bound is:  | Notes |
+ — | — | — | — | — |</p>
+
 <table>
-  <thead>
-    <tr>
-      <th>If <em>f</em>(<em>λ</em>):</th>
-      <th>Then the following polynomial:</th>
-      <th>Is close to <em>f</em> with the following error bound:</th>
-      <th>And a value of <em>n</em> that achieves the bound is:</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
   <tbody>
     <tr>
       <td>Has Hölder-continuous second derivative (see “Definitions”).</td>
@@ -221,13 +215,6 @@
       <td><em>ε</em> = $(5L_2+4M_2)$ / $(32 n^{3/2})$.</td>
       <td><em>n</em>=max(3, ceil($((5L_2+4M_2)$ / $(32\epsilon))^{2/3}$)).</td>
       <td>$n\ge 3$.  Special case of previous entry.</td>
-    </tr>
-    <tr>
-      <td>Has continuous third derivative.</td>
-      <td>$L_{2, n/2}(f)$.</td>
-      <td><em>ε</em> = (3*sqrt(3−4/<em>n</em>)/4)*<em>M</em><sub>3</sub>/<em>n</em><sup>2</sup> &lt; (3*sqrt(3)/4)*<em>M</em><sub>3</sub>/<em>n</em><sup>2</sup> &lt; 1.29904*<em>M</em><sub>3</sub>/<em>n</em><sup>2</sup> ≤ 1.29904*<em>M</em><sub>3</sub>/<em>n</em><sup>3/2</sup>.</td>
-      <td><em>n</em>=max(6,ceil($\frac{3^{3/4} \sqrt{M_3/\epsilon}}{2}$)) ≤ max(6,ceil((113976/100000) * sqrt(<em>M</em><sub>3</sub>/<em>ε</em>))) ≤ max(6, ceil($((1.29904 M_3)$ / $\epsilon)^{2/3}$)). (If <em>n</em> is now odd, add 1.)</td>
-      <td>Tachev (2022)<sup id="fnref:8:1"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup>. $n\ge 6$ must be even.</td>
     </tr>
     <tr>
       <td>Has Hölder-continuous third derivative.</td>
@@ -294,9 +281,8 @@
 
 <ol>
   <li>Determine whether $f$ is described in the preceding table.  Let <em>A</em> be the minimum of $f$ on the closed unit interval and let <em>B</em> be the maximum of $f$ there.</li>
-  <li>If 0 &lt; <em>A</em> ≤ <em>B</em> &lt; 1, calculate $n$ as given in the preceding table, but with $\epsilon=\min(\epsilon, A, 1-B)$, and stop.</li>
   <li>Propositions B1, B2, and B3 in the <a href="#Appendix"><strong>appendix</strong></a> give conditions on $f$ so that $W_{n,2}$ or $W_{n,3}$ (as the case may be) will be nonnegative.  If <em>B</em> is less than 1 and any of those conditions is met, calculate $n$ as given in the preceding table, but with $\epsilon=\min(\epsilon, 1-B)$. (For B3, set $n$ to max($n$, $m$), where $m$ is given in that proposition.) Then stop; $W_{n,2}$ or $W_{n,3}$ will now be bounded by 0 and 1.</li>
-  <li>Calculate $n$ as given in the preceding table.  Then, if any Bernstein coefficient of the resulting polynomial is less than 0 or greater than 1, double the value of $n$ until this condition is no longer true.</li>
+  <li>Calculate $n$ as given in the preceding table. If 0 &lt; <em>A</em> ≤ <em>B</em> &lt; 1, instead calculate $n$ as given in that table, but with $\epsilon=\min(\epsilon, A, 1-B)$ Then, if any Bernstein coefficient of the resulting polynomial is less than 0 or greater than 1, double the value of $n$ until this condition is no longer true.</li>
 </ol>
 
 <p>The resulting polynomial of degree $n$ will be within $\epsilon$ of $f(\lambda)$.</p>
@@ -315,8 +301,7 @@
 
       <p>for each Bernstein coefficient $c$.  The new polynomial will differ from the old one by at most $\delta$.  (Thus, to find a polynomial with multiple-of-$\delta$ Bernstein coefficients that approximates $f$ with error $\epsilon$ [which must be greater than $\delta$], first find a polynomial with error $\epsilon - \delta$, then round that polynomial’s Bernstein coefficients as given here.)</p>
     </li>
-    <li>
-      <p><em>Gevrey’s hierarchy</em> is a class of “smooth” functions with known bounds on their derivatives. A function $f(\lambda)$ belongs in <em>Gevrey’s hierarchy</em> if there are values $B\ge 1$, $l\ge 1$, $\gamma\ge 1$ such that $f$’s $n$-th derivative’s absolute value is not greater than $Bl^n n^{\gamma n}$ for every $n\ge 1$ (Kawamura et al. 2015)<sup id="fnref:19"><a href="#fn:19" class="footnote" rel="footnote" role="doc-noteref">19</a></sup>; see also (Gevrey 1918)<sup id="fnref:20"><a href="#fn:20" class="footnote" rel="footnote" role="doc-noteref">20</a></sup>). In this case, for each $n\ge 1$—</p>
+    <li><em>Gevrey’s hierarchy</em> is a class of “smooth” functions with known bounds on their derivatives. A function $f(\lambda)$ belongs in <em>Gevrey’s hierarchy</em> if there are values $B\ge 1$, $l\ge 1$, $\gamma\ge 1$ such that $f$’s $n$-th derivative’s absolute value is not greater than $Bl^n n^{\gamma n}$ for every $n\ge 1$ (Kawamura et al. 2015)<sup id="fnref:19"><a href="#fn:19" class="footnote" rel="footnote" role="doc-noteref">19</a></sup>; see also (Gevrey 1918)<sup id="fnref:20"><a href="#fn:20" class="footnote" rel="footnote" role="doc-noteref">20</a></sup>). In this case, for each $n\ge 1$—
       <ul>
         <li>the $n$-th derivative of $f$ is continuous and has a maximum absolute value of at most $Bl^n n^{\gamma n}$, and</li>
         <li>the $(n-1)$-th derivative of $f$ is Lipschitz continuous with Lipschitz constant at most $Bl^n n^{\gamma n}$.</li>
@@ -324,6 +309,7 @@
 
       <p><em>Gevrey’s hierarchy</em> with $\gamma=1$ is the class of functions equaling power series (see note in next section).</p>
     </li>
+    <li>An incorrect row relating to $L_{2, n/2}(f)$ and “Has continuous third derivative” was removed from the preceding table.  See “<a href="https://hexagonmath.org/2612.01365"><strong>Positive polynomial and rational approximation for Bernoulli factories</strong></a>”, section 1.3.  Because of section 1.2 in the paper, the steps that follow the table were also corrected.</li>
   </ol>
 </blockquote>
 
@@ -682,7 +668,7 @@
 
 <p><strong>Proposition B10</strong>: Let $f(\lambda)$ have a Lipschitz-continuous third derivative on the closed unit interval.  For each $n\gt 4$ that is divisible by 4, let $L_{3,n/4}(f) = (1/3)\cdot B_{n/4}(f) - 2\cdot B_{n/2}(f) + (8/3)\cdot B_{n}(f)$.  Then $L_{3,n/4}(f)$ is within $\frac{\Lambda_3}{8 n^2}$ of $f$.</p>
 
-<p><em>Proof</em>: This proof is inspired by the proof technique in Tachev (2022)<sup id="fnref:8:2"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup>.</p>
+<p><em>Proof</em>: This proof is inspired by the proof technique in Tachev (2022)<sup id="fnref:8:1"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup>.</p>
 
 <p>It is known that $L_{3,n/4}$ is a linear operator that preserves polynomials of degree 3 or less (cubic, quadratic, and linear functions, and constants), so that $L_{3,n/4}(f) = f$ whenever $f$ is a polynomial of degree 3 or less (Ditzian and Totik 1987)<sup id="fnref:43"><a href="#fn:43" class="footnote" rel="footnote" role="doc-noteref">43</a></sup>, Butzer (1955)<sup id="fnref:9:2"><a href="#fn:9" class="footnote" rel="footnote" role="doc-noteref">9</a></sup>, May (1976)<sup id="fnref:44"><a href="#fn:44" class="footnote" rel="footnote" role="doc-noteref">44</a></sup>.  Because of this, $f$ can be replaced with $R_3(f,\lambda)$, the result of subtracting $f$’s Taylor polynomial centered at $\lambda$ from $f$ (see the section “Taylor Polynomials for ‘Smooth’ Functions”).</p>
 
@@ -961,7 +947,7 @@
       <p>Sevy, J., “Acceleration of convergence of sequences of simultaneous approximants”, dissertation, Drexel University, 1991. <a href="https://doi.org/10.17918/00010296"><strong>https://doi.org/10.17918/00010296</strong></a> <a href="#fnref:7" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:7:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:7:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:7:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a></p>
     </li>
     <li id="fn:8">
-      <p>Tachev, Gancho. “Linear combinations of two Bernstein polynomials”, <em>Mathematical Foundations of Computing</em>, 2022. <a href="https://doi.org/10.3934/mfc.2022061"><strong>https://doi.org/10.3934/mfc.2022061</strong></a> <a href="#fnref:8" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:8:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:8:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a></p>
+      <p>Tachev, Gancho. “Linear combinations of two Bernstein polynomials”, <em>Mathematical Foundations of Computing</em>, 2022. <a href="https://doi.org/10.3934/mfc.2022061"><strong>https://doi.org/10.3934/mfc.2022061</strong></a> <a href="#fnref:8" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:8:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:9">
       <p>Butzer, P. L. (1953). Linear Combinations of Bernstein Polynomials. Canadian Journal of Mathematics, 5, 559–567. <a href="https://doi.org/10.4153/CJM-1953-063-7"><strong>https://doi.org/10.4153/CJM-1953-063-7</strong></a> <a href="#fnref:9" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:9:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:9:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a></p>
