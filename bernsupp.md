@@ -573,6 +573,8 @@ Let $p(\lambda)$ be a polynomial that maps the closed unit interval to itself an
 
 Then $p$'s _coin-flipping degree_ (Wästlund 1999)[^18] is the smallest value of $n$ such that $p$'s Bernstein coefficients of degree $n$ lie in the closed unit interval. [^19]  \(This is broader than the use of the term in Wästlund, where a polynomial can have a coin-flipping degree only if its "power" coefficients are integers.)  The coin-flipping degree is the smallest value of $n$ such that the algorithm of Goyal and Sigman (2012)[^7] can toss heads with probability $p(\lambda)$ using exactly $n$ biased coin flips (in addition to a fair coin).
 
+Let $m$ be the degree of $p$ in "power" form.  The document "[**Quadratic-exponential growth of the integer coin-flipping degree**](https://github.com/FlareZ123/sniper/blob/main/problems/coin-flipping-degree/im-results/quadratic-exponential-growth-agent49.md)", which appears to involve significant help of artificial intelligence, claims that, when $m$ is large enough, the largest coin-flipping degree for any $p$ of degree $m$ whose "power" coefficients are integers is less than $2^{Am^2}$ and greater than $2^{Bm^2}$ for some positive constants $A$ and $B$.
+
 The following results give upper bounds on $p$'s coin-flipping degree.
 
 Suppose $p$ is in Bernstein form of degree $m$ with Bernstein coefficients $b_0, ..., b_m$:
@@ -1177,7 +1179,7 @@ Obviously, any single-output Bernoulli factory can produce multiple outputs by r
 
 Let _a_ and _b_ be real numbers satisfying 0 < _a_ < _b_ < 1, such as _a_=1/100, _b_=99/100.  Define the _entropy bound_ as _h_(_f_(_&lambda;_))/_h_(_&lambda;_) where _h_(_x_) = &minus;_x_&times;ln(_x_)&minus;(1&minus;_x_)&times;ln(1&minus;_x_) is related to the Shannon entropy function.  The question is:
 
-_When the probability &lambda; is such that a &le; &lambda; &le; b, is there a multiple-output Bernoulli factory for f(&lambda;) with an expected (“long-run average”) number of input coin flips per sample that is arbitrarily close to the entropy bound?  Call such a Bernoulli factory an **optimal factory**._
+_When the probability &lambda; is in the interval $[a, b]$, is there a multiple-output Bernoulli factory for f(&lambda;) with an expected (“long-run average”) number of input coin flips per sample that is arbitrarily close to the entropy bound, uniformly over the interval?  Call such a Bernoulli factory an **optimal factory**._
 
 (See Nacu and Peres (2005, Question 2\)[^1].)
 
@@ -1192,6 +1194,12 @@ By contrast, the following functions do not admit an optimal factory:
 - The functions $\lambda^k$ for any integer $k\ge 2$. [^47]
 
 It is easy to see that if an _optimal factory_ exists for _f_(_&lambda;_), then one also exists for 1 &minus; _f_(_&lambda;_): simply change all ones returned by the _f_(_&lambda;_) factory into zeros and vice versa.
+
+The paper "Exact Conversion Rates for Bernoulli Streams..."[^47] claimed that every factory function with a continuous second derivative admits an optimal factory, if the entropy bound is defined differently.  Specifically, for such a function the proper bound is the following ($R(\lambda)$) instead of the entropy bound:
+
+$$R(lambda) = \min\big(h(f(\lambda))/h(\lambda), \inf(D(f(\lambda)\Vert f(\mu))/D(\lambda\Vert\mu)\big),$$
+
+where $\inf$ is the least upper bound taken over every number $\mu$ where $a\le\mu\le b$ and $\mu\ne\lambda$, and $D(\lambda\Vert\mu) = \lambda ln(\lambda/\mu) + (1-\lambda) ln((1-\lambda)/\mu)$ is the relative entropy, also known as Kullback&ndash;Leibler divergence, between Bernoulli variables with success probabilities $\lambda$ and $\mu$.
 
 As Yuval Peres (Jun. 24, 2021) told me, there is an efficient multiple-output Bernoulli factory for _f_(_&lambda;_) = _&lambda;_/2: the key is to flip the input coin enough times to produce fair-coin flips using his extractor (Peres 1992\)[^44], then multiply each fair-coin flip with another input coin flip to get a sample from _&lambda;_/2.  Given that the sample is equal to 0, there are three possibilities that can "be extracted to produce more fair bits": either the fair-coin flip is 0, or the coin flip is 0, or both are 0.
 

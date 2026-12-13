@@ -594,6 +594,8 @@ $$\le \frac{M_2}{8 n^{2}} + \frac{5H_2}{32 n^{1+\alpha/2}}\le \frac{5H_2+4M_2}{3
 
 &#x25a1;
 
+> **Note:** Section 1.2 of the paper "[**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)", which was contributed by C. Long on Hexagon on December 12, 2026 and involved significant help of artificial intelligence, claimed the stronger bound $M_2/(8n^2) + H_2/(8n(2n)^{\alpha/2})$.
+
 **Proposition B10D:** Let $f(\lambda)$ have a Hölder-continuous third derivative on the closed unit interval, with Hölder exponent $\alpha$ ($0\lt\alpha\le 1$) and Hölder constant $H_3$ or less.  If $n\ge 6$ is an integer, the error in approximating $f$ with $U_{n,2}(f)$ is as follows:
 
 $$\text{abs}(f-U_{n,2}(f))\le \frac{M_2+M_3}{8n^2}+9H_3/(64 n^{(3+\alpha)/2})$$
@@ -613,6 +615,8 @@ $$\text{abs}((B_n(f)-f)( B_n(f)-f ))\le \frac{1}{8n} \left(\frac{1}{n} M_2+M_3/n
 $$\le \frac{M_2+M_3}{8n^2} + \frac{9H_3}{64 n^{(3+\alpha)/2}}\le \frac{9H_3+8M_2+8M_3}{64n^{(3+\alpha)/2}}.$$
 
 &#x25a1;
+
+> **Note:** Section 1.2 of "[**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)" claimed the stronger bound $(M_2+M_3)/(8n^2) + H_3/(8n(1+\alpha)(4n)^{(1+\alpha)/2})$.
 
 The following error bounds follow from results of Sevy (1991)[^7], especially theorems 3.1 and 3.7 there:
 
