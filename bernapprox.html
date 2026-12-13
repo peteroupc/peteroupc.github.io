@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/bernapprox.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/bernapprox.html">
 <meta name="citation_title" content="Approximations in Bernstein Form">
-<meta name="dc.date" content="2026-12-09">
-<meta name="citation_date" content="2026/12/09">
-<meta name="citation_publication_date" content="2026/12/09">
-<meta name="citation_online_date" content="2026/12/09">
+<meta name="dc.date" content="2026-12-12">
+<meta name="citation_date" content="2026/12/12">
+<meta name="citation_publication_date" content="2026/12/12">
+<meta name="citation_online_date" content="2026/12/12">
 <meta property="og:title" content="Approximations in Bernstein Form">
 <meta property="og:description" content="This page describes how to compute a Bernstein-form polynomial that comes close to a known function $f(\lambda)$ with a user-defined error tolerance.  The polynomial is often simpler to calculate than the original function.">
 <meta name="description" content="This page describes how to compute a Bernstein-form polynomial that comes close to a known function $f(\lambda)$ with a user-defined error tolerance.  The polynomial is often simpler to calculate than the original function.">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="approximations-in-bernstein-form">Approximations in Bernstein Form</h1><p>This version of the document is dated 2026-12-09.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="approximations-in-bernstein-form">Approximations in Bernstein Form</h1><p>This version of the document is dated 2026-12-12.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -209,14 +209,14 @@
   </thead>
   <tbody>
     <tr>
-      <td>Has Hölder continuous second derivative (see “Definitions”).</td>
+      <td>Has Hölder-continuous second derivative (see “Definitions”).</td>
       <td>$U_{n, 2}(f)$.</td>
       <td><em>ε</em> = $(5H_2+4M_2)$ / $(32 n^{1+\alpha/2})$.</td>
       <td><em>n</em>=max(3, ceil($((5H_2+4M_2)$ / $(32\epsilon))^{2/(2+\alpha)}$)).</td>
       <td>$n\ge 3$.  0 &lt; <em>α</em> ≤ 1 is second derivative’s Hölder exponent.  See Proposition B10C in appendix.</td>
     </tr>
     <tr>
-      <td>Has Lipschitz continuous second derivative.</td>
+      <td>Has Lipschitz-continuous second derivative.</td>
       <td>$U_{n, 2}(f)$.</td>
       <td><em>ε</em> = $(5L_2+4M_2)$ / $(32 n^{3/2})$.</td>
       <td><em>n</em>=max(3, ceil($((5L_2+4M_2)$ / $(32\epsilon))^{2/3}$)).</td>
@@ -230,21 +230,21 @@
       <td>Tachev (2022)<sup id="fnref:8:1"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup>. $n\ge 6$ must be even.</td>
     </tr>
     <tr>
-      <td>Has Hölder continuous third derivative.</td>
+      <td>Has Hölder-continuous third derivative.</td>
       <td>$U_{n, 2}(f)$.</td>
       <td><em>ε</em> = $(9H_3+8M_2+8M_3)$ / $(64 n^{(3+\alpha)/2})$.</td>
       <td><em>n</em>=max(6, ceil($((9H_3+8M_2+8M_3)$ / $(64\epsilon))^{2/(3+\alpha)}$)).</td>
       <td>$n\ge 6$.  0 &lt; <em>α</em> ≤ 1 is third derivative’s Hölder exponent.  See Proposition B10D in appendix.</td>
     </tr>
     <tr>
-      <td>Has Lipschitz continuous third derivative.</td>
+      <td>Has Lipschitz-continuous third derivative.</td>
       <td>$U_{n, 2}(f)$.</td>
       <td><em>ε</em> = $(9H_3+8M_2+8M_3)$ / $(64 n^2)$.</td>
       <td><em>n</em>=max(6, ceil($((9H_3+8M_2+8M_3)$ / $(64\epsilon))^{1/2}$)).</td>
       <td>$n\ge 6$.  Special case of previous entry.</td>
     </tr>
     <tr>
-      <td>Has Lipschitz continuous third derivative.</td>
+      <td>Has Lipschitz-continuous third derivative.</td>
       <td>$L_{3, n/4}(f)$.</td>
       <td><em>ε</em> = <em>L</em><sub>3</sub>/(8*<em>n</em><sup>2</sup>).</td>
       <td><em>n</em>=max(4,ceil((sqrt(439)/25) * sqrt(<em>L</em><sub>3</sub>/<em>ε</em>))) ≤ max(4,ceil((83810/100000) * sqrt(<em>L</em><sub>3</sub>/<em>ε</em>))). (Round <em>n</em> up to nearest multiple of 4.)</td>
@@ -504,7 +504,7 @@
   </thead>
   <tbody>
     <tr>
-      <td>Has Hölder continuous $r$-th derivative.</td>
+      <td>Has Hölder-continuous $r$-th derivative.</td>
       <td>$B_n(f)$.</td>
       <td>$\epsilon=rM_r(r-1)/(2n)$ + $5H_r/(4n^{\alpha/2})$ ≤ $(rM_r(r-1)/2 + 5H_r/4)/n^{\alpha/2}$.</td>
       <td>$n=\text{ceil}(\max(r+1$, $\left(\frac{\left(5 H_r + 2 M_r (r^{2} - r)\right)^{2}}{16 \epsilon^{2}}\right)^{1/\alpha}))$.</td>
