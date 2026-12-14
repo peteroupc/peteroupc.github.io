@@ -25,6 +25,7 @@ This page contains several questions about the [**Bernoulli factory**](https://p
     - [**A Conjecture on Polynomial Approximation**](#A_Conjecture_on_Polynomial_Approximation)
     - [**Strategies**](#Strategies)
 - [**Other Questions**](#Other_Questions)
+- [**Resolved Questions**](#Resolved_Questions)
 - [**Notes**](#Notes)
 
 <a id=Polynomials_that_approach_a_Bernoulli_factory_function_fast></a>
@@ -45,7 +46,7 @@ The degree-$n$ _Bernstein polynomial_ of an arbitrary function $f(x)$ has Bernst
 
 ### Main Question
 
-Suppose $f:[0,1]\to [0,1]$ is continuous and belongs to a large class of functions (for example, the $k$-th derivative, $k\ge 0$, is continuous, Lipschitz continuous, concave, strictly increasing, or bounded variation, or $f$ is real analytic).
+Suppose $f:[0,1]\to [0,1]$ is continuous and belongs to a large class of functions (for example, the $k$-th derivative, $k\ge 0$, is continuous, Lipschitz continuous, concave, strictly increasing, or bounded variation, or $f$ is real analytic, piecewise linear, or piecewise polynomial).
 
 1. (_Exact Bernoulli factory_): Compute the Bernstein coefficients of a sequence of polynomials ($g_n$) of degree 2, 4, 8, ..., $2^i$, ... that converge to $f$ from below and satisfy: $(g_{2n}-g_{n})$ is a polynomial with nonnegative Bernstein coefficients once it's rewritten to a polynomial in Bernstein form of degree exactly $2n$. Assume $0\lt f(\lambda)\lt 1$ or a piecewise polynomial can come between $f$ or $1-f$ and the x-axis.
 2. (_Approximate Bernoulli factory_): Given $\epsilon > 0$, compute the Bernstein coefficients of a polynomial or rational function (of some degree $n$) that is within $\epsilon$ of $f$.[^2]
@@ -124,7 +125,7 @@ The following are some strategies for answering these questions:
         - the operator preserves polynomials at a higher degree than linear functions, or
         - $O(n^2)$ sample points are required.
     - Operators that produce polynomials from samples at _rational_ values of a function $f$ that cluster at a quadratic rate toward the endpoints (Adcock et al. 2019)[^26] \(for example, values that converge to Chebyshev points $\cos(j\pi/n)$ with increasing $n$, or to Legendre points).  See also 7, 8, and 12 of Trefethen, [**_Approximation Theory and Approximation Practice_**](https://www.chebfun.org/ATAP/), 2013.
-- Find a principled way to compute an approximation of $f:[0,1]\to [0,1]$ using functions of the form $g(h(\lambda))$, where $g$ is a polynomial in Bernstein form with coefficients lying in $[0, 1]$, and $h$ is also such a polynomial or $h$ otherwise admits a simple Bernoulli factory algorithm (examples include $h=\exp(-\lambda)$ or $\sin(\lambda)$), and find explicit bounds, with no hidden constants, on the error of this approximation.
+- Find a principled way to compute an approximation of $f:[0,1]\to [0,1]$ using functions of the form $g(h(\lambda))$, where $g$ is a polynomial in Bernstein form with coefficients lying in $[0, 1]$, and $h$ is also such a polynomial or $h$ otherwise admits a simple Bernoulli factory algorithm (examples include $h=\exp(-\lambda)$ or $\sin(\lambda)$), and find explicit bounds, with no hidden constants, on the error of this approximation.[^30]
 
 <a id=Other_Questions></a>
 
@@ -132,9 +133,9 @@ The following are some strategies for answering these questions:
 
 - Let $f(\lambda):[0,1]\to [0,1]$ be writable as $f(\lambda)=\sum_{n\ge 0} a_n \lambda^n,$ where $a_n\ge 0$ is rational, $a_n$ is nonzero infinitely often, and $f(1)$ is irrational.  Then what are simple criteria to determine whether there is $0\lt p\lt 1$ such that $0\le a_n\le p(1-p)^n$ and, if so, to find such $p$?  Obviously, if $(a_n)$ is nowhere increasing then $1\gt p\ge a_0$.
 - For each $r>0$, characterize the functions $f(\lambda)$ that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite.[^27]
-- [**Multiple-output Bernoulli factories**](https://mathoverflow.net/questions/412772/from-biased-coins-to-biased-coins-as-efficiently-as-possible): **Let** $f(\lambda):[a, b] \to (0, 1)$ **be continuous, where** $0\lt a$, $a\lt b$, $b\lt 1$.  Define the entropy bound as $h(f(\lambda))/h(\lambda),$ where $h(x)=-x \ln(x)-(1-x) \ln(1-x)$ is related to the Shannon entropy function. Then there is an algorithm that tosses heads with probability $f(\lambda)$ given a coin that shows heads with probability $\lambda$ and no other source of randomness (Keane and O'Brien 1994)[^28].
+- [**Multiple-output Bernoulli factories**](https://mathoverflow.net/questions/412772/from-biased-coins-to-biased-coins-as-efficiently-as-possible): **Let** $f(\lambda):[a, b] \to (0, 1)$ **be continuous, where** $0\lt a$, $a\lt b$, $b\lt 1$.  Define the entropy bound as $h(\lambda)/h(f(\lambda)),$ where $h(x)=-x \ln(x)-(1-x) \ln(1-x)$ is related to the Shannon entropy function. Then there is an algorithm that tosses heads with probability $f(\lambda)$ given a coin that shows heads with probability $\lambda$ and no other source of randomness (Keane and O'Brien 1994)[^28].
 
-    But, **is there an algorithm for $f$ that produces multiple independent outputs rather than one and has an expected number of coin flips per output that is arbitrarily close to the entropy bound, uniformly for every $\lambda$ in $f$'s domain**? Call such an algorithm an _optimal factory_.  (See Nacu and Peres (2005, Question 1)[^5].)  And, does the answer change if the algorithm has access to a fair coin in addition to the biased coin?  See an [**appendix in one of my articles**](https://peteroupc.github.io/bernsupp.html#Multiple_Output_Bernoulli_Factory) for more information on my progress on the problem.
+    But, **is there an algorithm for $f$ that produces multiple independent outputs rather than one and has an expected number of outputs per coin flip that is arbitrarily close to the entropy bound, uniformly for every $\lambda$ in $f$'s domain**? Call such an algorithm an _optimal factory_.  (See Nacu and Peres (2005, Question 1)[^5].)  And, does the answer change if the algorithm has access to a fair coin in addition to the biased coin?  See an [**appendix in one of my articles**](https://peteroupc.github.io/bernsupp.html#Multiple_Output_Bernoulli_Factory) for more information on my progress on the problem.
 - [**Simple simulation algorithms**](https://stats.stackexchange.com/questions/541402/what-are-relatively-simple-simulations-that-succeed-with-an-irrational-probabili): References are sought to papers and books that describe irrational constants in the interval (0, 1) or Bernoulli factory functions (continuous functions mapping (0,1) to itself) in any of the following ways.  Ideally they should involve only rational numbers and should not compute _p_-adic digit expansions.
     - Simulation experiments that succeed with an irrational probability.
     - Simple [**continued fraction**](https://peteroupc.github.io/bernoulli.html#Continued_Fractions) expansions of irrational constants.
@@ -148,16 +149,7 @@ The following are some strategies for answering these questions:
     $$f(\lambda)=\exp(-(\exp(m+\lambda)-(k(m+\lambda)))) = \frac{\exp(-\exp(m+\lambda))}{\exp(-(k(m+\lambda)))},\tag{PD}$$
 
     that, as much as possible, avoids calculating $h(\lambda) = \exp(m+\lambda)-k(m+\lambda)$, and especially avoids floating-point operations; in this sense, the more implicitly the Bernoulli factory works with irrational or transcendental functions, the better.  The right-hand side of (PD) can be implemented by [**ExpMinus**](https://peteroupc.github.io/bernoulli.html#ExpMinus_exp_minus__z) and division Bernoulli factories, but is inefficient and heavyweight due to the need to calculate $\epsilon$ for the division factory.  In addition there is a Bernoulli factory that first calculates $h(\lambda)$ and $floor(h(\lambda))$ using constructive reals and then runs **ExpMinus**, but this is likewise far from lightweight.
-
-On the statement:
-
-> Given that $f:[0,1]\to (0,1]$ is convex, the polynomials $(g_n) = (B_n(f) - \max\lbrace\text{abs}(B_n(f)(\lambda)-f(\lambda))) : 0\le\lambda\le 1\rbrace$ (where $n$ is a positive integer power of 2) are in Bernstein form of degree $n$, converge to $f$ from below, and satisfy: $(g_{2n}-g_{n})$ is a polynomial with nonnegative Bernstein coefficients once it's rewritten to a polynomial in Bernstein form of degree exactly $2n$. The same is true for the polynomials $(g_n) = (B_n(f) - \text{abs}(B_n(f)(1/2)-f(1/2)))$, if $f$ is also symmetric about 1/2.
-
-...Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$, and Ma and Zhang (2026)[^29] extended this counterexample to a broader family of functions.
-
-Prove or disprove:
-
-- Let $f:D\to [0,1]$, where $D\subseteq [0,1]$.  The following conditions are _necessary_ for $f$ to be [**_strongly simulable_**](https://www.reddit.com/r/probabilitytheory/comments/1v37hc8) (see definition later):
+- Prove or disprove: Let $f:D\to [0,1]$, where $D\subseteq [0,1]$.  The following conditions are _necessary_ for $f$ to be [**_strongly simulable_**](https://www.reddit.com/r/probabilitytheory/comments/1v37hc8) (see definition later):
 
     1. $f$ is constant on its domain, or is continuous and polynomially bounded on its domain (_polynomially bounded_ means, both $f$ and $1-f$ are not less than min($x^n$, $(1-x)^n$) for some integer $n$ (Keane and O'Brien 1994)[^28]), and
     2. $f(0)$ is 0 or 1 if 0 is in $f$'s domain and $f(1)$ is 0 or 1 whenever 1 is in $f$'s domain, and
@@ -168,13 +160,25 @@ Prove or disprove:
 
     It's possible that the conditions given are not necessary, and weaker conditions hold; for example: "0 is not in the domain of $f$, or $f$ can be extended to a Lipschitz-continuous function on $[0, \epsilon)$ for some $\epsilon>0$".  A tricky example of such a function is $f(x)=(\sin(1/x)/4+1/2)\cdot(1-(1-x)^n)$ for $n\ge 1$ ($f(0)=0$), which is strongly simulable at 0 and is Lipschitz at, say, $[0, 0.01]$.  ($(1-x)^n$ is the probability of the biased coin showing zero $n$ times in a row.)  Keane and O'Brien already showed strong simulability when $D$ contains neither 0 nor 1.
 
+<a id=Resolved_Questions></a>
+
+## Resolved Questions
+
+On the statement:
+
+> Given that $f:[0,1]\to (0,1]$ is convex, the polynomials $(g_n) = (B_n(f) - \max\lbrace\text{abs}(B_n(f)(\lambda)-f(\lambda))) : 0\le\lambda\le 1\rbrace$ (where $n$ is a positive integer power of 2) are in Bernstein form of degree $n$, converge to $f$ from below, and satisfy: $(g_{2n}-g_{n})$ is a polynomial with nonnegative Bernstein coefficients once it's rewritten to a polynomial in Bernstein form of degree exactly $2n$. The same is true for the polynomials $(g_n) = (B_n(f) - \text{abs}(B_n(f)(1/2)-f(1/2)))$, if $f$ is also symmetric about 1/2.
+
+...Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$, and Ma and Zhang (2026)[^29] extended this counterexample to a broader family of functions.
+
+This page used to have a question on functions that can be simulated with pushdown automata (state machines with a stack), for example, whether a function is so simulable only if its "critical exponent" is a dyadic number greater than $-1$ or has the form $-1-1/2^k$ for some integer $k\ge 1$ (for example, Banderier and Drmota 2015, theorem 3[^31]).  This was resolved in Long (2026)[^32]
+
 <a id=Notes></a>
 
 ## Notes
 
 [^1]: See also the following questions on _Mathematics Stack Exchange_ and _MathOverflow_: [**Converging polynomials**](https://math.stackexchange.com/questions/3904732/what-are-ways-to-compute-polynomials-that-converge-from-above-and-below-to-a-con), [**Error bounds**](https://mathoverflow.net/questions/442057/explicit-and-fast-error-bounds-for-approximating-continuous-functions), [**A conjecture**](https://mathoverflow.net/questions/427595/a-conjecture-on-consistent-monotone-sequences-of-polynomials-in-bernstein-form).
 
-[^2]: As discussed later, the Bernstein polynomials solve this question for functions no "smoother" than arbitrary functions in $C^2[0, 1]$, but their convergence rate is $O(1/n)$ in general.  For some of these functions, there may be rational-function approximations or more practical methods with a faster convergence rate.  By contrast, results for functions "smoother" than $C^2$ are hard to find.
+[^2]: As discussed later, the Bernstein polynomials solve this question for functions no "smoother" than arbitrary functions in $C^2[0, 1]$, but their convergence rate is $O(1/n)$ in general.  For some of these functions, there may be rational-function approximations or more practical methods with a faster convergence rate.  By contrast, results for functions "smoother" than $C^2$ and a convergence rate of $O(1/n^{3/2})$ or faster are hard to find.
 
 [^3]: An example of $X$ is $\mathbb{P}(X=a) = p (1-p)^a$ where $0 < p < 1$ is a known rational.  This question's requirements imply that $\sum_{a\ge 0}\max_\lambda \text{abs}(\gamma_a(\lambda)) \le 1$.  The proof of Keane and O'Brien (1994) produces a convex combination of polynomials with 0 and 1 as Bernstein coefficients, but the combination is difficult to construct (it requires finding maximums, for example) and so this proof does not appropriately answer this question.
 
@@ -229,3 +233,9 @@ Prove or disprove:
 [^28]: Keane, M. S., and O'Brien, G. L., "A Bernoulli factory", _ACM Transactions on Modeling and Computer Simulation_ 4(2), 1994. [**https://doi.org/10.1145/175007.175019**](https://doi.org/10.1145/175007.175019)
 
 [^29]: Haobo Ma, Wenlin Zhang (2026). Sharp corrections for Occil's Bernstein question: beyond Taylor's counterexample. Mathesis, version 2. [**https://doi.org/10.5281/zenodo.24663756**](https://doi.org/10.5281/zenodo.24663756)
+
+[^30]: See, for example, K. Yeon, "[Deep Univariate Polynomial and Composite Approximation](https://arxiv.org/abs/2503.00698)", arXiv:2503.00698 [math.NA], 2025.
+
+[^31]: Banderier, Cyril, and Michael Drmota. "Formulae and asymptotics for coefficients of algebraic functions." Combinatorics, Probability and Computing 24.1 (2015): 1-53. [https://doi.org/10.1017/S0963548314000728](https://doi.org/10.1017/S0963548314000728)
+
+[^32]: "[**A characterization of pushdown Bernoulli factories**](https://hexagonmath.org/2612.01352v1)", contributed by C. Long on Hexagon on Dec. 12, 2026.  That paper was primarily generated with the help of artificial-intelligence tools.

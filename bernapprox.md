@@ -142,7 +142,7 @@ The resulting polynomial of degree $n$ will be within $\epsilon$ of $f(\lambda)$
 >    - the $(n-1)$-th derivative of $f$ is Lipschitz continuous with Lipschitz constant at most $Bl^n n^{\gamma n}$.
 >
 >    _Gevrey's hierarchy_ with $\gamma=1$ is the class of functions equaling power series (see note in next section).
-> 3. An incorrect row relating to $L_{2, n/2}(f)$ and "Has continuous third derivative" was removed from the preceding table.  See "[**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)", section 1.3.  Because of section 1.2 in the paper, the steps that follow the table were also corrected.
+> 3. An incorrect row relating to $L_{2, n/2}(f)$ and "Has continuous third derivative" was removed from the preceding table.  See Long (2026, section 1.3)[^57].  Because of section 1.2 in the paper, the steps that follow the table were also corrected.
 
 <a id=Taylor_Polynomials_for_Smooth_Functions></a>
 
@@ -466,6 +466,12 @@ There may be other useful schemes for polynomials not mentioned in this document
 
 [^56]: Rababah, Abedallah. "Transformation of Chebyshev–Bernstein polynomial basis." Computational Methods in Applied Mathematics 3.4 (2003): 608-622.  [**https://doi.org/10.2478/cmam-2003-0038**](https://doi.org/10.2478/cmam-2003-0038)
 
+[^57]: [**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)", which was contributed by C. Long on Hexagon on December 12, 2026 and involved significant help of artificial intelligence.
+
+[^58]: [**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)", which was contributed by C. Long on Hexagon on December 12, 2026 and involved significant help of artificial intelligence.
+
+[^59]: [**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)", which was contributed by C. Long on Hexagon on December 12, 2026 and involved significant help of artificial intelligence.
+
 <a id=Appendix></a>
 
 ## Appendix
@@ -594,7 +600,7 @@ $$\le \frac{M_2}{8 n^{2}} + \frac{5H_2}{32 n^{1+\alpha/2}}\le \frac{5H_2+4M_2}{3
 
 &#x25a1;
 
-> **Note:** Section 1.2 of the paper "[**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)", which was contributed by C. Long on Hexagon on December 12, 2026 and involved significant help of artificial intelligence, claimed the stronger bound $M_2/(8n^2) + H_2/(8n(2n)^{\alpha/2})$.
+> **Note:** Long (2026, section 1.2)[^58] claimed the stronger bound $M_2/(8n^2) + H_2/(8n(2n)^{\alpha/2})$.
 
 **Proposition B10D:** Let $f(\lambda)$ have a Hölder-continuous third derivative on the closed unit interval, with Hölder exponent $\alpha$ ($0\lt\alpha\le 1$) and Hölder constant $H_3$ or less.  If $n\ge 6$ is an integer, the error in approximating $f$ with $U_{n,2}(f)$ is as follows:
 
@@ -616,7 +622,7 @@ $$\le \frac{M_2+M_3}{8n^2} + \frac{9H_3}{64 n^{(3+\alpha)/2}}\le \frac{9H_3+8M_2
 
 &#x25a1;
 
-> **Note:** Section 1.2 of "[**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)" claimed the stronger bound $(M_2+M_3)/(8n^2) + H_3/(8n(1+\alpha)(4n)^{(1+\alpha)/2})$.
+> **Note:** Long (2026, section 1.2)[^59] claimed the stronger bound $(M_2+M_3)/(8n^2) + H_3/(8n(1+\alpha)(4n)^{(1+\alpha)/2})$.
 
 The following error bounds follow from results of Sevy (1991)[^7], especially theorems 3.1 and 3.7 there:
 
