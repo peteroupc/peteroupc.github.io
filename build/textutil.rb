@@ -299,6 +299,7 @@ Dir.glob("*.md").sort.each{|fn|
   r=r.gsub(/\A\s*(?:<a\s+id.*)?\s*(\#+\s+.*)\n+/) {
     (outputengine=="latex" ? "" : ($1+"\n\n")) + sprintf("This version of the document is dated %04d-%02d-%02d.",
         mtime.year,mtime.mon,mtime.day) + "\n\n" }
+  hasmath=r.include?("$$")
   r=preparePandoc(r)
   #r=r.gsub(/_&lambda;_/,"$lambda$")
   #r="---\ntitle: #{title}\nauthor: Peter Occil\n---\n\n"+r
@@ -314,18 +315,17 @@ Dir.glob("*.md").sort.each{|fn|
     rtmppdf=Dir::tmpdir()+"/#{file}#{ii}.pdf"
     p rtmppdf
     p rpdf
-    # outputengine="markdown_github"
-    #outputengine="latex"
     output="-o '#{rtmppdf}'"
     #output="-o '#{rtex}'"
     File.delete(rtex) rescue nil
-    cmd="pandoc -V papersize=letter --number-sections --number-offset=0 --top-level-division=" + (outputengine=="html5" ? "chapter" : "section")
+    cmd="weavon -V papersize=letter --number-sections --number-offset=0 --top-level-division=" + (outputengine=="html5" ? "chapter" : "section")
     cmd+=" --from=markdown"
     cmd+=" #{output} --metadata=pagetitle:\"#{title}\""
     cmd+=" --metadata=title:\"#{title}\""
     cmd+=" --metadata=author:\"Peter Occil\""
     if outputengine!="html5"
-      cmd+=" --pdf-engine=xelatex"
+      engine=hasmath ? "xelatex" : "embedded"
+      cmd+=" --pdf-engine="+engine
       cmd+=" --variable=title:\"#{title}\""
       cmd+=" --variable=author:\"Peter Occil\""
       cmd+=" --variable=margin-left:1in"

@@ -67,7 +67,7 @@ With this algorithm, the relative error will be no greater than _&epsilon;_ with
 
 The algorithm, called **Algorithm A** in this document, follows.
 
-1. Calculate the minimum number of samples _k_.  There are two suggestions.  The simpler one is _k_ = ceil(&minus;6\*ln(2/_&delta;_)/(_&epsilon;_<sup>2</sup>\*(4\*_&epsilon;_&minus;3))).  A more complicated one is the smallest integer _k_ such that gammainc(_k_,(_k_&minus;1)/(1+_&epsilon;_)) + (1 &minus; gammainc(_k_,(_k_&minus;1)/(1&minus;_&epsilon;_))) &le; _&delta;_, where gammainc is the regularized lower incomplete gamma function.
+1. Calculate the minimum number of samples _k_.  There are two suggestions.  The simpler one is _k_ = ceil(&minus;6 &times; ln(2/_&delta;_)/(_&epsilon;_<sup>2</sup> &times; (4 &times; _&epsilon;_&minus;3))).  A more complicated one is the smallest integer _k_ such that gammainc(_k_,(_k_&minus;1)/(1+_&epsilon;_)) + (1 &minus; gammainc(_k_,(_k_&minus;1)/(1&minus;_&epsilon;_))) &le; _&delta;_, where gammainc is the regularized lower incomplete gamma function.
 2. Take samples from the stream until _k_ 1's are taken this way.  Let _r_ be the total number of samples taken this way.
 3. Generate _g_, a gamma random variate with shape parameter _r_ and scale 1, then return (_k_&minus;1)/_g_.
 
@@ -103,25 +103,25 @@ This algorithm is not guaranteed to produce unbiased estimates.
 
 The algorithm, called **Algorithm B** in this document, follows.
 
-1. Set _k_ to ceil(2\*ln(6/_&delta;_)/_&epsilon;_<sup>2/3</sup>).
+1. Set _k_ to ceil(2 &times; ln(6/_&delta;_)/_&epsilon;_<sup>2/3</sup>).
 2. Set _b_ to 0 and _n_ to 0.
 3. (Stage 1: Modified gamma Bernoulli approximation scheme.) While _b_ is less than _k_:
     1. Add 1 to _n_.
     2. Take a sample from the stream, call it _s_.
     3. With probability _s_ (for example, if a newly generated uniform random variate between 0 and 1 is less than _s_), add 1 to _b_.
 4. Set _gb_ to _k_ + 2, then generate a gamma random variate with shape parameter _n_ and scale 1, then divide _gb_ by that variate.
-5. (Find the sample size for the next stage.) Set _c1_ to 2\*ln(3/_&delta;_).
-6. Generate a Poisson random variate with mean _c1_/(_&epsilon;_\*_gb_), call it _n_.
+5. (Find the sample size for the next stage.) Set _c1_ to 2 &times; ln(3/_&delta;_).
+6. Generate a Poisson random variate with mean _c1_/(_&epsilon;_ &times; _gb_), call it _n_.
 7. Run the standard deviation subalgorithm (given later) _n_ times.  Set _A_ to the number of 1's returned by that subalgorithm this way.
-8. Set _csquared_ to (_A_ / _c1_ + 1 / 2 + sqrt(_A_ / _c1_ + 1 / 4)) * (1 + _&epsilon;_<sup>1 / 3</sup>)<sup>2</sup>\*_&epsilon;_/_gb_.
-9. Set _n_ to ceil((2\*ln(6/_&delta;_)/_&epsilon;_<sup>2</sup>)/(1&minus;_&epsilon;_<sup>1/3</sup>)), or an integer greater than this.
+8. Set _csquared_ to (_A_ / _c1_ + 1 / 2 + sqrt(_A_ / _c1_ + 1 / 4)) * (1 + _&epsilon;_<sup>1 / 3</sup>)<sup>2</sup> &times; _&epsilon;_/_gb_.
+9. Set _n_ to ceil((2 &times; ln(6/_&delta;_)/_&epsilon;_<sup>2</sup>)/(1&minus;_&epsilon;_<sup>1/3</sup>)), or an integer greater than this.
 10. (Stage 2: Light-tailed sample average.)  Set _e0_ to _&epsilon;_<sup>1/3</sup>.
 11. Set _mu0_ to _gb_/(1&minus;_e0_<sup>2</sup>).
-12. Set _alpha_ to _&epsilon;_/(_csquared_\*_mu0_).
-13. Set _w_ to _n_\*_mu0_.
+12. Set _alpha_ to _&epsilon;_/(_csquared_ &times; _mu0_).
+13. Set _w_ to _n_ &times; _mu0_.
 14. Do the following _n_ times:
-    1. Get a sample from the stream, call it _g_.  Set _s_ to _alpha_\*(_g_&minus;_mu0_).
-    2. If _s_&ge;0, add ln(1+_s_+_s_\*_s_/2)/_alpha_ to _w_.  Otherwise, subtract ln(1&minus;_s_+_s_\*_s_/2)/_alpha_ from _w_.
+    1. Get a sample from the stream, call it _g_.  Set _s_ to _alpha_ &times; (_g_&minus;_mu0_).
+    2. If _s_&ge;0, add ln(1+_s_+_s_ &times; _s_/2)/_alpha_ to _w_.  Otherwise, subtract ln(1&minus;_s_+_s_ &times; _s_/2)/_alpha_ from _w_.
 15. Return _w_/_n_.
 
 The standard deviation subalgorithm follows.
@@ -171,17 +171,17 @@ The algorithm, called **Algorithm C** in this document, follows.
     2. Get _n_ samples from the stream and return (_mn_ + _mx_)/2, where _mx_ is the highest sample and _mn_ is the lowest.
 2. Set _k_ to ceil((2*ln(1/_&delta;_))/ln(4/3)).  If _k_ is even[^10], add 1 to _k_.
 3. Set _kp_ to _k_.
-4. Set $\kappa$ to $\kappa$<sup>(_p_\*_q_/(_q_&minus;_p_))</sup>.
+4. Set $\kappa$ to $\kappa$<sup>(_p_ &times; _q_/(_q_&minus;_p_))</sup>.
 5. If _q_ is 2 or less:
-    - Set _m_ to ceil(3\*$\kappa$\*48<sup>1/(_q_&minus;1)</sup>) (or an integer greater than this); set _s_ to 1+1/(_q_&minus;1); set _h_ to 16<sup>1/(_q_&minus;1)</sup>\*$\kappa$/_&epsilon;_<sup>_s_</sup>.
+    - Set _m_ to ceil(3 &times; $\kappa$ &times; 48<sup>1/(_q_&minus;1)</sup>) (or an integer greater than this); set _s_ to 1+1/(_q_&minus;1); set _h_ to 16<sup>1/(_q_&minus;1)</sup> &times; $\kappa$/_&epsilon;_<sup>_s_</sup>.
 6. If _q_ is greater than 2:
-    - Set _m_ to ceil(144\*$\kappa$); set _s_ to 2; set _h_ to 16\*$\kappa$/_&epsilon;_<sup>_s_</sup>.
+    - Set _m_ to ceil(144 &times; $\kappa$); set _s_ to 2; set _h_ to 16 &times; $\kappa$/_&epsilon;_<sup>_s_</sup>.
 7. (Stage 1: Estimate _p_<sup>th</sup> absolute central moment to determine number of samples for stage 2.)  Create _k_ many blocks.  For each block:
     1. Get _m_ samples from the stream.
     2. Add the samples and divide by _m_ to get this block's sample mean, _mean_.
     3. Calculate the estimate of the _p_<sup>th</sup> absolute central moment for this block, which is: ((_block_\[0\] &minus; _mean_)<sup>_p_</sup> + _block_\[1\] &minus; _mean_)<sup>_p_</sup> + ... + _block_\[_k_&minus;1\] &minus; _mean_)<sup>_p_</sup>)/_m_, where _block_\[_i_\] is the sample at position _i_ of the block (positions start at 0).
 8. (Find the median of the _p_<sup>th</sup> absolute central moment estimates.)  Sort the estimates calculated by step 7 in ascending order, and set _median_ to the value in the middle of the sorted list (at position floor(_k_/2) with positions starting at 0); this works because _k_ is odd.
-9. (Calculate sample size for the next stage.)  Set _mp_ to max(1, ceil(_h_ \* _median_<sup>_s_</sup>)), or an integer greater than this.
+9. (Calculate sample size for the next stage.)  Set _mp_ to max(1, ceil(_h_ &times;  _median_<sup>_s_</sup>)), or an integer greater than this.
 10. (Stage 2: Estimate of the sample mean.) Create _kp_ many blocks.  For each block:
     1. Get _mp_ samples from the stream.
     2. Add the samples and divide by _mp_ to get this block's sample mean.
@@ -244,7 +244,7 @@ The algorithm, called **Algorithm D** in this document, follows.
 
 1. Calculate _&gamma;_ as a number equal to or less than _&psi;_(_&epsilon;_), or an _inverse modulus of continuity_, which is found by taking a so-called _modulus of continuity_ of _f_(_x_), call it _&omega;_(_h_), and solving the equation _&omega;_(_h_) = _&epsilon;_ for _h_.
     - Loosely speaking, a modulus of continuity _&omega;_(_h_) for a function $f$ gives the maximum range of _f_ in a window of size _h_.
-    - For example, if _f_ is _Lipschitz continuous_ with Lipschitz constant _M_ or less[^13], it admits a modulus of continuity equal to _&omega;_(_h_) = _M_\*_h_. The solution for _&psi;_ is then _&psi;_(_&epsilon;_) = _&epsilon;_/_M_.
+    - For example, if _f_ is _Lipschitz continuous_ with Lipschitz constant _M_ or less[^13], it admits a modulus of continuity equal to _&omega;_(_h_) = _M_ &times; _h_. The solution for _&psi;_ is then _&psi;_(_&epsilon;_) = _&epsilon;_/_M_.
     - Because _f_ is continuous on an interval $[a,b]$, it's guaranteed to have a modulus of continuity (by the Heine&ndash;Cantor theorem; see also a [**related question**](https://stats.stackexchange.com/questions/522429)).
 2. Run _Algorithm C_ with the specified parameters _p_, _q_, $\kappa$, and _&delta;_, but with _&epsilon;_ = _&gamma;_.  Let _&mu;_ be the result.
 3. Return _f_(_&mu;_).
@@ -259,9 +259,9 @@ Then the following table shows how the necessary sample size _n_ can be determin
 
 | Stream's distribution | Property of _f_ | Sample size |
   ---- | ---- | ---- |
-| Bounded; lies in the closed unit interval.[^14] | Continuous; maps the closed unit interval to itself. | _n_ = ceil(ln(2/_&delta;_)/(2\*_&gamma;_<sup>2</sup>)). |
+| Bounded; lies in the closed unit interval.[^14] | Continuous; maps the closed unit interval to itself. | _n_ = ceil(ln(2/_&delta;_)/(2 &times; _&gamma;_<sup>2</sup>)). |
 | Bernoulli (that is, 1 or 0 with unknown probability). | Continuous; maps the closed unit interval to itself. | _n_ can be computed by a method given in Chen (2011)[^15], letting the _&epsilon;_ in that paper equal _&gamma;_.  See also Table 1 in that paper.  For example, _n_=101 if _&gamma;_=1/10 and _&delta;_=1/20. |
-| Unbounded (can take on any real number) and has a known upper bound on the standard deviation _&sigma;_ (or the variance _&sigma;_<sup>2</sup>).[^16] | Bounded and continuous on every interval $[a, b]$ of the real line. | _n_ = ceil(_&sigma;_<sup>2</sup>/(_&delta;_\*_&gamma;_<sup>2</sup>)). |
+| Unbounded (can take on any real number) and has a known upper bound on the standard deviation _&sigma;_ (or the variance _&sigma;_<sup>2</sup>).[^16] | Bounded and continuous on every interval $[a, b]$ of the real line. | _n_ = ceil(_&sigma;_<sup>2</sup>/(_&delta;_ &times; _&gamma;_<sup>2</sup>)). |
 | Unbounded and subgaussian[^17]; known upper bound on standard deviation _&sigma;_ (Wainwright 2019)[^18] | _f_(_x_) = _x_. | _n_ = $(2 \sigma^{2} \ln{\left(\frac{2}{\delta} \right)})/(\epsilon^{2})$. |
 
 > **Notes:**
@@ -271,7 +271,7 @@ Then the following table shows how the necessary sample size _n_ can be determin
 >
 >     - For each number in the stream, subtract _a_ from it, then divide it by (_b_ &minus; _a_).
 >     - Instead of _&epsilon;_, take _&epsilon;_/(_b_ &minus; _a_).
->     - Run either _Algorithm E_ (calculating the sample size for the case "Bounded; lies in the closed unit interval") or _Algorithm D_. If the algorithm would return _f_(_&mu;_), instead return _g_(_&mu;_) where _g_(_&mu;_) = _f_(_a_ + (_&mu;_\*(_b_ &minus; _a_))).
+>     - Run either _Algorithm E_ (calculating the sample size for the case "Bounded; lies in the closed unit interval") or _Algorithm D_. If the algorithm would return _f_(_&mu;_), instead return _g_(_&mu;_) where _g_(_&mu;_) = _f_(_a_ + (_&mu;_ &times; (_b_ &minus; _a_))).
 >
 > 4. _Algorithm E_ is not an unbiased estimator in general.  However, when _f_(_x_) = _x_, the sample mean used by the algorithm is an unbiased estimator of the mean as long as the sample size _n_ is unchanged.
 >
@@ -281,9 +281,9 @@ Then the following table shows how the necessary sample size _n_ can be determin
 >
 > **Examples:**
 >
-> 1. Take _f_(_x_) = sin(_&pi;_\*_x_\*4)/2 + 1/2.  This is a Lipschitz-continuous function with Lipschitz constant 2\*_&pi;_, so for this _f_, _&psi;_(_&epsilon;_) = _&epsilon;_/(2\*_&pi;_).  Now, if a coin produces heads with an unknown probability in the interval \[_&mu;_, 1&minus;_&mu;_\], or 0 otherwise, we can run _Algorithm D_ or the bounded case of _Algorithm E_ with _q_ = 4, _p_ = 2, and $\kappa$ &ge; (1/min(_&mu;_, 1&minus;_&mu;_))<sup>1/4</sup> (see the section on _Algorithm C_).
+> 1. Take _f_(_x_) = sin(_&pi;_ &times; _x_ &times; 4)/2 + 1/2.  This is a Lipschitz-continuous function with Lipschitz constant 2 &times; _&pi;_, so for this _f_, _&psi;_(_&epsilon;_) = _&epsilon;_/(2 &times; _&pi;_).  Now, if a coin produces heads with an unknown probability in the interval \[_&mu;_, 1&minus;_&mu;_\], or 0 otherwise, we can run _Algorithm D_ or the bounded case of _Algorithm E_ with _q_ = 4, _p_ = 2, and $\kappa$ &ge; (1/min(_&mu;_, 1&minus;_&mu;_))<sup>1/4</sup> (see the section on _Algorithm C_).
 > 2. Take _f_(_x_) = _x_.  This is a Lipschitz-continuous function with Lipschitz constant 1, so for this _f_, _&psi;_(_&epsilon;_) = _&epsilon;_/1.
-> 3. The variance of a Poisson distribution with mean _&mu;_ is _&mu;_.  Thus, for example, to estimate the mean of a stream of Poisson variates with mean _&nu;_ or less but otherwise unknown, we can take _&sigma;_ = sqrt(_&nu;_) so that the sample size _n_ is ceil(_&sigma;_<sup>2</sup>/(_&delta;_\*_&epsilon;_<sup>2</sup>)), per the second case of _Algorithm E_.
+> 3. The variance of a Poisson distribution with mean _&mu;_ is _&mu;_.  Thus, for example, to estimate the mean of a stream of Poisson variates with mean _&nu;_ or less but otherwise unknown, we can take _&sigma;_ = sqrt(_&nu;_) so that the sample size _n_ is ceil(_&sigma;_<sup>2</sup>/(_&delta;_ &times; _&epsilon;_<sup>2</sup>)), per the second case of _Algorithm E_.
 
 <a id=Randomized_Integration></a>
 
@@ -340,7 +340,7 @@ Rather than _Algorithm C_, _Algorithm E_ can be used (taking _f_(_x_) = _x_) if 
 >         2. Add _f_((_p\[1]_, _p\[2]_, ..., _p\[j]_)) to _s_.
 >     3. Return _s_/_m_<sup>_d_</sup>.
 >
->     The paper (Theorem 3.9) also implied a sample size _n_ for use in stratified sampling when _f_ is Hölder continuous with Hölder exponent _&beta;_ or less [^22] and is defined on the _d_-dimensional hypercube \[0, 1]<sup>_d_</sup>, namely _n_ = ceil((ln(2/_&delta;_)/2\*_&epsilon;_<sup>2</sup>)<sup>_d_/(2\*_&beta;_+_d_)</sup>).
+>     The paper (Theorem 3.9) also implied a sample size _n_ for use in stratified sampling when _f_ is Hölder continuous with Hölder exponent _&beta;_ or less [^22] and is defined on the _d_-dimensional hypercube \[0, 1]<sup>_d_</sup>, namely $n=\text{ceil}((\ln(2/\delta)/2\epsilon^2)^{d/(2\beta+d)}$).
 
 <a id=Finding_Coins_with_Maximum_Success_Probabilities></a>
 
@@ -357,14 +357,14 @@ In this section, ilog(_a_, _r_) means either _a_ if _r_ is 0, or max(ln(ilog(_a_
 
 Agarwal et al. (2017\)[^23] called this algorithm "aggressive elimination", and it can be described as follows.
 
-1. Let _t_ be ceil((ilog(_m_, _r_) + ln(8\*_k_/_&delta;_)) \* 2/(_D_\*_D_)).
+1. Let _t_ be ceil((ilog(_m_, _r_) + ln(8 &times; _k_/_&delta;_)) &times;  2/(_D_ &times; _D_)).
 2. For each integer _i_ in \[1, _m_\], flip the coin labeled _i_, _t_ many times, then set _P_\[_i_\] to a list of two items: first is the number of times coin _i_ showed heads, and second is the label _i_.
 3. Sort the _P_\[_i_\] in decreasing order by their values.
 4. If _r_ is 1, return the labels to the first _k_ items in the list _P_, and the algorithm is done.
 5. Set _&mu;_ to ceil(_k_ + _m_/ilog(_m_, _r_&minus; 1)).
 6. Let _C_ be the coins whose labels are given in the first _&mu;_ items in the list (these are the _&mu;_ many coins found to be the "most unfair" by this algorithm).
-6. If _&mu;_ &le; 2\*_k_, do a recursive run of this algorithm, using only the coins in _C_ and with _&delta;_ = _&delta;_/2 and _r_ = 1.
-7. If _&mu;_ > 2\*_k_, do a recursive run of this algorithm, using only the coins in _C_ and with _&delta;_ = _&delta;_/2 and _r_ = _r_ &minus; 1.
+6. If _&mu;_ &le; 2 &times; _k_, do a recursive run of this algorithm, using only the coins in _C_ and with _&delta;_ = _&delta;_/2 and _r_ = 1.
+7. If _&mu;_ > 2 &times; _k_, do a recursive run of this algorithm, using only the coins in _C_ and with _&delta;_ = _&delta;_/2 and _r_ = _r_ &minus; 1.
 
 <a id=Requests_and_Open_Questions></a>
 
@@ -394,13 +394,13 @@ For open questions, see "[**Questions on Estimation Algorithms**](https://petero
 
 [^9]: As used here, kurtosis is the 4th absolute central moment divided by the square of the 2nd absolute central moment
 
-[^10]: "_k_ is even" means that _k_ is divisible by 2.  This is true if _k_ &minus; 2\*floor(_k_/2) equals 0, or if the least significant bit of abs(_x_) is 0.
+[^10]: "_k_ is even" means that _k_ is divisible by 2.  This is true if _k_ &minus; 2 &times; floor(_k_/2) equals 0, or if the least significant bit of abs(_x_) is 0.
 
 [^11]: Lee, J.C. and Valiant, P., 2022. [**Optimal Sub-Gaussian Mean Estimation in Very High Dimensions**](https://drops.dagstuhl.de/opus/volltexte/2022/15694/). In 13th Innovations in Theoretical Computer Science Conference (ITCS 2022). Schloss Dagstuhl-Leibniz-Zentrum für Informatik.
 
 [^12]: Dutta, S., Goswami, A. Mode estimation for discrete distributions. Math. Meth. Stat. 19, 374–384 (2010). [**https://doi.org/10.3103/S1066530710040046**](https://doi.org/10.3103/S1066530710040046)
 
-[^13]: A _Lipschitz continuous_ function with Lipschitz constant _M_ is a continuous function _f_ such that _f_(_x_) and _f_(_y_) are no more than _M_\*_&delta;_ apart whenever _x_ and _y_ are in the function's domain and no more than _&delta;_ apart.<br>Roughly speaking, the function's "steepness" is no greater than that of _M_\*_x_.
+[^13]: A _Lipschitz continuous_ function with Lipschitz constant _M_ is a continuous function _f_ such that _f_(_x_) and _f_(_y_) are no more than _M_ &times; _&delta;_ apart whenever _x_ and _y_ are in the function's domain and no more than _&delta;_ apart.<br>Roughly speaking, the function's "steepness" is no greater than that of _M_ &times; _x_.
 
 [^14]: This was given as an [**answer to a Stack Exchange question**](https://stats.stackexchange.com/questions/522429); see also Jiang and Hickernell, "[**Guaranteed Monte Carlo Methods for Bernoulli Random Variables**](https://arxiv.org/abs/1411.1151)", 2014.  As the answer notes, this sample size is based on Hoeffding's inequality (Hoeffding, W., "Probability inequalities for sums of bounded random variables", Journal of the American Statistical Association 58 (1963). [**https://doi.org/10.1080/01621459.1963.10500830**](https://doi.org/10.1080/01621459.1963.10500830)).
 
@@ -418,7 +418,7 @@ For open questions, see "[**Questions on Estimation Algorithms**](https://petero
 
 [^21]: Kunsch, R.J., Rudolf, D., "[**Optimal confidence for Monte Carlo integration of smooth functions**](https://arxiv.org/abs/1809.09890)", arXiv:1809.09890, 2018.
 
-[^22]: A [**_Hölder continuous_**](https://en.wikipedia.org/wiki/Hölder_condition) function  (with _M_ being the _Hölder constant_ and _&alpha;_ being the _Hölder exponent_) is a continuous function _f_ such that _f_(_x_) and _f_(_y_) are no more than _M_\*_&delta;_<sup>_&alpha;_</sup> apart whenever _x_ and _y_ are in the function's domain and no more than _&delta;_ apart.<br>Here, _&alpha;_ satisfies 0 &lt; _&alpha;_ &le; 1.<br>Roughly speaking, the function's "steepness" is no greater than that of _M_\*_x_<sup>_&alpha;_</sup>.
+[^22]: A [**_Hölder continuous_**](https://en.wikipedia.org/wiki/Hölder_condition) function  (with _M_ being the _Hölder constant_ and _&alpha;_ being the _Hölder exponent_) is a continuous function _f_ such that _f_(_x_) and _f_(_y_) are no more than _M_ &times; _&delta;_<sup>_&alpha;_</sup> apart whenever _x_ and _y_ are in the function's domain and no more than _&delta;_ apart.<br>Here, _&alpha;_ satisfies 0 &lt; _&alpha;_ &le; 1.<br>Roughly speaking, the function's "steepness" is no greater than that of _M_ &times; _x_<sup>_&alpha;_</sup>.
 
 [^23]: Agarwal, A., Agarwal, S., Assadi, S. &amp; Khanna, S.. (2017). Learning with Limited Rounds of Adaptivity: Coin Tossing, Multi-Armed Bandits, and Ranking from Pairwise Comparisons. _Proceedings of the 2017 Conference on Learning Theory_, in _Proceedings of Machine Learning Research_ 65:39-75 Available from [**https://proceedings.mlr.press/v65/agarwal17c.html.**](https://proceedings.mlr.press/v65/agarwal17c.html.)
 

@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/estimation.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/estimation.html">
 <meta name="citation_title" content="Randomized Estimation Algorithms">
-<meta name="dc.date" content="2026-07-30">
-<meta name="citation_date" content="2026/07/30">
-<meta name="citation_publication_date" content="2026/07/30">
-<meta name="citation_online_date" content="2026/07/30">
+<meta name="dc.date" content="2026-12-16">
+<meta name="citation_date" content="2026/12/16">
+<meta name="citation_publication_date" content="2026/12/16">
+<meta name="citation_online_date" content="2026/12/16">
 <meta property="og:title" content="Randomized Estimation Algorithms">
 <meta property="og:description" content="Randomized Estimation Algorithms">
 <meta name="description" content="Randomized Estimation Algorithms">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="randomized-estimation-algorithms">Randomized Estimation Algorithms</h1><p>This version of the document is dated 2026-07-30.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="randomized-estimation-algorithms">Randomized Estimation Algorithms</h1><p>This version of the document is dated 2026-12-16.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -110,7 +110,7 @@
 <p>The algorithm, called <strong>Algorithm A</strong> in this document, follows.</p>
 
 <ol>
-  <li>Calculate the minimum number of samples <em>k</em>.  There are two suggestions.  The simpler one is <em>k</em> = ceil(−6*ln(2/<em>δ</em>)/(<em>ε</em><sup>2</sup>*(4*<em>ε</em>−3))).  A more complicated one is the smallest integer <em>k</em> such that gammainc(<em>k</em>,(<em>k</em>−1)/(1+<em>ε</em>)) + (1 − gammainc(<em>k</em>,(<em>k</em>−1)/(1−<em>ε</em>))) ≤ <em>δ</em>, where gammainc is the regularized lower incomplete gamma function.</li>
+  <li>Calculate the minimum number of samples <em>k</em>.  There are two suggestions.  The simpler one is <em>k</em> = ceil(−6 × ln(2/<em>δ</em>)/(<em>ε</em><sup>2</sup> × (4 × <em>ε</em>−3))).  A more complicated one is the smallest integer <em>k</em> such that gammainc(<em>k</em>,(<em>k</em>−1)/(1+<em>ε</em>)) + (1 − gammainc(<em>k</em>,(<em>k</em>−1)/(1−<em>ε</em>))) ≤ <em>δ</em>, where gammainc is the regularized lower incomplete gamma function.</li>
   <li>Take samples from the stream until <em>k</em> 1’s are taken this way.  Let <em>r</em> be the total number of samples taken this way.</li>
   <li>Generate <em>g</em>, a gamma random variate with shape parameter <em>r</em> and scale 1, then return (<em>k</em>−1)/<em>g</em>.</li>
 </ol>
@@ -160,7 +160,7 @@
 <p>The algorithm, called <strong>Algorithm B</strong> in this document, follows.</p>
 
 <ol>
-  <li>Set <em>k</em> to ceil(2*ln(6/<em>δ</em>)/<em>ε</em><sup>2/3</sup>).</li>
+  <li>Set <em>k</em> to ceil(2 × ln(6/<em>δ</em>)/<em>ε</em><sup>2/3</sup>).</li>
   <li>Set <em>b</em> to 0 and <em>n</em> to 0.</li>
   <li>(Stage 1: Modified gamma Bernoulli approximation scheme.) While <em>b</em> is less than <em>k</em>:
     <ol>
@@ -170,19 +170,19 @@
     </ol>
   </li>
   <li>Set <em>gb</em> to <em>k</em> + 2, then generate a gamma random variate with shape parameter <em>n</em> and scale 1, then divide <em>gb</em> by that variate.</li>
-  <li>(Find the sample size for the next stage.) Set <em>c1</em> to 2*ln(3/<em>δ</em>).</li>
-  <li>Generate a Poisson random variate with mean <em>c1</em>/(<em>ε</em>*<em>gb</em>), call it <em>n</em>.</li>
+  <li>(Find the sample size for the next stage.) Set <em>c1</em> to 2 × ln(3/<em>δ</em>).</li>
+  <li>Generate a Poisson random variate with mean <em>c1</em>/(<em>ε</em> × <em>gb</em>), call it <em>n</em>.</li>
   <li>Run the standard deviation subalgorithm (given later) <em>n</em> times.  Set <em>A</em> to the number of 1’s returned by that subalgorithm this way.</li>
-  <li>Set <em>csquared</em> to (<em>A</em> / <em>c1</em> + 1 / 2 + sqrt(<em>A</em> / <em>c1</em> + 1 / 4)) * (1 + <em>ε</em><sup>1 / 3</sup>)<sup>2</sup>*<em>ε</em>/<em>gb</em>.</li>
-  <li>Set <em>n</em> to ceil((2*ln(6/<em>δ</em>)/<em>ε</em><sup>2</sup>)/(1−<em>ε</em><sup>1/3</sup>)), or an integer greater than this.</li>
+  <li>Set <em>csquared</em> to (<em>A</em> / <em>c1</em> + 1 / 2 + sqrt(<em>A</em> / <em>c1</em> + 1 / 4)) * (1 + <em>ε</em><sup>1 / 3</sup>)<sup>2</sup> × <em>ε</em>/<em>gb</em>.</li>
+  <li>Set <em>n</em> to ceil((2 × ln(6/<em>δ</em>)/<em>ε</em><sup>2</sup>)/(1−<em>ε</em><sup>1/3</sup>)), or an integer greater than this.</li>
   <li>(Stage 2: Light-tailed sample average.)  Set <em>e0</em> to <em>ε</em><sup>1/3</sup>.</li>
   <li>Set <em>mu0</em> to <em>gb</em>/(1−<em>e0</em><sup>2</sup>).</li>
-  <li>Set <em>alpha</em> to <em>ε</em>/(<em>csquared</em>*<em>mu0</em>).</li>
-  <li>Set <em>w</em> to <em>n</em>*<em>mu0</em>.</li>
+  <li>Set <em>alpha</em> to <em>ε</em>/(<em>csquared</em> × <em>mu0</em>).</li>
+  <li>Set <em>w</em> to <em>n</em> × <em>mu0</em>.</li>
   <li>Do the following <em>n</em> times:
     <ol>
-      <li>Get a sample from the stream, call it <em>g</em>.  Set <em>s</em> to <em>alpha</em>*(<em>g</em>−<em>mu0</em>).</li>
-      <li>If <em>s</em>≥0, add ln(1+<em>s</em>+<em>s</em>*<em>s</em>/2)/<em>alpha</em> to <em>w</em>.  Otherwise, subtract ln(1−<em>s</em>+<em>s</em>*<em>s</em>/2)/<em>alpha</em> from <em>w</em>.</li>
+      <li>Get a sample from the stream, call it <em>g</em>.  Set <em>s</em> to <em>alpha</em> × (<em>g</em>−<em>mu0</em>).</li>
+      <li>If <em>s</em>≥0, add ln(1+<em>s</em>+<em>s</em> × <em>s</em>/2)/<em>alpha</em> to <em>w</em>.  Otherwise, subtract ln(1−<em>s</em>+<em>s</em> × <em>s</em>/2)/<em>alpha</em> from <em>w</em>.</li>
     </ol>
   </li>
   <li>Return <em>w</em>/<em>n</em>.</li>
@@ -251,15 +251,15 @@
   </li>
   <li>Set <em>k</em> to ceil((2*ln(1/<em>δ</em>))/ln(4/3)).  If <em>k</em> is even<sup id="fnref:10"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>, add 1 to <em>k</em>.</li>
   <li>Set <em>kp</em> to <em>k</em>.</li>
-  <li>Set $\kappa$ to $\kappa$<sup>(<em>p</em>*<em>q</em>/(<em>q</em>−<em>p</em>))</sup>.</li>
+  <li>Set $\kappa$ to $\kappa$<sup>(<em>p</em> × <em>q</em>/(<em>q</em>−<em>p</em>))</sup>.</li>
   <li>If <em>q</em> is 2 or less:
     <ul>
-      <li>Set <em>m</em> to ceil(3*$\kappa$*48<sup>1/(<em>q</em>−1)</sup>) (or an integer greater than this); set <em>s</em> to 1+1/(<em>q</em>−1); set <em>h</em> to 16<sup>1/(<em>q</em>−1)</sup>*$\kappa$/<em>ε</em><sup><em>s</em></sup>.</li>
+      <li>Set <em>m</em> to ceil(3 × $\kappa$ × 48<sup>1/(<em>q</em>−1)</sup>) (or an integer greater than this); set <em>s</em> to 1+1/(<em>q</em>−1); set <em>h</em> to 16<sup>1/(<em>q</em>−1)</sup> × $\kappa$/<em>ε</em><sup><em>s</em></sup>.</li>
     </ul>
   </li>
   <li>If <em>q</em> is greater than 2:
     <ul>
-      <li>Set <em>m</em> to ceil(144*$\kappa$); set <em>s</em> to 2; set <em>h</em> to 16*$\kappa$/<em>ε</em><sup><em>s</em></sup>.</li>
+      <li>Set <em>m</em> to ceil(144 × $\kappa$); set <em>s</em> to 2; set <em>h</em> to 16 × $\kappa$/<em>ε</em><sup><em>s</em></sup>.</li>
     </ul>
   </li>
   <li>(Stage 1: Estimate <em>p</em><sup>th</sup> absolute central moment to determine number of samples for stage 2.)  Create <em>k</em> many blocks.  For each block:
@@ -270,7 +270,7 @@
     </ol>
   </li>
   <li>(Find the median of the <em>p</em><sup>th</sup> absolute central moment estimates.)  Sort the estimates calculated by step 7 in ascending order, and set <em>median</em> to the value in the middle of the sorted list (at position floor(<em>k</em>/2) with positions starting at 0); this works because <em>k</em> is odd.</li>
-  <li>(Calculate sample size for the next stage.)  Set <em>mp</em> to max(1, ceil(<em>h</em> * <em>median</em><sup><em>s</em></sup>)), or an integer greater than this.</li>
+  <li>(Calculate sample size for the next stage.)  Set <em>mp</em> to max(1, ceil(<em>h</em> ×  <em>median</em><sup><em>s</em></sup>)), or an integer greater than this.</li>
   <li>(Stage 2: Estimate of the sample mean.) Create <em>kp</em> many blocks.  For each block:
     <ol>
       <li>Get <em>mp</em> samples from the stream.</li>
@@ -357,7 +357,7 @@
   <li>Calculate <em>γ</em> as a number equal to or less than <em>ψ</em>(<em>ε</em>), or an <em>inverse modulus of continuity</em>, which is found by taking a so-called <em>modulus of continuity</em> of <em>f</em>(<em>x</em>), call it <em>ω</em>(<em>h</em>), and solving the equation <em>ω</em>(<em>h</em>) = <em>ε</em> for <em>h</em>.
     <ul>
       <li>Loosely speaking, a modulus of continuity <em>ω</em>(<em>h</em>) for a function $f$ gives the maximum range of <em>f</em> in a window of size <em>h</em>.</li>
-      <li>For example, if <em>f</em> is <em>Lipschitz continuous</em> with Lipschitz constant <em>M</em> or less<sup id="fnref:13"><a href="#fn:13" class="footnote" rel="footnote" role="doc-noteref">13</a></sup>, it admits a modulus of continuity equal to <em>ω</em>(<em>h</em>) = <em>M</em>*<em>h</em>. The solution for <em>ψ</em> is then <em>ψ</em>(<em>ε</em>) = <em>ε</em>/<em>M</em>.</li>
+      <li>For example, if <em>f</em> is <em>Lipschitz continuous</em> with Lipschitz constant <em>M</em> or less<sup id="fnref:13"><a href="#fn:13" class="footnote" rel="footnote" role="doc-noteref">13</a></sup>, it admits a modulus of continuity equal to <em>ω</em>(<em>h</em>) = <em>M</em> × <em>h</em>. The solution for <em>ψ</em> is then <em>ψ</em>(<em>ε</em>) = <em>ε</em>/<em>M</em>.</li>
       <li>Because <em>f</em> is continuous on an interval $[a,b]$, it’s guaranteed to have a modulus of continuity (by the Heine–Cantor theorem; see also a <a href="https://stats.stackexchange.com/questions/522429"><strong>related question</strong></a>).</li>
     </ul>
   </li>
@@ -387,7 +387,7 @@
     <tr>
       <td>Bounded; lies in the closed unit interval.<sup id="fnref:14"><a href="#fn:14" class="footnote" rel="footnote" role="doc-noteref">14</a></sup></td>
       <td>Continuous; maps the closed unit interval to itself.</td>
-      <td><em>n</em> = ceil(ln(2/<em>δ</em>)/(2*<em>γ</em><sup>2</sup>)).</td>
+      <td><em>n</em> = ceil(ln(2/<em>δ</em>)/(2 × <em>γ</em><sup>2</sup>)).</td>
     </tr>
     <tr>
       <td>Bernoulli (that is, 1 or 0 with unknown probability).</td>
@@ -397,7 +397,7 @@
     <tr>
       <td>Unbounded (can take on any real number) and has a known upper bound on the standard deviation <em>σ</em> (or the variance <em>σ</em><sup>2</sup>).<sup id="fnref:16"><a href="#fn:16" class="footnote" rel="footnote" role="doc-noteref">16</a></sup></td>
       <td>Bounded and continuous on every interval $[a, b]$ of the real line.</td>
-      <td><em>n</em> = ceil(<em>σ</em><sup>2</sup>/(<em>δ</em>*<em>γ</em><sup>2</sup>)).</td>
+      <td><em>n</em> = ceil(<em>σ</em><sup>2</sup>/(<em>δ</em> × <em>γ</em><sup>2</sup>)).</td>
     </tr>
     <tr>
       <td>Unbounded and subgaussian<sup id="fnref:17"><a href="#fn:17" class="footnote" rel="footnote" role="doc-noteref">17</a></sup>; known upper bound on standard deviation <em>σ</em> (Wainwright 2019)<sup id="fnref:18"><a href="#fn:18" class="footnote" rel="footnote" role="doc-noteref">18</a></sup></td>
@@ -418,7 +418,7 @@
       <ul>
         <li>For each number in the stream, subtract <em>a</em> from it, then divide it by (<em>b</em> − <em>a</em>).</li>
         <li>Instead of <em>ε</em>, take <em>ε</em>/(<em>b</em> − <em>a</em>).</li>
-        <li>Run either <em>Algorithm E</em> (calculating the sample size for the case “Bounded; lies in the closed unit interval”) or <em>Algorithm D</em>. If the algorithm would return <em>f</em>(<em>μ</em>), instead return <em>g</em>(<em>μ</em>) where <em>g</em>(<em>μ</em>) = <em>f</em>(<em>a</em> + (<em>μ</em>*(<em>b</em> − <em>a</em>))).</li>
+        <li>Run either <em>Algorithm E</em> (calculating the sample size for the case “Bounded; lies in the closed unit interval”) or <em>Algorithm D</em>. If the algorithm would return <em>f</em>(<em>μ</em>), instead return <em>g</em>(<em>μ</em>) where <em>g</em>(<em>μ</em>) = <em>f</em>(<em>a</em> + (<em>μ</em> × (<em>b</em> − <em>a</em>))).</li>
       </ul>
     </li>
     <li>
@@ -433,9 +433,9 @@
   <p><strong>Examples:</strong></p>
 
   <ol>
-    <li>Take <em>f</em>(<em>x</em>) = sin(<em>π</em>*<em>x</em>*4)/2 + 1/2.  This is a Lipschitz-continuous function with Lipschitz constant 2*<em>π</em>, so for this <em>f</em>, <em>ψ</em>(<em>ε</em>) = <em>ε</em>/(2*<em>π</em>).  Now, if a coin produces heads with an unknown probability in the interval [<em>μ</em>, 1−<em>μ</em>], or 0 otherwise, we can run <em>Algorithm D</em> or the bounded case of <em>Algorithm E</em> with <em>q</em> = 4, <em>p</em> = 2, and $\kappa$ ≥ (1/min(<em>μ</em>, 1−<em>μ</em>))<sup>1/4</sup> (see the section on <em>Algorithm C</em>).</li>
+    <li>Take <em>f</em>(<em>x</em>) = sin(<em>π</em> × <em>x</em> × 4)/2 + 1/2.  This is a Lipschitz-continuous function with Lipschitz constant 2 × <em>π</em>, so for this <em>f</em>, <em>ψ</em>(<em>ε</em>) = <em>ε</em>/(2 × <em>π</em>).  Now, if a coin produces heads with an unknown probability in the interval [<em>μ</em>, 1−<em>μ</em>], or 0 otherwise, we can run <em>Algorithm D</em> or the bounded case of <em>Algorithm E</em> with <em>q</em> = 4, <em>p</em> = 2, and $\kappa$ ≥ (1/min(<em>μ</em>, 1−<em>μ</em>))<sup>1/4</sup> (see the section on <em>Algorithm C</em>).</li>
     <li>Take <em>f</em>(<em>x</em>) = <em>x</em>.  This is a Lipschitz-continuous function with Lipschitz constant 1, so for this <em>f</em>, <em>ψ</em>(<em>ε</em>) = <em>ε</em>/1.</li>
-    <li>The variance of a Poisson distribution with mean <em>μ</em> is <em>μ</em>.  Thus, for example, to estimate the mean of a stream of Poisson variates with mean <em>ν</em> or less but otherwise unknown, we can take <em>σ</em> = sqrt(<em>ν</em>) so that the sample size <em>n</em> is ceil(<em>σ</em><sup>2</sup>/(<em>δ</em>*<em>ε</em><sup>2</sup>)), per the second case of <em>Algorithm E</em>.</li>
+    <li>The variance of a Poisson distribution with mean <em>μ</em> is <em>μ</em>.  Thus, for example, to estimate the mean of a stream of Poisson variates with mean <em>ν</em> or less but otherwise unknown, we can take <em>σ</em> = sqrt(<em>ν</em>) so that the sample size <em>n</em> is ceil(<em>σ</em><sup>2</sup>/(<em>δ</em> × <em>ε</em><sup>2</sup>)), per the second case of <em>Algorithm E</em>.</li>
   </ol>
 </blockquote>
 
@@ -513,7 +513,7 @@ pprint(Max(1,kappa))
         <li>Return <em>s</em>/<em>m</em><sup><em>d</em></sup>.</li>
       </ol>
 
-      <p>The paper (Theorem 3.9) also implied a sample size <em>n</em> for use in stratified sampling when <em>f</em> is Hölder continuous with Hölder exponent <em>β</em> or less <sup id="fnref:22"><a href="#fn:22" class="footnote" rel="footnote" role="doc-noteref">22</a></sup> and is defined on the <em>d</em>-dimensional hypercube [0, 1]<sup><em>d</em></sup>, namely <em>n</em> = ceil((ln(2/<em>δ</em>)/2*<em>ε</em><sup>2</sup>)<sup><em>d</em>/(2*<em>β</em>+<em>d</em>)</sup>).</p>
+      <p>The paper (Theorem 3.9) also implied a sample size <em>n</em> for use in stratified sampling when <em>f</em> is Hölder continuous with Hölder exponent <em>β</em> or less <sup id="fnref:22"><a href="#fn:22" class="footnote" rel="footnote" role="doc-noteref">22</a></sup> and is defined on the <em>d</em>-dimensional hypercube [0, 1]<sup><em>d</em></sup>, namely $n=\text{ceil}((\ln(2/\delta)/2\epsilon^2)^{d/(2\beta+d)}$).</p>
     </li>
   </ol>
 </blockquote>
@@ -536,14 +536,14 @@ pprint(Max(1,kappa))
 <p>Agarwal et al. (2017)<sup id="fnref:23"><a href="#fn:23" class="footnote" rel="footnote" role="doc-noteref">23</a></sup> called this algorithm “aggressive elimination”, and it can be described as follows.</p>
 
 <ol>
-  <li>Let <em>t</em> be ceil((ilog(<em>m</em>, <em>r</em>) + ln(8*<em>k</em>/<em>δ</em>)) * 2/(<em>D</em>*<em>D</em>)).</li>
+  <li>Let <em>t</em> be ceil((ilog(<em>m</em>, <em>r</em>) + ln(8 × <em>k</em>/<em>δ</em>)) ×  2/(<em>D</em> × <em>D</em>)).</li>
   <li>For each integer <em>i</em> in [1, <em>m</em>], flip the coin labeled <em>i</em>, <em>t</em> many times, then set <em>P</em>[<em>i</em>] to a list of two items: first is the number of times coin <em>i</em> showed heads, and second is the label <em>i</em>.</li>
   <li>Sort the <em>P</em>[<em>i</em>] in decreasing order by their values.</li>
   <li>If <em>r</em> is 1, return the labels to the first <em>k</em> items in the list <em>P</em>, and the algorithm is done.</li>
   <li>Set <em>μ</em> to ceil(<em>k</em> + <em>m</em>/ilog(<em>m</em>, <em>r</em>− 1)).</li>
   <li>Let <em>C</em> be the coins whose labels are given in the first <em>μ</em> items in the list (these are the <em>μ</em> many coins found to be the “most unfair” by this algorithm).</li>
-  <li>If <em>μ</em> ≤ 2*<em>k</em>, do a recursive run of this algorithm, using only the coins in <em>C</em> and with <em>δ</em> = <em>δ</em>/2 and <em>r</em> = 1.</li>
-  <li>If <em>μ</em> &gt; 2*<em>k</em>, do a recursive run of this algorithm, using only the coins in <em>C</em> and with <em>δ</em> = <em>δ</em>/2 and <em>r</em> = <em>r</em> − 1.</li>
+  <li>If <em>μ</em> ≤ 2 × <em>k</em>, do a recursive run of this algorithm, using only the coins in <em>C</em> and with <em>δ</em> = <em>δ</em>/2 and <em>r</em> = 1.</li>
+  <li>If <em>μ</em> &gt; 2 × <em>k</em>, do a recursive run of this algorithm, using only the coins in <em>C</em> and with <em>δ</em> = <em>δ</em>/2 and <em>r</em> = <em>r</em> − 1.</li>
 </ol>
 
 <p><a id="Requests_and_Open_Questions"></a></p>
@@ -591,7 +591,7 @@ pprint(Max(1,kappa))
       <p>As used here, kurtosis is the 4th absolute central moment divided by the square of the 2nd absolute central moment <a href="#fnref:9" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:10">
-      <p>“<em>k</em> is even” means that <em>k</em> is divisible by 2.  This is true if <em>k</em> − 2*floor(<em>k</em>/2) equals 0, or if the least significant bit of abs(<em>x</em>) is 0. <a href="#fnref:10" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>“<em>k</em> is even” means that <em>k</em> is divisible by 2.  This is true if <em>k</em> − 2 × floor(<em>k</em>/2) equals 0, or if the least significant bit of abs(<em>x</em>) is 0. <a href="#fnref:10" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:11">
       <p>Lee, J.C. and Valiant, P., 2022. <a href="https://drops.dagstuhl.de/opus/volltexte/2022/15694/"><strong>Optimal Sub-Gaussian Mean Estimation in Very High Dimensions</strong></a>. In 13th Innovations in Theoretical Computer Science Conference (ITCS 2022). Schloss Dagstuhl-Leibniz-Zentrum für Informatik. <a href="#fnref:11" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -600,7 +600,7 @@ pprint(Max(1,kappa))
       <p>Dutta, S., Goswami, A. Mode estimation for discrete distributions. Math. Meth. Stat. 19, 374–384 (2010). <a href="https://doi.org/10.3103/S1066530710040046"><strong>https://doi.org/10.3103/S1066530710040046</strong></a> <a href="#fnref:12" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:13">
-      <p>A <em>Lipschitz continuous</em> function with Lipschitz constant <em>M</em> is a continuous function <em>f</em> such that <em>f</em>(<em>x</em>) and <em>f</em>(<em>y</em>) are no more than <em>M</em>*<em>δ</em> apart whenever <em>x</em> and <em>y</em> are in the function’s domain and no more than <em>δ</em> apart.<br />Roughly speaking, the function’s “steepness” is no greater than that of <em>M</em>*<em>x</em>. <a href="#fnref:13" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>A <em>Lipschitz continuous</em> function with Lipschitz constant <em>M</em> is a continuous function <em>f</em> such that <em>f</em>(<em>x</em>) and <em>f</em>(<em>y</em>) are no more than <em>M</em> × <em>δ</em> apart whenever <em>x</em> and <em>y</em> are in the function’s domain and no more than <em>δ</em> apart.<br />Roughly speaking, the function’s “steepness” is no greater than that of <em>M</em> × <em>x</em>. <a href="#fnref:13" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:14">
       <p>This was given as an <a href="https://stats.stackexchange.com/questions/522429"><strong>answer to a Stack Exchange question</strong></a>; see also Jiang and Hickernell, “<a href="https://arxiv.org/abs/1411.1151"><strong>Guaranteed Monte Carlo Methods for Bernoulli Random Variables</strong></a>”, 2014.  As the answer notes, this sample size is based on Hoeffding’s inequality (Hoeffding, W., “Probability inequalities for sums of bounded random variables”, Journal of the American Statistical Association 58 (1963). <a href="https://doi.org/10.1080/01621459.1963.10500830"><strong>https://doi.org/10.1080/01621459.1963.10500830</strong></a>). <a href="#fnref:14" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
@@ -627,7 +627,7 @@ pprint(Max(1,kappa))
       <p>Kunsch, R.J., Rudolf, D., “<a href="https://arxiv.org/abs/1809.09890"><strong>Optimal confidence for Monte Carlo integration of smooth functions</strong></a>”, arXiv:1809.09890, 2018. <a href="#fnref:21" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:22">
-      <p>A <a href="https://en.wikipedia.org/wiki/Hölder_condition"><strong><em>Hölder continuous</em></strong></a> function  (with <em>M</em> being the <em>Hölder constant</em> and <em>α</em> being the <em>Hölder exponent</em>) is a continuous function <em>f</em> such that <em>f</em>(<em>x</em>) and <em>f</em>(<em>y</em>) are no more than <em>M</em>*<em>δ</em><sup><em>α</em></sup> apart whenever <em>x</em> and <em>y</em> are in the function’s domain and no more than <em>δ</em> apart.<br />Here, <em>α</em> satisfies 0 &lt; <em>α</em> ≤ 1.<br />Roughly speaking, the function’s “steepness” is no greater than that of <em>M</em>*<em>x</em><sup><em>α</em></sup>. <a href="#fnref:22" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>A <a href="https://en.wikipedia.org/wiki/Hölder_condition"><strong><em>Hölder continuous</em></strong></a> function  (with <em>M</em> being the <em>Hölder constant</em> and <em>α</em> being the <em>Hölder exponent</em>) is a continuous function <em>f</em> such that <em>f</em>(<em>x</em>) and <em>f</em>(<em>y</em>) are no more than <em>M</em> × <em>δ</em><sup><em>α</em></sup> apart whenever <em>x</em> and <em>y</em> are in the function’s domain and no more than <em>δ</em> apart.<br />Here, <em>α</em> satisfies 0 &lt; <em>α</em> ≤ 1.<br />Roughly speaking, the function’s “steepness” is no greater than that of <em>M</em> × <em>x</em><sup><em>α</em></sup>. <a href="#fnref:22" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:23">
       <p>Agarwal, A., Agarwal, S., Assadi, S. &amp; Khanna, S.. (2017). Learning with Limited Rounds of Adaptivity: Coin Tossing, Multi-Armed Bandits, and Ranking from Pairwise Comparisons. <em>Proceedings of the 2017 Conference on Learning Theory</em>, in <em>Proceedings of Machine Learning Research</em> 65:39-75 Available from <a href="https://proceedings.mlr.press/v65/agarwal17c.html."><strong>https://proceedings.mlr.press/v65/agarwal17c.html.</strong></a> <a href="#fnref:23" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
