@@ -2,7 +2,7 @@
 
 [**Peter Occil**](mailto:poccil14@gmail.com)
 
-**Abstract:** In this page are notes on defining an application programming interface (API) for classic graphics with as few entry points as possible.  As given in my [**specification for such graphics**](https://peteroupc.github.io/graphics.html#The_Specification), _classic graphics_ generally means 2-D or 3-D graphics achieved by video games before the year 2000 and the rise of programmable "shaders". In general, pre-2000 graphics involve a screen with no more pixels than a 640-&times;-480 screen, up to 12,800 3-D polygons at a time (fewer if the game screen is smaller), and tile- or sprite-based 2-D graphics.
+**Abstract:** In this page are notes on defining an application programming interface (API) for classic graphics with as few entry points as possible.  As given in my [**specification for such graphics**](https://peteroupc.github.io/graphics.html#The_Specification), _classic graphics_ generally means 2-D or 3-D graphics achieved by video games before the year 2000 and the rise of programmable "shaders". In general, pre-2000 graphics involve a screen with no more pixels than a 640-by-480 screen, up to 12,800 3-D polygons at a time (fewer if the game screen is smaller), and tile- or sprite-based 2-D graphics.
 
 <a id=Goal_An_Open_Source_Engine_or_API_for_Classic_Graphics></a>
 
@@ -12,7 +12,7 @@ It would be of interest to write a free and open-source graphics engine that imp
 
 - _Quake_ (1996), _Quake II_ (1997), and _Quake III Arena_ (1999) popularized the practice of using only a subset of the OpenGL 1.1 programming interface for a game's graphics rendering (see, for example, the Carmack document mentioned later).
 - The [**API reference**](https://github.com/kitao/pyxel?tab=readme-ov-file#api-reference) for the two-dimensional (2-D) game engine _Pyxel_.  But, in addition to the efforts there, a nonreliance on hardware acceleration would be worthwhile.
-- The [**OpenGL ES**](https://registry.khronos.org/OpenGL/index_es.php) 1.1 or 1.0 (either the Common profile or the Common-Lite profile with fixed-point but not floating-point arithmetic) is an approximation of pre-2000 3-D graphics.
+- [**OpenGL ES**](https://registry.khronos.org/OpenGL/index_es.php) 1.1 or 1.0 (either the Common profile or the Common-Lite profile with fixed-point but not floating-point arithmetic) is an approximation of pre-2000 3-D graphics.
 - Borland Graphics Interface (BGI), a 2-D graphics API (for example, _Turbo C User's Guide_, chapter 8).
 - Certain game-oriented [**3-D graphics APIs**](https://leikareipa.github.io/blog/wrapping-old-graphics-apis/) from the 1990s, such as 3dfx's Glide, S3's S3d, VideoLogic's SGL, ATI's 3D Rage Common Interface, Rendition's Speedy3D, and Matrox Simple Interface.
 
@@ -24,7 +24,7 @@ The graphics engine is intended to run even on computers from around 2005 (and m
 
 The simplest 2-D graphics API is to give the application a _frame buffer_, a block of system memory consisting of a rectangular array of pixels (color samples).  The nature of each pixel depends on the game's needs; for example, it may be an 8-bit index to a color palette, or a 16-bit color value.  In this case, the application must render graphics in software.[^1]
 
-> **Note:** Under the [**classic-graphics specification**](https://peteroupc.github.io/graphics.html#The_Specification), the frame buffer has no more than 307,200 pixels, that is, no more pixels than a 640-&times;-480 screen.
+> **Note:** Under the [**classic-graphics specification**](https://peteroupc.github.io/graphics.html#The_Specification), the frame buffer has no more than 307,200 pixels, that is, no more pixels than a 640-by-480 screen.
 
 A tile- and sprite-based API suggested by the classic-graphics specification is yet to be determined.
 

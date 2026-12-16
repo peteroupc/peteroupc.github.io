@@ -92,7 +92,7 @@ Limit 3-D graphics to the following\:[^3]
 2. Each _texture_ (a rectangular image that is applied to the surface of 3-D objects)&mdash;
     * is in a 16-bit-per-pixel format, where each pixel has a vertex color format given later in this specification, or
     * is in a 1-, 2-, 4-, or 8-bit-per-pixel format and has a table of colors with that color format.
-3. The width and height of each texture are each powers of 2.
+3. The width and height of each texture are each powers of 2.  Besides this, textures need not have square dimensions.
 4. For 3-D graphics, any number of the following features are supported:[^6]
     - Z buffering (depth buffering).
     - Flat shading.
@@ -136,7 +136,7 @@ Other requirements:
 
 The following are decided by the application:
 
-1. The width and height of the game screen image in pixels. (This corresponds to what in other contexts is called a "screen resolution".) The game screen image has no more than 307,200 total pixels (that is, no more pixels than a 640-&times;-480 screen, or a screen with 640 pixels horizontally and 480 vertically).[^14]
+1. The width and height of the game screen image in pixels. (This corresponds to what in other contexts is called a "screen resolution".) The game screen image has no more than 307,200 total pixels (that is, no more pixels than a 640-by-480 screen, or a screen with 640 pixels horizontally and 480 vertically).[^14]
 2. If 3-D is supported:
 
     1. The maximum number of primitives shown simultaneously ("per frame"\)[^4].  This number is no more than screen width times screen height divided by 24. (Thus, the number of vertices per frame is no more than screen width times screen height divided by 8.  See examples later in this specification.)
@@ -156,7 +156,7 @@ The following are decided by the application:
 
 The following are optional features; the application decides:
 
-1. Whether the application supports game screens with more pixels than a 640-&times;-480 screen, in addition to the primary width and height of the game screen.
+1. Whether the application supports game screens with more pixels than a 640-by-480 screen, in addition to the primary width and height of the game screen.
 2. Whether hardware acceleration is supported in addition to rendering in software.
 3. Whether tiles can be flipped horizontally and/or vertically.
 4. Whether sprites can undergo a 2-D affine transformation (such as a rotation, enlargement, shrinking, or shearing).
@@ -192,7 +192,7 @@ The following are optional features; the application decides:
 >     | 640 &times; 360 | 9600 | 28800 | 256 &times; 256 | 256 &times; 256 | 900 |
 >     | 640 &times; 400 | 10666 | 32000 | 256 &times; 256 | 256 &times; 256 | 1000 |
 >
-> 2. For a 640-&times;-480 game screen and a frame rate of 60 frames per second, the maximum number of primitives per second is 768,000 (= 60 &times; (640 &times; 480) / 24); for 320 &times; 240, it is 192,000.
+> 2. For a 640-by-480 game screen and a frame rate of 60 frames per second, the maximum number of primitives per second is 768,000 (= 60 &times; (640 &times; 480) / 24); for 320 &times; 240, it is 192,000.
 >
 > 3. The following is one way to implement the 3-D portion of this specification:
 >
@@ -299,7 +299,7 @@ This section has notes on this specification, such as how its requirements corre
 
 #### Screen resolutions
 
-- Game screen images with more pixels than a 640-&times;-480 screen (such as 800 &times; 600) are not within the spirit of this challenge, even though more demanding games in the late 1990s, as well as the _PC 98 System Design Guide_ (1997), aimed for the 800 &times; 600 screen resolution or higher for 3-D graphics.  Indeed, for the most part, major game consoles and arcade machines in the 1990s and earlier supported screen resolutions with no more pixels than a 640-&times;-480 screen.[^35]
+- Game screen images with more pixels than a 640-by-480 screen (such as 800 &times; 600) are not within the spirit of this challenge, even though more demanding games in the late 1990s, as well as the _PC 98 System Design Guide_ (1997), aimed for the 800 &times; 600 screen resolution or higher for 3-D graphics.  Indeed, for the most part, major game consoles and arcade machines in the 1990s and earlier supported screen resolutions with no more pixels than a 640-by-480 screen.[^35]
 
 - Screen resolutions that have been used in classic games include:[^36]
 
@@ -411,7 +411,7 @@ This specification assumes those effects are not in place.  A game is allowed to
 
 #### Memory
 
-- This specification does not impose a limit on graphical memory use (akin to the video memory, or VRAM, of a video card).  Such a limit is optional.  One suggested example, given in kibibytes, is the game screen image's width divided by its height divided by 24, which is slightly less than 13.2 million bytes for 640-&times;-480. (A kibibyte is 1024 bytes.) Imposing a limit on graphical memory use does not limit the size or number of textures, 3-D models, images, or other resource files a game can have.[^81]
+- This specification does not impose a limit on graphical memory use (akin to the video memory, or VRAM, of a video card).  Such a limit is optional.  One suggested example, given in kibibytes, is the game screen image's width divided by its height divided by 24, which is slightly less than 13.2 million bytes for 640-by-480. (A kibibyte is 1024 bytes.) Imposing a limit on graphical memory use does not limit the size or number of textures, 3-D models, images, or other resource files a game can have.[^81]
 - According to "[**Typical PCs Each Year**](https://www.dosdays.co.uk/topics/typical_pc_per_year.php)", the following ranges of system memory were typical for PCs sold in the specified years:[^82]
     - 1994: 4MB to 8 MB, with more expensive PCs having 16 MB.[^83]
     - 1997: 8MB to 32MB.[^84]

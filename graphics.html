@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/graphics.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/graphics.html">
 <meta name="citation_title" content="Graphics and Music Challenges for Classic-Style Computer Applications">
-<meta name="dc.date" content="2026-12-07">
-<meta name="citation_date" content="2026/12/07">
-<meta name="citation_publication_date" content="2026/12/07">
-<meta name="citation_online_date" content="2026/12/07">
+<meta name="dc.date" content="2026-12-15">
+<meta name="citation_date" content="2026/12/15">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_online_date" content="2026/12/15">
 <meta property="og:title" content="Graphics and Music Challenges for Classic-Style Computer Applications">
 <meta property="og:description" content="Graphics and Music Challenges for Classic-Style Computer Applications">
 <meta name="description" content="Graphics and Music Challenges for Classic-Style Computer Applications">
@@ -33,7 +33,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="graphics-and-music-challenges-for-classic-style-computer-applications">Graphics and Music Challenges for Classic-Style Computer Applications</h1><p>This version of the document is dated 2026-12-07.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="graphics-and-music-challenges-for-classic-style-computer-applications">Graphics and Music Challenges for Classic-Style Computer Applications</h1><p>This version of the document is dated 2026-12-15.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -151,7 +151,7 @@
       <li>is in a 1-, 2-, 4-, or 8-bit-per-pixel format and has a table of colors with that color format.</li>
     </ul>
   </li>
-  <li>The width and height of each texture are each powers of 2.</li>
+  <li>The width and height of each texture are each powers of 2.  Besides this, textures need not have square dimensions.</li>
   <li>For 3-D graphics, any number of the following features are supported:<sup id="fnref:6"><a href="#fn:6" class="footnote" rel="footnote" role="doc-noteref">6</a></sup>
     <ul>
       <li>Z buffering (depth buffering).</li>
@@ -216,7 +216,7 @@
 <p>The following are decided by the application:</p>
 
 <ol>
-  <li>The width and height of the game screen image in pixels. (This corresponds to what in other contexts is called a “screen resolution”.) The game screen image has no more than 307,200 total pixels (that is, no more pixels than a 640-×-480 screen, or a screen with 640 pixels horizontally and 480 vertically).<sup id="fnref:14"><a href="#fn:14" class="footnote" rel="footnote" role="doc-noteref">14</a></sup></li>
+  <li>The width and height of the game screen image in pixels. (This corresponds to what in other contexts is called a “screen resolution”.) The game screen image has no more than 307,200 total pixels (that is, no more pixels than a 640-by-480 screen, or a screen with 640 pixels horizontally and 480 vertically).<sup id="fnref:14"><a href="#fn:14" class="footnote" rel="footnote" role="doc-noteref">14</a></sup></li>
   <li>
     <p>If 3-D is supported:</p>
 
@@ -245,7 +245,7 @@
 <p>The following are optional features; the application decides:</p>
 
 <ol>
-  <li>Whether the application supports game screens with more pixels than a 640-×-480 screen, in addition to the primary width and height of the game screen.</li>
+  <li>Whether the application supports game screens with more pixels than a 640-by-480 screen, in addition to the primary width and height of the game screen.</li>
   <li>Whether hardware acceleration is supported in addition to rendering in software.</li>
   <li>Whether tiles can be flipped horizontally and/or vertically.</li>
   <li>Whether sprites can undergo a 2-D affine transformation (such as a rotation, enlargement, shrinking, or shearing).</li>
@@ -359,7 +359,7 @@
       </table>
     </li>
     <li>
-      <p>For a 640-×-480 game screen and a frame rate of 60 frames per second, the maximum number of primitives per second is 768,000 (= 60 × (640 × 480) / 24); for 320 × 240, it is 192,000.</p>
+      <p>For a 640-by-480 game screen and a frame rate of 60 frames per second, the maximum number of primitives per second is 768,000 (= 60 × (640 × 480) / 24); for 320 × 240, it is 192,000.</p>
     </li>
     <li>
       <p>The following is one way to implement the 3-D portion of this specification:</p>
@@ -503,7 +503,7 @@
 
 <ul>
   <li>
-    <p>Game screen images with more pixels than a 640-×-480 screen (such as 800 × 600) are not within the spirit of this challenge, even though more demanding games in the late 1990s, as well as the <em>PC 98 System Design Guide</em> (1997), aimed for the 800 × 600 screen resolution or higher for 3-D graphics.  Indeed, for the most part, major game consoles and arcade machines in the 1990s and earlier supported screen resolutions with no more pixels than a 640-×-480 screen.<sup id="fnref:35"><a href="#fn:35" class="footnote" rel="footnote" role="doc-noteref">35</a></sup></p>
+    <p>Game screen images with more pixels than a 640-by-480 screen (such as 800 × 600) are not within the spirit of this challenge, even though more demanding games in the late 1990s, as well as the <em>PC 98 System Design Guide</em> (1997), aimed for the 800 × 600 screen resolution or higher for 3-D graphics.  Indeed, for the most part, major game consoles and arcade machines in the 1990s and earlier supported screen resolutions with no more pixels than a 640-by-480 screen.<sup id="fnref:35"><a href="#fn:35" class="footnote" rel="footnote" role="doc-noteref">35</a></sup></p>
   </li>
   <li>
     <p>Screen resolutions that have been used in classic games include:<sup id="fnref:36"><a href="#fn:36" class="footnote" rel="footnote" role="doc-noteref">36</a></sup></p>
@@ -657,7 +657,7 @@
 <h4 id="memory">Memory</h4>
 
 <ul>
-  <li>This specification does not impose a limit on graphical memory use (akin to the video memory, or VRAM, of a video card).  Such a limit is optional.  One suggested example, given in kibibytes, is the game screen image’s width divided by its height divided by 24, which is slightly less than 13.2 million bytes for 640-×-480. (A kibibyte is 1024 bytes.) Imposing a limit on graphical memory use does not limit the size or number of textures, 3-D models, images, or other resource files a game can have.<sup id="fnref:81"><a href="#fn:81" class="footnote" rel="footnote" role="doc-noteref">81</a></sup></li>
+  <li>This specification does not impose a limit on graphical memory use (akin to the video memory, or VRAM, of a video card).  Such a limit is optional.  One suggested example, given in kibibytes, is the game screen image’s width divided by its height divided by 24, which is slightly less than 13.2 million bytes for 640-by-480. (A kibibyte is 1024 bytes.) Imposing a limit on graphical memory use does not limit the size or number of textures, 3-D models, images, or other resource files a game can have.<sup id="fnref:81"><a href="#fn:81" class="footnote" rel="footnote" role="doc-noteref">81</a></sup></li>
   <li>According to “<a href="https://www.dosdays.co.uk/topics/typical_pc_per_year.php"><strong>Typical PCs Each Year</strong></a>”, the following ranges of system memory were typical for PCs sold in the specified years:<sup id="fnref:82"><a href="#fn:82" class="footnote" rel="footnote" role="doc-noteref">82</a></sup>
     <ul>
       <li>1994: 4MB to 8 MB, with more expensive PCs having 16 MB.<sup id="fnref:83"><a href="#fn:83" class="footnote" rel="footnote" role="doc-noteref">83</a></sup></li>
