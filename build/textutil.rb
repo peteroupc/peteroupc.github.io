@@ -344,7 +344,7 @@ Dir.glob("*.md").sort.each{|fn|
     tm=Dir::tmpdir()+"/tempmeta.meta"
     IO.write(tm,
        "author Peter Occil\ntitle #{title}\n")
-    `setpdfmetadata '#{rtmppdf}' '#{tm}' '#{rtmppdf}'`
+    #`setpdfmetadata '#{rtmppdf}' '#{tm}' '#{rtmppdf}'`
     FileUtils.cp(rtmppdf,rpdf) rescue nil
     if FileTest.exist?(rpdf) || FileTest.exist?(rtex)
       File.delete("/tmp/#{file}.md") rescue nil
