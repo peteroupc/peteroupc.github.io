@@ -166,7 +166,7 @@ The most trivial example of a PSRN is that of the uniform distribution.
 
 In this document, a **uniform PSRN** is a PSRN that represents a uniform random variate in a given interval.  For example, if the PSRN is 3.356..., then it represents a uniformly distributed random variate in the interval [3.356, 3.357].  A uniform PSRN has the property that each additional digit of its fractional part (in this example, `.356...`) is sampled simply by setting it to an independent uniform random digit, an observation that dates from von Neumann (1951\)[^9] in the binary case.[^10]
 
-- Flajolet et al. (2010\)[^7] use the term _geometric bag_ to refer to a uniform PSRN in the interval [0, 1] that stores binary (base-2) digits, some of which may be unsampled.  In this case, the PSRN can consist of just a fractional part, which can be implemented as described earlier.
+- Flajolet et al. (2011\)[^7] use the term _geometric bag_ to refer to a uniform PSRN in the interval [0, 1] that stores binary (base-2) digits, some of which may be unsampled.  In this case, the PSRN can consist of just a fractional part, which can be implemented as described earlier.
 - Karney (2016\)[^1] uses the term _u-rand_ to refer to uniform PSRNs that can store a sign, integer part, and a fractional part, where the base of the fractional part's digits is arbitrary, but Karney's concept only contemplates sampling digits from left to right without any gaps.
 
 A uniform PSRN remains a uniform PSRN even if it was generated using a nonuniform random sampling algorithm (such as Karney's algorithm for the normal distribution).
@@ -577,13 +577,13 @@ However, even this algorithm doesn't ensure that the output PSRNs will be exactl
 
 This document relies on several building blocks described in this section.
 
-One of them is the "geometric bag" technique by Flajolet and others (2010\)[^7], which generates heads or tails with a probability that is built up digit by digit.
+One of them is the "geometric bag" technique by Flajolet and others (2011\)[^7], which generates heads or tails with a probability that is built up digit by digit.
 
 <a id=SampleGeometricBag></a>
 
 ### SampleGeometricBag
 
-The algorithm **SampleGeometricBag** returns 1 with a probability built up by a uniform PSRN's fractional part.  (Flajolet et al., 2010\)[^7] described an algorithm for the base-2 (binary) case, but that algorithm is difficult to apply to other digit bases.  Thus the following is a general version of the algorithm for any digit base.  For convenience, this algorithm ignores the PSRN's integer part and sign.
+The algorithm **SampleGeometricBag** returns 1 with a probability built up by a uniform PSRN's fractional part.  (Flajolet et al., 2011\)[^7] described an algorithm for the base-2 (binary) case, but that algorithm is difficult to apply to other digit bases.  Thus the following is a general version of the algorithm for any digit base.  For convenience, this algorithm ignores the PSRN's integer part and sign.
 
 1. Set _i_ to 0, and set **b** to a uniform PSRN with a positive sign and an integer part of 0.
 2. If the item at position _i_ of the input PSRN's fractional part is unsampled (that is, not set to a digit), set the item at that position to a digit chosen uniformly at random, increasing the fractional part's capacity as necessary (positions start at 0 where 0 is the most significant digit after the point, 1 is the next, etc.), and append the result to that fractional part's digit expansion.  Do the same for **b**.
@@ -871,7 +871,7 @@ def betadist_geobag(b, ax=1, ay=1, bx=1, by=1):
               b.power(gb, arest)==1):
               return bag
     # Create a "geometric bag" to hold a uniform random
-    # number (U), described by Flajolet et al. 2010
+    # number (U), described by Flajolet et al. 2011
     gb = lambda: b.geometric_bag(bag)
     # Complement of "geometric bag"
     gbcomp = lambda: b.geometric_bag(bag) ^ 1
@@ -2283,7 +2283,7 @@ The following are some additional articles I have written on the topic of random
 
 [^6]: Keane,  M.  S.,  and  O'Brien,  G.  L., "A Bernoulli factory", _ACM Transactions on Modeling and Computer Simulation_ 4(2), 1994. [**https://doi.org/10.1145/175007.175019**](https://doi.org/10.1145/175007.175019)
 
-[^7]: Flajolet, P., Pelletier, M., Soria, M., "[**On Buffon machines and numbers**](https://arxiv.org/abs/0906.5560v2)", arXiv:0906.5560v2  [math.PR], 2010.
+[^7]: Flajolet, Philippe, Pelletier, Maryse, Soria, Michèle, "On Buffon Machines and Numbers", Proceedings of the 2011 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA), p. 172–183, 2011. [https://doi.org/10.1137/1.9781611973082.15](https://doi.org/10.1137/1.9781611973082.15) Also in arXiv:0906.5560  [math.PR], 2010.
 
 [^8]: Pedersen, K., "[**Reconditioning your quantile function**](https://arxiv.org/abs/1704.07949)", arXiv:1704.07949 [stat.CO], 2018.
 
@@ -2311,7 +2311,7 @@ The following are some additional articles I have written on the topic of random
 
 [^20]: Goubault-Larrecq, Jean, Xiaodong Jia, and Clément Théron. "[**A Domain-Theoretic Approach to Statistical Programming Languages**](https://arxiv.org/abs/2106.16190)", arXiv:2106.16190 (2021) (especially sec. 12.3).
 
-[^21]: [**Brassard, G., Devroye, L., Gravel, C., "Remote Sampling with Applications to General Entanglement Simulation"**](https://scholar.google.com/scholar?q=Brassard,+G.,+Devroye,+L.,+Gravel,+C.,+Remote+Sampling+with+Applications+to+General+Entanglement+Simulation), _Entropy_ 2019(21)(92), doi:10.3390/e21010092.
+[^21]: Brassard, G., Devroye, L., Gravel, C., "Remote Sampling with Applications to General Entanglement Simulation"*, _Entropy_ 2019(21)(92), [https://doi.org/10.3390/e21010092](https://doi.org/10.3390/e21010092)
 
 [^22]: Note that _ak_ &times; _&beta;_<sup>&minus;(_i_ + 1)</sup> is not just within _&beta;_<sup>&minus;(_i_ + 1)</sup> of its "true" result's absolute value, but also not more than that value.  Hence _ak_ >= _bk_ + 1 rather than _ak_ >= _bk_ + 2.
 

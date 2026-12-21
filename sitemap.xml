@@ -3,7 +3,7 @@
 <url><loc>https://peteroupc.github.io/randomnotes.html</loc><lastmod>2026-12-08T06:12:02Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/binomial.py</loc><lastmod>2025-02-23T03:06:22Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/sampling.pdf</loc><lastmod>2026-12-17T16:04:58Z</lastmod></url>
-<url><loc>https://peteroupc.github.io/randomgendoc.html</loc><lastmod>2026-12-17T16:11:27Z</lastmod></url>
+<url><loc>https://peteroupc.github.io/randomgendoc.html</loc><lastmod>2026-12-21T03:07:33Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/pseudocode.html</loc><lastmod>2026-03-15T00:59:00Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/betadistresults.html</loc><lastmod>2022-11-08T03:47:26Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/CBOR/index.html</loc><lastmod>2026-03-15T01:25:02Z</lastmod></url>
@@ -123,7 +123,7 @@
 <url><loc>https://peteroupc.github.io/requests.html</loc><lastmod>2026-12-08T06:12:03Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/exporand.pdf</loc><lastmod>2026-12-17T16:04:47Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/logconcave.py</loc><lastmod>2025-02-23T03:06:22Z</lastmod></url>
-<url><loc>https://peteroupc.github.io/colorutil.zip</loc><lastmod>2026-12-17T16:11:28Z</lastmod></url>
+<url><loc>https://peteroupc.github.io/colorutil.zip</loc><lastmod>2026-12-21T03:07:34Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/graphics.html</loc><lastmod>2026-12-17T16:11:25Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/BigNumber/index.html</loc><lastmod>2026-03-15T01:25:01Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/BigNumber/demo/index.html</loc><lastmod>2021-05-28T19:26:20Z</lastmod></url>
@@ -132,7 +132,7 @@
 <url><loc>https://peteroupc.github.io/moore.py</loc><lastmod>2025-02-23T03:06:22Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/bernsupp.pdf</loc><lastmod>2026-12-17T16:04:40Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/filenames.html</loc><lastmod>2026-02-20T11:49:04Z</lastmod></url>
-<url><loc>https://peteroupc.github.io/bernapprox.html</loc><lastmod>2026-12-16T05:54:12Z</lastmod></url>
+<url><loc>https://peteroupc.github.io/bernapprox.html</loc><lastmod>2026-12-21T03:07:31Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/newatlas.pdf</loc><lastmod>2026-12-17T16:04:48Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/pseudocode.pdf</loc><lastmod>2026-12-17T16:04:48Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/random.html</loc><lastmod>2026-12-08T06:12:01Z</lastmod></url>
@@ -144,7 +144,7 @@
 <url><loc>https://peteroupc.github.io/morealg.pdf</loc><lastmod>2026-12-17T16:04:48Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/randomfunc.pdf</loc><lastmod>2026-12-17T16:04:54Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/hqprng.pdf</loc><lastmod>2026-12-17T16:04:48Z</lastmod></url>
-<url><loc>https://peteroupc.github.io/bernoulli.html</loc><lastmod>2026-12-08T06:12:03Z</lastmod></url>
+<url><loc>https://peteroupc.github.io/bernoulli.html</loc><lastmod>2026-12-21T03:07:30Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/randomnotes.pdf</loc><lastmod>2026-12-17T16:04:55Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/Calculator/index.html</loc><lastmod>2026-03-15T01:25:02Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/Calculator/AboutTheCode.html</loc><lastmod>2026-03-15T01:25:27Z</lastmod></url>
@@ -159,7 +159,7 @@
 <url><loc>https://peteroupc.github.io/classic-wallpaper/index.html</loc><lastmod>2026-12-16T23:13:02Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/classic-wallpaper/docs/uielements.html</loc><lastmod>2026-12-14T12:28:12Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/classic-wallpaper/docs/pixeltovector.html</loc><lastmod>2026-11-26T16:50:05Z</lastmod></url>
-<url><loc>https://peteroupc.github.io/classic-wallpaper/docs/palettes.html</loc><lastmod>2026-12-08T06:11:58Z</lastmod></url>
+<url><loc>https://peteroupc.github.io/classic-wallpaper/docs/palettes.html</loc><lastmod>2026-12-21T03:07:24Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/requests.pdf</loc><lastmod>2026-12-17T16:04:55Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/autodist.html</loc><lastmod>2026-03-01T22:39:36Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/uniformsum.pdf</loc><lastmod>2026-12-17T16:04:59Z</lastmod></url>
@@ -518,7 +518,7 @@
 <url><loc>https://peteroupc.github.io/hash.pdf</loc><lastmod>2026-12-17T16:04:48Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/uniformsum.html</loc><lastmod>2026-12-08T06:12:03Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/Enriched/index.html</loc><lastmod>2023-03-20T06:26:05Z</lastmod></url>
-<url><loc>https://peteroupc.github.io/randomgen.zip</loc><lastmod>2026-12-17T16:11:27Z</lastmod></url>
+<url><loc>https://peteroupc.github.io/randomgen.zip</loc><lastmod>2026-12-21T03:07:34Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/morealg.html</loc><lastmod>2026-12-08T06:12:04Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/randomtest.html</loc><lastmod>2026-08-01T22:58:43Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/keaneobrien.py</loc><lastmod>2025-02-23T03:06:22Z</lastmod></url>
@@ -543,7 +543,7 @@
 <url><loc>https://peteroupc.github.io/graphics.pdf</loc><lastmod>2026-12-17T16:04:47Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/randextract.html</loc><lastmod>2026-12-08T06:12:03Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/svg.pdf</loc><lastmod>2026-12-17T16:04:58Z</lastmod></url>
-<url><loc>https://peteroupc.github.io/bernoulli.zip</loc><lastmod>2026-12-17T16:11:28Z</lastmod></url>
+<url><loc>https://peteroupc.github.io/bernoulli.zip</loc><lastmod>2026-12-21T03:07:34Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/petero-csharp/index.html</loc><lastmod>2026-03-15T01:25:01Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/petero-csharp/docs/index.html</loc><lastmod>2026-03-15T01:25:06Z</lastmod></url>
 <url><loc>https://peteroupc.github.io/petero-csharp/docs/PeterO.InvariantText.html</loc><lastmod>2026-03-15T01:25:06Z</lastmod></url>

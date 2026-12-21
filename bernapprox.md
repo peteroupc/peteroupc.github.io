@@ -181,7 +181,7 @@ Points 2 and 3, given earlier, are not needed to find a polynomial within $\epsi
 > - form a nowhere increasing sequence (example: (1/4, 1/8, 1/8, 1/16, ...)), and
 > - meet the so-called "ratio test",
 >
-> then the algorithms in Carvalho and Moreira (2022)[^22] can be used to find the first $n$+1 power series coefficients such that $P(\lambda)$ is within $\epsilon$ of $f$ (see also the appendix).
+> then the algorithms in Silva et al.(2025)[^58] can be used to find the first $n$+1 power series coefficients such that $P(\lambda)$ is within $\epsilon$ of $f$ (see also the appendix).
 
 Now, the Taylor polynomial $Q_{f,n}$, when written in its "power" form or "monomial" form, has "power" coefficients equal to $f(0), f^{(1)}(0)/(1!), ..., f^{(n)}(0)/(n!)$.
 
@@ -468,6 +468,10 @@ There may be other useful schemes for polynomials not mentioned in this document
 
 [^57]: Rababah, Abedallah. "Transformation of Chebyshev–Bernstein polynomial basis." Computational Methods in Applied Mathematics 3.4 (2003): 608-622.  [**https://doi.org/10.2478/cmam-2003-0038**](https://doi.org/10.2478/cmam-2003-0038)
 
+[^58]: Silva, Wellington J., Luiz M. Carvalho, and Guido A. Moreira. "Adaptive truncation of infinite sums: applications to statistics." Proceeding Series of the Brazilian Society of Computational and Applied Mathematics 11.1 (2025): 1-2. Also at arXiv:2202.06121 (2022/2025), [https://arxiv.org/abs/2202.06121](https://arxiv.org/abs/2202.06121) (where the authors are ordered Carvalho, Silva, Moreira in version 2).
+
+[^59]: Silva, Wellington J., Luiz M. Carvalho, and Guido A. Moreira. "Adaptive truncation of infinite sums: applications to statistics." Proceeding Series of the Brazilian Society of Computational and Applied Mathematics 11.1 (2025): 1-2. Also at arXiv:2202.06121 (2022/2025), [https://arxiv.org/abs/2202.06121](https://arxiv.org/abs/2202.06121) (where the authors are ordered Carvalho, Silva, Moreira in version 2).
+
 <a id=Appendix></a>
 
 ## Appendix
@@ -506,7 +510,7 @@ and have the same domain as $f$.  Then for every $n\ge 1$, $g_n(x)$ is within $\
 
 _Proof:_ $g_n$, consisting of the first $n+1$ terms of $f$, is a power series with nonnegative values for $a_0, ..., a_n$, so by Lemma A1, it has a maximum at $x=1$.  The same is true for $f-g_n$, consisting of the remaining terms of $f$.  Since the latter has a maximum at $x=1$, the maximum error is $\epsilon = f(1)-g_n(1)$. &#x25a1;
 
-For a function $f(x)$ described in Lemma A1, $f(1)=a_0 1^0 + a_1 1^1 + ... = a_0 + a_1+...$, and $f$'s error behavior is described at $x=1$, so the algorithms given in Carvalho and Moreira (2022)[^22] &mdash; which apply to infinite sums &mdash; can be used to "cut off" $f$ at a certain number of terms and do so with a controlled error.
+For a function $f(x)$ described in Lemma A1, $f(1)=a_0 1^0 + a_1 1^1 + ... = a_0 + a_1+...$, and $f$'s error behavior is described at $x=1$, so the algorithms given in Silva et al.(2025)[^59] &mdash; which apply to infinite sums &mdash; can be used to "cut off" $f$ at a certain number of terms and do so with a controlled error.
 
 **Proposition B1**: Let $f(\lambda)$ map the closed unit interval to itself and be continuous and concave.  Then $W_{n,2}$ and $W_{n,3}$ (as defined in "For Certain Functions") are nonnegative on the closed unit interval.
 
