@@ -428,30 +428,30 @@ Currently, information on system requirements is hard to find and scattered acro
 
 - The minimum and recommended **system memory, video card, video memory, processor speed, and number of simultaneous colors**.
 - Supported **screen resolutions** up to 640 &times; 480, and whether resolutions higher than 640 &times; 480 are supported.
-- **2-D graphics features**[^87] and **3-D graphics features**[^88], where applicable.
-- _Measurements_ of the **number of triangles per frame**, **sprites per frame**, and **memory usage** actually achieved in normal gameplay.
+- Supported **2-D graphics features**[^87] and **3-D graphics features**[^88].
+- _Measurements_ of the **number of polygons per frame**, **sprites per frame**, and **memory usage** actually achieved in normal gameplay.
 - The **release year** of the game.
 
-By contrast, information on storage space, sound, and input support is of lesser interest.
+By contrast, information on storage space (except swap file space), sound, and input support is of lesser interest.
 
-Among other in-scope video games, the following 3-D video games are prioritized; for these, statements like "Game X shows up to Y polygons per frame at screen resolution W \[and Z frames per second\]"[^89] or "Scenes in game X have Y triangles on average", backed by measurements and not just guesses, are sought.
+Among other in-scope video games, the following 3-D video games are prioritized for that listing:
 
-- The following video games for Windows:[^90]
+- For Windows:[^89]
     - 1997: _Actua Soccer 2_, _LEGO Island_, _Quake_ (GLQuake).
     - 1998: _Falcon 4.0_, _The Elder Scrolls Adventures: Redguard_, _Adrenix_, _Carmageddon II: Carpocalypse Now_, _CyberStorm 2_, _Enemy Infestation_, _Glover_, _Jane's F-15_, _SpecOps: Rangers Lead the Way_.
     - 1999: _Quake III Arena_, _Omikron_, _Nocturne_, _Biosys_, _MechCommander Gold_. Of these, _Quake III Arena_ [**required DirectX 7 and at least 64 million bytes of memory**](https://www.dosdays.co.uk/topics/early_3d_games.php).
-- The following video games for Mac OS: _Nanosaur_, _Bugdom_ (1999).
+- For Mac OS: _Weekend Warrior_ (1997), _Nanosaur_ (1998), _Bugdom_ (1999).
 - The following games are suspected to show more than 20,000 triangles per frame, a performance level beyond this specification's scope:
-    - _The Lost World: Jurassic Park_ (1997) for Sega Model 3.
-    - _Emergency Call Ambulance_ and _L.A. Machine Guns_ for Sega Model 3.
+    - _The Lost World: Jurassic Park_ (1997) for SEGA Model 3.
+    - _Emergency Call Ambulance_ and _L.A. Machine Guns_ for Model 3.
     - _Brave Firefighters_ (1999), an arcade game.
-    - _Soul Calibur_ (1999) and _Dead or Alive 2_ for Dreamcast.[^91]
+    - _Soul Calibur_ (1999) and _Dead or Alive 2_ for Dreamcast.[^90]
 
 Also prioritized are the following PC games before 2000, which, according to PCGamingWiki, required screen resolutions larger than 640 &times; 480, and most of them are 2-D games: _Timon & Pumbaa's Jungle Games_ (1995); _Tequila & Boom Boom_ (1995); _Romance of the Three Kingdoms IV: Wall of Fire_ (1995/1996);  _Links LS: 1998 Edition_ (1997); _Emergency: Fighters for Life_ (1998); _Championship Manager: Season 99/00_ (1999); _Heroes of Might and Magic III_ (1999); _Alien Nations_ (1999); _Pizza Syndicate_/_Fast Food Tycoon_ (1999); _Age of Empires II: The Age of Kings_ (1999).
 
 > **Notes:**
 >
-> 1. A listing like the one this section asks for can answer many useful questions about in-scope video games, such as: "Game X shows up to Y polygons per frame at screen resolution W \[and Z frames per second\]"; "Game X shows no more than [16 or 256] simultaneous colors"; "Game X's scenes feature texture mapping of most polygons"; "Game X uses Y bytes of system memory while running on Windows 98".[^92]; "Game X shows up to Y sprites at a time [at screen resolution Z]".
+> 1. A listing like the one this section asks for can answer many useful questions about in-scope video games, such as: "Game X shows up to Y polygons per frame at screen resolution W \[and Z frames per second\]";[^91] "Game X shows no more than [16 or 256] simultaneous colors"; "Game X's scenes feature texture mapping of most polygons"; "Game X uses Y bytes of system memory while running on Windows 98".[^92]; "Game X shows up to Y sprites at a time [at screen resolution Z]".
 > 2. Statements about typical computers or video games before 2000 are also of interest, such as: "In year X, Y% of PC users used screen resolution Z/had 3D video cards/employed a 256-color display mode"; "In year X, Y% of played video games were real-time 3-D/were played on so-and-so platform (for example, arcade, game console Z, PC)".
 > 3. By contrast, statements like the following don't relate to specific games' performance and are not useful for the specification: "Game console/video card X can process up to Y [**triangles per second**](https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/triangles-per-second-performance-metric-or-chocolate-teapot)/polygons per frame/pixels per second"; "Game X renders Y triangles per second", without stating the frame rate or the screen resolution; "Game X issues Y draw calls per frame", since a single draw call can draw one triangle or tens of thousands; "Character models in game X average Y triangles".
 >
@@ -772,11 +772,11 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 
 [^88]: These features include Gouraud shading; bump mapping; edge antialiasing; alpha blending; texture mapping of most polygons in a scene; and MIP mapping.
 
-[^89]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (Fosner 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.<br>(3) The game engine for _SpecOps: Rangers Lead the Way_ (1998) targeted 10,000 triangles per frame ([**"Postmortem: Zombie's _SpecOps: Rangers Lead the Way_"**](https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-), Jan. 31, 2000).  So did _Quake III Arena_ (1999) (John Carmack .plan, Sep. 2, 1999).
+[^89]: _MDK2_, _Soldier of Fortune_, and _Giants: Citizen Kabuto_ are PC games released in 2000 and so are outside this specification's scope.
 
-[^90]: _MDK2_, _Soldier of Fortune_, and _Giants: Citizen Kabuto_ are PC games released in 2000 and so are outside this specification's scope.
+[^90]: _Test Drive Le Mans_ for Dreamcast came out in 2000 and is thus outside this specification's scope.
 
-[^91]: _Test Drive Le Mans_ for Dreamcast came out in 2000 and is thus outside this specification's scope.
+[^91]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.<br>(3) The game engine for _SpecOps: Rangers Lead the Way_ (1998) targeted 10,000 triangles per frame ([**"Postmortem: Zombie's _SpecOps: Rangers Lead the Way_"**](https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-), Jan. 31, 2000).  So did _Quake III Arena_ (1999) (John Carmack .plan, Sep. 2, 1999).
 
 [^92]: The system requirements of games for home computers (including system memory and video memory requirements) offer approximations to statements like this, but they are not perfect.  Indeed, a game might use less memory than the operating system's minimum requirements, such as Windows 98's system memory requirement of 16 million bytes.
 
