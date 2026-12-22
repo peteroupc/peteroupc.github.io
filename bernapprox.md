@@ -181,7 +181,7 @@ Points 2 and 3, given earlier, are not needed to find a polynomial within $\epsi
 > - form a nowhere increasing sequence (example: (1/4, 1/8, 1/8, 1/16, ...)), and
 > - meet the so-called "ratio test",
 >
-> then the algorithms in Silva et al.(2025)[^58] can be used to find the first $n$+1 power series coefficients such that $P(\lambda)$ is within $\epsilon$ of $f$ (see also the appendix).
+> then the algorithms in Silva et al.(2025)[^22] can be used to find the first $n$+1 power series coefficients such that $P(\lambda)$ is within $\epsilon$ of $f$ (see also the appendix).
 
 Now, the Taylor polynomial $Q_{f,n}$, when written in its "power" form or "monomial" form, has "power" coefficients equal to $f(0), f^{(1)}(0)/(1!), ..., f^{(n)}(0)/(n!)$.
 
@@ -208,7 +208,7 @@ $${n\choose 1}(\lambda-a)^1 (b-\lambda)^{n-1} a[1] + ... +$$
 
 $${n\choose n}(\lambda-a)^n (b-\lambda)^{n-n} a[n]),$$
 
-where _n_ is the polynomial's _degree_ and _a_[0], _a_[1], ..., _a_\[_n_\] are its _n_ plus one _Bernstein coefficients for the interval $[a,b]$_ (Bărbosu 2020)[^22].
+where _n_ is the polynomial's _degree_ and _a_[0], _a_[1], ..., _a_\[_n_\] are its _n_ plus one _Bernstein coefficients for the interval $[a,b]$_ (Bărbosu 2020)[^23].
 
 The necessary changes are as follows:
 
@@ -237,7 +237,7 @@ Roughly speaking, the _integral_ of $f(x)$ on an interval $[a,b]$ is the "area u
 
 If a polynomial is in Bernstein form of degree $n$, and is defined on the closed unit interval:
 
-- The polynomial's integral on the closed unit interval is equal to the average of its $(n+1)$ Bernstein coefficients; that is, the integral is found by adding those coefficients together, then dividing by $(n+1)$ (Tsai and Farouki 2001, section 3.4)[^22].[^22]
+- The polynomial's integral on the closed unit interval is equal to the average of its $(n+1)$ Bernstein coefficients; that is, the integral is found by adding those coefficients together, then dividing by $(n+1)$ (Tsai and Farouki 2001, section 3.4)[^23].[^23]
 
 If a polynomial is in Bernstein form on the interval $[a, b]$, of degree $n$:
 
@@ -248,9 +248,9 @@ Let $P(\lambda)$ be a continuous function (such as a polynomial) on the interval
 - If $P$ is within $\epsilon$ of $f$ at every point on the interval, then its integral is within $\epsilon\times(b-a)$ of $f$'s integral on that interval.
 - If $P$ is within $\epsilon/(b-a)$ of $f$ at every point on the interval, then its integral is within $\epsilon$ of $f$'s integral on that interval.
 
-> **Note:** A pair of articles by Konečný and Neumann discuss approximating the integral (and maximum) of a class of functions efficiently using polynomials or piecewise functions with polynomials as the pieces: Konečný and Neumann (2021)[^23]; Konečný and Neumann (2019)[^24].
+> **Note:** A pair of articles by Konečný and Neumann discuss approximating the integral (and maximum) of a class of functions efficiently using polynomials or piecewise functions with polynomials as the pieces: Konečný and Neumann (2021)[^24]; Konečný and Neumann (2019)[^25].
 >
-> Muñoz and Narkawicz (2013)[^25] also discuss finding the minimum and maximum of a polynomial in Bernstein form &mdash; indeed, a polynomial is not greater than its highest Bernstein coefficient and not less than its lowest.
+> Muñoz and Narkawicz (2013)[^26] also discuss finding the minimum and maximum of a polynomial in Bernstein form &mdash; indeed, a polynomial is not greater than its highest Bernstein coefficient and not less than its lowest.
 
 <a id=Approximating_a_Derivative></a>
 
@@ -261,7 +261,7 @@ For the time being, this section works only if $f(\lambda)$ is defined on the cl
 If $f(\lambda)$ has a continuous $r$-th derivative on the closed unit interval (where $r$ is 1 or greater), it's possible to approximate $f$'s $r$-th derivative as follows:
 
 1. Build a polynomial in Bernstein form of a degree $n$ that is high enough such that the $r$-th derivative is close to $f$'s $r$-th derivative with an error no more than $\epsilon$ (where $\epsilon$ is the user-defined error tolerance.  See the following table.
-2. Let $a[0], ..., a[n]$ be the polynomial's Bernstein coefficients. Now, to compute the polynomial's $r$-th derivative, do the following $r$ times or until the process stops, whichever happens first (Tsai and Farouki 2001, section 3.4)[^22].
+2. Let $a[0], ..., a[n]$ be the polynomial's Bernstein coefficients. Now, to compute the polynomial's $r$-th derivative, do the following $r$ times or until the process stops, whichever happens first (Tsai and Farouki 2001, section 3.4)[^23].
 
     - If $n$ is 0, set $a[0]=0$ and stop.
     - For each integer $k$ with $0\le k\le n-1$, set $a[k] = n\cdot(a[k+1]-a[k])$.
@@ -277,9 +277,9 @@ In the following table:
 
 | If _f_(_&lambda;_): |  Then the following polynomial: |  Has an _r_-th derivative that is close to _f_ with the following error bound: | And a value of _n_ that achieves the bound is:  | Notes |
  --- | --- | --- | --- | --- |
-| Has Hölder-continuous $r$-th derivative. | $B_n(f)$. | $\epsilon=rM_r(r-1)/(2n)$ + $5H_r/(4n^{\alpha/2})$ &le; $(rM_r(r-1)/2 + 5H_r/4)/n^{\alpha/2}$. | $n=\text{ceil}(\max(r+1$, $\left(\frac{\left(5 H_r + 2 M_r (r^{2} - r)\right)^{2}}{16 \epsilon^{2}}\right)^{1/\alpha}))$. | Knoop and Pottinger (1976)[^26]. $0\lt\alpha\le 1$ is $r$-th derivative's Hölder exponent. |
+| Has Hölder-continuous $r$-th derivative. | $B_n(f)$. | $\epsilon=rM_r(r-1)/(2n)$ + $5H_r/(4n^{\alpha/2})$ &le; $(rM_r(r-1)/2 + 5H_r/4)/n^{\alpha/2}$. | $n=\text{ceil}(\max(r+1$, $\left(\frac{\left(5 H_r + 2 M_r (r^{2} - r)\right)^{2}}{16 \epsilon^{2}}\right)^{1/\alpha}))$. | Knoop and Pottinger (1976)[^27]. $0\lt\alpha\le 1$ is $r$-th derivative's Hölder exponent. |
 
-> **Note:** In general, it is not possible to approximate a continuous function's derivative unless upper and lower bounds on the derivative are known (Konečný and Neumann (2019)[^24]).
+> **Note:** In general, it is not possible to approximate a continuous function's derivative unless upper and lower bounds on the derivative are known (Konečný and Neumann (2019)[^25]).
 
 <a id=Computational_Issues></a>
 
@@ -287,15 +287,15 @@ In the following table:
 
 Some methods in this document require rewriting a polynomial in Bernstein form of degree $m$ to one of a higher degree $n$.  This is also known as _degree elevation_.  This rewriting works for polynomials in Bernstein form on any interval of the form $[a,b]$.
 
-- This rewriting can be done directly in the Bernstein form, as described in Tsai and Farouki (2001, section 3.2)[^22].
-- This rewriting can also be done through an intermediate form called the _scaled Bernstein form_ (Farouki and Rajan 1988)[^27], as described in Sánchez-Reyes (2003)[^28].  (A polynomial in scaled Bernstein form is also known as a _homogeneous polynomial_.)
+- This rewriting can be done directly in the Bernstein form, as described in Tsai and Farouki (2001, section 3.2)[^23].
+- This rewriting can also be done through an intermediate form called the _scaled Bernstein form_ (Farouki and Rajan 1988)[^28], as described in Sánchez-Reyes (2003)[^29].  (A polynomial in scaled Bernstein form is also known as a _homogeneous polynomial_.)
     - The _i_-th Bernstein coefficient of degree _m_ is turned to a scaled Bernstein coefficient by multiplying it by choose(_m_,_i_).
     - The _i_-th scaled Bernstein coefficient of degree _m_ is turned to a Bernstein coefficient by dividing it by choose(_m_,_i_).
 
 Some methods in this document require rewriting a polynomial in "power" form of degree $m$ (also known as "monomial" form) to Bernstein form of degree $m$.  For the time being, this rewriting works only for polynomials in Bernstein form on the closed unit interval; how to adapt it to an arbitrary interval is requested.
 
-- This rewriting can be done directly using the so-called "matrix method" from Ray and Nataraj (2012)[^29].
-- This rewriting can also be done by rewriting the polynomial from "power" form to scaled Bernstein form (see Sánchez-Reyes (2003, section 2.6)[^28]), then converting the scaled Bernstein form to Bernstein form.
+- This rewriting can be done directly using the so-called "matrix method" from Ray and Nataraj (2012)[^30].
+- This rewriting can also be done by rewriting the polynomial from "power" form to scaled Bernstein form (see Sánchez-Reyes (2003, section 2.6)[^29]), then converting the scaled Bernstein form to Bernstein form.
 
 <a id=Approximations_by_Rational_Functions></a>
 
@@ -303,15 +303,15 @@ Some methods in this document require rewriting a polynomial in "power" form of 
 
 Consider the class of rational functions $p(\lambda)/q(\lambda)$ that map the closed unit interval to itself, where $q(\lambda)$ is in Bernstein form with nonnegative coefficients.  Then rational functions of this kind are not much better than polynomials in approximating $f(\lambda)$ when&mdash;
 
-- $f$ has only a finite number of continuous derivatives on the open interval (0, 1) (Borwein 1979, section 3)[^30], _or_
-- $f(\lambda)$ is writable as $a_0 \lambda^0 + a_1 \lambda^1 + ...$, where $a_k\ge(k+1) a_{k+1}\ge 0$ whenever $k\ge 0$ (Borwein 1980)[^31].
+- $f$ has only a finite number of continuous derivatives on the open interval (0, 1) (Borwein 1979, section 3)[^31], _or_
+- $f(\lambda)$ is writable as $a_0 \lambda^0 + a_1 \lambda^1 + ...$, where $a_k\ge(k+1) a_{k+1}\ge 0$ whenever $k\ge 0$ (Borwein 1980)[^32].
 
 In addition, rational functions are not much better than polynomials in approximating $f(\lambda)$ when&mdash;
 
 - $f$ has only a finite number of continuous derivatives on the half-open interval (0, 1], _and_
-- the rational function's denominator has no root that is a complex number whose real part is between 0 and 1 (Borwein 1979, theorem 29)[^30].
+- the rational function's denominator has no root that is a complex number whose real part is between 0 and 1 (Borwein 1979, theorem 29)[^31].
 
-Worth discussing are the approximating rational functions studied in Zhang and Liu (2022)[^32] and Themistoclakis and Van Barel (2024)[^33].  In the latter paper, though, it might be a bit difficult to infer error estimates of the kind given in the second table in the section "Approximations on the Closed Unit Interval", earlier in the present article.  I seek help on that.
+Worth discussing are the approximating rational functions studied in Zhang and Liu (2022)[^33] and Themistoclakis and Van Barel (2024)[^34].  In the latter paper, though, it might be a bit difficult to infer error estimates of the kind given in the second table in the section "Approximations on the Closed Unit Interval", earlier in the present article.  I seek help on that.
 
 <a id=Request_for_Additional_Methods></a>
 
@@ -327,7 +327,7 @@ Readers are requested to let me know of additional solutions to the following pr
 
 2. Find a polynomial $P$ in Bernstein form that approximates a strictly increasing polynomial $Q$ on the closed unit interval such that the _inverse_ of $P$ is within $\epsilon$ of the inverse of $Q$.
 
-    - There is an algorithm in Farouki (2000)[^34], but the algorithm is not accessible free.
+    - There is an algorithm in Farouki (2000)[^35], but the algorithm is not accessible free.
 
 3. Find a polynomial $P$ in Bernstein form that approximates a strictly increasing real analytic function $f$ on the closed unit interval such that the _inverse_ of $P$ is within $\epsilon$ of the inverse of $f$.
 
@@ -342,11 +342,11 @@ See also the [**open questions**](https://peteroupc.github.io/bernreq.html#Polyn
 The following references discuss schemes that&mdash;
 
 - approximate functions with a continuous $r$-th derivative on the closed unit interval, where $r\ge 3$,
-- using polynomials of a degree $n$ (where $n$ is an arbitrary positive integer, not necessarily $r$ or less[^35]),
+- using polynomials of a degree $n$ (where $n$ is an arbitrary positive integer, not necessarily $r$ or less[^36]),
 - at a rate no slower than a constant times $1/n^{r/2}$, and
 - without introducing transcendental or trigonometric functions.
 
-Holtz et al. (2011)[^36]; Sevy (1991)[^7] and references there; Waldron (2009)[^37]; Costabile et al. (2005)[^38]; Han (2003)[^39]; Guessab et al. (2009)[^40]; Kirov (1992)[^41].  Excluded from this list are schemes that employ _splines_ (piecewise polynomials), or sequences of nonpolynomial functions.
+Holtz et al. (2011)[^37]; Sevy (1991)[^7] and references there; Waldron (2009)[^38]; Costabile et al. (2005)[^39]; Han (2003)[^40]; Guessab et al. (2009)[^41]; Kirov (1992)[^42].  Excluded from this list are schemes that employ _splines_ (piecewise polynomials), or sequences of nonpolynomial functions.
 
 There may be other useful schemes for polynomials not mentioned in this document or in the references just given.  There may also be schemes that do not converge to the target function but can be made to achieve an approximation error of $\epsilon$ or less (where $\epsilon$ is a user-defined positive value).
 
@@ -396,81 +396,79 @@ There may be other useful schemes for polynomials not mentioned in this document
 
 [^21]: [**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)", which was contributed by C. Long on Hexagon on December 12, 2026 and involved significant help of artificial intelligence.
 
-[^22]: Yi-Feng Tsai and Rida T. Farouki. 2001. Algorithm 812: BPOLY: An object-oriented library of numerical algorithms for polynomials in Bernstein form. ACM Trans. Math. Softw. 27, 2 (June 2001), 267–296. [**https://doi.org/10.1145/383738.383743**](https://doi.org/10.1145/383738.383743)
+[^22]: Silva, Wellington J., Luiz M. Carvalho, and Guido A. Moreira. "Adaptive truncation of infinite sums: applications to statistics." Proceeding Series of the Brazilian Society of Computational and Applied Mathematics 11.1 (2025): 1-2. Also at arXiv:2202.06121 (2022/2025), [**https://arxiv.org/abs/2202.06121**](https://arxiv.org/abs/2202.06121) (where the authors are ordered Carvalho, Silva, Moreira in version 2).
 
-[^23]: Konečný, Michal, and Eike Neumann. "Representations and evaluation strategies for feasibly approximable functions." Computability 10, no. 1 (2021)\: 63-89. [**https://doi.org/10.3233/COM-180234**](https://doi.org/10.3233/COM-180234) . Also in arXiv\: [**1710.03702**](https://arxiv.org/abs/1710.03702).
+[^23]: Yi-Feng Tsai and Rida T. Farouki. 2001. Algorithm 812: BPOLY: An object-oriented library of numerical algorithms for polynomials in Bernstein form. ACM Trans. Math. Softw. 27, 2 (June 2001), 267–296. [**https://doi.org/10.1145/383738.383743**](https://doi.org/10.1145/383738.383743)
 
-[^24]: Konečný, Michal, and Eike Neumann. "[**Implementing evaluation strategies for continuous real functions**](https://arxiv.org/abs/1910.04891)", arXiv:1910.04891 (2019).
+[^24]: Konečný, Michal, and Eike Neumann. "Representations and evaluation strategies for feasibly approximable functions." Computability 10, no. 1 (2021)\: 63-89. [**https://doi.org/10.3233/COM-180234**](https://doi.org/10.3233/COM-180234) . Also in arXiv\: [**1710.03702**](https://arxiv.org/abs/1710.03702).
 
-[^25]: [**Muñoz, César, and Anthony Narkawicz. "Formalization of Bernstein polynomials and applications to global optimization."**](https://scholar.google.com/scholar?q=Muñoz,+César,+and+Anthony+Narkawicz.+Formalization+of+Bernstein+polynomials+and+applications+to+global+optimization) Journal of Automated Reasoning 51, no. 2 (2013): 151-196.
+[^25]: Konečný, Michal, and Eike Neumann. "[**Implementing evaluation strategies for continuous real functions**](https://arxiv.org/abs/1910.04891)", arXiv:1910.04891 (2019).
 
-[^26]: Knoop, H-B., Pottinger, P., "Ein Satz vom Korovkin-Typ für $C^k$-Räume", Math. Zeitschrift 148 (1976). [**https://doi.org/10.1007/BF01187866**](https://doi.org/10.1007/BF01187866)
+[^26]: [**Muñoz, César, and Anthony Narkawicz. "Formalization of Bernstein polynomials and applications to global optimization."**](https://scholar.google.com/scholar?q=Muñoz,+César,+and+Anthony+Narkawicz.+Formalization+of+Bernstein+polynomials+and+applications+to+global+optimization) Journal of Automated Reasoning 51, no. 2 (2013): 151-196.
 
-[^27]: Farouki, Rida T., and V. T. Rajan. "[**Algorithms for polynomials in Bernstein form**](https://www.sciencedirect.com/science/article/pii/0167839688900167)". Computer Aided Geometric Design 5, no. 1 (1988): 1-26.
+[^27]: Knoop, H-B., Pottinger, P., "Ein Satz vom Korovkin-Typ für $C^k$-Räume", Math. Zeitschrift 148 (1976). [**https://doi.org/10.1007/BF01187866**](https://doi.org/10.1007/BF01187866)
 
-[^28]: Sánchez-Reyes, J. (2003). [**Algebraic manipulation in the Bernstein form made simple via convolutions**](https://www.sciencedirect.com/science/article/pii/S0010448503000216). Computer-Aided Design, 35(10), 959-967. [**https://doi.org/10.1016/S0010-4485%2803%2900021-6**](https://doi.org/10.1016/S0010-4485%2803%2900021-6)
+[^28]: Farouki, Rida T., and V. T. Rajan. "[**Algorithms for polynomials in Bernstein form**](https://www.sciencedirect.com/science/article/pii/0167839688900167)". Computer Aided Geometric Design 5, no. 1 (1988): 1-26.
 
-[^29]: S. Ray, P.S.V. Nataraj, "[**A Matrix Method for Efficient Computation of Bernstein Coefficients**](https://interval.louisiana.edu/reliable-computing-journal/volume-17/reliable-computing-17-pp-40-71.pdf)", Reliable Computing 17(1), 2012.
+[^29]: Sánchez-Reyes, J. (2003). [**Algebraic manipulation in the Bernstein form made simple via convolutions**](https://www.sciencedirect.com/science/article/pii/S0010448503000216). Computer-Aided Design, 35(10), 959-967. [**https://doi.org/10.1016/S0010-4485%2803%2900021-6**](https://doi.org/10.1016/S0010-4485%2803%2900021-6)
 
-[^30]: Borwein, P. B. (1979). Restricted uniform rational approximations (Doctoral dissertation, University of British Columbia).
+[^30]: S. Ray, P.S.V. Nataraj, "[**A Matrix Method for Efficient Computation of Bernstein Coefficients**](https://interval.louisiana.edu/reliable-computing-journal/volume-17/reliable-computing-17-pp-40-71.pdf)", Reliable Computing 17(1), 2012.
 
-[^31]: Borwein, Peter B. "Approximations by rational functions with positive coefficients." _Journal of Mathematical Analysis and Applications_ 74, no. 1 (1980): 144-151. [**https://doi.org/10.1016/0022-247X%2880%2990118-3**](https://doi.org/10.1016/0022-247X%2880%2990118-3) [**https://www.sciencedirect.com/science/article/pii/0022247X80901183**](https://www.sciencedirect.com/science/article/pii/0022247X80901183)
+[^31]: Borwein, P. B. (1979). Restricted uniform rational approximations (Doctoral dissertation, University of British Columbia).
 
-[^32]: Zhang, RJ., Liu, X. Rational interpolation operator with finite Lebesgue constant. Calcolo 59, 10 (2022). [**https://doi.org/10.1007/s10092-021-00454-1**](https://doi.org/10.1007/s10092-021-00454-1)
+[^32]: Borwein, Peter B. "Approximations by rational functions with positive coefficients." _Journal of Mathematical Analysis and Applications_ 74, no. 1 (1980): 144-151. [**https://doi.org/10.1016/0022-247X%2880%2990118-3**](https://doi.org/10.1016/0022-247X%2880%2990118-3) [**https://www.sciencedirect.com/science/article/pii/0022247X80901183**](https://www.sciencedirect.com/science/article/pii/0022247X80901183)
 
-[^33]: Themistoclakis, W., Van Barel, M. A note on generalized Floater–Hormann interpolation at arbitrary distributions of nodes. Numer Algor 100, 729–744 (2025). [**https://doi.org/10.1007/s11075-024-01933-6**](https://doi.org/10.1007/s11075-024-01933-6)
+[^33]: Zhang, RJ., Liu, X. Rational interpolation operator with finite Lebesgue constant. Calcolo 59, 10 (2022). [**https://doi.org/10.1007/s10092-021-00454-1**](https://doi.org/10.1007/s10092-021-00454-1)
 
-[^34]: Farouki, Rida T. "Convergent inversion approximations for polynomials in Bernstein form." _Computer Aided Geometric Design_ 17.2 (2000): 179-196. [**https://doi.org/10.1016/S0167-8396%2899%2900046-1**](https://doi.org/10.1016/S0167-8396%2899%2900046-1)
+[^34]: Themistoclakis, W., Van Barel, M. A note on generalized Floater–Hormann interpolation at arbitrary distributions of nodes. Numer Algor 100, 729–744 (2025). [**https://doi.org/10.1007/s11075-024-01933-6**](https://doi.org/10.1007/s11075-024-01933-6)
 
-[^35]: Thus, Taylor polynomials won't work, for example.
+[^35]: Farouki, Rida T. "Convergent inversion approximations for polynomials in Bernstein form." _Computer Aided Geometric Design_ 17.2 (2000): 179-196. [**https://doi.org/10.1016/S0167-8396%2899%2900046-1**](https://doi.org/10.1016/S0167-8396%2899%2900046-1)
 
-[^36]: Holtz, O., Nazarov, F. & Peres, Y. New Coins from Old, Smoothly. Constr Approx 33, 331–363 (2011). [**https://doi.org/10.1007/s00365-010-9108-5**](https://doi.org/10.1007/s00365-010-9108-5)
+[^36]: Thus, Taylor polynomials won't work, for example.
 
-[^37]: Waldron, S., "Increasing the polynomial reproduction of a quasi-interpolation operator", Journal of Approximation Theory 161 (2009). [**https://doi.org/10.1016/j.jat.2008.08.011**](https://doi.org/10.1016/j.jat.2008.08.011) [**https://www.sciencedirect.com/science/article/pii/S0021904508001640**](https://www.sciencedirect.com/science/article/pii/S0021904508001640)
+[^37]: Holtz, O., Nazarov, F. & Peres, Y. New Coins from Old, Smoothly. Constr Approx 33, 331–363 (2011). [**https://doi.org/10.1007/s00365-010-9108-5**](https://doi.org/10.1007/s00365-010-9108-5)
 
-[^38]: Costabile, F., Gualtieri, M.I., Serra, S., "Asymptotic expansion and extrapolation for Bernstein polynomials with applications", _BIT_ 36 (1996). [**https://doi.org/10.1007/BF01733787**](https://doi.org/10.1007/BF01733787)
+[^38]: Waldron, S., "Increasing the polynomial reproduction of a quasi-interpolation operator", Journal of Approximation Theory 161 (2009). [**https://doi.org/10.1016/j.jat.2008.08.011**](https://doi.org/10.1016/j.jat.2008.08.011) [**https://www.sciencedirect.com/science/article/pii/S0021904508001640**](https://www.sciencedirect.com/science/article/pii/S0021904508001640)
 
-[^39]: Han, Xuli. "Multi-node higher order expansions of a function." Journal of Approximation Theory 124.2 (2003): 242-253. [**https://doi.org/10.1016/j.jat.2003.08.001**](https://doi.org/10.1016/j.jat.2003.08.001)
+[^39]: Costabile, F., Gualtieri, M.I., Serra, S., "Asymptotic expansion and extrapolation for Bernstein polynomials with applications", _BIT_ 36 (1996). [**https://doi.org/10.1007/BF01733787**](https://doi.org/10.1007/BF01733787)
 
-[^40]: Guessab, A., Nouisser, O. & Schmeisser, G. Enhancement of the algebraic precision of a linear operator and consequences under positivity. Positivity 13, 693–707 (2009). [**https://doi.org/10.1007/s11117-008-2253-4**](https://doi.org/10.1007/s11117-008-2253-4)
+[^40]: Han, Xuli. "Multi-node higher order expansions of a function." Journal of Approximation Theory 124.2 (2003): 242-253. [**https://doi.org/10.1016/j.jat.2003.08.001**](https://doi.org/10.1016/j.jat.2003.08.001)
 
-[^41]: [**Kirov, G.H., "A generalization of the Bernstein polynomials"**](https://scholar.google.com/scholar?q=Kirov,+G.H.,+A+generalization+of+the+Bernstein+polynomials), _Mathematica Balkanica_ (New Series), 6 (1992), no. 2, 147–153.
+[^41]: Guessab, A., Nouisser, O. & Schmeisser, G. Enhancement of the algebraic precision of a linear operator and consequences under positivity. Positivity 13, 693–707 (2009). [**https://doi.org/10.1007/s11117-008-2253-4**](https://doi.org/10.1007/s11117-008-2253-4)
 
-[^42]: Qian, Weikang, Marc D. Riedel, and Ivo Rosenberg. "Uniform approximation and Bernstein polynomials with coefficients in the unit interval." European Journal of Combinatorics 32, no. 3 (2011): 448-463. [**https://doi.org/10.1016/j.ejc.2010.11.004**](https://doi.org/10.1016/j.ejc.2010.11.004)
+[^42]: [**Kirov, G.H., "A generalization of the Bernstein polynomials"**](https://scholar.google.com/scholar?q=Kirov,+G.H.,+A+generalization+of+the+Bernstein+polynomials), _Mathematica Balkanica_ (New Series), 6 (1992), no. 2, 147–153.
 
-[^43]: Li, Zhongkai. "Bernstein polynomials and modulus of continuity." Journal of Approximation Theory 102, no. 1 (2000): 171-174. [**https://doi.org/10.1006/jath.1999.3374**](https://doi.org/10.1006/jath.1999.3374) [**https://www.sciencedirect.com/science/article/pii/S0021904599933749?via%3Dihub**](https://www.sciencedirect.com/science/article/pii/S0021904599933749?via%3Dihub)
+[^43]: Qian, Weikang, Marc D. Riedel, and Ivo Rosenberg. "Uniform approximation and Bernstein polynomials with coefficients in the unit interval." European Journal of Combinatorics 32, no. 3 (2011): 448-463. [**https://doi.org/10.1016/j.ejc.2010.11.004**](https://doi.org/10.1016/j.ejc.2010.11.004)
 
-[^44]: Ditzian, Z., Totik, V., _Moduli of Smoothness_, 1987.
+[^44]: Li, Zhongkai. "Bernstein polynomials and modulus of continuity." Journal of Approximation Theory 102, no. 1 (2000): 171-174. [**https://doi.org/10.1006/jath.1999.3374**](https://doi.org/10.1006/jath.1999.3374) [**https://www.sciencedirect.com/science/article/pii/S0021904599933749?via%3Dihub**](https://www.sciencedirect.com/science/article/pii/S0021904599933749?via%3Dihub)
 
-[^45]: May, C. P. (1976). Saturation and Inverse Theorems for Combinations of a Class of Exponential-Type Operators. Canadian Journal of Mathematics, 28(6), 1224–1250. [**https://doi.org/10.4153/CJM-1976-123-8**](https://doi.org/10.4153/CJM-1976-123-8)
+[^45]: Ditzian, Z., Totik, V., _Moduli of Smoothness_, 1987.
 
-[^46]: Stoer, J., Bulirsch, R., _Introduction to Numerical Analysis_, 1970.
+[^46]: May, C. P. (1976). Saturation and Inverse Theorems for Combinations of a Class of Exponential-Type Operators. Canadian Journal of Mathematics, 28(6), 1224–1250. [**https://doi.org/10.4153/CJM-1976-123-8**](https://doi.org/10.4153/CJM-1976-123-8)
 
-[^47]: Jaddoa, A., Abdulsattar, H., & Jassim, N. (2026). Improving approximation via linear combinations of Bernstein operators. J. Numer. Anal. Approx. Theory, 55(1), 88-107. [**https://doi.org/10.33993/jnaat551-1718**](https://doi.org/10.33993/jnaat551-1718)
+[^47]: Stoer, J., Bulirsch, R., _Introduction to Numerical Analysis_, 1970.
 
-[^48]: Draganov, Borislav R. "On simultaneous approximation by iterated Boolean sums of Bernstein operators." _Results in Mathematics_ 66, no. 1 (2014): 21-41. [**https://doi.org/10.1007/s00025-014-0389-z**](https://doi.org/10.1007/s00025-014-0389-z)
+[^48]: Jaddoa, A., Abdulsattar, H., & Jassim, N. (2026). Improving approximation via linear combinations of Bernstein operators. J. Numer. Anal. Approx. Theory, 55(1), 88-107. [**https://doi.org/10.33993/jnaat551-1718**](https://doi.org/10.33993/jnaat551-1718)
 
-[^49]: [**Kacsó, D.P., "Simultaneous approximation by almost convex operators"**](https://scholar.google.com/scholar?q=Kacsó,+D.P.,+Simultaneous+approximation+by+almost+convex+operators), 2002.
+[^49]: Draganov, Borislav R. "On simultaneous approximation by iterated Boolean sums of Bernstein operators." _Results in Mathematics_ 66, no. 1 (2014): 21-41. [**https://doi.org/10.1007/s00025-014-0389-z**](https://doi.org/10.1007/s00025-014-0389-z)
 
-[^50]: [**H. Johnen. "Inequalities connected with the moduli of smoothness."**](https://scholar.google.com/scholar?q=H.+Johnen.+Inequalities+connected+with+the+moduli+of+smootness) Matematički Vesnik 9(24).56 (1972): 289-305. [**http://eudml.org/doc/259235**](http://eudml.org/doc/259235)
+[^50]: [**Kacsó, D.P., "Simultaneous approximation by almost convex operators"**](https://scholar.google.com/scholar?q=Kacsó,+D.P.,+Simultaneous+approximation+by+almost+convex+operators), 2002.
 
-[^51]: Han, Xuli. “Multi-node higher order expansions of a function.” Journal of Approximation Theory 124.2 (2003): 242-253. [**https://doi.org/10.1016/j.jat.2003.08.001**](https://doi.org/10.1016/j.jat.2003.08.001)
+[^51]: [**H. Johnen. "Inequalities connected with the moduli of smoothness."**](https://scholar.google.com/scholar?q=H.+Johnen.+Inequalities+connected+with+the+moduli+of+smootness) Matematički Vesnik 9(24).56 (1972): 289-305. [**http://eudml.org/doc/259235**](http://eudml.org/doc/259235)
 
-[^52]: _Summation notation_, involving the Greek capital sigma (&Sigma;), is a way to write the sum of one or more terms of similar form. For example, $\sum_{k=0}^n g(k)$ means $g(0)+g(1)+...+g(n)$, and $\sum_{k\ge 0} g(k)$ means $g(0)+g(1)+...$.
+[^52]: Han, Xuli. “Multi-node higher order expansions of a function.” Journal of Approximation Theory 124.2 (2003): 242-253. [**https://doi.org/10.1016/j.jat.2003.08.001**](https://doi.org/10.1016/j.jat.2003.08.001)
 
-[^53]: G.H. Kirov ("A generalization of the Bernstein polynomials", _Mathematica Balkanica_ New Series, 6, 1992) defined, from a continuous function $f(\lambda)$, a sequence of polynomials in Bernstein form. Let $B_{n,r}$ be these polynomials.  The polynomials have $n+1$ Bernstein coefficients, and the $k$-th coefficient (starting at 0) is equal to the degree-$r$ Taylor polynomial of $f(\lambda)$ centered at $k/n$.  Thus, the coefficient is $\sum_{i=0}^r f^{(i)}(k/n)\cdot(\lambda-k/n)^i/(i!)$.  O. Agratini ("On a Class of Linear Approximating Operators", _Mathematica Balkanica_ New Series, 11, 1997) generalized this construction.  But the disadvantage is that $\lambda$ has to be known to calculate the Bernstein coefficients, which doesn't suit the original purpose of this article.<br>The following can be shown: _Let $r$ be a positive integer, and let $f(\lambda)$ have a Hölder-continuous $r$-th derivative on the closed unit interval, with Hölder exponent $\alpha$ and Hölder constant $H$ or less.  Then, for every $n\ge 1$, the following error bound applies, where_ $\mu_{n,r}$ _is as in Proposition 1 of "[**Notes on Approximation Theory**](https://peteroupc.github.io/approxtheory.html)":_<br>$\text{abs}(B_{n,r}(f)(\lambda)-f(\lambda))$ $\le \frac{\mu_{n,2r}^{1/2}(n^{1/2}+r+1)}{((r+1)!)n^{r/2}}$ $\omega_1(f^{(r)},1/n^{1/2})$ $\le ((\mu_{n,2r}^{1/2}(n^{1/2}+3))/(6n))$ $\cdot H\cdot 1/n^{\alpha/2}$.<br>See section 4 of Agratini's paper (after correcting "$B_n$" to $L_{nr}$ in the formulas there); the constant $A$ in that section can be taken as $\mu_{n,2r}$.
+[^53]: _Summation notation_, involving the Greek capital sigma (&Sigma;), is a way to write the sum of one or more terms of similar form. For example, $\sum_{k=0}^n g(k)$ means $g(0)+g(1)+...+g(n)$, and $\sum_{k\ge 0} g(k)$ means $g(0)+g(1)+...$.
 
-[^54]: H. Wang, "[**Analysis of error localization of Chebyshev spectral approximations**](https://arxiv.org/abs/2106.03456v3)", arXiv:2106.03456v3 [math.NA], 2023.
+[^54]: G.H. Kirov ("A generalization of the Bernstein polynomials", _Mathematica Balkanica_ New Series, 6, 1992) defined, from a continuous function $f(\lambda)$, a sequence of polynomials in Bernstein form. Let $B_{n,r}$ be these polynomials.  The polynomials have $n+1$ Bernstein coefficients, and the $k$-th coefficient (starting at 0) is equal to the degree-$r$ Taylor polynomial of $f(\lambda)$ centered at $k/n$.  Thus, the coefficient is $\sum_{i=0}^r f^{(i)}(k/n)\cdot(\lambda-k/n)^i/(i!)$.  O. Agratini ("On a Class of Linear Approximating Operators", _Mathematica Balkanica_ New Series, 11, 1997) generalized this construction.  But the disadvantage is that $\lambda$ has to be known to calculate the Bernstein coefficients, which doesn't suit the original purpose of this article.<br>The following can be shown: _Let $r$ be a positive integer, and let $f(\lambda)$ have a Hölder-continuous $r$-th derivative on the closed unit interval, with Hölder exponent $\alpha$ and Hölder constant $H$ or less.  Then, for every $n\ge 1$, the following error bound applies, where_ $\mu_{n,r}$ _is as in Proposition 1 of "[**Notes on Approximation Theory**](https://peteroupc.github.io/approxtheory.html)":_<br>$\text{abs}(B_{n,r}(f)(\lambda)-f(\lambda))$ $\le \frac{\mu_{n,2r}^{1/2}(n^{1/2}+r+1)}{((r+1)!)n^{r/2}}$ $\omega_1(f^{(r)},1/n^{1/2})$ $\le ((\mu_{n,2r}^{1/2}(n^{1/2}+3))/(6n))$ $\cdot H\cdot 1/n^{\alpha/2}$.<br>See section 4 of Agratini's paper (after correcting "$B_n$" to $L_{nr}$ in the formulas there); the constant $A$ in that section can be taken as $\mu_{n,2r}$.
 
-[^55]: Trefethen, L.N., [**_Approximation Theory and Approximation Practice_**](https://www.chebfun.org/ATAP/), 2013.
+[^55]: H. Wang, "[**Analysis of error localization of Chebyshev spectral approximations**](https://arxiv.org/abs/2106.03456v3)", arXiv:2106.03456v3 [math.NA], 2023.
 
-[^56]: R. Kannan and C.K. Kreuger, _Advanced Analysis on the Real Line_, 1996.
+[^56]: Trefethen, L.N., [**_Approximation Theory and Approximation Practice_**](https://www.chebfun.org/ATAP/), 2013.
 
-[^57]: Rababah, Abedallah. "Transformation of Chebyshev–Bernstein polynomial basis." Computational Methods in Applied Mathematics 3.4 (2003): 608-622.  [**https://doi.org/10.2478/cmam-2003-0038**](https://doi.org/10.2478/cmam-2003-0038)
+[^57]: R. Kannan and C.K. Kreuger, _Advanced Analysis on the Real Line_, 1996.
 
-[^58]: Silva, Wellington J., Luiz M. Carvalho, and Guido A. Moreira. "Adaptive truncation of infinite sums: applications to statistics." Proceeding Series of the Brazilian Society of Computational and Applied Mathematics 11.1 (2025): 1-2. Also at arXiv:2202.06121 (2022/2025), [https://arxiv.org/abs/2202.06121](https://arxiv.org/abs/2202.06121) (where the authors are ordered Carvalho, Silva, Moreira in version 2).
-
-[^59]: Silva, Wellington J., Luiz M. Carvalho, and Guido A. Moreira. "Adaptive truncation of infinite sums: applications to statistics." Proceeding Series of the Brazilian Society of Computational and Applied Mathematics 11.1 (2025): 1-2. Also at arXiv:2202.06121 (2022/2025), [https://arxiv.org/abs/2202.06121](https://arxiv.org/abs/2202.06121) (where the authors are ordered Carvalho, Silva, Moreira in version 2).
+[^58]: Rababah, Abedallah. "Transformation of Chebyshev–Bernstein polynomial basis." Computational Methods in Applied Mathematics 3.4 (2003): 608-622.  [**https://doi.org/10.2478/cmam-2003-0038**](https://doi.org/10.2478/cmam-2003-0038)
 
 <a id=Appendix></a>
 
@@ -510,17 +508,17 @@ and have the same domain as $f$.  Then for every $n\ge 1$, $g_n(x)$ is within $\
 
 _Proof:_ $g_n$, consisting of the first $n+1$ terms of $f$, is a power series with nonnegative values for $a_0, ..., a_n$, so by Lemma A1, it has a maximum at $x=1$.  The same is true for $f-g_n$, consisting of the remaining terms of $f$.  Since the latter has a maximum at $x=1$, the maximum error is $\epsilon = f(1)-g_n(1)$. &#x25a1;
 
-For a function $f(x)$ described in Lemma A1, $f(1)=a_0 1^0 + a_1 1^1 + ... = a_0 + a_1+...$, and $f$'s error behavior is described at $x=1$, so the algorithms given in Silva et al.(2025)[^59] &mdash; which apply to infinite sums &mdash; can be used to "cut off" $f$ at a certain number of terms and do so with a controlled error.
+For a function $f(x)$ described in Lemma A1, $f(1)=a_0 1^0 + a_1 1^1 + ... = a_0 + a_1+...$, and $f$'s error behavior is described at $x=1$, so the algorithms given in Silva et al.(2025)[^22] &mdash; which apply to infinite sums &mdash; can be used to "cut off" $f$ at a certain number of terms and do so with a controlled error.
 
 **Proposition B1**: Let $f(\lambda)$ map the closed unit interval to itself and be continuous and concave.  Then $W_{n,2}$ and $W_{n,3}$ (as defined in "For Certain Functions") are nonnegative on the closed unit interval.
 
 _Proof:_ For $W_{n,2}$ it's enough to prove that $B_n(f)\le f$ for every $n\ge 1$.  This is the case because of Jensen's inequality and because $f$ is concave.
 
-For $W_{n,3}$ it must also be shown that $B_n(B_n(f)(\lambda))$ is nonnegative.  For this, using only the fact that $f$ maps the closed unit interval to itself, $B_n(f)$ will have Bernstein coefficients in that interval (each of those coefficients is a value of $f$) and so will likewise map the closed unit interval to itself (Qian et al. 2011)[^42].  Thus, by induction, $B_n(B_n(f)(\lambda))$ is nonnegative.  The discussion for $W_{n,2}$ also shows that $(f - B_n(f))$ is nonnegative as well.  Thus, $W_{n,3}$ is nonnegative on the closed unit interval. &#x25a1;
+For $W_{n,3}$ it must also be shown that $B_n(B_n(f)(\lambda))$ is nonnegative.  For this, using only the fact that $f$ maps the closed unit interval to itself, $B_n(f)$ will have Bernstein coefficients in that interval (each of those coefficients is a value of $f$) and so will likewise map the closed unit interval to itself (Qian et al. 2011)[^43].  Thus, by induction, $B_n(B_n(f)(\lambda))$ is nonnegative.  The discussion for $W_{n,2}$ also shows that $(f - B_n(f))$ is nonnegative as well.  Thus, $W_{n,3}$ is nonnegative on the closed unit interval. &#x25a1;
 
 **Proposition B2**: Let $f(\lambda)$ map the closed unit interval to itself, be continuous, nowhere decreasing, and subadditive, and equal 0 at 0. Then $W_{n,2}$ is nonnegative on the closed unit interval.
 
-_Proof:_ The assumptions on $f$ imply that $B_n(f)\le 2 f$ (Li 2000)[^43], showing that $W_{n,2}$ is nonnegative on the closed unit interval.  &#x25a1;
+_Proof:_ The assumptions on $f$ imply that $B_n(f)\le 2 f$ (Li 2000)[^44], showing that $W_{n,2}$ is nonnegative on the closed unit interval.  &#x25a1;
 
 > **Note:** A subadditive function $f$ has the property that $f(a+b) \le f(a)+f(b)$ whenever $a$, $b$, and $a+b$ are in $f$'s domain.
 
@@ -539,7 +537,7 @@ In the following propositions:
 
 _Proof_: This proof is inspired by the proof technique in Tachev (2022)[^8].
 
-It is known that $L_{3,n/4}$ is a linear operator that preserves polynomials of degree 3 or less (cubic, quadratic, and linear functions, and constants), so that $L_{3,n/4}(f) = f$ whenever $f$ is a polynomial of degree 3 or less (Ditzian and Totik 1987)[^44], Butzer (1955)[^9], May (1976)[^45].  Because of this, $f$ can be replaced with $R_3(f,\lambda)$, the result of subtracting $f$'s Taylor polynomial centered at $\lambda$ from $f$ (see the section "Taylor Polynomials for 'Smooth' Functions").
+It is known that $L_{3,n/4}$ is a linear operator that preserves polynomials of degree 3 or less (cubic, quadratic, and linear functions, and constants), so that $L_{3,n/4}(f) = f$ whenever $f$ is a polynomial of degree 3 or less (Ditzian and Totik 1987)[^45], Butzer (1955)[^9], May (1976)[^46].  Because of this, $f$ can be replaced with $R_3(f,\lambda)$, the result of subtracting $f$'s Taylor polynomial centered at $\lambda$ from $f$ (see the section "Taylor Polynomials for 'Smooth' Functions").
 
 Therefore&mdash;
 
@@ -555,9 +553,9 @@ The proof of Proposition B10 shows how to prove an upper bound on the approximat
 
 $$P(f)(x) = \alpha_0 B_{n(0)}(f)(x) + \alpha_1 B_{n(1)}(f)(x) + ... + \alpha_k B_{n(k)}(f)(x)$$
 
-(where $\alpha_i$ are real numbers and $n(i)\ge 2$ is an integer), as long as $P$ preserves all polynomials of degree $r$ or less and $f$ has a Lipschitz-continuous $r$-th derivative. An example is the polynomials $T_q^{(0)}$ described in Costabile et al. (1996)[^38], citing Stoer and Bulirsch (1970)[^46].
+(where $\alpha_i$ are real numbers and $n(i)\ge 2$ is an integer), as long as $P$ preserves all polynomials of degree $r$ or less and $f$ has a Lipschitz-continuous $r$-th derivative. An example is the polynomials $T_q^{(0)}$ described in Costabile et al. (1996)[^39], citing Stoer and Bulirsch (1970)[^47].
 
-In the following table, all the bounds except the last one make use of Corollary 1 in the article "[**Notes on Approximation Theory**](https://peteroupc.github.io/approxtheory.html)" as well as the proof technique in Proposition B10 and can be shown.  The last bound comes from Jaddoa et al. (2026, Remark 12)[^47].
+In the following table, all the bounds except the last one make use of Corollary 1 in the article "[**Notes on Approximation Theory**](https://peteroupc.github.io/approxtheory.html)" as well as the proof technique in Proposition B10 and can be shown.  The last bound comes from Jaddoa et al. (2026, Remark 12)[^48].
 
 Each result in the table applies only to values of $n$ where all the numbers in the third column are integers greater than 1.
 
@@ -582,13 +580,13 @@ _Proof_: Follows from Lorentz (1963)[^13] and the well-known fact that $M_2$ is 
 
 $$\text{abs}(f-U_{n,2}(f))\le \frac{M_2}{8 n^{2}} + 5 H_2/(32 n^{1+\alpha/2}) \le ((5H_2+4M_2)/32)/n^{1+\alpha/2}.$$
 
-_Proof_: This proof is inspired by a result in Draganov (2014, Theorem 4.1)[^48].
+_Proof_: This proof is inspired by a result in Draganov (2014, Theorem 4.1)[^49].
 
 The error to be bounded can be expressed as $\text{abs}((B_n(f)-f)( B_n(f)-f ))$.  Following Corollary B10B:
 
 $$\text{abs}((B_n(f)-f)( B_n(f)-f ))\le \frac{1}{8n} \max(\text{abs}((B_n(f))^{(2)}-f^{(2)})).\tag{B10C-1}$$
 
-It thus remains to estimate the right-hand side of the bound.  A result by Knoop and Pottinger (1976)[^26], which works for every $n\ge 3$, is what is known as a _simultaneous approximation_ error bound, showing that the second derivative of the Bernstein polynomial approaches that of $f$ as $n$ increases.  Using this result:
+It thus remains to estimate the right-hand side of the bound.  A result by Knoop and Pottinger (1976)[^27], which works for every $n\ge 3$, is what is known as a _simultaneous approximation_ error bound, showing that the second derivative of the Bernstein polynomial approaches that of $f$ as $n$ increases.  Using this result:
 
 $$\text{abs}((B_n(f))^{(2)}-f^{(2)}) \le \frac{1}{n} M_2+(5/4) H_2/n^{\alpha/2},$$
 
@@ -608,13 +606,13 @@ $$\text{abs}(f-U_{n,2}(f))\le \frac{M_2+M_3}{8n^2}+9H_3/(64 n^{(3+\alpha)/2})$$
 
 $$\le \frac{9H_3+8M_2+8M_3}{64n^{(3+\alpha)/2}}.$$
 
-_Proof_: Again, the goal is to estimate the right-hand side of (B10C-1).  But this time, a different simultaneous approximation bound is employed, namely a result from Kacsó (2002)[^49], which in this case works if $n\ge\max(r+2,(r+1)r)=6$, where $r=2$. By that result:
+_Proof_: Again, the goal is to estimate the right-hand side of (B10C-1).  But this time, a different simultaneous approximation bound is employed, namely a result from Kacsó (2002)[^50], which in this case works if $n\ge\max(r+2,(r+1)r)=6$, where $r=2$. By that result:
 
 $$\text{abs}((B_n(f))^{(2)}-f^{(2)}) \le \frac{r(r-1)}{2n} M_2+\frac{r M_3}{2n}+\frac{9}{8}\omega_2(f^{(2)},1/n^{1/2})$$
 
 $$\le \frac{1}{n} M_2+M_3/n+\frac{9}{8} H_3/n^{(1+\alpha)/2},$$
 
-where $r=2$, using properties of $\omega_1$, the smallest modulus of continuity of $f^{(2)}$, and $\omega_2$, its smallest second-order modulus of continuity, given, for example, in Sevy (1991)[^7] and Johnen (1972)[^50]\: if $f^{(3)}$ is Hölder continuous and $h>0$, then $\omega_2(f^{(2)}, h)\le h\cdot\omega_1(f^{(3)}, h)\le h\cdot H_3 h^\alpha = H_3 h^{1+\alpha}$.  Therefore&mdash;
+where $r=2$, using properties of $\omega_1$, the smallest modulus of continuity of $f^{(2)}$, and $\omega_2$, its smallest second-order modulus of continuity, given, for example, in Sevy (1991)[^7] and Johnen (1972)[^51]\: if $f^{(3)}$ is Hölder continuous and $h>0$, then $\omega_2(f^{(2)}, h)\le h\cdot\omega_1(f^{(3)}, h)\le h\cdot H_3 h^\alpha = H_3 h^{1+\alpha}$.  Therefore&mdash;
 
 $$\text{abs}((B_n(f)-f)( B_n(f)-f ))\le \frac{1}{8n} \left(\frac{1}{n} M_2+M_3/n+\frac{9}{8} H_3/n^{(1+\alpha)/2}\right) \tag{**}$$
 
@@ -633,13 +631,13 @@ The following error bounds follow from results of Sevy (1991)[^7], especially th
 | Has continuous fourth derivative. | $U_{n,2}.$ | $\frac{195 M_{2}}{32 n^{2}}$ + $\frac{45 M_{2}}{8 n^{\frac{5}{2}}}$ + $\frac{377 M_{4}}{128 n^{2}}$ + $\frac{9 M_{4}}{8 n^{3}}$ + $\frac{63 M_{4}}{16 n^{\frac{5}{2}}}$. |
 | Has continuous sixth derivative. | $U_{n,3}.$ | $\frac{8775 M_{2}}{32 n^{3}}$ + $\frac{2025 M_{2}}{8 n^{\frac{7}{2}}}$ + $\frac{21489 M_{4}}{128 n^{3}}$ + $\frac{513 M_{4}}{8 n^{4}}$ + $\frac{3591 M_{4}}{16 n^{\frac{7}{2}}}$ + $\frac{16965 M_{6}}{512 n^{3}}$ + $\frac{783 M_{6}}{32 n^{4}}$ + $\frac{6801 M_{6}}{128 n^{\frac{7}{2}}}$ + $\frac{27 M_{6}}{8 n^{\frac{9}{2}}}$. |
 
-Han's (2000)[^51] so-called "multi-node expansions" transform certain operations that preserve all polynomials of degree up to $m$ to those that do so up to $m+r$.  For the Bernstein polynomials, this expansion is $H_{n,r}(\lambda)=B_n(f)(\lambda) + \sum_{j=1}^{r} \frac{r+1-j}{(r+1)(j!)}B_n((\lambda-t)^j f^{(j)}(t))(\lambda)$, where $t$ is a variable that is sampled to form the Bernstein polynomial within the sum.[^52]  In this case, the expansion is a polynomial of degree $n+r$ and preserves all polynomials of degree up to $r+1$.  Using Theorem 3 of Han's paper for the Bernstein case of $H_{n,r}$ gives...
+Han's (2000)[^52] so-called "multi-node expansions" transform certain operations that preserve all polynomials of degree up to $m$ to those that do so up to $m+r$.  For the Bernstein polynomials, this expansion is $H_{n,r}(\lambda)=B_n(f)(\lambda) + \sum_{j=1}^{r} \frac{r+1-j}{(r+1)(j!)}B_n((\lambda-t)^j f^{(j)}(t))(\lambda)$, where $t$ is a variable that is sampled to form the Bernstein polynomial within the sum.[^53]  In this case, the expansion is a polynomial of degree $n+r$ and preserves all polynomials of degree up to $r+1$.  Using Theorem 3 of Han's paper for the Bernstein case of $H_{n,r}$ gives...
 
 **Proposition B12**: Let $f(\lambda)$ have a continuous $r$-th derivative on the closed unit interval, where $r\ge 3$ is an integer.  Then, for every $n\ge 1$, $H_{n,r-2}$ is within $\frac{(r-2)!}{((r-1)!)\cdot(r!)} M_r \mu_{n,r}/n^{r/2}$ of $f$, where $\mu_{n,r}$ is as in Proposition 1 of "[**Notes on Approximation Theory**](https://peteroupc.github.io/approxtheory.html)".
 
 > **Note:** $\mu_{n,r}/n^{r/2}$ is an upper bound on the $r$-th central absolute moment of $X/n$, where $X$ is the number of heads shown, after $n$ independent tosses, by a coin with probability $\lambda$ of showing heads.  In the special case $n=1$ and $r=4$, Han proved the error bound $M_4/864$ relying on a tight bound on this moment.
 
-Another polynomial construction is given by Kirov.[^53]
+Another polynomial construction is given by Kirov.[^54]
 
 <a id=Chebyshev_Interpolants></a>
 
@@ -648,7 +646,7 @@ Another polynomial construction is given by Kirov.[^53]
 The following is a method that employs _Chebyshev interpolants_ to compute the Bernstein coefficients of a polynomial that comes within $\epsilon$ of $f(\lambda)$, as long as $f$ meets certain conditions.  Because the method introduces a trigonometric function (the cosine function), it appears here in the appendix and it runs too slowly for real-time or "online" use; rather, this method is more suitable for pregenerating ("offline") the approximate version of a function known in advance.
 
 - $f$ must be continuous on the interval $[a, b]$ and must have an $r$-th derivative of _bounded variation_, as described later.
-- Suppose $f$'s domain is the interval $[a, b]$.  Then the _Chebyshev interpolant_ of degree $n$ of $f$ (Wang 2023)[^54], (Trefethen 2013)[^55] is&mdash;
+- Suppose $f$'s domain is the interval $[a, b]$.  Then the _Chebyshev interpolant_ of degree $n$ of $f$ (Wang 2023)[^55], (Trefethen 2013)[^56] is&mdash;
 
     $$p(\lambda)=\sum_{k=0}^n c_k T_k(2\frac{\lambda-a}{b-a}-1),$$
 
@@ -658,17 +656,17 @@ The following is a method that employs _Chebyshev interpolants_ to compute the B
     - $\gamma(j,n) = a+(b-a)(\cos(j\pi/n)+1)/2$,
     - $\sigma(k,n)$ is 1/2 if $k$ is 0 or $n$, and 1 otherwise, and
     - $T_k(x)$ is the $k$-th [**Chebyshev polynomial of the first kind**](https://mathworld.wolfram.com/ChebyshevPolynomialoftheFirstKind.html) (`chebyshevt(k,x)` in the SymPy computer algebra library).
-- Let $r\ge 1$ and $n\gt r$ be integers. If $f$ is defined on the interval $[a, b]$, has a Lipschitz-continuous $(r-1)$-th derivative, and has an $r$-th derivative of _bounded variation_, then the degree-$n$ Chebyshev interpolant of $f$ is within $\left(\frac{(b-a)}{2}\right)^r\frac{4V}{\pi r(n-r)^r}$ of $f$, where $V$ is the $r$-th derivative's _total variation_ or greater.  This relies on a theorem in chapter 7 of Trefethen (2013)[^55] as well as a statement in note 1 at the end of this section.
+- Let $r\ge 1$ and $n\gt r$ be integers. If $f$ is defined on the interval $[a, b]$, has a Lipschitz-continuous $(r-1)$-th derivative, and has an $r$-th derivative of _bounded variation_, then the degree-$n$ Chebyshev interpolant of $f$ is within $\left(\frac{(b-a)}{2}\right)^r\frac{4V}{\pi r(n-r)^r}$ of $f$, where $V$ is the $r$-th derivative's _total variation_ or greater.  This relies on a theorem in chapter 7 of Trefethen (2013)[^56] as well as a statement in note 1 at the end of this section.
     - If the $r$-th derivative is nowhere decreasing or nowhere increasing on the interval $[a, b]$, then $V$ can equal abs($f(b)-f(a)$).
-    - If the $r$-th derivative is Lipschitz continuous with Lipschitz constant $M$ or less, then $V$ can equal $M\cdot(b-a)$ (Kannan and Kreuger 1996)[^56].
+    - If the $r$-th derivative is Lipschitz continuous with Lipschitz constant $M$ or less, then $V$ can equal $M\cdot(b-a)$ (Kannan and Kreuger 1996)[^57].
     - The required degree is thus $n=\text{ceil}(r+\frac{(b-a)}{2}(4V/(\pi r\epsilon))^{1/r})$ &le; $\text{ceil}(r+\frac{(b-a)}{2}(1.2733 V/(r\epsilon))^{1/r})$, where $\epsilon>0$ is the desired error tolerance.
-- If $f$ is so "smooth" to be _analytic_ (see note 4 below) at every point in the interval $[a, b]$, a better error bound is possible, but describing it requires ideas from complex analysis that are too advanced for this article.  See chapter 8 of Trefethen (2013)[^55].
+- If $f$ is so "smooth" to be _analytic_ (see note 4 below) at every point in the interval $[a, b]$, a better error bound is possible, but describing it requires ideas from complex analysis that are too advanced for this article.  See chapter 8 of Trefethen (2013)[^56].
 
 -------------
 
 1. Compute the required degree $n$ as given earlier, with error tolerance $\epsilon/2$.
 2. Compute the values $c_k$ as given earlier, which relate to $f$'s Chebyshev interpolant of degree $n$.  There will be $n$ plus one of these values, labeled $c_0, ..., c_n$.
-3. Compute the (_n_+1)&times;(_n_+1) matrix $M$ described in Theorem 1 of Rababah (2003)[^57].
+3. Compute the (_n_+1)&times;(_n_+1) matrix $M$ described in Theorem 1 of Rababah (2003)[^58].
 4. Multiply the matrix by the transposed vector of values $(c_0, ..., c_n)$ to get the polynomial's Bernstein coefficients $b_0, ..., b_n$.  (Transposing means turning columns to rows and vice versa.)
 5. (Rounding.) For each $i$, replace the Bernstein coefficient $b_i$ with $\text{floor}(b_i / (\epsilon/2) + 1/2) \cdot (\epsilon/2)$.
 6. Return the Bernstein coefficients $b_0, ..., b_n$.

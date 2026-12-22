@@ -2283,7 +2283,7 @@ The following are some additional articles I have written on the topic of random
 
 [^6]: Keane,  M.  S.,  and  O'Brien,  G.  L., "A Bernoulli factory", _ACM Transactions on Modeling and Computer Simulation_ 4(2), 1994. [**https://doi.org/10.1145/175007.175019**](https://doi.org/10.1145/175007.175019)
 
-[^7]: Flajolet, Philippe, Pelletier, Maryse, Soria, Michèle, "On Buffon Machines and Numbers", Proceedings of the 2011 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA), p. 172–183, 2011. [https://doi.org/10.1137/1.9781611973082.15](https://doi.org/10.1137/1.9781611973082.15) Also in arXiv:0906.5560  [math.PR], 2010.
+[^7]: Flajolet, Philippe, Pelletier, Maryse, Soria, Michèle, "On Buffon Machines and Numbers", Proceedings of the 2011 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA), p. 172–183, 2011. [**https://doi.org/10.1137/1.9781611973082.15**](https://doi.org/10.1137/1.9781611973082.15) Also in arXiv:0906.5560  [math.PR], 2010.
 
 [^8]: Pedersen, K., "[**Reconditioning your quantile function**](https://arxiv.org/abs/1704.07949)", arXiv:1704.07949 [stat.CO], 2018.
 
@@ -2311,7 +2311,7 @@ The following are some additional articles I have written on the topic of random
 
 [^20]: Goubault-Larrecq, Jean, Xiaodong Jia, and Clément Théron. "[**A Domain-Theoretic Approach to Statistical Programming Languages**](https://arxiv.org/abs/2106.16190)", arXiv:2106.16190 (2021) (especially sec. 12.3).
 
-[^21]: Brassard, G., Devroye, L., Gravel, C., "Remote Sampling with Applications to General Entanglement Simulation"*, _Entropy_ 2019(21)(92), [https://doi.org/10.3390/e21010092](https://doi.org/10.3390/e21010092)
+[^21]: Brassard, G., Devroye, L., Gravel, C., "Remote Sampling with Applications to General Entanglement Simulation"*, _Entropy_ 2019(21)(92), [**https://doi.org/10.3390/e21010092**](https://doi.org/10.3390/e21010092)
 
 [^22]: Note that _ak_ &times; _&beta;_<sup>&minus;(_i_ + 1)</sup> is not just within _&beta;_<sup>&minus;(_i_ + 1)</sup> of its "true" result's absolute value, but also not more than that value.  Hence _ak_ >= _bk_ + 1 rather than _ak_ >= _bk_ + 2.
 

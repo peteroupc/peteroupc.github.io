@@ -9,21 +9,21 @@
 <p>This page concerns ways to go about remaking traditional user interface icons, which have the form of images (rectangular arrays of samples called <em>pixels</em>), as vector graphics (or geometric models), a process sometimes called <em>image vectorization</em>.  The icons concerned here tend to have the following properties: <sup id="fnref:1"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup></p>
 
 <ul>
-  <li>The icon’s dimensions are usually 32 × 32, but can range from 15 × 15 to 64 × 64.</li>
-  <li>The icon is drawn in a limited color palette (no more than 32 colors), ordinarily 16 colors or fewer.</li>
-  <li>The icon may have transparent pixels, but no semitransparent (translucent) pixels.</li>
+  <li>Each icon’s dimensions are usually 32 × 32, but can range from 15 × 15 to 64 × 64.</li>
+  <li>The icons are drawn in a limited color palette: no more than 32 colors, and ordinarily 16 colors or fewer.</li>
+  <li>The icons may have transparent pixels, but no semitransparent (translucent) pixels.</li>
 </ul>
 
 <p>The output should be a vector graphic with the following properties:</p>
 
 <ul>
-  <li>A point-sampled version of the vector graphic (without antialiasing or scaling) should closely match the input image.</li>
+  <li>A point-sampled version of the vector graphic (without antialiasing or scaling) closely matches the input image.</li>
   <li>The graphic is reasonably scalable, with horizontal and vertical scaling factors each from 50% through 300%.   The low end is given to accommodate displays with nonsquare pixel spacing; the high end, displays with dense pixel spacing.</li>
-  <li>Simple outlines, in a single color, of line segments and curves should be rendered as line or curve commands.</li>
-  <li>Simple polygons of a single color in the input image should be rendered as such in the vector graphic.</li>
-  <li>Size blowup compared to the image should be reasonable (for example, no more than a 2-times blowup on average).  Notably, if the input image depicts a single-color polygon, the vector graphic should be a single-color polygon which often consumes less memory than the image.</li>
-  <li>Optional: Contours recognized as arcs, ellipses, or circles should be rendered as such.</li>
-  <li>Optional: The algorithm should recognize half-tone dithered areas as single-color areas.</li>
+  <li>Simple outlines, in a single color, of line segments and curves are rendered as line or curve commands.</li>
+  <li>Simple polygons of a single color in the input image are rendered as such in the vector graphic.</li>
+  <li>Data-size blowup compared to the image is reasonable (for example, no more than a 2-times blowup on average).  In particular, if the input image depicts a single-color polygon, the vector graphic is a single-color polygon which often consumes less memory than the image.</li>
+  <li>Optional: Contours recognized as arcs, ellipses, or circles are rendered as such.</li>
+  <li>Optional: The algorithm recognizes half-tone dithered areas as single-color areas.</li>
 </ul>
 
 <p>In addition, the algorithm:</p>
