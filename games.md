@@ -104,22 +104,22 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 [^1]: _MDK2_, _Soldier of Fortune_, and _Giants: Citizen Kabuto_ are PC games released in 2000 and so are outside this specification's scope.
 
-[^2]: Source: Microsoft Knowledge Base article Q174850, "Age of Empires: Minimum System Requirements".
+[^2]: Source: Microsoft Knowledge Base article Q153267, "Deadly Tide Trial Version: Minimum Requirements for Windows".
 
-[^3]: Source: Microsoft Knowledge Base article Q269762, "MSB Mars: Minimum System Requirements for Windows".
+[^3]: Source: Microsoft Knowledge Base article Q174850, "Age of Empires: Minimum System Requirements".
 
-[^4]: Source: Microsoft Knowledge Base article Q157374, "Soccer: System Requirements".
+[^4]: Source: Microsoft Knowledge Base article Q269762, "MSB Mars: Minimum System Requirements for Windows".
 
-[^5]: A benchmark of _Quake III Arena_ averaged about 3,250 and topped out at about 6,970 triangles per frame after back-face culling, at screen resolution 640 &times; 480. Antochi, Iosif, et al. "3D Graphics Benchmarks for Low-Power Architectures." 14th Annual Workshop on Circuits, Systems and Signal Processing. 2003; Antochi, Iosif, et al., "GraalBench: a 3D graphics benchmark suite for mobile phones", _ACM SIGPLAN Notices_ 39(7), 2004.
+[^5]: Source: Microsoft Knowledge Base article Q157374, "Soccer: System Requirements".
 
-[^6]: _Test Drive Le Mans_ for Dreamcast came out in 2000 and is thus outside this specification's scope.
+[^6]: A benchmark of _Quake III Arena_ averaged about 3,250 and topped out at about 6,970 triangles per frame after back-face culling, at screen resolution 640 &times; 480. Antochi, Iosif, et al. "3D Graphics Benchmarks for Low-Power Architectures." 14th Annual Workshop on Circuits, Systems and Signal Processing. 2003; Antochi, Iosif, et al., "GraalBench: a 3D graphics benchmark suite for mobile phones", _ACM SIGPLAN Notices_ 39(7), 2004.
 
-[^7]: Suspected to have more than 20,000 triangles per frame, a performance level beyond the scope of this specification.
+[^7]: _Test Drive Le Mans_ for Dreamcast came out in 2000 and is thus outside this specification's scope.
 
-[^8]: Dreamcast games generally target 60 frames per second and a screen resolution of 640 &times; 480.
+[^8]: Suspected to have more than 20,000 triangles per frame, a performance level beyond the scope of this specification.
 
-[^9]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.<br>(3) The game engine for _SpecOps: Rangers Lead the Way_ (1998) targeted 10,000 triangles per frame ([**"Postmortem: Zombie's _SpecOps: Rangers Lead the Way_"**](https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-), Jan. 31, 2000).  So did _Quake III Arena_ (1999) (John Carmack .plan, Sep. 2, 1999).
+[^9]: Dreamcast games generally target 60 frames per second and a screen resolution of 640 &times; 480.
 
-[^10]: The system requirements of games for home computers (including system memory and video memory requirements) offer approximations to statements like this, but they are not perfect.  Indeed, a game might use less memory than the operating system's minimum requirements, such as Windows 98's system memory requirement of 16 million bytes.
+[^10]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.<br>(3) The game engine for _SpecOps: Rangers Lead the Way_ (1998) targeted 10,000 triangles per frame ([**"Postmortem: Zombie's _SpecOps: Rangers Lead the Way_"**](https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-), Jan. 31, 2000).  So did _Quake III Arena_ (1999) (John Carmack .plan, Sep. 2, 1999).
 
 [^11]: No note text yet.
