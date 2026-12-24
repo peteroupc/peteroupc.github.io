@@ -69,6 +69,7 @@ In the articles above, I put an emphasis on random variate generation that:
 * [**Traditional User-Interface Graphics**](https://peteroupc.github.io/classic-wallpaper/docs/uielements.html)
 * [**Color Palettes for Classic-Style Graphics Projects**](https://peteroupc.github.io/classic-wallpaper/docs/palettes.html)
 * [**Converting Images to Vector Graphics**](https://peteroupc.github.io/classic-wallpaper/docs/pixeltovector.html)
+* [**Graphics Performance of Classic Video Games**](https://peteroupc.github.io/games.html)
 
 **Other Articles on Mathematics and Programming**
 

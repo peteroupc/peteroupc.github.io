@@ -223,7 +223,7 @@ Video games and other software programs released in 2000 or later are out of sco
 - Video games released before 2010 for the Nintendo DS or the Game Boy Advance.
 - Video games released before 2007 for personal digital assistants, graphical calculators, learning toys, and mobile phones that do not exceed the performance of consumer PCs released before 2000.  See example 2 later in this section.
 
-NVIDIA GeForce 256 (late 1999) is out of scope.  Some arcade machines, such as SEGA Model 3 (1996) and SEGA NAOMI (1998), may have 3-D features beyond what is "classic" here.  Video games released in 1998 or 1999 for Dreamcast (1998) are borderline cases; they are at most barely within the spirit of this challenge. The games _Quake III Arena_ and _Falcon 4.0_ can be considered an upper limit to what is considered "classic graphics" in this specification.  See "[**Seeking Comments**](https://peteroupc.github.io/graphics.html#Seeking_Comments)", later.
+NVIDIA GeForce 256 (late 1999) is out of scope.  Some arcade machines, such as SEGA Model 3 (1996) and SEGA NAOMI (1998), may have 3-D features beyond what is "classic" here.  Video games released in 1998 or 1999 for Dreamcast (1998) are borderline cases; they are at most barely within the spirit of this challenge. The games _Quake III Arena_ and _Falcon 4.0_ can be considered an upper limit to what is considered "classic graphics" in this specification.  See "[**Graphics Performance of Classic Video Games**](https://peteroupc.github.io/games.html)".
 
 > **Examples:**
 >
@@ -424,43 +424,9 @@ This specification assumes those effects are not in place.  A game is allowed to
 
 As with the rest of this open-source article, [**comments on this specification**](https://www.reddit.com/r/retrogamedev/comments/1rl36fo/) are welcome.  But most useful would be comments that improve or refine the specification to fit the graphical abilities of pre-2000 video games.
 
-Currently, information on the system requirements of video games within the [**scope of the specification**](#Classic_Graphics_in_Scope) (including games from 1996 through 1999) is hard to find and scattered across many documents.  To perform a comparative analysis of in-scope video games, a one-stop listing of system requirements for such games is sought.  For each such game, this should include information on:
+Currently, information on the system requirements of video games within the [**scope of the specification**](#Classic_Graphics_in_Scope) (including games from 1996 through 1999) is hard to find and scattered across many documents.  To perform a comparative analysis of in-scope video games, a [**one-stop listing of system requirements**](https://peteroupc.github.io/games.html) for such games is sought.  Among other things, information for each game on **processor speed, system memory, swap file space, video card, video memory, and screen resolutions** and measurements on **number of polygons or sprites per frame and memory usage** is sought.  For more information on this effort, see "[**Graphics Requirements for Classic Video Games**](https://peteroupc.github.io/games.html)".
 
-- The minimum and recommended **processor speed, system memory, video card, video memory, and number of simultaneous colors**.
-- Supported **screen resolutions** up to 640 &times; 480, and whether resolutions higher than 640 &times; 480 are supported.
-- Supported [**2-D graphics features**](https://peteroupc.github.io/graphicsapi.html#2_D_Graphics) [^87] and **3-D graphics features**[^88].
-- _Measurements_ of the **number of polygons per frame**, **sprites per frame**, **frame rate**, and **memory usage** actually achieved in normal gameplay.
-- The **release year** of the game.
-
-By contrast, information on storage space (except swap file space), sound, and input support is not useful for the specification.
-
-Among other in-scope video games, the following 3-D video games are prioritized for that listing:
-
-- For Windows:[^89]
-    - 1997: _Actua Soccer 2_, _LEGO Island_, _Quake_ (GLQuake).
-    - 1998: _Falcon 4.0_, _The Elder Scrolls Adventures: Redguard_, _Adrenix_, _Carmageddon II: Carpocalypse Now_, _CyberStorm 2_, _Enemy Infestation_, _Glover_, _Jane's F-15_, _SpecOps: Rangers Lead the Way_, _Unreal_.
-    - 1999: _Quake III Arena_, _Omikron_, _Nocturne_, _Biosys_, _MechCommander Gold_, _Unreal Tournament_. Of these, _Quake III Arena_ [**required DirectX 7 and at least 64 million bytes of memory**](https://www.dosdays.co.uk/topics/early_3d_games.php).
-- For Mac OS: _Weekend Warrior_ (1997), _Nanosaur_ (1998), _Bugdom_ (1999).
-- The following games are suspected to show more than 20,000 triangles per frame, a performance level beyond this specification's scope:
-    - _The Lost World: Jurassic Park_ (1997) for SEGA Model 3.
-    - _Emergency Call Ambulance_ and _L.A. Machine Guns_ for Model 3.
-    - _Brave Firefighters_ (1999), an arcade game.
-    - _Soul Calibur_ (1999) and _Dead or Alive 2_ for Dreamcast.[^90]
-
-Also prioritized are the following PC games before 2000, which, according to PCGamingWiki, required screen resolutions larger than 640 &times; 480, and most of them are 2-D games: _Timon & Pumbaa's Jungle Games_ (1995); _Tequila & Boom Boom_ (1995); _Romance of the Three Kingdoms IV: Wall of Fire_ (1995/1996);  _Links LS: 1998 Edition_ (1997); _Emergency: Fighters for Life_ (1998); _Championship Manager: Season 99/00_ (1999); _Heroes of Might and Magic III_ (1999); _Alien Nations_ (1999); _Pizza Syndicate_/_Fast Food Tycoon_ (1999); _Age of Empires II: The Age of Kings_ (1999).
-
-> **Notes:**
->
-> 1. A listing like the one this section seeks can answer many useful questions about in-scope video games, such as: "Game X shows up to Y polygons per frame at screen resolution W \[and Z frames per second\]";[^91] "Game X shows no more than [16 or 256] simultaneous colors"; "Game X's scenes feature texture mapping of most polygons"; "Game X uses Y bytes of system memory while running on Windows 98".[^92]; "Game X shows up to Y sprites at a time [at screen resolution Z]".
-> 2. Statements about typical computers or video games before 2000 are also of interest, such as: "In year X, Y% of PC users used screen resolution Z/had 3D video cards/employed a 256-color display mode"; "In year X, Y% of played video games were real-time 3-D/were played on so-and-so platform (for example, arcade, game console Z, PC)".
-> 3. By contrast, statements like the following don't relate to specific games' performance and are not useful for the specification: "Game console/video card X can process up to Y [**triangles per second**](https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/triangles-per-second-performance-metric-or-chocolate-teapot)/polygons per frame/pixels per second"; "Game X renders Y triangles per second", without stating the frame rate or the screen resolution; "Game X issues Y draw calls per frame", since a single draw call can draw one triangle or tens of thousands; "Character models in game X average Y triangles".
->
-> **Examples:** The following are examples of the kind of statements desired:
->
-> - _Actua Soccer_ (_VR Soccer '96_) (1995) [**averaged 776 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/asoccer_stats/) at 640 &times; 480 resolution.
-> - _Terminal Velocity_ (1995) [**averaged 498 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/tv_stats/) at 640 &times; 480 resolution.
-> - A benchmark of _Quake III Arena_ averaged about 3,250 and topped out at about 6,970 triangles per frame after back-face culling, at screen resolution 640 &times; 480 (Antochi et al. 2003)[^93], (Antochi et al. 2004)[^94].
-> - The game _Star Wars Racer_ (1999) [**targeted a limit of 3000 polygons per frame**](https://x.com/jonk1969/status/1636183310203498496) as well as texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache.
+For 3-D games in scope, statements like the following are useful: "Game X shows up to Y polygons per frame at screen resolution W \[and Z frames per second\]".
 
 <a id=Further_Reading></a>
 
@@ -547,7 +513,7 @@ Write an open-source and detailed guide on using free-of-cost software to produc
 
 ### Guide for creating 3-D models in the pre-2000 style
 
-Develop a guide for creating 3-D models for use in modern video games that follow the [**specification**](#Graphics_Challenge_for_Classic_Style_Games) given earlier on classic (pre-2000) 3-D graphics, in a similar vein to "[**Game-Ready 3D Models: Requirements, Creation, and Export**](https://threedium.io/3d-model/game-ready)" [^95].  Notably, no shader-based techniques should be required for any such models, and advice should apply to models for a game just as though the game were developed in 1999 (or an earlier year) rather than today, but the use of modern creation tools is allowed. (For example, instead of normal, roughness, or ambient-occlusion maps, late-1990s 3-D game models typically employed light maps and bump maps, and such models were generally much coarser than today's models.)
+Develop a guide for creating 3-D models for use in modern video games that follow the [**specification**](#Graphics_Challenge_for_Classic_Style_Games) given earlier on classic (pre-2000) 3-D graphics, in a similar vein to "[**Game-Ready 3D Models: Requirements, Creation, and Export**](https://threedium.io/3d-model/game-ready)" [^87].  Notably, no shader-based techniques should be required for any such models, and advice should apply to models for a game just as though the game were developed in 1999 (or an earlier year) rather than today, but the use of modern creation tools is allowed. (For example, instead of normal, roughness, or ambient-occlusion maps, late-1990s 3-D game models typically employed light maps and bump maps, and such models were generally much coarser than today's models.)
 
 <a id=Book_form_tutorial_on_pre_2000_computer_graphics_programming></a>
 
@@ -664,7 +630,7 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 
 [^34]: This is the performance level targeted for the MS-DOS version of the "[**CyberVGA**](https://expfunction.itch.io/cybervga)" engine by Burak Yazar.
 
-[^35]: Moreover, PC games before 2000 that required screen resolutions larger than 640 &times; 480 are rare (see "Seeking Comments").
+[^35]: Moreover, PC games before 2000 that required screen resolutions larger than 640 &times; 480 are rare (see "[**Graphics Performance of Classic Video Games**](https://peteroupc.github.io/games.html)").
 
 [^36]: In addition to the screen resolutions shown here, there are modern games that employ low screen image sizes with the same 16:9 aspect ratio as high-definition displays.  These include 640 &times; 360 (_Blasphemous_ [2019]); 400 &times; 225 (_Unsighted_); 480 &times; 270 (_Enter the Gungeon_); 320 &times; 180 (_Celeste_).<br>Information about game consoles' screen resolution can be found in Rodrigo Copetti's "Architecture of Consoles" series.
 
@@ -768,20 +734,4 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 
 [^86]: "Typical PCs in 1998", [**https://www.dosdays.co.uk/topics/1998.php**](https://www.dosdays.co.uk/topics/1998.php).
 
-[^87]: These features include 2-D rotations of sprites; filling ellipses with a single color; flood filling; antialiasing of lines and shapes; translucent alpha blending; and translucent sprites.  For other 2-D graphics features, see the [**2-D graphics section**](https://peteroupc.github.io/graphicsapi.html#2_D_Graphics) in the page on lean programming interfaces.
-
-[^88]: These features include Gouraud shading; bump mapping; edge antialiasing; alpha blending; texture mapping of most polygons in a scene; and MIP mapping.  For other 3-D graphics features, see the specification.
-
-[^89]: _MDK2_, _Soldier of Fortune_, and _Giants: Citizen Kabuto_ are PC games released in 2000 and so are outside this specification's scope.
-
-[^90]: _Test Drive Le Mans_ for Dreamcast came out in 2000 and is thus outside this specification's scope.
-
-[^91]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.<br>(3) The game engine for _SpecOps: Rangers Lead the Way_ (1998) targeted 10,000 triangles per frame ([**"Postmortem: Zombie's _SpecOps: Rangers Lead the Way_"**](https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-), Jan. 31, 2000).  So did _Quake III Arena_ (1999) (John Carmack .plan, Sep. 2, 1999).
-
-[^92]: The system requirements of games for home computers (including system memory and video memory requirements) offer approximations to statements like this, but they are not perfect.  Indeed, a game might use less memory than the operating system's minimum requirements, such as Windows 98's system memory requirement of 16 million bytes.
-
-[^93]: Antochi, Iosif, et al. "3D Graphics Benchmarks for Low-Power Architectures." 14th Annual Workshop on Circuits, Systems and Signal Processing. 2003.
-
-[^94]: Antochi, Iosif, et al., "GraalBench: a 3D graphics benchmark suite for mobile phones", _ACM SIGPLAN Notices_ 39(7), 2004.
-
-[^95]: The "Game-Ready 3D Models" guide was designed for high-system-resource games from 2024 or so, but appears to have been generated by artificial-intelligence tools, which are not allowed for this project.
+[^87]: The "Game-Ready 3D Models" guide was designed for high-system-resource games from 2024 or so, but appears to have been generated by artificial-intelligence tools, which are not allowed for this project.
