@@ -363,7 +363,11 @@
 <p>In the preceding table:</p>
 
 <ul>
-  <li>The columns from “Processor Speed” to “Colors” show the minimum system requirements given in the game’s documentation unless specified otherwise.</li>
+  <li>The columns from “Processor Speed” to “Colors” show the minimum system requirements given in the game’s documentation unless specified otherwise.
+    <ul>
+      <li>Note that a game might use less memory than the operating system’s minimum requirements, such as Windows 98’s system memory requirement of 16 million bytes.</li>
+    </ul>
+  </li>
   <li>The column “Graphics features” gives information on known 2-D and 3-D graphics features employed by the game.
     <ul>
       <li>2-D features include 2-D rotations of sprites; filling ellipses with a single color; flood filling; antialiasing of lines and shapes; translucent alpha blending; and translucent sprites.  For others, see the <a href="https://peteroupc.github.io/graphicsapi.html#2_D_Graphics"><strong>2-D graphics section</strong></a> in the page on lean programming interfaces.</li>
@@ -380,11 +384,55 @@
   <li><em>NT</em> means Windows NT 4.0 unless specified otherwise.</li>
 </ul>
 
+<p>Many small video games for PCs have no special system requirements beyond the operating system’s.  The following are minimum requirements for certain operating systems.  The notation “X + Y KB” means ‘X KB of conventional memory and Y KB of extended memory’.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Operating System</th>
+      <th>Processor</th>
+      <th>System Memory</th>
+      <th>Video Card</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Windows 3.0<sup id="fnref:7"><a href="#fn:7" class="footnote" rel="footnote" role="doc-noteref">7</a></sup></td>
+      <td>no minimum</td>
+      <td>640 + 256 KB</td>
+      <td>“Graphics adapter card” (such as EGA, CGA, VGA, 8514, or Hercules Graphics Card)</td>
+      <td>Was 512 + 0 KB system memory in version 2.11</td>
+    </tr>
+    <tr>
+      <td>Windows 3.1 and 3.11<sup id="fnref:7:1"><a href="#fn:7" class="footnote" rel="footnote" role="doc-noteref">7</a></sup></td>
+      <td>286 processor (386 recommended)</td>
+      <td>640 + 256 KB</td>
+      <td>EGA, VGA, 8514, Hercules Graphics Card, or compatible</td>
+      <td>Recommended system memory: 640 + 1024 KB, or 640 + 2048 KB on 386 processor</td>
+    </tr>
+    <tr>
+      <td>Windows 95<sup id="fnref:8"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup></td>
+      <td>386DX (in general), 20 MHz</td>
+      <td>4 MB (8 MB recommended)</td>
+      <td>VGA (“super VGA” recommended)</td>
+      <td>As “general guideline”, swap space should be enough so that total memory is 14 MB or more.</td>
+    </tr>
+    <tr>
+      <td>Windows 98<sup id="fnref:9"><a href="#fn:9" class="footnote" rel="footnote" role="doc-noteref">9</a></sup></td>
+      <td>486DX (in general), 66 MHz (Pentium processor recommended)</td>
+      <td>16 MB</td>
+      <td>16-color VGA (“super VGA” with 16- or 24-bit color recommended)</td>
+      <td>Swap space needed not specified.</td>
+    </tr>
+  </tbody>
+</table>
+
 <p><a id="Video_Games_for_Other_Platforms"></a></p>
 
 <h2 id="video-games-for-other-platforms">Video Games for Other Platforms</h2>
 
-<p>The following are in-scope games for platforms other than MS-DOS and Windows.<sup id="fnref:7"><a href="#fn:7" class="footnote" rel="footnote" role="doc-noteref">7</a></sup>  It is requested to help fill in the “Measurements” column.</p>
+<p>The following are in-scope games for platforms other than MS-DOS and Windows.<sup id="fnref:10"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>  It is requested to help fill in the “Measurements” column.</p>
 
 <table>
   <thead>
@@ -400,37 +448,37 @@
       <td><em>The Lost World: Jurassic Park</em></td>
       <td>1997</td>
       <td>SEGA Model 3</td>
-      <td>Not measured<sup id="fnref:8"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup></td>
+      <td>Not measured<sup id="fnref:11"><a href="#fn:11" class="footnote" rel="footnote" role="doc-noteref">11</a></sup></td>
     </tr>
     <tr>
       <td><em>Emergency Call Ambulance</em></td>
       <td>n.s.</td>
       <td>SEGA Model 3</td>
-      <td>Not measured<sup id="fnref:8:1"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup></td>
+      <td>Not measured<sup id="fnref:11:1"><a href="#fn:11" class="footnote" rel="footnote" role="doc-noteref">11</a></sup></td>
     </tr>
     <tr>
       <td><em>L.A. Machine Guns</em></td>
       <td>n.s.</td>
       <td>SEGA Model 3</td>
-      <td>Not measured<sup id="fnref:8:2"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup></td>
+      <td>Not measured<sup id="fnref:11:2"><a href="#fn:11" class="footnote" rel="footnote" role="doc-noteref">11</a></sup></td>
     </tr>
     <tr>
       <td><em>Brave Firefighters</em></td>
       <td>1999</td>
       <td>Arcade</td>
-      <td>Not measured<sup id="fnref:8:3"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup></td>
+      <td>Not measured<sup id="fnref:11:3"><a href="#fn:11" class="footnote" rel="footnote" role="doc-noteref">11</a></sup></td>
     </tr>
     <tr>
       <td><em>Soul Calibur</em></td>
       <td>1999</td>
-      <td>Dreamcast<sup id="fnref:9"><a href="#fn:9" class="footnote" rel="footnote" role="doc-noteref">9</a></sup></td>
-      <td>Not measured<sup id="fnref:8:4"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup></td>
+      <td>Dreamcast<sup id="fnref:12"><a href="#fn:12" class="footnote" rel="footnote" role="doc-noteref">12</a></sup></td>
+      <td>Not measured<sup id="fnref:11:4"><a href="#fn:11" class="footnote" rel="footnote" role="doc-noteref">11</a></sup></td>
     </tr>
     <tr>
       <td><em>Dead or Alive 2</em></td>
       <td>n.s.</td>
       <td>Dreamcast</td>
-      <td>Not measured<sup id="fnref:8:5"><a href="#fn:8" class="footnote" rel="footnote" role="doc-noteref">8</a></sup></td>
+      <td>Not measured<sup id="fnref:11:5"><a href="#fn:11" class="footnote" rel="footnote" role="doc-noteref">11</a></sup></td>
     </tr>
     <tr>
       <td><em>Weekend Warrior</em></td>
@@ -449,6 +497,12 @@
       <td>1999</td>
       <td>Mac OS (QuickDraw 3D)</td>
       <td>Not measured</td>
+    </tr>
+    <tr>
+      <td><em>Star Wars Racer</em></td>
+      <td>1999</td>
+      <td>Nintendo 64</td>
+      <td>Targeted 3000 polygons/frame<sup id="fnref:13"><a href="#fn:13" class="footnote" rel="footnote" role="doc-noteref">13</a></sup></td>
     </tr>
   </tbody>
 </table>
@@ -476,7 +530,7 @@
   <p><strong>Notes:</strong></p>
 
   <ol>
-    <li>With many entries, this listing can answer many useful questions about in-scope video games, such as: “Game X shows up to Y polygons per frame at screen resolution W [and Z frames per second]”;<sup id="fnref:10"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup> “Game X shows no more than [16 or 256] simultaneous colors”; “Game X’s scenes feature texture mapping of most polygons”; “Game X uses Y bytes of system memory while running on Windows 98”.<sup id="fnref:11"><a href="#fn:11" class="footnote" rel="footnote" role="doc-noteref">11</a></sup>; “Game X shows up to Y sprites at a time [at screen resolution Z]”.</li>
+    <li>With many entries, this listing can answer many useful questions about in-scope video games, such as: “Game X shows up to Y polygons per frame at screen resolution W [and Z frames per second]”;<sup id="fnref:14"><a href="#fn:14" class="footnote" rel="footnote" role="doc-noteref">14</a></sup> “Game X shows no more than [16 or 256] simultaneous colors”; “Game X’s scenes feature texture mapping of most polygons”; “Game X uses Y bytes of system memory while running on Windows 98”; “Game X shows up to Y sprites at a time [at screen resolution Z]”.</li>
     <li>Statements about typical computers or video games before 2000 are also of interest, such as: “In year X, Y% of PC users used screen resolution Z/had 3D video cards/employed a 256-color display mode”; “In year X, Y% of played video games were real-time 3-D/were played on so-and-so platform (for example, arcade, game console Z, PC)”.</li>
     <li>By contrast, statements like the following don’t relate to specific games’ performance and are not useful for the specification: “Game console/video card X can process up to Y <a href="https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/triangles-per-second-performance-metric-or-chocolate-teapot"><strong>triangles per second</strong></a>/polygons per frame/pixels per second”; “Game X renders Y triangles per second”, without stating the frame rate or the screen resolution; “Game X issues Y draw calls per frame”, since a single draw call can draw one triangle or tens of thousands; “Character models in game X average Y triangles”.</li>
   </ol>
@@ -486,7 +540,6 @@
   <ul>
     <li><em>Actua Soccer</em> (<em>VR Soccer ‘96</em>) (1995) <a href="http://www-graphics.stanford.edu/~bjohanso/asoccer_stats/"><strong>averaged 776 triangles per frame</strong></a> at 640 × 480 resolution.</li>
     <li><em>Terminal Velocity</em> (1995) <a href="http://www-graphics.stanford.edu/~bjohanso/tv_stats/"><strong>averaged 498 triangles per frame</strong></a> at 640 × 480 resolution.</li>
-    <li>The game <em>Star Wars Racer</em> (1999) <a href="https://x.com/jonk1969/status/1636183310203498496"><strong>targeted a limit of 3000 polygons per frame</strong></a> as well as texture sizes that appeared to respect the Nintendo 64’s 4096-byte texture cache.</li>
   </ul>
 </blockquote>
 
@@ -515,19 +568,28 @@
       <p>A benchmark of <em>Quake III Arena</em> averaged about 3,250 and topped out at about 6,970 triangles per frame after back-face culling, at screen resolution 640 × 480. Antochi, Iosif, et al. “3D Graphics Benchmarks for Low-Power Architectures.” 14th Annual Workshop on Circuits, Systems and Signal Processing. 2003; Antochi, Iosif, et al., “GraalBench: a 3D graphics benchmark suite for mobile phones”, <em>ACM SIGPLAN Notices</em> 39(7), 2004. <a href="#fnref:6" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:7">
-      <p><em>Test Drive Le Mans</em> for Dreamcast came out in 2000 and is thus outside this specification’s scope. <a href="#fnref:7" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Source: Microsoft Knowledge Base article Q32905, “Windows Version History” <a href="#fnref:7" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:7:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:8">
-      <p>Suspected to have more than 20,000 triangles per frame, a performance level beyond the scope of this specification. <a href="#fnref:8" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:8:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:8:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:8:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a> <a href="#fnref:8:4" class="reversefootnote" role="doc-backlink">&#8617;<sup>5</sup></a> <a href="#fnref:8:5" class="reversefootnote" role="doc-backlink">&#8617;<sup>6</sup></a></p>
+      <p>Source: <em>Microsoft Windows 95 Resource Kit</em>, ISBN 1-55615-678-2. <a href="#fnref:8" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:9">
-      <p>Dreamcast games generally target 60 frames per second and a screen resolution of 640 × 480. <a href="#fnref:9" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Source: <em>Microsoft Windows 98 Resource Kit</em>, ISBN 1-57231-644-6. <a href="#fnref:9" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:10">
-      <p>Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br />(1) “A typical scene in a current [PC] application has 2000 to 2500 triangles per frame” (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, <em>Microsoft Systems Journal</em> January 1999).<br />(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.<br />(3) The game engine for <em>SpecOps: Rangers Lead the Way</em> (1998) targeted 10,000 triangles per frame (<a href="https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-"><strong>“Postmortem: Zombie’s <em>SpecOps: Rangers Lead the Way</em>“</strong></a>, Jan. 31, 2000).  So did <em>Quake III Arena</em> (1999) (John Carmack .plan, Sep. 2, 1999). <a href="#fnref:10" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p><em>Test Drive Le Mans</em> for Dreamcast came out in 2000 and is thus outside this specification’s scope. <a href="#fnref:10" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:11">
-      <p>No note text yet. <a href="#fnref:11" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Suspected to have more than 20,000 triangles per frame, a performance level beyond the scope of this specification. <a href="#fnref:11" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:11:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a> <a href="#fnref:11:2" class="reversefootnote" role="doc-backlink">&#8617;<sup>3</sup></a> <a href="#fnref:11:3" class="reversefootnote" role="doc-backlink">&#8617;<sup>4</sup></a> <a href="#fnref:11:4" class="reversefootnote" role="doc-backlink">&#8617;<sup>5</sup></a> <a href="#fnref:11:5" class="reversefootnote" role="doc-backlink">&#8617;<sup>6</sup></a></p>
+    </li>
+    <li id="fn:12">
+      <p>Dreamcast games generally target 60 frames per second and a screen resolution of 640 × 480. <a href="#fnref:12" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:13">
+      <p>Also targeted texture sizes that appeared to respect the Nintendo 64’s 4096-byte texture cache. https://x.com/jonk1969/status/1636183310203498496 <a href="#fnref:13" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:14">
+      <p>Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br />(1) “A typical scene in a current [PC] application has 2000 to 2500 triangles per frame” (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, <em>Microsoft Systems Journal</em> January 1999).<br />(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.<br />(3) The game engine for <em>SpecOps: Rangers Lead the Way</em> (1998) targeted 10,000 triangles per frame (<a href="https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-"><strong>“Postmortem: Zombie’s <em>SpecOps: Rangers Lead the Way</em>“</strong></a>, Jan. 31, 2000).  So did <em>Quake III Arena</em> (1999) (John Carmack .plan, Sep. 2, 1999). <a href="#fnref:14" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>
 </div>

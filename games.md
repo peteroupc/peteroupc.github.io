@@ -39,6 +39,7 @@ The following are in-scope games for MS-DOS and Windows. It is requested to help
 In the preceding table:
 
 - The columns from "Processor Speed" to "Colors" show the minimum system requirements given in the game's documentation unless specified otherwise.
+    - Note that a game might use less memory than the operating system’s minimum requirements, such as Windows 98’s system memory requirement of 16 million bytes.
 - The column "Graphics features" gives information on known 2-D and 3-D graphics features employed by the game.
     - 2-D features include 2-D rotations of sprites; filling ellipses with a single color; flood filling; antialiasing of lines and shapes; translucent alpha blending; and translucent sprites.  For others, see the [**2-D graphics section**](https://peteroupc.github.io/graphicsapi.html#2_D_Graphics) in the page on lean programming interfaces.
     - 3-D features include Z buffering, flat shading, Gouraud shading, specular highlighting, fog, texture mapping of most polygons in a scene, multi-texture blending (including light maps), MIP mapping, and edge smoothing.
@@ -51,23 +52,33 @@ In the preceding table:
 - For Windows programs, _VGA_ is inferred to mean a screen resolution of 640 &times; 480 and 16 simultaneous colors.  For MS-DOS programs, _VGA_ often means a screen resolution of 320 &times; 200 and 256 simultaneous colors, but not always.
 - _NT_ means Windows NT 4.0 unless specified otherwise.
 
+Many small video games for PCs have no special system requirements beyond the operating system's.  The following are minimum requirements for certain operating systems.  The notation "X + Y KB" means 'X KB of conventional memory and Y KB of extended memory'.
+
+| Operating System | Processor | System Memory | Video Card | Notes |
+ --- | --- | ---  | --- | ---- |
+| Windows 3.0[^7] | no minimum | 640 + 256 KB |  "Graphics adapter card" (such as EGA, CGA, VGA, 8514, or Hercules Graphics Card) | Was 512 + 0 KB system memory in version 2.11 |
+| Windows 3.1 and 3.11[^7] | 286 processor (386 recommended) | 640 + 256 KB |  EGA, VGA, 8514, Hercules Graphics Card, or compatible | Recommended system memory: 640 + 1024 KB, or 640 + 2048 KB on 386 processor |
+| Windows 95[^8] | 386DX (in general), 20 MHz | 4 MB (8 MB recommended) |  VGA ("super VGA" recommended) | As "general guideline", swap space should be enough so that total memory is 14 MB or more. |
+| Windows 98[^9] | 486DX (in general), 66 MHz (Pentium processor recommended) | 16 MB |  16-color VGA ("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
+
 <a id=Video_Games_for_Other_Platforms></a>
 
 ## Video Games for Other Platforms
 
-The following are in-scope games for platforms other than MS-DOS and Windows.[^7]  It is requested to help fill in the "Measurements" column.
+The following are in-scope games for platforms other than MS-DOS and Windows.[^10]  It is requested to help fill in the "Measurements" column.
 
 | Title | Year | Platform | Measurements |
  ---- | -- | --- | ---- |
-| _The Lost World: Jurassic Park_ | 1997 | SEGA Model 3 | Not measured[^8] |
-| _Emergency Call Ambulance_ | n.s. | SEGA Model 3 | Not measured[^8] |
-| _L.A. Machine Guns_ | n.s. | SEGA Model 3 | Not measured[^8] |
-| _Brave Firefighters_ | 1999 | Arcade | Not measured[^8] |
-| _Soul Calibur_ | 1999 | Dreamcast[^9] | Not measured[^8] |
-| _Dead or Alive 2_ | n.s. | Dreamcast | Not measured[^8] |
+| _The Lost World: Jurassic Park_ | 1997 | SEGA Model 3 | Not measured[^11] |
+| _Emergency Call Ambulance_ | n.s. | SEGA Model 3 | Not measured[^11] |
+| _L.A. Machine Guns_ | n.s. | SEGA Model 3 | Not measured[^11] |
+| _Brave Firefighters_ | 1999 | Arcade | Not measured[^11] |
+| _Soul Calibur_ | 1999 | Dreamcast[^12] | Not measured[^11] |
+| _Dead or Alive 2_ | n.s. | Dreamcast | Not measured[^11] |
 | _Weekend Warrior_ | 1997 | Mac OS (QuickDraw 3D) | Not measured |
 | _Nanosaur_ | 1998 | Mac OS (QuickDraw 3D) | Not measured |
 | _Bugdom_ | 1999 | Mac OS (QuickDraw 3D) | Not measured |
+| _Star Wars Racer_ | 1999 | Nintendo 64 | Targeted 3000 polygons/frame[^13] |
 
 <a id=Filling_the_Lists_Prioritized_Video_Games></a>
 
@@ -88,7 +99,7 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 > **Notes:**
 >
-> 1. With many entries, this listing can answer many useful questions about in-scope video games, such as: "Game X shows up to Y polygons per frame at screen resolution W \[and Z frames per second\]";[^10] "Game X shows no more than [16 or 256] simultaneous colors"; "Game X's scenes feature texture mapping of most polygons"; "Game X uses Y bytes of system memory while running on Windows 98".[^11]; "Game X shows up to Y sprites at a time [at screen resolution Z]".
+> 1. With many entries, this listing can answer many useful questions about in-scope video games, such as: "Game X shows up to Y polygons per frame at screen resolution W \[and Z frames per second\]";[^14] "Game X shows no more than [16 or 256] simultaneous colors"; "Game X's scenes feature texture mapping of most polygons"; "Game X uses Y bytes of system memory while running on Windows 98"; "Game X shows up to Y sprites at a time [at screen resolution Z]".
 > 2. Statements about typical computers or video games before 2000 are also of interest, such as: "In year X, Y% of PC users used screen resolution Z/had 3D video cards/employed a 256-color display mode"; "In year X, Y% of played video games were real-time 3-D/were played on so-and-so platform (for example, arcade, game console Z, PC)".
 > 3. By contrast, statements like the following don't relate to specific games' performance and are not useful for the specification: "Game console/video card X can process up to Y [**triangles per second**](https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/triangles-per-second-performance-metric-or-chocolate-teapot)/polygons per frame/pixels per second"; "Game X renders Y triangles per second", without stating the frame rate or the screen resolution; "Game X issues Y draw calls per frame", since a single draw call can draw one triangle or tens of thousands; "Character models in game X average Y triangles".
 >
@@ -96,7 +107,6 @@ Among other in-scope video games, the following PC games before 2000, according 
 >
 > - _Actua Soccer_ (_VR Soccer '96_) (1995) [**averaged 776 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/asoccer_stats/) at 640 &times; 480 resolution.
 > - _Terminal Velocity_ (1995) [**averaged 498 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/tv_stats/) at 640 &times; 480 resolution.
-> - The game _Star Wars Racer_ (1999) [**targeted a limit of 3000 polygons per frame**](https://x.com/jonk1969/status/1636183310203498496) as well as texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache.
 
 <a id=Notes></a>
 
@@ -114,12 +124,18 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 [^6]: A benchmark of _Quake III Arena_ averaged about 3,250 and topped out at about 6,970 triangles per frame after back-face culling, at screen resolution 640 &times; 480. Antochi, Iosif, et al. "3D Graphics Benchmarks for Low-Power Architectures." 14th Annual Workshop on Circuits, Systems and Signal Processing. 2003; Antochi, Iosif, et al., "GraalBench: a 3D graphics benchmark suite for mobile phones", _ACM SIGPLAN Notices_ 39(7), 2004.
 
-[^7]: _Test Drive Le Mans_ for Dreamcast came out in 2000 and is thus outside this specification's scope.
+[^7]: Source: Microsoft Knowledge Base article Q32905, "Windows Version History"
 
-[^8]: Suspected to have more than 20,000 triangles per frame, a performance level beyond the scope of this specification.
+[^8]: Source: _Microsoft Windows 95 Resource Kit_, ISBN 1-55615-678-2.
 
-[^9]: Dreamcast games generally target 60 frames per second and a screen resolution of 640 &times; 480.
+[^9]: Source: _Microsoft Windows 98 Resource Kit_, ISBN 1-57231-644-6.
 
-[^10]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.<br>(3) The game engine for _SpecOps: Rangers Lead the Way_ (1998) targeted 10,000 triangles per frame ([**"Postmortem: Zombie's _SpecOps: Rangers Lead the Way_"**](https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-), Jan. 31, 2000).  So did _Quake III Arena_ (1999) (John Carmack .plan, Sep. 2, 1999).
+[^10]: _Test Drive Le Mans_ for Dreamcast came out in 2000 and is thus outside this specification's scope.
 
-[^11]: No note text yet.
+[^11]: Suspected to have more than 20,000 triangles per frame, a performance level beyond the scope of this specification.
+
+[^12]: Dreamcast games generally target 60 frames per second and a screen resolution of 640 &times; 480.
+
+[^13]: Also targeted texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache. [https://x.com/jonk1969/status/1636183310203498496](https://x.com/jonk1969/status/1636183310203498496)
+
+[^14]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.<br>(3) The game engine for _SpecOps: Rangers Lead the Way_ (1998) targeted 10,000 triangles per frame ([**"Postmortem: Zombie's _SpecOps: Rangers Lead the Way_"**](https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-), Jan. 31, 2000).  So did _Quake III Arena_ (1999) (John Carmack .plan, Sep. 2, 1999).
