@@ -142,7 +142,7 @@ For any case of the sampling problem, suppose the number of input values taken i
 
 [^21]: [**Rychlik, Tomasz. "A class of unbiased kernel estimates of a probability density function."**](https://scholar.google.com/scholar?q=Rychlik,+Tomasz.+A+class+of+unbiased+kernel+estimates+of+a+probability+density+function) Applicationes Mathematicae 22.4 (1995): 485-497. [**http://eudml.org/doc/219109**](http://eudml.org/doc/219109)
 
-[^22]: Duncan, Gregory M., Unbiased Simulators for Anaytic Functions and Maximum Unbiased Simulated Likelihood Estimation (August 2004). Available at SSRN: [**https://ssrn.com/abstract=692921**](https://ssrn.com/abstract=692921) or [**https://doi.org/10.2139/ssrn.692921**](https://doi.org/10.2139/ssrn.692921)
+[^22]: Duncan, Gregory M., Unbiased Simulators for Analytic Functions and Maximum Unbiased Simulated Likelihood Estimation (August 2004). Available at SSRN: [**https://ssrn.com/abstract=692921**](https://ssrn.com/abstract=692921) or [**https://doi.org/10.2139/ssrn.692921**](https://doi.org/10.2139/ssrn.692921)
 
 [^23]: Henderson, S.G., Glynn, P.W., "[**Nonexistence of a class of variate generation schemes**](https://www.sciencedirect.com/science/article/pii/S0167637702002171)", _Operations Research Letters_ 31 (2003). [**https://doi.org/10.1016/S0167-6377%2802%2900217-1**](https://doi.org/10.1016/S0167-6377%2802%2900217-1) . It is also believed that the paper's Theorem 2 remains true even if $Q$ must be a polynomial.
 
