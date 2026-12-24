@@ -12,7 +12,6 @@ The purpose of this page is to inform the resource limits given in the specifica
 
 The following are in-scope games for MS-DOS and Windows. It is requested to help fill in the "Measurements" and "Graphics Features" columns.
 
-<div style="overflow-x: scroll">
 | Title | Year | Processor Speed | System Memory | Swap File | Video Card | Video Memory | Resolution | Colors | Graphics Features | Measurements |
  ---- | -- | --- | --- | --- | --- | --- | --- | --- | ---- | ---- |
 | _Deadly Tide_ for Windows, trial[^1] | n.s. |75 MHz |  8 MB (16 MB recommended) | n.s. | PCI "super VGA" | 1 MB | n.s. | 256 colors | n.s. | Not measured |
@@ -38,7 +37,6 @@ The following are in-scope games for MS-DOS and Windows. It is requested to help
 | _Biosys_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _MechCommander Gold_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Unreal Tournament_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-</div>
 
 In the preceding table:
 
