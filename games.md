@@ -10,14 +10,35 @@ The purpose of this page is to inform the resource limits given in the specifica
 
 ## PC Games (MS-DOS and Windows)
 
+The following are in-scope games for MS-DOS and Windows. It is requested to help fill in the "Measurements" and "Graphics Features" columns.
+
+<div style="overflow-x: scroll">
 | Title | Year | Processor Speed | System Memory | Swap File | Video Card | Video Memory | Resolution | Colors | Graphics Features | Measurements |
- ---- | -- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+ ---- | -- | --- | --- | --- | --- | --- | --- | --- | ---- | ---- |
 | _Deadly Tide_ for Windows, trial[^1] | n.s. |75 MHz |  8 MB (16 MB recommended) | n.s. | PCI "super VGA" | 1 MB | n.s. | 256 colors | n.s. | Not measured |
 | _Age of Empires_[^2] | n.s. |90 MHz |  16 MB (24 MB for NT or 8-player games) | 50 MB | Local-bus "super VGA" | 1 MB | n.s. | n.s. | n.s. | Not measured |
 | _The Magic School Bus Lands on Mars_[^3] | n.s. | 133 MHz | 16 MB (32 MB for NT or Windows 2000) |  50 MB | Local-bus "super VGA" | n. s. | 640 &times; 480 | 256 colors | n.s. | Not measured |
 | _Microsoft Soccer_[^4] | n.s. | 66 MHz (75 MHz recommended) |8 MB (12 MB recommended) |  n.s. | "Super VGA" | 1 MB  (2 MB recommended) | n.s.  | 256 colors | n.s. |Not measured |
-| n.s. | n.s. |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| n.s. | n.s. |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Actua Soccer 2_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _LEGO Island_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Quake_ (GLQuake) | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Falcon 4.0_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _The Elder Scrolls Adventures: Redguard_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Adrenix_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Carmageddon II: Carpocalypse Now_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _CyberStorm 2_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Enemy Infestation_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Glover_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Unreal_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Jane's F-15_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _SpecOps: Rangers Lead the Way_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Quake III Arena_ | 1999 | n.s. | 64 MB | n.s. | DirectX 7 compatible | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 3,250, maximum 6,970[^5] |
+| _Omikron_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Nocturne_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Biosys_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _MechCommander Gold_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Unreal Tournament_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+</div>
 
 In the preceding table:
 
@@ -38,16 +59,19 @@ In the preceding table:
 
 ## Video Games for Other Platforms
 
-The following are in-scope games for platforms other than MS-DOS and Windows.[^5]
+The following are in-scope games for platforms other than MS-DOS and Windows.[^6]  It is requested to help fill in the "Measurements" column.
 
 | Title | Year | Platform | Measurements |
  ---- | -- | --- | ---- |
-| _The Lost World: Jurassic Park_ | 1997 | SEGA Model 3 | Not measured[^6] |
-| _Emergency Call Ambulance_ | n.s. | SEGA Model 3 | Not measured[^6] |
-| _L.A. Machine Guns_ | n.s. | SEGA Model 3 | Not measured[^6] |
-| _Brave Firefighters_ | 1999 | Arcade | Not measured[^6] |
-| _Soul Calibur_ | 1999 | Dreamcast[^7] | Not measured[^6] |
-| _Dead or Alive 2_ | n.s. | Dreamcast | Not measured[^6] |
+| _The Lost World: Jurassic Park_ | 1997 | SEGA Model 3 | Not measured[^7] |
+| _Emergency Call Ambulance_ | n.s. | SEGA Model 3 | Not measured[^7] |
+| _L.A. Machine Guns_ | n.s. | SEGA Model 3 | Not measured[^7] |
+| _Brave Firefighters_ | 1999 | Arcade | Not measured[^7] |
+| _Soul Calibur_ | 1999 | Dreamcast[^8] | Not measured[^7] |
+| _Dead or Alive 2_ | n.s. | Dreamcast | Not measured[^7] |
+| _Weekend Warrior_ | 1997 | Mac OS (QuickDraw 3D) | Not measured |
+| _Nanosaur_ | 1998 | Mac OS (QuickDraw 3D) | Not measured |
+| _Bugdom_ | 1999 | Mac OS (QuickDraw 3D) | Not measured |
 
 <a id=Filling_the_Lists_Prioritized_Video_Games></a>
 
@@ -64,15 +88,7 @@ For each in-scope game (generally a pre-2000 video game or a pre-2007 game for h
 
 By contrast, information on storage space (except swap file space), sound, input, and network support is not useful for the specification.
 
-Among other in-scope video games, the following 3-D video games are prioritized for that listing:
-
-- For Windows:[^8]
-    - 1997: _Actua Soccer 2_, _LEGO Island_, _Quake_ (GLQuake).
-    - 1998: _Falcon 4.0_, _The Elder Scrolls Adventures: Redguard_, _Adrenix_, _Carmageddon II: Carpocalypse Now_, _CyberStorm 2_, _Enemy Infestation_, _Glover_, _Jane's F-15_, _SpecOps: Rangers Lead the Way_, _Unreal_.
-    - 1999: _Quake III Arena_, _Omikron_, _Nocturne_, _Biosys_, _MechCommander Gold_, _Unreal Tournament_. Of these, _Quake III Arena_ [**required DirectX 7 and at least 64 million bytes of memory**](https://www.dosdays.co.uk/topics/early_3d_games.php).
-- For Mac OS: _Weekend Warrior_ (1997), _Nanosaur_ (1998), _Bugdom_ (1999).
-
-Also prioritized are the following PC games before 2000, which, according to PCGamingWiki, required screen resolutions larger than 640 &times; 480, and most of them are 2-D games: _Timon & Pumbaa's Jungle Games_ (1995); _Tequila & Boom Boom_ (1995); _Romance of the Three Kingdoms IV: Wall of Fire_ (1995/1996);  _Links LS: 1998 Edition_ (1997); _Emergency: Fighters for Life_ (1998); _Championship Manager: Season 99/00_ (1999); _Heroes of Might and Magic III_ (1999); _Alien Nations_ (1999); _Pizza Syndicate_/_Fast Food Tycoon_ (1999); _Age of Empires II: The Age of Kings_ (1999).
+Among other in-scope video games, the following PC games before 2000, according to PCGamingWiki, required screen resolutions larger than 640 &times; 480, and most of them are 2-D games: _Timon & Pumbaa's Jungle Games_ (1995); _Tequila & Boom Boom_ (1995); _Romance of the Three Kingdoms IV: Wall of Fire_ (1995/1996);  _Links LS: 1998 Edition_ (1997); _Emergency: Fighters for Life_ (1998); _Championship Manager: Season 99/00_ (1999); _Heroes of Might and Magic III_ (1999); _Alien Nations_ (1999); _Pizza Syndicate_/_Fast Food Tycoon_ (1999); _Age of Empires II: The Age of Kings_ (1999).
 
 > **Notes:**
 >
@@ -84,7 +100,6 @@ Also prioritized are the following PC games before 2000, which, according to PCG
 >
 > - _Actua Soccer_ (_VR Soccer '96_) (1995) [**averaged 776 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/asoccer_stats/) at 640 &times; 480 resolution.
 > - _Terminal Velocity_ (1995) [**averaged 498 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/tv_stats/) at 640 &times; 480 resolution.
-> - A benchmark of _Quake III Arena_ averaged about 3,250 and topped out at about 6,970 triangles per frame after back-face culling, at screen resolution 640 &times; 480 (Antochi et al. 2003)[^11], (Antochi et al. 2004)[^12].
 > - The game _Star Wars Racer_ (1999) [**targeted a limit of 3000 polygons per frame**](https://x.com/jonk1969/status/1636183310203498496) as well as texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache.
 
 # Notes
@@ -112,3 +127,5 @@ Also prioritized are the following PC games before 2000, which, according to PCG
 [^11]: Antochi, Iosif, et al. "3D Graphics Benchmarks for Low-Power Architectures." 14th Annual Workshop on Circuits, Systems and Signal Processing. 2003.
 
 [^12]: Antochi, Iosif, et al., "GraalBench: a 3D graphics benchmark suite for mobile phones", _ACM SIGPLAN Notices_ 39(7), 2004.
+
+[^13]: A benchmark of _Quake III Arena_ averaged about 3,250 and topped out at about 6,970 triangles per frame after back-face culling, at screen resolution 640 &times; 480. Antochi, Iosif, et al. "3D Graphics Benchmarks for Low-Power Architectures." 14th Annual Workshop on Circuits, Systems and Signal Processing. 2003; Antochi, Iosif, et al., "GraalBench: a 3D graphics benchmark suite for mobile phones", _ACM SIGPLAN Notices_ 39(7), 2004.
