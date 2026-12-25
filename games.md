@@ -16,6 +16,8 @@ The following are in-scope games for MS-DOS and Windows. It is requested to help
 | _Age of Empires_[^3] | n.s. |90 MHz |  16 MB (24 MB for NT or 8-player games) | 50 MB | Local-bus "super VGA" | 1 MB | n.s. | n.s. | n.s. | Not measured |
 | _The Magic School Bus Lands on Mars_[^4] | n.s. | 133 MHz | 16 MB (32 MB for NT or Windows 2000) |  50 MB | Local-bus "super VGA" | n. s. | 640 &times; 480 | 256 colors | n.s. | Not measured |
 | _Microsoft Soccer_[^5] | n.s. | 66 MHz (75 MHz recommended) |8 MB (12 MB recommended) |  n.s. | "Super VGA" | 1 MB  (2 MB recommended) | n.s.  | 256 colors | n.s. |Not measured |
+| _Actua Soccer_ (_VR Soccer '96_) | 1995 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 776[^15] |
+| _Terminal Velocity_ | 1995 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 498[^16] |
 | _Actua Soccer 2_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _LEGO Island_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Quake_ (GLQuake) | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
@@ -48,7 +50,7 @@ In the preceding table:
 - The abbreviation _obs._ means 'observed'.
 - The abbreviation _inf._ means 'inferred'.
 - "MB", "megs", "KB", and a number followed by "K" have no precise definition.  In many cases, when "MB" or "megs" appears in system requirements, then mebibytes or MiB (2<sup>20</sup> bytes) is assumed, and the "K" or "KB" is assumed to mean kibibytes or KiB (1024 bytes).
-- "Super VGA" or "SVGA" is likewise imprecise; it often means a higher screen resolution than 640 &times; 480, but it also often means a class of video cards that have some feature beyond what the IBM Video Graphics Array (VGA) offers, such as a 640-by-480 display mode with 256 or more simultaneous colors, and are compatible with VGA software.
+- "Super VGA" or "SVGA" is likewise imprecise; sometimes it means a higher screen resolution than 640 &times; 480; other times, support for more than 16 simultaneous colors; other times, both.
 - For Windows programs, _VGA_ is inferred to mean a screen resolution of 640 &times; 480 and 16 simultaneous colors.  For MS-DOS programs, _VGA_ often means a screen resolution of 320 &times; 200 and 256 simultaneous colors, but not always.
 - _NT_ means Windows NT 4.0 unless specified otherwise.
 
@@ -106,11 +108,6 @@ Among other in-scope video games, the following PC games before 2000, according 
 > 1. With many entries, this listing can answer many useful questions about in-scope video games, such as: "Game X shows up to Y polygons per frame at screen resolution W \[and Z frames per second\]";[^14] "Game X shows no more than [16 or 256] simultaneous colors"; "Game X's scenes feature texture mapping of most polygons"; "Game X uses Y bytes of system memory while running on Windows 98"; "Game X shows up to Y sprites at a time [at screen resolution Z]".
 > 2. Statements about typical computers or video games before 2000 are also of interest, such as: "In year X, Y% of PC users used screen resolution Z/had 3D video cards/employed a 256-color display mode"; "In year X, Y% of played video games were real-time 3-D/were played on so-and-so platform (for example, arcade, game console Z, PC)".
 > 3. By contrast, statements like the following don't relate to specific games' performance and are not useful for the specification: "Game console/video card X can process up to Y [**triangles per second**](https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/triangles-per-second-performance-metric-or-chocolate-teapot)/polygons per frame/pixels per second"; "Game X renders Y triangles per second", without stating the frame rate or the screen resolution; "Game X issues Y draw calls per frame", since a single draw call can draw one triangle or tens of thousands; "Character models in game X average Y triangles".
->
-> **Examples:** The following are examples of the kind of statements desired:
->
-> - _Actua Soccer_ (_VR Soccer '96_) (1995) [**averaged 776 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/asoccer_stats/) at 640 &times; 480 resolution.
-> - _Terminal Velocity_ (1995) [**averaged 498 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/tv_stats/) at 640 &times; 480 resolution.
 
 <a id=Notes></a>
 
@@ -140,6 +137,10 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 [^12]: Dreamcast games generally target 60 frames per second and a screen resolution of 640 &times; 480.
 
-[^13]: Also targeted texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache. [https://x.com/jonk1969/status/1636183310203498496](https://x.com/jonk1969/status/1636183310203498496)
+[^13]: Also targeted texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache. [**https://x.com/jonk1969/status/1636183310203498496**](https://x.com/jonk1969/status/1636183310203498496)
 
 [^14]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.<br>(3) The game engine for _SpecOps: Rangers Lead the Way_ (1998) targeted 10,000 triangles per frame ([**"Postmortem: Zombie's _SpecOps: Rangers Lead the Way_"**](https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-), Jan. 31, 2000).  So did _Quake III Arena_ (1999) (John Carmack .plan, Sep. 2, 1999).
+
+[^15]: _Actua Soccer_ [**averaged 776 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/asoccer_stats/) at 640 &times; 480 resolution.
+
+[^16]: _Terminal Velocity_ [**averaged 498 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/tv_stats/) at 640 &times; 480 resolution.
