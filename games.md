@@ -52,14 +52,14 @@ In the preceding table:
 - For Windows programs, _VGA_ is inferred to mean a screen resolution of 640 &times; 480 and 16 simultaneous colors.  For MS-DOS programs, _VGA_ often means a screen resolution of 320 &times; 200 and 256 simultaneous colors, but not always.
 - _NT_ means Windows NT 4.0 unless specified otherwise.
 
-Many small video games for PCs have no special system requirements beyond the operating system's.  The following are minimum requirements for certain operating systems.  The notation "X + Y KB" means 'X KB of conventional memory and Y KB of extended memory'.
+Many small video games for PCs have no special system requirements beyond the operating system's.  The following are minimum requirements for certain operating systems.  The notation "X + Y KiB" means 'X KiB of conventional memory and Y KiB of extended memory'.
 
 | Operating System | Processor | System Memory | Video Card | Notes |
  --- | --- | ---  | --- | ---- |
-| Windows 3.0[^7] | no minimum | 640 + 256 KB |  "Graphics adapter card" (such as EGA, CGA, VGA, 8514, or Hercules Graphics Card) | Was 512 + 0 KB system memory in version 2.11 |
-| Windows 3.1 and 3.11[^7] | 286 processor (386 recommended) | 640 + 256 KB |  EGA, VGA, 8514, Hercules Graphics Card, or compatible | Recommended system memory: 640 + 1024 KB, or 640 + 2048 KB on 386 processor |
-| Windows 95[^8] | 386DX (in general), 20 MHz | 4 MB (8 MB recommended) |  VGA ("super VGA" recommended) | As "general guideline", swap space should be enough so that total memory is 14 MB or more. |
-| Windows 98[^9] | 486DX (in general), 66 MHz (Pentium processor recommended) | 16 MB |  16-color VGA ("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
+| Windows 3.0[^7] | No minimum | 640 + 256 KiB |  "Graphics adapter card" (such as EGA, CGA, VGA, 8514, or Hercules Graphics Card) | Was 512 + 0 KiB in version 2.11. |
+| Windows 3.1 and 3.11[^7] | 286 processor (386 recommended) | 640 + 256 KiB |  EGA, VGA, 8514, Hercules Graphics Card, or compatible | Recommended system memory: 640 + 1024 KiB, or 640 + 2048 KiB on 386 processor. |
+| Windows 95[^8] | 386DX (in general), 20 MHz | 4 MiB (8 MiB recommended) |  VGA ("super VGA" recommended) | As "general guideline", swap space should be enough so that total memory is 14 MiB or more. |
+| Windows 98[^9] | 486DX (in general), 66 MHz (Pentium processor recommended) | 16 MiB |  16-color VGA ("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
 
 <a id=Video_Games_for_Other_Platforms></a>
 
@@ -95,6 +95,10 @@ For each in-scope game (generally a pre-2000 video game or a pre-2007 game for h
 
 By contrast, information on storage space (except swap file space), sound, input, and network support is not useful for the specification.
 
+In general, popular video games and other widely distributed games with advanced graphical performance for their time are prioritized for listing, as long as they are in the scope of the specification.
+
+In all cases, the source for the system requirements should be cited.
+
 Among other in-scope video games, the following PC games before 2000, according to PCGamingWiki, required screen resolutions larger than 640 &times; 480, and most of them are 2-D games: _Timon & Pumbaa's Jungle Games_ (1995); _Tequila & Boom Boom_ (1995); _Romance of the Three Kingdoms IV: Wall of Fire_ (1995/1996);  _Links LS: 1998 Edition_ (1997); _Emergency: Fighters for Life_ (1998); _Championship Manager: Season 99/00_ (1999); _Heroes of Might and Magic III_ (1999); _Alien Nations_ (1999); _Pizza Syndicate_/_Fast Food Tycoon_ (1999); _Age of Empires II: The Age of Kings_ (1999).
 
 > **Notes:**
@@ -124,7 +128,7 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 [^6]: A benchmark of _Quake III Arena_ averaged about 3,250 and topped out at about 6,970 triangles per frame after back-face culling, at screen resolution 640 &times; 480. Antochi, Iosif, et al. "3D Graphics Benchmarks for Low-Power Architectures." 14th Annual Workshop on Circuits, Systems and Signal Processing. 2003; Antochi, Iosif, et al., "GraalBench: a 3D graphics benchmark suite for mobile phones", _ACM SIGPLAN Notices_ 39(7), 2004.
 
-[^7]: Source: Microsoft Knowledge Base article Q32905, "Windows Version History"
+[^7]: Source: Microsoft Knowledge Base article Q32905, "Windows Version History".
 
 [^8]: Source: _Microsoft Windows 95 Resource Kit_, ISBN 1-55615-678-2.
 
