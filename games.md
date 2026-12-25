@@ -1,6 +1,6 @@
 # Graphics Performance of Classic Video Games
 
-This is a listing of information on system requirements and performance of classic video games within the scope of my [**specification on classic 2-D and 3-D graphics**](https://peteroupc.github.io/graphics.html#Graphics_Challenge_for_Classic_Style_Games).  In general, these games are pre-2000 video games or pre-2007 games for handhelds.  For the precise scope, see the section "[**Classic Graphics in Scope**](https://peteroupc.github.io/graphics.html#Classic_Graphics_in_Scope)" on that page.
+This is a listing of information on system requirements and performance of classic video games within the scope of my [**specification on classic 2-D and 3-D graphics**](https://peteroupc.github.io/graphics.html#Graphics_Challenge_for_Classic_Style_Games).  In general, these games are pre-2000 video games or pre-2007 games for handhelds.  For the precise scope, see the section "[**Classic Graphics in Scope**](https://peteroupc.github.io/graphics.html#Classic_Graphics_in_Scope)" on that page.  (The specification is intended to "encourage the making" of "modern video games that simulate pre-2000 graphics and run with very low resource requirements", as well as tools to develop such modern games.)
 
 The purpose of this page is to inform the resource limits given in the specification, by performing a comparative analysis of in-scope video games. Another reason for this listing is that, currently, information on the system requirements of in-scope video games is hard to find and scattered across many documents.
 
@@ -58,7 +58,7 @@ Many small video games for PCs have no special system requirements beyond the op
 
 | Operating System | Processor | System Memory | Video Card | Notes |
  --- | --- | ---  | --- | ---- |
-| Windows 3.0[^9] | No minimum | 640 + 256 KiB |  "Graphics adapter card" (such as EGA, CGA, VGA, 8514, or Hercules Graphics Card) | Was 512 + 0 KiB in version 2.11. |
+| Windows 3.0[^9][^17] | 8088 or 8086 processor | 640 + 256 KiB, 640 + 0 KiB in real mode |  "Graphics adapter card" (such as EGA, CGA, VGA, 8514, or Hercules Graphics Card) | Was 512 + 0 KiB in version 2.11. |
 | Windows 3.1 and 3.11[^9] | 286 processor (386 recommended) | 640 + 256 KiB |  EGA, VGA, 8514, Hercules Graphics Card, or compatible | Recommended system memory: 640 + 1024 KiB, or 640 + 2048 KiB on 386 processor. |
 | Windows 95[^10] | 386DX (in general), 20 MHz | 4 MiB (8 MiB recommended) |  VGA ("super VGA" recommended) | As "general guideline", swap space should be enough so that total memory is 14 MiB or more. |
 | Windows 98[^11] | 486DX (in general), 66 MHz (Pentium processor recommended) | 16 MiB |  16-color VGA ("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |

@@ -17,6 +17,7 @@
 *.versionsBackup
 .classpath
 .nuget/
+node_modules/
 .pmd
 .project
 .settings/
