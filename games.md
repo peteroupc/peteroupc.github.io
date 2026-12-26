@@ -67,9 +67,9 @@ Many small video games for PCs have no special system requirements beyond the op
 | Operating System | Processor | System Memory | Video Card | Notes |
  --- | --- | ---  | --- | ---- |
 | Windows 3.0[^13] [^14] | 8088 or 8086 processor | 640 + 256 KiB, 640 + 0 KiB in real mode |  "Graphics adapter card" (such as Enhanced Graphics Adapter [EGA], VGA, IBM 8514/a, or Hercules Graphics Card)[^15] | Was 512 + 0 KiB in version 2.11. |
-| Windows 3.1 and 3.11[^13] | 286 processor (386 recommended) | 640 + 256 KiB |  EGA, VGA, 8514/a, Hercules Graphics Card, or compatible[^15] | Recommended system memory: 640 + 1024 KiB, or 640 + 2048 KiB on 386 processor. |
+| Windows 3.1 and 3.11[^13] | 286 processor (386 recommended) | 640 + 256 KiB |  EGA, VGA, 8514/a, XGA, Hercules Graphics Card, or compatible[^15] | Recommended system memory: 640 + 1024 KiB, or 640 + 2048 KiB on 386 processor. |
 | Windows 95[^16] | 386DX (in general), 20 MHz | 4 MiB (8 MiB recommended) |  VGA ("super VGA" recommended) | As "general guideline", swap space should be enough so that total memory is 14 MiB or more. |
-| Windows 98[^17] | 486DX, 66 MHz (Pentium processor recommended) | 16 MiB |  16-color VGA ("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
+| Windows 98[^17] | 486DX, 66 MHz (Pentium processor recommended) | 16 MiB |  16-color VGA[^23] ("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
 
 <a id=Video_Games_for_Other_Platforms></a>
 
@@ -143,7 +143,7 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 [^11]: John Carmack .plan, Sep. 2, 1999.
 
-[^12]: The system requirements for Windows 3.0, 3.1, 3.11, 95, and 98 do not mention a minimum screen resolution.  It can be inferred that these versions set the resolution for VGA to 640 &times; 480 by default.   Indeed, for example,  the Multimedia PC Level 1 specification (Multimedia PC Marketing Council, "Multimedia PC Level 1 and Level 2 Specifications", May 1993, also in Microsoft Knowledge Base article Q106055 [1993]) defines the basic display mode as a 640-by-480 mode with 16 simultaneous colors.  Moreover, the drivers supplied with Windows 95 do not support resolutions lower than 640 &times; 480 (Microsoft Knowledge Base article Q122710, "Display Drivers Included with Windows 95 and Supported Modes").
+[^12]: The system requirements for Windows 3.0, 3.1, 3.11, 95, and 98 do not mention a minimum screen resolution.  It can be inferred that these versions set the resolution for VGA to 640 &times; 480 by default.   Indeed, for example,  the Multimedia PC Level 1 specification (Multimedia PC Marketing Council, "Multimedia PC Level 1 and Level 2 Specifications", May 1993, also in Microsoft Knowledge Base article Q106055 [1993]) defines the basic display mode as VGA's 640-by-480, 16-color mode.  Moreover, the drivers supplied with Windows 95 do not support resolutions lower than 640 &times; 480 (Microsoft Knowledge Base article Q122710, "Display Drivers Included with Windows 95 and Supported Modes").
 
 [^13]: Source: Microsoft Knowledge Base article Q32905, "Windows Version History".
 
@@ -164,3 +164,5 @@ Among other in-scope video games, the following PC games before 2000, according 
 [^21]: Also targeted texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache. [**https://x.com/jonk1969/status/1636183310203498496**](https://x.com/jonk1969/status/1636183310203498496)
 
 [^22]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.
+
+[^23]: This is assumed to imply a resolution of 640 &times; 480, for reasons given in another footnote.  (The IBM VGA supports two additional 16-color display modes: 640 &times; 200 and 640 &times; 350.).
