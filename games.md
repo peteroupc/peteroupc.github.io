@@ -15,23 +15,22 @@ The following are in-scope games for MS-DOS and Windows. It is requested to help
 | Title | Year | Processor Speed | System Memory | Swap File | Video Card | Video Memory | Resolution | Colors | Graphics Features | Measurements |
  ---- | -- | --- | --- | --- | --- | --- | --- | --- | ---- | ----- |
 | _Deadly Tide_ for Windows, trial[^2] | n.s. | 75 MHz |  8 MiB (16 MiB recommended) | n.s. | PCI "super VGA" | 1 MiB | n.s. | 256 colors | n.s. | Not measured |
-| _Age of Empires_[^3] | n.s. |90 MHz |  16 MiB (24 MiB for NT or 8-player games) | 50 MiB | Local-bus "super VGA" | 1 MiB | n.s. | n.s. | n.s. | Not measured |
-| _Motocross Madness_[^4] | n.s. | 133 MHz (166 MHz with 2-MB video card) | 16 MB | 50 MiB | DirectX 5.0-compatible 3-D accelerator | 2 MiB (4 MiB with 133-MHz processor) | n.s. | n.s. | n.s. | Not measured |
+| _Age of Empires_[^3] | 1997 |90 MHz |  16 MiB (24 MiB for NT or 8-player games) | 50 MiB | Local-bus "super VGA" | 1 MiB | n.s. | n.s. | n.s. | Not measured |
+| _Motocross Madness_[^4] | 1998 | 133 MHz (166 MHz with 2-MB video card) | 16 MB | 50 MiB | DirectX 5.0-compatible 3-D accelerator | 2 MiB (4 MiB with 133-MHz processor) | n.s. | n.s. | n.s. | Not measured |
 | _Asheron's Call_[^5] | n.s. | 166 MHz | 32 MiB | 100 MiB recommended | "Super VGA" | 1 MiB |  800 &times; 600 | 16-bit color | n.s. | Not measured |
-| _The Magic School Bus Lands on Mars_[^6] | n.s. | 133 MHz | 16 MiB (32 MiB for NT or Windows 2000) |  50 MiB | Local-bus "super VGA" | n. s. | 640 &times; 480 | 256 colors | n.s. | Not measured |
-| _Microsoft Soccer_[^7] | n.s. | 66 MHz (75 MHz recommended) |8 MiB (12 MiB recommended) |  n.s. | "Super VGA" | 1 MiB  (2 MiB recommended) | n.s.  | 256 colors | n.s. |Not measured |
-| _Outpost 2_[^27] | 1997 | 60 MHz | 16 MiB | n.s. | Local bus | 1 MiB | 640 &times; 480 | 16-bit color | n.s. | Not measured |
+| _Microsoft Soccer_[^6] | n.s. | 66 MHz (75 MHz recommended) |8 MiB (12 MiB recommended) |  n.s. | "Super VGA" | 1 MiB  (2 MiB recommended) | n.s.  | 256 colors | n.s. |Not measured |
+| _Outpost 2_[^7] | 1997 | 60 MHz | 16 MiB | n.s. | Local bus | 1 MiB | 640 &times; 480 | 16-bit color | n.s. | Not measured |
 | _Actua Soccer_ (_VR Soccer '96_) | 1995 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 776[^8] |
 | _Terminal Velocity_ | 1995 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 498[^9] |
 | _Actua Soccer 2_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Katharsis_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | "Phong shading" (obs.\)[^10] | Not measured |
 | _LEGO Island_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _Quake_ (GLQuake) | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Quake_ [^27] | 1996 | Pentium with floating-point unit |  8 MiB (16 MiB recommended or in Windows 95) | n.s. | VGA compatible | n.s. | 320 &times; 200[^28] | 256 colors[^29] | Light maps, Gouraud shading, MIP mapping.[^30] | Not measured |
 | _Falcon 4.0_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _The Elder Scrolls Adventures: Redguard_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Adrenix_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Carmageddon II: Carpocalypse Now_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _CyberStorm 2_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _CyberStorm 2: Corporate Wars_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Enemy Infestation_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Glover_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Incoming_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
@@ -135,9 +134,9 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 [^5]: Source: Microsoft Knowledge Base article Q240084, "Asheron's Call: Minimum System Requirements".
 
-[^6]: Source: Microsoft Knowledge Base article Q269762, "MSB Mars: Minimum System Requirements for Windows".
+[^6]: Source: Microsoft Knowledge Base article Q157374, "Soccer: System Requirements".
 
-[^7]: Source: Microsoft Knowledge Base article Q157374, "Soccer: System Requirements".
+[^7]: From the game's manual.
 
 [^8]: _Actua Soccer_ [**averaged 776 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/asoccer_stats/) at 640 &times; 480 resolution.
 
@@ -177,4 +176,10 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 [^26]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.
 
-[^27]: From the game's manual.
+[^27]: From the README.TXT for WinQuake.
+
+[^28]: Chapter 68 of Abrash, M., [**_Michael Abrash's Graphics Programming Black Book: Special Edition_**](https://github.com/jagregory/abrash-black-book), 1997.
+
+[^29]: Chapter 70 of Abrash (1997).
+
+[^30]: The game also employed _subdivision rasterization_ for drawing small and relatively distant triangles whose vertices are rounded to integers. See chapters 68-69 of Abrash (1997).
