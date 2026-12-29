@@ -722,7 +722,7 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 
 [^80]: Sound today is most commonly digitized by pulse-code modulation (PCM), and PCM-digitized sound is often stored in computer files ending in ".WAV".
 
-[^81]: The MPC Level 1 specification required support in "multimedia PCs" for playback of at least 8-bit-per-sample mono digitized sound at 11,025 and 22,050 hertz.  MPC Level 2 required support in "multimedia PCs" for playing back at least 16-bit-per-sample stereo digitized sound at 44,100 hertz.  The _PC 99 System Design Guide_, with addendum, required support in PCs' built-in or external audio hardware for at least 16-bit-per-sample stereo digitized sound at 44,100 and 48,000 hertz.
+[^81]: The MPC Level 1 specification required support in "multimedia PCs" for playback of at least 8-bit-per-sample mono digitized sound at 11,025 and 22,050 hertz.  MPC Level 2 required support in "multimedia PCs" for playing back at least 16-bit-per-sample stereo digitized sound at 44,100 hertz.  The _PC 99 System Design Guide_, with addendum, required support in PCs' built-in or external audio hardware for at least 16-bit-per-sample stereo digitized sound at 44,100 and 48,000 hertz (also known as "CD-quality" and "broadcast-quality" sound); such support suffices for most modern games that play sound, allowing for MIDI music synthesis or 3-D-positioned audio in software, among other things, hence the emphasis on graphics in this page.
 
 [^82]: PC games released in 1999 tended to require 32 million bytes of system memory.  Meanwhile, _Quake_ (1996) required 8 million and recommended 16 million bytes of system memory.
 

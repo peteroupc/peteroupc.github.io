@@ -14,18 +14,18 @@ The following are in-scope games for MS-DOS and Windows. It is requested to help
 
 | Title | Year | Processor Speed | System Memory | Swap File | Video Card | Video Memory | Resolution | Colors | Graphics Features | Measurements |
  ---- | -- | --- | --- | --- | --- | --- | --- | --- | ---- | ----- |
-| _Deadly Tide_, trial (Windows\)[^2] | n.s. | 75 MHz |  8 MiB (16 MiB recommended) | n.s. | PCI "super VGA" | 1 MiB | n.s. | 256 colors | n.s. | Not measured |
-| _Age of Empires_[^3] | 1997 |90 MHz |  16 MiB (24 MiB for NT or 8-player games) | 50 MiB | Local-bus "super VGA" | 1 MiB | n.s. | n.s. | n.s. | Not measured |
-| _Motocross Madness_[^4] | 1998 | 133 MHz (166 MHz with 2-MiB video card) | 16 MB | 50 MiB | DirectX 5.0-compatible 3-D accelerator | 2 MiB (4 MiB with 133-MHz processor) | n.s. | n.s. | n.s. | Not measured |
-| _Asheron's Call_[^5] | n.s. | 166 MHz | 32 MiB | 100 MiB recommended | "Super VGA" | 1 MiB |  800 &times; 600 | 16-bit color | n.s. | Not measured |
-| _Microsoft Soccer_[^6] | n.s. | 66 MHz (75 MHz recommended) |8 MiB (12 MiB recommended) |  n.s. | "Super VGA" | 1 MiB  (2 MiB recommended) | n.s.  | 256 colors | n.s. | Not measured |
-| _Outpost 2_[^7] | 1997 | 60 MHz | 16 MiB | n.s. | Local bus | 1 MiB | 640 &times; 480 | 16-bit color | n.s. | Not measured |
-| _Actua Soccer_ (_VR Soccer '96_) | 1995 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 776[^8] |
-| _Terminal Velocity_ (MS-DOS)| 1995 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 498[^9] |
+| _Deadly Tide_ (Windows\)[^34] | n.s. | 75 MHz |  8 MiB (16 MiB recommended) | n.s. | "Super VGA" | 1 MiB | n.s. | 256 colors | n.s. | Not measured |
+| _Age of Empires_[^2] | 1997 |90 MHz |  16 MiB (24 MiB for NT or 8-player games) | 50 MiB | Local-bus "super VGA" | 1 MiB | n.s. | n.s. | n.s. | Not measured |
+| _Motocross Madness_[^3] | 1998 | 133 MHz (166 MHz with 2-MiB video card) | 16 MB | 50 MiB | DirectX 5.0-compatible 3-D accelerator | 2 MiB (4 MiB with 133-MHz processor) | n.s. | n.s. | n.s. | Not measured |
+| _Asheron's Call_[^4] | n.s. | 166 MHz | 32 MiB | 100 MiB recommended | "Super VGA" | 1 MiB |  800 &times; 600 | 16-bit color | n.s. | Not measured |
+| _Microsoft Soccer_[^5] | n.s. | 66 MHz (75 MHz recommended) |8 MiB (12 MiB recommended) |  n.s. | "Super VGA" | 1 MiB  (2 MiB recommended) | n.s.  | 256 colors | n.s. | Not measured |
+| _Outpost 2_[^6] | 1997 | 60 MHz | 16 MiB | n.s. | Local bus | 1 MiB | 640 &times; 480 | 16-bit color | n.s. | Not measured |
+| _Actua Soccer_ (_VR Soccer '96_) | 1995 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 776[^7] |
+| _Terminal Velocity_ (MS-DOS)| 1995 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 498[^8] |
 | _Actua Soccer 2_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _Katharsis_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | "Phong shading" (obs.\)[^10] | Not measured |
+| _Katharsis_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | "Phong shading" (obs.\)[^9] | Not measured |
 | _LEGO Island_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _Quake_ [^11] \(MS-DOS) | 1996 | Pentium with floating-point unit |  8 MiB (16 MiB recommended or in Windows 95) | n.s. | VGA compatible | n.s. | 320 &times; 200[^12] | 256 colors[^13] | Light maps, Gouraud shading, MIP mapping.[^14] | Not measured |
+| _Quake_ [^10] \(MS-DOS) | 1996 | Pentium with floating-point unit |  8 MiB (16 MiB recommended or in Windows 95) | n.s. | VGA compatible | n.s. | 320 &times; 200[^11] | 256 colors[^12] | Light maps, Gouraud shading, MIP mapping.[^13] | Not measured |
 | _Falcon 4.0_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _The Elder Scrolls Adventures: Redguard_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _G-Police_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
@@ -37,8 +37,8 @@ The following are in-scope games for MS-DOS and Windows. It is requested to help
 | _Incoming_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Unreal_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Jane's F-15_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _SpecOps: Rangers Lead the Way_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Engine targeted 10,000 triangles per frame.[^15] No known measurements. |
-| _Quake III Arena_ | 1999 | n.s. | 64 MiB | n.s. | DirectX 7 compatible | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 3,250, maximum 6,970[^16]; targeted 10,000[^17] |
+| _SpecOps: Rangers Lead the Way_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Engine targeted 10,000 triangles per frame.[^14] No known measurements. |
+| _Quake III Arena_ | 1999 | n.s. | 64 MiB | n.s. | DirectX 7 compatible | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 3,250, maximum 6,970[^15]; targeted 10,000[^16] |
 | _Omikron_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Nocturne_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Biosys_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
@@ -61,9 +61,9 @@ In the preceding table:
 - The abbreviation _n.s._ means 'not specified'.
 - The abbreviation _obs._ means 'observed'.
 - The abbreviation _inf._ means 'inferred'.
-- The IBM Video Graphics Array (VGA) supports many combinations of screen resolution and simultaneous colors (and VGA-compatible video cards may support more), so that the VGA name alone does not specify which combinations a game supports.  For Windows programs, _VGA_ generally means a screen resolution of 640 &times; 480 and 16 simultaneous colors.[^18] For MS-DOS programs, _VGA_ often means a screen resolution of 320 &times; 200 and 256 simultaneous colors, but not always.
+- The IBM Video Graphics Array (VGA) supports many combinations of screen resolution and simultaneous colors (and VGA-compatible video cards may support more), so that the VGA name alone does not specify which combinations a game supports.  For Windows programs, _VGA_ generally means a screen resolution of 640 &times; 480 and 16 simultaneous colors.[^17] For MS-DOS programs, _VGA_ often means a screen resolution of 320 &times; 200 and 256 simultaneous colors, but not always.
 - "MB", "megs", "KB", and a number followed by "K" have no precise definition.  In many cases, when "MB" or "megs" appears in system requirements, then mebibytes or MiB (2<sup>20</sup> bytes) is assumed, and the "K" or "KB" is assumed to mean kibibytes or KiB (1024 bytes).
-- "Super VGA" or "SVGA" is likewise imprecise; sometimes it means a higher screen resolution than 640 &times; 480; other times, support for more than 16 simultaneous colors; other times, both.
+- "Super VGA" or "SVGA" is likewise imprecise and doesn't specify which color/resolution combinations a game supports.  The term may or may not encompass a display mode with resolution higher than 640 &times; 480 or a 640-by-480 display mode with more than 16 simultaneous colors.
 - _NT_ means Windows NT 4.0 unless specified otherwise.
 - _PCI_ stands for peripheral component interconnect, a hardware communication link.
 
@@ -71,30 +71,30 @@ Many small video games for PCs have no special system requirements beyond the op
 
 | Operating System | Processor | System Memory | Video Card | Notes |
  --- | --- | ---  | --- | ---- |
-| Windows 3.0[^19] [^20] | 8088 or 8086 processor | 640 + 256 KiB, 640 + 0 KiB in real mode |  "Graphics adapter card" (such as Enhanced Graphics Adapter [EGA], VGA, IBM 8514/a, or Hercules Graphics Card)[^21] | Was 512 + 0 KiB in version 2.11. |
-| Windows 3.1[^22] | 286 processor (386 processor in enhanced mode) | 640 + 256 KiB (640 + 1024 KiB in enhanced mode) |  EGA, VGA, 8514/a, XGA, Hercules Graphics Card, or compatible[^19] [^21] | WinG component (offered separately) requires 386 processor[^23]. |
-| Windows for Workgroups 3.11[^24] | 386SX processor | 3 MiB (4 MiB recommended) |  n.s. | &ndash; |
-| Windows 95[^25] | 386DX (in general), 20 MHz[^26] \(486 recommended) | 4 MiB (8 MiB recommended) |  "VGA or higher resolution"[^27] \("super VGA" with 256 colors recommended) | As "general guideline", swap space should be enough so that total memory is 14 MiB or more.[^26] |
-| Windows 98[^28] | 486DX, 66 MHz (Pentium processor recommended) | 16 MiB (24 MiB recommended or for Windows 98 Second Edition[^29]) |  "VGA or higher resolution"[^27] \("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
+| Windows 3.0[^18] [^19] | 8088 or 8086 processor | 640 + 256 KiB, 640 + 0 KiB in real mode |  "Graphics adapter card" (such as Enhanced Graphics Adapter [EGA], VGA, IBM 8514/a, or Hercules Graphics Card)[^20] | Was 512 + 0 KiB in version 2.11. |
+| Windows 3.1[^21] | 286 processor (386 processor in enhanced mode) | 640 + 256 KiB (640 + 1024 KiB in enhanced mode) |  EGA, VGA, 8514/a, XGA, Hercules Graphics Card, or compatible[^18] [^20] | WinG component (offered separately) requires 386 processor[^22]. |
+| Windows for Workgroups 3.11[^23] | 386SX processor | 3 MiB (4 MiB recommended) |  n.s. | &ndash; |
+| Windows 95[^24] | 386DX (in general), 20 MHz[^25] \(486 recommended) | 4 MiB (8 MiB recommended) |  "VGA or higher resolution"[^26] \("super VGA" with 256 colors recommended) | As "general guideline", swap space should be enough so that total memory is 14 MiB or more.[^25] |
+| Windows 98[^27] | 486DX, 66 MHz (Pentium processor recommended) | 16 MiB (24 MiB recommended or for Windows 98 Second Edition[^28]) |  "VGA or higher resolution"[^26] \("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
 
 <a id=Video_Games_for_Other_Platforms></a>
 
 ## Video Games for Other Platforms
 
-The following are in-scope games for platforms other than MS-DOS and Windows.[^30]  It is requested to help fill in the "Measurements" column.
+The following are in-scope games for platforms other than MS-DOS and Windows.[^29]  It is requested to help fill in the "Measurements" column.
 
 | Title | Year | Platform | Measurements |
  ---- | -- | --- | ---- |
-| _The Lost World: Jurassic Park_ | 1997 | SEGA Model 3 | Not measured[^31] |
-| _Emergency Call Ambulance_ | n.s. | SEGA Model 3 | Not measured[^31] |
-| _L.A. Machine Guns_ | n.s. | SEGA Model 3 | Not measured[^31] |
-| _Brave Firefighters_ | 1999 | Arcade | Not measured[^31] |
-| _Soul Calibur_ | 1999 | Dreamcast[^32] | Not measured[^31] |
-| _Dead or Alive 2_ | n.s. | Dreamcast | Not measured[^31] |
+| _The Lost World: Jurassic Park_ | 1997 | SEGA Model 3 | Not measured[^30] |
+| _Emergency Call Ambulance_ | n.s. | SEGA Model 3 | Not measured[^30] |
+| _L.A. Machine Guns_ | n.s. | SEGA Model 3 | Not measured[^30] |
+| _Brave Firefighters_ | 1999 | Arcade | Not measured[^30] |
+| _Soul Calibur_ | 1999 | Dreamcast[^31] | Not measured[^30] |
+| _Dead or Alive 2_ | n.s. | Dreamcast | Not measured[^30] |
 | _Weekend Warrior_ | 1997 | Mac OS (QuickDraw 3D) | Not measured |
 | _Nanosaur_ | 1998 | Mac OS (QuickDraw 3D) | Not measured |
 | _Bugdom_ | 1999 | Mac OS (QuickDraw 3D) | Not measured |
-| _Star Wars Racer_ | 1999 | Nintendo 64 | Targeted 3000 polygons/frame[^33] |
+| _Star Wars Racer_ | 1999 | Nintendo 64 | Targeted 3000 polygons/frame[^32] |
 
 <a id=Filling_the_Lists_Prioritized_Video_Games></a>
 
@@ -119,7 +119,7 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 > **Notes:**
 >
-> 1. With many entries, this listing can answer many useful questions about in-scope video games, such as: "Game X shows up to Y polygons per frame at screen resolution W \[and Z frames per second\]";[^34] "Game X shows no more than [16 or 256] simultaneous colors"; "Game X's scenes feature texture mapping of most polygons"; "Game X uses Y bytes of system memory while running on Windows 98"; "Game X shows up to Y sprites at a time [at screen resolution Z]".
+> 1. With many entries, this listing can answer many useful questions about in-scope video games, such as: "Game X shows up to Y polygons per frame at screen resolution W \[and Z frames per second\]";[^33] "Game X shows no more than [16 or 256] simultaneous colors"; "Game X's scenes feature texture mapping of most polygons"; "Game X uses Y bytes of system memory while running on Windows 98"; "Game X shows up to Y sprites at a time [at screen resolution Z]".
 > 2. Statements about typical computers or video games before 2000 are also of interest, such as: "In year X, Y% of PC users used screen resolution Z/had 3D video cards/employed a 256-color display mode"; "In year X, Y% of played video games were real-time 3-D/were played on so-and-so platform (for example, arcade, game console Z, PC)".
 > 3. By contrast, statements like the following don't relate to specific games' performance and are not useful for the specification: "Game console/video card X can process up to Y [**triangles per second**](https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/triangles-per-second-performance-metric-or-chocolate-teapot)/polygons per frame/pixels per second"; "Game X renders Y triangles per second", without stating the frame rate or the screen resolution; "Game X issues Y draw calls per frame", since a single draw call can draw one triangle or tens of thousands; "Character models in game X average Y triangles".
 
@@ -129,68 +129,68 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 [^1]: _MDK2_, _Soldier of Fortune_, and _Giants: Citizen Kabuto_ are PC games released in 2000 and so are outside this specification's scope.
 
-[^2]: Source: Microsoft Knowledge Base article Q153267, "Deadly Tide Trial Version: Minimum Requirements for Windows".
+[^2]: Source: Microsoft Knowledge Base article Q174850, "Age of Empires: Minimum System Requirements".
 
-[^3]: Source: Microsoft Knowledge Base article Q174850, "Age of Empires: Minimum System Requirements".
+[^3]: Source: Microsoft Knowledge Base article Q191647, "Motocross Madness: Minimum System Requirements".
 
-[^4]: Source: Microsoft Knowledge Base article Q191647, "Motocross Madness: Minimum System Requirements".
+[^4]: Source: Microsoft Knowledge Base article Q240084, "Asheron's Call: Minimum System Requirements".
 
-[^5]: Source: Microsoft Knowledge Base article Q240084, "Asheron's Call: Minimum System Requirements".
+[^5]: Source: Microsoft Knowledge Base article Q157374, "Soccer: System Requirements".
 
-[^6]: Source: Microsoft Knowledge Base article Q157374, "Soccer: System Requirements".
+[^6]: From the game's manual.
 
-[^7]: From the game's manual.
+[^7]: _Actua Soccer_ [**averaged 776 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/asoccer_stats/) at 640 &times; 480 resolution.
 
-[^8]: _Actua Soccer_ [**averaged 776 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/asoccer_stats/) at 640 &times; 480 resolution.
+[^8]: _Terminal Velocity_ [**averaged 498 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/tv_stats/) at 640 &times; 480 resolution.
 
-[^9]: _Terminal Velocity_ [**averaged 498 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/tv_stats/) at 640 &times; 480 resolution.
+[^9]: There is an option for Phong shading, but it is unknown whether this shading is implemented as a precomputed "light map", which would be within the spirit of the specification.
 
-[^10]: There is an option for Phong shading, but it is unknown whether this shading is implemented as a precomputed "light map", which would be within the spirit of the specification.
+[^10]: From the README.TXT for WinQuake.
 
-[^11]: From the README.TXT for WinQuake.
+[^11]: Chapter 68 of Abrash, M., [**_Michael Abrash's Graphics Programming Black Book: Special Edition_**](https://github.com/jagregory/abrash-black-book), 1997.
 
-[^12]: Chapter 68 of Abrash, M., [**_Michael Abrash's Graphics Programming Black Book: Special Edition_**](https://github.com/jagregory/abrash-black-book), 1997.
+[^12]: Chapter 70 of Abrash (1997).
 
-[^13]: Chapter 70 of Abrash (1997).
+[^13]: The game also employed _subdivision rasterization_ for drawing small and relatively distant triangles whose vertices are rounded to integers. See chapters 68-69 of Abrash (1997).
 
-[^14]: The game also employed _subdivision rasterization_ for drawing small and relatively distant triangles whose vertices are rounded to integers. See chapters 68-69 of Abrash (1997).
+[^14]: [**"Postmortem: Zombie's _SpecOps: Rangers Lead the Way_"**](https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-), Jan. 31, 2000.
 
-[^15]: [**"Postmortem: Zombie's _SpecOps: Rangers Lead the Way_"**](https://www.gamedeveloper.com/design/postmortem-zombie-s-i-specops-rangers-lead-the-way-i-), Jan. 31, 2000.
+[^15]: A benchmark of _Quake III Arena_ averaged about 3,250 and topped out at about 6,970 triangles per frame after back-face culling, at screen resolution 640 &times; 480. Antochi, Iosif, et al. "3D Graphics Benchmarks for Low-Power Architectures." 14th Annual Workshop on Circuits, Systems and Signal Processing. 2003; Antochi, Iosif, et al., "GraalBench: a 3D graphics benchmark suite for mobile phones", _ACM SIGPLAN Notices_ 39(7), 2004.
 
-[^16]: A benchmark of _Quake III Arena_ averaged about 3,250 and topped out at about 6,970 triangles per frame after back-face culling, at screen resolution 640 &times; 480. Antochi, Iosif, et al. "3D Graphics Benchmarks for Low-Power Architectures." 14th Annual Workshop on Circuits, Systems and Signal Processing. 2003; Antochi, Iosif, et al., "GraalBench: a 3D graphics benchmark suite for mobile phones", _ACM SIGPLAN Notices_ 39(7), 2004.
+[^16]: John Carmack .plan, Sep. 2, 1999.
 
-[^17]: John Carmack .plan, Sep. 2, 1999.
+[^17]: The system requirements for Windows 3.0, 3.1, 3.11, 95, and 98 do not mention a minimum screen resolution.  It can be inferred that these versions set the resolution for VGA to 640 &times; 480 by default.   Indeed, for example,  the Multimedia PC Level 1 specification (Multimedia PC Marketing Council, "Multimedia PC Level 1 and Level 2 Specifications", May 1993, also in Microsoft Knowledge Base article Q106055 [1993]) defines the basic display mode as VGA's 640-by-480, 16-color mode.  Moreover, the drivers supplied with Windows 95 do not support resolutions lower than 640 &times; 480 (Microsoft Knowledge Base article Q122710, "Display Drivers Included with Windows 95 and Supported Modes").
 
-[^18]: The system requirements for Windows 3.0, 3.1, 3.11, 95, and 98 do not mention a minimum screen resolution.  It can be inferred that these versions set the resolution for VGA to 640 &times; 480 by default.   Indeed, for example,  the Multimedia PC Level 1 specification (Multimedia PC Marketing Council, "Multimedia PC Level 1 and Level 2 Specifications", May 1993, also in Microsoft Knowledge Base article Q106055 [1993]) defines the basic display mode as VGA's 640-by-480, 16-color mode.  Moreover, the drivers supplied with Windows 95 do not support resolutions lower than 640 &times; 480 (Microsoft Knowledge Base article Q122710, "Display Drivers Included with Windows 95 and Supported Modes").
+[^18]: Source: Microsoft Knowledge Base article Q32905, "Windows Version History".
 
-[^19]: Source: Microsoft Knowledge Base article Q32905, "Windows Version History".
+[^19]: Source: _Microsoft Windows 3.0 User's Guide_.
 
-[^20]: Source: _Microsoft Windows 3.0 User's Guide_.
+[^20]: Support for the Color/Graphics Monitor Adapter (CGA) is limited to the 640-by-200, black-and white display mode.  See Microsoft Knowledge Base article Q83297, "Using a CGA Display Adapter with Windows".  According to that article, "Windows requires a minimum screen resolution" of 640 &times; 200.
 
-[^21]: Support for the Color/Graphics Monitor Adapter (CGA) is limited to the 640-by-200, black-and white display mode.  See Microsoft Knowledge Base article Q83297, "Using a CGA Display Adapter with Windows".  According to that article, "Windows requires a minimum screen resolution" of 640 &times; 200.
+[^21]: Source: Microsoft Knowledge Base article Q79749, "Windows 3.1 Runs in Standard and Enhanced Modes Only".
 
-[^22]: Source: Microsoft Knowledge Base article Q79749, "Windows 3.1 Runs in Standard and Enhanced Modes Only".
+[^22]: _WinG Programmer's Reference_, 1994.
 
-[^23]: _WinG Programmer's Reference_, 1994.
+[^23]: Source: Microsoft Knowledge Base article Q89333, " Minimum System Requirements for Windows for Workgroups".
 
-[^24]: Source: Microsoft Knowledge Base article Q89333, " Minimum System Requirements for Windows for Workgroups".
+[^24]: Source: Microsoft Knowledge Base article Q138349, "Windows 95 Installation Requirements".
 
-[^25]: Source: Microsoft Knowledge Base article Q138349, "Windows 95 Installation Requirements".
+[^25]: The processing speed requirement and swap space guideline come from the _Microsoft Windows 95 Resource Kit_, ISBN 1-55615-678-2.
 
-[^26]: The processing speed requirement and swap space guideline come from the _Microsoft Windows 95 Resource Kit_, ISBN 1-55615-678-2.
+[^26]: It is assumed that "VGA" here means the 16-color, 640-by-480 graphics display mode, the highest-resolution one supported by the IBM VGA.  The _Microsoft Windows 98 Resource Kit_, ISBN 1-57231-644-6, has this requirement (for Windows 98) as "VGA (16-color)", which is assumed to mean the same mode.  (The IBM VGA supports two additional 16-color graphics display modes: 640 &times; 200 and 640 &times; 350.)
 
-[^27]: It is assumed that "VGA" here means the 16-color, 640-by-480 graphics display mode, the highest-resolution one supported by the IBM VGA.  The _Microsoft Windows 98 Resource Kit_, ISBN 1-57231-644-6, has this requirement (for Windows 98) as "VGA (16-color)", which is assumed to mean the same mode.  (The IBM VGA supports two additional 16-color graphics display modes: 640 &times; 200 and 640 &times; 350.)
+[^27]: Source: Microsoft Knowledge Base article Q182751, "Minimum Hardware Requirements for Windows 98 Installation".
 
-[^28]: Source: Microsoft Knowledge Base article Q182751, "Minimum Hardware Requirements for Windows 98 Installation".
+[^28]: Microsoft Knowledge Base article Q234305, "Availability of Windows 98 Second Edition".
 
-[^29]: Microsoft Knowledge Base article Q234305, "Availability of Windows 98 Second Edition".
+[^29]: _Test Drive Le Mans_ for Dreamcast came out in 2000 and is thus outside this specification's scope.
 
-[^30]: _Test Drive Le Mans_ for Dreamcast came out in 2000 and is thus outside this specification's scope.
+[^30]: Suspected to have more than 20,000 triangles per frame, a performance level beyond the scope of this specification.
 
-[^31]: Suspected to have more than 20,000 triangles per frame, a performance level beyond the scope of this specification.
+[^31]: Dreamcast games generally target 60 frames per second and a screen resolution of 640 &times; 480.
 
-[^32]: Dreamcast games generally target 60 frames per second and a screen resolution of 640 &times; 480.
+[^32]: Also targeted texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache. [**https://x.com/jonk1969/status/1636183310203498496**](https://x.com/jonk1969/status/1636183310203498496)
 
-[^33]: Also targeted texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache. [**https://x.com/jonk1969/status/1636183310203498496**](https://x.com/jonk1969/status/1636183310203498496)
+[^33]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.
 
-[^34]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.
+[^34]: Source: Microsoft Knowledge Base article Q155996: "Deadly Tide: Minimum System Requirements".
