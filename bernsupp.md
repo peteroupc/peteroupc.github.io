@@ -356,6 +356,8 @@ The following table summarizes the rate of simulation (in terms of the number of
 | "Fast simulation" (requires more than _n_ flips with a probability that decays exponentially or faster as _n_ gets large).  Also known as "strongly realizable" by Flajolet et al. (2010\)[^13]. | If and only if _f_ is analytic at every point in its domain (see note later) (Nacu and Peres 2005\)[^1].   |
 | Average number of flips greater than or equal to (_f&prime;_(_&lambda;_))<sup>2</sup>&times;_&lambda;_&times;(1&minus;_&lambda;_)/(_f_(_&lambda;_)&times;(1&minus;_f_(_&lambda;_))), where _f&prime;_ is the first derivative of _f_.  | Whenever _f_ admits a fast simulation (Mendo 2019\)[^14]. |
 
+In addition, there are results that claim to characterize the functions $f(\lambda)$ on the closed unit interval that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite (both uniformly over the interval and for each $\lambda$ on the interval).[^66]
+
 > **Note:** A function $f(\lambda)$ is:
 >
 > - _Analytic_ at a point $z$ if there is a positive number $r$ such that $f$ is writable as a _Taylor series_ centered at $z$, namely&mdash;
@@ -498,6 +500,8 @@ The following table summarizes the rate of simulation (in terms of the number of
 [^64]: Adamczewski, Boris, and Yann Bugeaud. “On the Complexity of Algebraic Numbers I. Expansions in Integer Bases.” Annals of Mathematics 165, no. 2 (2007): 547–65. [**http://www.jstor.org/stable/20160035.**](http://www.jstor.org/stable/20160035.)
 
 [^65]: Richman, F. (2012). Algebraic functions, calculus style. Communications in Algebra, 40(7), 2671-2683. [**https://doi.org/10.1080/00927872.2011.584337**](https://doi.org/10.1080/00927872.2011.584337)
+
+[^66]: See the following three papers, which all appear to involve significant help of artificial-intelligence tools: "[**Finite moments of the number of tosses in Bernoulli factories: The Besov condition is sufficient but not necessary**](https://github.com/paatai/nazarov-problems/blob/main/paper/factory-moments/main.pdf)", curated by P. Ivanisvili, Dec. 8, 2026; "[**Bernoulli factories with a finite moment: characterization by local polynomial approximation**](https://github.com/paatai/nazarov-problems/blob/main/paper/factory-moments-characterization/main.pdf)", curated by P. Ivanisvili, Dec. 22, 2026; "[**Finite moments of nonadaptive Bernoulli factories: an exact approximation criterion**](https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/nonadaptive-bernoulli-moment-characterization/paper.en.md), Nov. 25, 2026.  The latter paper relates to Bernoulli factories that choose a random number of coin flips to do before doing them.
 
 <a id=Appendix></a>
 
@@ -1190,7 +1194,7 @@ It's possible that the conditions given are not necessary, and stronger conditio
 
 ### Multiple-Output Bernoulli Factory
 
-A related topic is a Bernoulli factory that takes a coin with unknown probability of heads _&lambda;_ and produces one or more independent samples of the probability _f_(_&lambda;_).  This section calls it a _multiple-output Bernoulli factory_.
+A related topic is a Bernoulli factory that takes a coin with unknown probability of heads _&lambda;_ and produces one _or more_ independent samples of the probability _f_(_&lambda;_).  This section calls it a _multiple-output Bernoulli factory_.
 
 Obviously, any single-output Bernoulli factory can produce multiple outputs by running itself multiple times.  But for some functions _f_, it may be that producing multiple outputs at a time uses fewer input coin flips than producing one output multiple times.
 

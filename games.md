@@ -25,7 +25,7 @@ The following are in-scope games for MS-DOS and Windows. It is requested to help
 | _Actua Soccer 2_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Katharsis_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | "Phong shading" (obs.\)[^10] | Not measured |
 | _LEGO Island_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _Quake_ [^11] \(MS-DOS) | 1996 | Pentium with floating-point unit |  8 MiB (16 MiB recommended or in Windows 95) | n.s. | VGA compatible | n.s. | 320 &times; 200[^12] | 256 colors[^13] | Light maps, Gouraud shading, MIP mapping.[^14] | Not measured |
+| _Quake_ [^11] \(MS-DOS) | 1996 | Pentium[^35] with floating-point unit |  8 MiB (16 MiB recommended or in Windows 95) | n.s. | VGA compatible | n.s. | 320 &times; 200[^12] | 256 colors[^13] | Light maps, Gouraud shading, MIP mapping.[^14] | Not measured |
 | _Falcon 4.0_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _The Elder Scrolls Adventures: Redguard_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _G-Police_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
@@ -71,11 +71,20 @@ Many small video games for PCs have no special system requirements beyond the op
 
 | Operating System | Processor | System Memory | Video Card | Notes |
  --- | --- | ---  | --- | ---- |
-| Windows 3.0[^19] [^20] | 8088 or 8086 processor | 640 + 256 KiB, 640 + 0 KiB in real mode |  "Graphics adapter card" (such as Enhanced Graphics Adapter [EGA], VGA, IBM 8514/a, or Hercules Graphics Card)[^21] | Was 512 + 0 KiB in version 2.11. |
-| Windows 3.1[^22] | 286 processor (386 processor in enhanced mode) | 640 + 256 KiB (640 + 1024 KiB in enhanced mode) |  EGA, VGA, 8514/a, XGA, Hercules Graphics Card, or compatible[^19] [^21] | WinG component (offered separately) requires 386 processor[^23]. |
-| Windows for Workgroups 3.11[^24] | 386SX processor | 3 MiB (4 MiB recommended) |  n.s. | &ndash; |
+| Windows 3.0[^19] [^20] | 8088 or 8086 processor[^36] | 640 + 256 KiB, 640 + 0 KiB in real mode |  "Graphics adapter card" (such as Enhanced Graphics Adapter [EGA], VGA, IBM 8514/a, or Hercules Graphics Card)[^21] | Was 512 + 0 KiB in version 2.11. |
+| Windows 3.1[^22] | 286 processor[^37]  (386 processor in enhanced mode[^38]) | 640 + 256 KiB (640 + 1024 KiB in enhanced mode) |  EGA, VGA, 8514/a, XGA, Hercules Graphics Card, or compatible[^19] [^21] | WinG component (offered separately) requires 386 processor[^23]. |
+| Windows for Workgroups 3.11[^24] | 386SX processor[^39] | 3 MiB (4 MiB recommended) |  n.s. | &ndash; |
 | Windows 95[^25] | 386DX (in general), 20 MHz[^26] \(486 recommended) | 4 MiB (8 MiB recommended) |  "VGA or higher resolution"[^27] \("super VGA" with 256 colors recommended) | As "general guideline", swap space should be enough so that total memory is 14 MiB or more.[^26] |
-| Windows 98[^28] | 486DX, 66 MHz (Pentium processor recommended) | 16 MiB (24 MiB recommended or for Windows 98 Second Edition[^29]) |  "VGA or higher resolution"[^27] \("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
+| Windows 98[^28] | 486DX, 66 MHz (Pentium processor[^40] recommended) | 16 MiB (24 MiB recommended or for Windows 98 Second Edition[^29]) |  "VGA or higher resolution"[^27] \("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
+
+Multimedia titles for PCs tended to have at least the following requirements:[^41]
+
+| &ndash; | MPC Level 1 (1990) | MPC Level 2 (1993) |
+ --- | ----- | ----- |
+| Processor | 16 MHz | 25 MHz |
+| System memory | 2 MiB | 4 MB (8 MiB recommended) |
+| Resolution and colors | 640 &times; 480, 16 colors (256 colors recommended) | 640 &times; 480, 16-bit color |
+| Optical disc transfer rate[^42] | 150 KiB/s or faster | 300 KiB/s or faster |
 
 <a id=Video_Games_for_Other_Platforms></a>
 
@@ -194,3 +203,19 @@ Among other in-scope video games, the following PC games before 2000, according 
 [^33]: Also targeted texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache. [**https://x.com/jonk1969/status/1636183310203498496**](https://x.com/jonk1969/status/1636183310203498496)
 
 [^34]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.
+
+[^35]: The Intel Pentium processor's speed was as low as 60 MHz: [http://www.roylongbottom.org.uk/mips.htm](http://www.roylongbottom.org.uk/mips.htm)
+
+[^36]: The Intel 8088 processor's speed was about 4.8 MHz: [http://www.roylongbottom.org.uk/mips.htm](http://www.roylongbottom.org.uk/mips.htm)
+
+[^37]: The Intel 80286 processor's speed was as low as 6 MHz: [http://www.roylongbottom.org.uk/mips.htm](http://www.roylongbottom.org.uk/mips.htm)
+
+[^38]: The Intel 80386 processor's speed was as low as 16 MHz: [http://www.roylongbottom.org.uk/mips.htm](http://www.roylongbottom.org.uk/mips.htm)
+
+[^39]: The 386SX processor's speed was as low as 16 MHz: [http://www.roylongbottom.org.uk/mips.htm](http://www.roylongbottom.org.uk/mips.htm)
+
+[^40]: The Intel Pentium processor's speed was as low as 60 MHz: [http://www.roylongbottom.org.uk/mips.htm](http://www.roylongbottom.org.uk/mips.htm)
+
+[^41]: Multimedia PC Marketing Council, "Multimedia PC Level 1 and Level 2 Specifications", May 1993, also in Microsoft Knowledge Base article Q106055 of the same name (1993).
+
+[^42]: Intended to inform the complexity of data, such as audio or video, read from a multimedia title's resources.
