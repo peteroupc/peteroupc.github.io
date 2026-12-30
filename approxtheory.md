@@ -402,9 +402,8 @@ _where:_
 - $\omega_{n}(f, h)$ _is the smallest modulus of continuity of $f$ of order $n$, with parameter $h$._
 - _$W$ is:_
     - 1/2 _if $n$ is 0 or 1._
-    - 1 _if $2\le n\le 7$._
-    - 2 _if $8\le n\lt 81999$._
-    - $(2+\exp(-2)) (< 2.13534)$ _if_ $n\ge 81999$.
+    - 133/200 _if $2\le n\gt 2999$._
+    - 10/17 _if_ $n\ge 2999$.
 - _$J$ is:_
     - 1 _if $k=1$ and $\alpha=1$._
     - 1/2 _if $k=1$, $\alpha=1$, and_ $\omega_1$ _is concave._
@@ -415,7 +414,7 @@ _where:_
     - 9.74 _if $n\ge k(k-1)-1$, $k\ge 10$, $k$ is even, and $\alpha=2$._
 - $\alpha\gt 0$.
 
-_Proof_: For (Wh) see Theorem B of Babenko and Kryakin (2018)[^48]; the 1/2 constant for $W$ is from Whitney (1957)[^49]. For (JS) see Babenko and Kryakin (2018)[^48]; constants for $J$ come from that paper, except for the $1/2$ constant, which is from Gal (1995)[^50].  The Babenko and Kryakin paper proved (JS), with the $J$ constants attributed to that paper, only for continuous $f$ on the interval $[-1, 1]$; an upper bound for other compact intervals follows from Lemma B in the appendix, which involves a linear transformation from $[-1,1]$ to $[a,b]$. See also Babenko and Kryakin (2019)[^51] and references therein. &#x25a1;
+_Proof_: For (Wh) see Theorem B of Babenko and Kryakin (2018)[^48]; the 1/2 constant for $W$ is from Whitney (1957)[^49]; for the 133/200 and 10/17 constants (and tighter constants for $3\le n\le 2999$), see Solyanik (2026)[^96]. For (JS) see Babenko and Kryakin (2018)[^48]; constants for $J$ come from that paper, except for the $1/2$ constant, which is from Gal (1995)[^50].  The Babenko and Kryakin paper proved (JS), with the $J$ constants attributed to that paper, only for continuous $f$ on the interval $[-1, 1]$; an upper bound for other compact intervals follows from Lemma B in the appendix, which involves a linear transformation from $[-1,1]$ to $[a,b]$. See also Babenko and Kryakin (2019)[^51] and references therein. &#x25a1;
 
 **Lemma 13A**.  _(a) With the setting in Lemma 13, if $f$ has a continuous $(n+1)$-th derivative whose maximum absolute value is $M$ or less, then:_
 
@@ -1007,6 +1006,8 @@ Any copyright to this page is released to the Public Domain.  In case this is no
 [^94]: Jaddoa, A., Abdulsattar, H., & Jassim, N. (2026). Improving approximation via linear combinations of Bernstein operators. J. Numer. Anal. Approx. Theory, 55(1), 88-107. [**https://doi.org/10.33993/jnaat551-1718**](https://doi.org/10.33993/jnaat551-1718)
 
 [^95]: Rivlin, T.J., _An Introduction to the Approximation of Functions_, Dover, 1969/1981.
+
+[^96]: Solyanik, A., "All Whitney constants $W_n$ are bounded by $W_3$, and $W_3 < 2/3$", 2026.
 
 <a id=Appendix></a>
 
