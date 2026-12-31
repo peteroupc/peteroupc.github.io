@@ -75,6 +75,7 @@ Comments on other aspects of this document are welcome.
         - [**expit(_z_)&times;2 &minus; 1 or tanh(_z_/2) or (exp(_z_)&minus;1)/(exp(_z_)+1)**](#expit__z__times_2_minus_1_or_tanh__z__2_or_exp__z__minus_1_exp__z__1)
         - [**_&lambda;_&times;exp(_z_) / (_&lambda;_&times;exp(_z_) + (1 &minus; _&lambda;_)) or _&lambda;_&times;exp(_z_) / (1 + _&lambda;_&times;(exp(_z_) &minus; 1))**](#lambda___times_exp__z____lambda___times_exp__z__1_minus___lambda___or___lambda___times_exp__z__1___lambda___times_exp__z__minus_1)
         - [**(1 + exp(_z_ &minus; _w_)) / (1 + exp(_z_))**](#1_exp__z__minus__w__1_exp__z)
+        - [**A Family of Functions Involving "exp"**](#A_Family_of_Functions_Involving_exp)
         - [**$1/(2^{m(k+\lambda)})$ or exp($-(k+\lambda)\cdot\ln(2^m)$)**](#1_2_m_k_lambda_or_exp_k_lambda_cdot_ln_2_m)
         - [**$1/(2^{(x/y)\cdot\lambda})$ or exp($-\lambda\cdot\ln(2^{x/y})$)**](#1_2_x_y_cdot_lambda_or_exp_lambda_cdot_ln_2_x_y)
         - [**Two-Coin Algorithm (_c_ * _&lambda;_ * _&beta;_ / (_&beta;_ * (_c_ * _&lambda;_ + _d_ * _&mu;_) &minus; (_&beta;_ &minus; 1) * (_c_ + _d_)))**](#Two_Coin_Algorithm__c____lambda_____beta_____beta____c____lambda____d____mu___minus___beta___minus_1__c___d)
@@ -1435,6 +1436,16 @@ In this algorithm, _z_ is a number (positive or not), and _w_ is 0 or greater, a
 > 1. (1 + exp(_z_&minus;1)) / (1 + exp(_z_)) = $1-\frac{1 - e^{-1}}{e^{-z} + 1}$. (1 + exp(1&minus;1)) / (1 + exp(1)) = 2 / (1 + exp(2)) = (1 + exp(0)) / (1 + exp(1)).
 > 2. For the similar function **(1 + exp(_z_)) / (1 + exp(_z_+1))**, use this algorithm with _w_ = 1, except add 1 to _z_ (if _z_ is written as an integer and fractional part, add 1 to the integer part; if written as a sum of numbers, append 1 to those numbers).
 
+<a id=A_Family_of_Functions_Involving_exp></a>
+
+#### A Family of Functions Involving "exp"
+
+Given integer _m_&ge;0, rational number 0&lt;_k_&lt;exp(1) (and especially $k=1$ or $k=2$), and unknown heads probability 0&le;_&lambda;_&le;1, a Bernoulli factory for&mdash;
+
+    $$f(\lambda)=\exp(-(\exp(m+\lambda)-(k(m+\lambda)))) = \frac{\exp(-\exp(m+\lambda))}{\exp(-(k(m+\lambda)))},\tag{PD}$$
+
+is described by Zixuan He (2026)[^80]; notably, the factory avoids calculating the unknown $\lambda$, avoids floating-point operations, and avoids the division Bernoulli factory due to the need to calculate $\epsilon$ for the division factory.
+
 <a id=1_2_m_k_lambda_or_exp_k_lambda_cdot_ln_2_m></a>
 
 #### $1/(2^{m(k+\lambda)})$ or exp($-(k+\lambda)\cdot\ln(2^m)$)
@@ -2595,6 +2606,8 @@ Due to a suggestion by Michael Shoemate who suggested it was "easy to get lost" 
 [^78]: Peres, Y., "Iterating von Neumann's procedure for extracting random bits", _Annals of Statistics_ 1992,20,1, p. 590-597. [**https://doi.org/10.1214/aos/1176348543**](https://doi.org/10.1214/aos/1176348543)
 
 [^79]: Monahan, J.. "Extensions of von Neumann’s method for generating random variables." Mathematics of Computation 33 (1979): 1065-1069. [**https://doi.org/10.1090/S0025-5718-1979-0528058-7**](https://doi.org/10.1090/S0025-5718-1979-0528058-7)
+
+[^80]: He, Zixuan (2026). An exact positive-rate factory with at most 27 expected input tosses. Preprint. [https://worldresearchstate.com/research/papers/WRS-P006599](https://worldresearchstate.com/research/papers/WRS-P006599)
 
 <a id=Appendix></a>
 

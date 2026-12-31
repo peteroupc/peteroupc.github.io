@@ -132,9 +132,7 @@ The following are some strategies for answering these questions:
 ## Other Questions
 
 - Let $f(\lambda):[0,1]\to [0,1]$ be writable as $f(\lambda)=\sum_{n\ge 0} a_n \lambda^n,$ where $a_n\ge 0$ is rational, $a_n$ is nonzero infinitely often, and $f(1)$ is irrational.  Then what are simple criteria to determine whether there is $0\lt p\lt 1$ such that $0\le a_n\le p(1-p)^n$ and, if so, to find such $p$?  Obviously, if $(a_n)$ is nowhere increasing then $1\gt p\ge a_0$.
-- [**Multiple-output Bernoulli factories**](https://mathoverflow.net/questions/412772/from-biased-coins-to-biased-coins-as-efficiently-as-possible): **Let** $f(\lambda):[a, b] \to (0, 1)$ **be continuous, where** $0\lt a$, $a\lt b$, $b\lt 1$.  Define the entropy bound as $h(\lambda)/h(f(\lambda)),$ where $h(x)=-x \ln(x)-(1-x) \ln(1-x)$ is related to the Shannon entropy function. Then there is an algorithm that tosses heads with probability $f(\lambda)$ given a coin that shows heads with probability $\lambda$ and no other source of randomness (Keane and O'Brien 1994)[^28].
-
-    But, **is there an algorithm for $f$ that produces multiple independent outputs rather than one and has an expected number of outputs per coin flip that is arbitrarily close to the entropy bound, uniformly for every $\lambda$ in $f$'s domain**? Call such an algorithm an _optimal factory_.  (See Nacu and Peres (2005, Question 1)[^5].)  And, does the answer change if the algorithm has access to a fair coin in addition to the biased coin?  See an [**appendix in one of my articles**](https://peteroupc.github.io/bernsupp.html#Multiple_Output_Bernoulli_Factory) for more information on my progress on the problem.
+- Do Theorems 1 and 3 of Long (2026)[^32] (relating to [**multiple-output Bernoulli factories**](https://mathoverflow.net/questions/412772/from-biased-coins-to-biased-coins-as-efficiently-as-possible)) remain true for any continuous $f$ that admits a Bernoulli factory?  That paper mentions additional open questions.
 - [**Simple simulation algorithms**](https://stats.stackexchange.com/questions/541402/what-are-relatively-simple-simulations-that-succeed-with-an-irrational-probabili): References are sought to papers and books that describe irrational constants in the interval (0, 1) or Bernoulli factory functions (continuous functions mapping (0,1) to itself) in any of the following ways.  Ideally they should involve only rational numbers and should not compute _p_-adic digit expansions.
     - Simulation experiments that succeed with an irrational probability.
     - Simple [**continued fraction**](https://peteroupc.github.io/bernoulli.html#Continued_Fractions) expansions of irrational constants.
@@ -143,11 +141,8 @@ The following are some strategies for answering these questions:
     - Functions whose integral is an irrational number.
     - Closed shapes inside the unit square whose area is an irrational number.  (Includes algorithms that tell whether a box lies inside, outside, or partly inside or outside the shape.)    [**Example.**](https://peteroupc.github.io/bernoulli.html#pi___4)
     - Generate a uniform (_x_, _y_) point inside a closed shape, then return 1 with probability _x_.  For what shapes is the expected value of _x_ an irrational number?  [**Example.**](https://peteroupc.github.io/bernoulli.html#4_3___pi)
-- Given integer _m_&ge;0, rational number 0&lt;_k_&lt;exp(1) (and especially $k=1$ or $k=2$), and unknown heads probability 0&le;_&lambda;_&le;1, find a [**Bernoulli factory**](https://peteroupc.github.io/bernoulli.html) for&mdash;
 
-    $$f(\lambda)=\exp(-(\exp(m+\lambda)-(k(m+\lambda)))) = \frac{\exp(-\exp(m+\lambda))}{\exp(-(k(m+\lambda)))},\tag{PD}$$
-
-    that, as much as possible, avoids calculating $h(\lambda) = \exp(m+\lambda)-k(m+\lambda)$, and especially avoids floating-point operations; in this sense, the more implicitly the Bernoulli factory works with irrational or transcendental functions, the better.  The right-hand side of (PD) can be implemented by [**ExpMinus**](https://peteroupc.github.io/bernoulli.html#ExpMinus_exp_minus__z) and division Bernoulli factories, but is inefficient and heavyweight due to the need to calculate $\epsilon$ for the division factory.  In addition there is a Bernoulli factory that first calculates $h(\lambda)$ and $floor(h(\lambda))$ using constructive reals and then runs **ExpMinus**, but this is likewise far from lightweight.
+; in this sense, the more implicitly the Bernoulli factory works with irrational or transcendental functions, the better.  The right-hand side of (PD) can be implemented by [**ExpMinus**](https://peteroupc.github.io/bernoulli.html#ExpMinus_exp_minus__z) and division Bernoulli factories, but is inefficient and heavyweight due to the need to calculate $\epsilon$ for the division factory.  In addition there is a Bernoulli factory that first calculates $h(\lambda)$ and $floor(h(\lambda))$ using constructive reals and then runs **ExpMinus**, but this is likewise far from lightweight.
 - Prove or disprove: Let $f:D\to [0,1]$, where $D\subseteq [0,1]$.  The following conditions are _necessary_ for $f$ to be [**_strongly simulable_**](https://www.reddit.com/r/probabilitytheory/comments/1v37hc8) (see definition later):
 
     1. $f$ is constant on its domain, or is continuous and polynomially bounded on its domain (_polynomially bounded_ means, both $f$ and $1-f$ are not less than min($x^n$, $(1-x)^n$) for some integer $n$ (Keane and O'Brien 1994)[^28]), and
@@ -170,6 +165,14 @@ On the statement:
 ...Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$, and Ma and Zhang (2026)[^29] extended this counterexample to a broader family of functions.
 
 This page used to have a question on functions that can be simulated with pushdown automata (state machines with a stack), for example, whether a function is so simulable only if its "critical exponent" is a dyadic number greater than $-1$ or has the form $-1-1/2^k$ for some integer $k\ge 1$ (for example, Banderier and Drmota 2015, theorem 3[^30]).  This was resolved in Long (2026)[^31].
+
+A question on characterizing the functions $f(\lambda)$ that can be simulated using only the input coin when $\lambda$ can be 0 and/or 1 was resolved in Stone (2026)[^33]
+
+A question on a Bernoulli factory for&mdash;
+
+    $$f(\lambda)=\exp(-(\exp(m+\lambda)-(k(m+\lambda)))) = \frac{\exp(-\exp(m+\lambda))}{\exp(-(k(m+\lambda)))},\tag{PD}$$
+
+    given integer _m_&ge;0, rational number 0&lt;_k_&lt;exp(1) (and especially $k=1$ or $k=2$), and unknown heads probability 0&le;_&lambda;_&le;1, and that, as much as possible, avoids calculating $h(\lambda) = \exp(m+\lambda)-k(m+\lambda)$, avoids floating-point operations, and avoids division Bernoulli factories, was answered by Zixuan He (2026)[^34].
 
 <a id=Notes></a>
 
@@ -236,3 +239,9 @@ This page used to have a question on functions that can be simulated with pushdo
 [^30]: Banderier, Cyril, and Michael Drmota. "Formulae and asymptotics for coefficients of algebraic functions." Combinatorics, Probability and Computing 24.1 (2015): 1-53. [**https://doi.org/10.1017/S0963548314000728**](https://doi.org/10.1017/S0963548314000728)
 
 [^31]: "[**A characterization of pushdown Bernoulli factories**](https://hexagonmath.org/2612.01352v1)", contributed by C. Long on Hexagon on Dec. 12, 2026.  That paper was primarily generated with the help of artificial-intelligence tools.
+
+[^32]: See "[**Exact Conversion Rates for Bernoulli Streams: A Resolution of the Nacu&ndash;Peres Conjecture**](https://hexagonmath.org/2612.01349v1)", contributed by C. Long on Hexagon on Dec. 12, 2026.
+
+[^33]: Stone, B., "[**Strong Bernoulli and degenerate factories at degenerate inputs**](https://github.com/blakestone-x/math/blob/main/Probability/OccilPaesLemeSchneider-StrongBernoulliFactories-ExactDegenerateVertexCriterion-CountableCategoricalOutputs-20261231/manuscript.pdf)", which appeared to have involved significant use of artificial-intelligence tools.
+
+[^34]: He, Zixuan (2026). An exact positive-rate factory with at most 27 expected input tosses. Preprint. [https://worldresearchstate.com/research/papers/WRS-P006599](https://worldresearchstate.com/research/papers/WRS-P006599)

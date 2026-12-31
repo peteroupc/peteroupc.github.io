@@ -503,6 +503,10 @@ In addition, there are results that claim to characterize the functions $f(\lamb
 
 [^66]: Richman, F. (2012). Algebraic functions, calculus style. Communications in Algebra, 40(7), 2671-2683. [**https://doi.org/10.1080/00927872.2011.584337**](https://doi.org/10.1080/00927872.2011.584337)
 
+[^67]: Stone, B., "[**Strong Bernoulli and degenerate factories at degenerate inputs**](https://github.com/blakestone-x/math/blob/main/Probability/OccilPaesLemeSchneider-StrongBernoulliFactories-ExactDegenerateVertexCriterion-CountableCategoricalOutputs-20261231/manuscript.pdf)", which appeared to have involved significant use of artificial-intelligence tools.
+
+[^68]: See also: He, Zixuan (2026). A random-prefix information bound for exact Bernoulli factories. Preprint. [https://worldresearchstate.com/research/papers/WRS-P005201](https://worldresearchstate.com/research/papers/WRS-P005201)
+
 <a id=Appendix></a>
 
 ## Appendix
@@ -1107,6 +1111,8 @@ Step 4 is done by first generating fair coin flips (such as with the von Neumann
 1. _If f(0) = 0 or f(1) = 0 or both, then there is a polynomial g(&lambda;) whose Bernstein coefficients are computable and in the closed unit interval, such that g(0) = f(0) and g(1) = f(1) whenever 0 or 1, respectively, is in the domain of f, and such that g(&lambda;) &gt; f(&lambda;) for every &lambda; in the domain of f, except at 0 and 1._
 2. _If f(0) = 1 or f(1) = 1 or both, then there is a polynomial h(&lambda;) whose Bernstein coefficients are computable and in the closed unit interval, such that h(0) = f(0) and h(1) = f(1) whenever 0 or 1, respectively, is in the domain of f, and such that h(&lambda;) &lt; f(&lambda;) for every &lambda; in the domain of f, except at 0 and 1._
 
+> **Note:** Stone (2026)[^67] claimed that $f$ is strongly simulable only if the conditions in Proposition 2 are met.
+
 **Lemma 1.** _If f(&lambda;) is described in the strong simulability statement and meets the additional condition below, then f is strongly simulable._
 
 - _There is a polynomial g(&lambda;) whose Bernstein coefficients are computable and in the closed unit interval, such that g(0) = f(0) and g(1) = f(1) whenever 0 or 1, respectively, is in the domain of f, and such that g(&lambda;) &gt; f(&lambda;) for every &lambda; in the domain of f, except at 0 and 1._
@@ -1186,10 +1192,6 @@ To build _g_ and _&omega;_, take their degree as ceil(_M_)+1 or greater (so that
 
 _Proof of Proposition 3:_ In the proof of proposition 2, replace Lemma 1 and Lemma 2 with Lemma 3 and Lemma 4, respectively. &#x25a1;
 
-**Conjecture 1**. _The conditions of Proposition 2 are necessary for $f(\lambda)$ to be strongly simulable._
-
-It's possible that the conditions given are not necessary, and stronger conditions hold; for example: "0 is not in the domain of $f$, or there is a number $\epsilon>0$ and a Lipschitz-continuous function $g(x)$ on the interval $0\le x \lt \epsilon$ such that $g(x)=f(x)$ whenever $x$ is in both $g$'s and $f$'s domains".  A tricky example of such a function is $f(x)=(\sin(1/x)/4+1/2)\cdot(1-(1-x)^n)$ for $n\ge 1$ (and $f(0)=0$), which is strongly simulable at 0.  ($(1-x)^n$ is the probability of the biased coin showing zero $n$ times in a row.)
-
 <a id=Multiple_Output_Bernoulli_Factory></a>
 
 ### Multiple-Output Bernoulli Factory
@@ -1214,7 +1216,7 @@ By contrast, the following functions do not admit an optimal factory:
 
 It is easy to see that if an _optimal factory_ exists for _f_(_&lambda;_), then one also exists for 1 &minus; _f_(_&lambda;_): simply change all ones returned by the _f_(_&lambda;_) factory into zeros and vice versa.
 
-The paper "Exact Conversion Rates for Bernoulli Streams..."[^50] claimed that every factory function with a continuous second derivative admits an optimal factory, if the entropy bound is defined differently.  Specifically, for such a function the proper bound is the following ($R(\lambda)$) instead of the entropy bound:
+The paper "Exact Conversion Rates for Bernoulli Streams..."[^50] claimed that every factory function with a continuous second derivative admits an optimal factory, if the entropy bound is defined differently.  Specifically, for such a function the proper bound is the following ($R(\lambda)$) instead of the entropy bound:[^68]
 
 $$R(\lambda) = \min\big(h(\lambda)/h(f(\lambda)), \inf\lbrace\frac{D(\lambda\Vert\mu)}{D(f(\lambda)\Vert f(\mu))}\rbrace)\big),$$
 
