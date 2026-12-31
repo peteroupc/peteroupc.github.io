@@ -142,18 +142,6 @@ The following are some strategies for answering these questions:
     - Closed shapes inside the unit square whose area is an irrational number.  (Includes algorithms that tell whether a box lies inside, outside, or partly inside or outside the shape.)    [**Example.**](https://peteroupc.github.io/bernoulli.html#pi___4)
     - Generate a uniform (_x_, _y_) point inside a closed shape, then return 1 with probability _x_.  For what shapes is the expected value of _x_ an irrational number?  [**Example.**](https://peteroupc.github.io/bernoulli.html#4_3___pi)
 
-; in this sense, the more implicitly the Bernoulli factory works with irrational or transcendental functions, the better.  The right-hand side of (PD) can be implemented by [**ExpMinus**](https://peteroupc.github.io/bernoulli.html#ExpMinus_exp_minus__z) and division Bernoulli factories, but is inefficient and heavyweight due to the need to calculate $\epsilon$ for the division factory.  In addition there is a Bernoulli factory that first calculates $h(\lambda)$ and $floor(h(\lambda))$ using constructive reals and then runs **ExpMinus**, but this is likewise far from lightweight.
-- Prove or disprove: Let $f:D\to [0,1]$, where $D\subseteq [0,1]$.  The following conditions are _necessary_ for $f$ to be [**_strongly simulable_**](https://www.reddit.com/r/probabilitytheory/comments/1v37hc8) (see definition later):
-
-    1. $f$ is constant on its domain, or is continuous and polynomially bounded on its domain (_polynomially bounded_ means, both $f$ and $1-f$ are not less than min($x^n$, $(1-x)^n$) for some integer $n$ (Keane and O'Brien 1994)[^29]), and
-    2. $f(0)$ is 0 or 1 if 0 is in $f$'s domain and $f(1)$ is 0 or 1 whenever 1 is in $f$'s domain, and
-    3. if $f(0) = 0$ or $f(1) = 0$ or both, then there is a polynomial $g(x):[0,1]\to [0,1]$ with computable coefficients, such that $g(0) = f(0)$ and $g(1) = f(1)$ whenever 0 or 1, respectively, is in the domain of $f$, and such that $g(x)\gt f(x)$ for every $x$ in the domain of $f$, except at 0 and 1, and
-    4. if $f(0) = 1$ or $f(1) = 1$ or both, then there is a polynomial $h(x):[0,1]\to [0,1]$ with computable coefficients, such that $h(0) = f(0)$ and $h(1) = f(1)$ whenever 0 or 1, respectively, is in the domain of $f$, and such that $h(x)\lt f(x)$ for every $x$ in the domain of f, except at 0 and 1.
-
-    _Strongly simulable_ means that an algorithm exists to toss heads with probability $f(\lambda)$ using the coin and no other sources of randomness, and the algorithm terminates with probability 1 (that is, almost surely, or the event of terminating has Lebesgue measure 1), where $f$ is a known function and $\lambda$ is known to be in $D$ but otherwise unknown.
-
-    It's possible that the conditions given are not necessary, and weaker conditions hold; for example: "0 is not in the domain of $f$, or $f$ can be extended to a Lipschitz-continuous function on $[0, \epsilon)$ for some $\epsilon>0$".  A tricky example of such a function is $f(x)=(\sin(1/x)/4+1/2)\cdot(1-(1-x)^n)$ for $n\ge 1$ ($f(0)=0$), which is strongly simulable at 0 and is Lipschitz at, say, $[0, 0.01]$.  ($(1-x)^n$ is the probability of the biased coin showing zero $n$ times in a row.)  Keane and O'Brien already showed strong simulability when $D$ contains neither 0 nor 1.
-
 <a id=Resolved_Questions></a>
 
 ## Resolved Questions
@@ -162,17 +150,17 @@ On the statement:
 
 > Given that $f:[0,1]\to (0,1]$ is convex, the polynomials $(g_n) = (B_n(f) - \max\lbrace\text{abs}(B_n(f)(\lambda)-f(\lambda))) : 0\le\lambda\le 1\rbrace$ (where $n$ is a positive integer power of 2) are in Bernstein form of degree $n$, converge to $f$ from below, and satisfy: $(g_{2n}-g_{n})$ is a polynomial with nonnegative Bernstein coefficients once it's rewritten to a polynomial in Bernstein form of degree exactly $2n$. The same is true for the polynomials $(g_n) = (B_n(f) - \text{abs}(B_n(f)(1/2)-f(1/2)))$, if $f$ is also symmetric about 1/2.
 
-...Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$, and Ma and Zhang (2026)[^30] extended this counterexample to a broader family of functions.
+...Jessica Taylor on November 3, 2026 let me know of a counterexample involving $1/2 + (x-1/2)^2$, and Ma and Zhang (2026)[^29] extended this counterexample to a broader family of functions.
 
-This page used to have a question on functions that can be simulated with pushdown automata (state machines with a stack), for example, whether a function is so simulable only if its "critical exponent" is a dyadic number greater than $-1$ or has the form $-1-1/2^k$ for some integer $k\ge 1$ (for example, Banderier and Drmota 2015, theorem 3[^31]).  This was resolved in Long (2026)[^32].
+This page used to have a question on functions that can be simulated with pushdown automata (state machines with a stack), for example, whether a function is so simulable only if its "critical exponent" is a dyadic number greater than $-1$ or has the form $-1-1/2^k$ for some integer $k\ge 1$ (for example, Banderier and Drmota 2015, theorem 3[^30]).  This was resolved in Long (2026)[^31].
 
-A question on characterizing the functions $f(\lambda)$ that can be simulated using only the input coin when $\lambda$ can be 0 and/or 1 was resolved in Stone (2026)[^33]
+A question on characterizing the functions $f(\lambda)$ that can be simulated using only the input coin when $\lambda$ can be 0 and/or 1 was resolved in Stone (2026)[^32]
 
 A question on a Bernoulli factory for&mdash;
 
     $$f(\lambda)=\exp(-(\exp(m+\lambda)-(k(m+\lambda)))) = \frac{\exp(-\exp(m+\lambda))}{\exp(-(k(m+\lambda)))},\tag{PD}$$
 
-    given integer _m_&ge;0, rational number 0&lt;_k_&lt;exp(1) (and especially $k=1$ or $k=2$), and unknown heads probability 0&le;_&lambda;_&le;1, and that, as much as possible, avoids calculating $h(\lambda) = \exp(m+\lambda)-k(m+\lambda)$, avoids floating-point operations, and avoids division Bernoulli factories, was answered by Zixuan He (2026)[^34].
+    given integer _m_&ge;0, rational number 0&lt;_k_&lt;exp(1) (and especially $k=1$ or $k=2$), and unknown heads probability 0&le;_&lambda;_&le;1, and that, as much as possible, avoids calculating $h(\lambda) = \exp(m+\lambda)-k(m+\lambda)$, avoids floating-point operations, and avoids division Bernoulli factories, was answered by Zixuan He (2026)[^33].
 
 <a id=Notes></a>
 
@@ -234,14 +222,12 @@ A question on a Bernoulli factory for&mdash;
 
 [^28]: See "[**Exact Conversion Rates for Bernoulli Streams: A Resolution of the Nacu&ndash;Peres Conjecture**](https://hexagonmath.org/2612.01349v1)", contributed by C. Long on Hexagon on Dec. 12, 2026.
 
-[^29]: Keane, M. S., and O'Brien, G. L., "A Bernoulli factory", _ACM Transactions on Modeling and Computer Simulation_ 4(2), 1994. [**https://doi.org/10.1145/175007.175019**](https://doi.org/10.1145/175007.175019)
+[^29]: Haobo Ma, Wenlin Zhang (2026). Sharp corrections for Occil's Bernstein question: beyond Taylor's counterexample. Mathesis, version 2. [**https://doi.org/10.5281/zenodo.24663756**](https://doi.org/10.5281/zenodo.24663756)
 
-[^30]: Haobo Ma, Wenlin Zhang (2026). Sharp corrections for Occil's Bernstein question: beyond Taylor's counterexample. Mathesis, version 2. [**https://doi.org/10.5281/zenodo.24663756**](https://doi.org/10.5281/zenodo.24663756)
+[^30]: Banderier, Cyril, and Michael Drmota. "Formulae and asymptotics for coefficients of algebraic functions." Combinatorics, Probability and Computing 24.1 (2015): 1-53. [**https://doi.org/10.1017/S0963548314000728**](https://doi.org/10.1017/S0963548314000728)
 
-[^31]: Banderier, Cyril, and Michael Drmota. "Formulae and asymptotics for coefficients of algebraic functions." Combinatorics, Probability and Computing 24.1 (2015): 1-53. [**https://doi.org/10.1017/S0963548314000728**](https://doi.org/10.1017/S0963548314000728)
+[^31]: "[**A characterization of pushdown Bernoulli factories**](https://hexagonmath.org/2612.01352v1)", contributed by C. Long on Hexagon on Dec. 12, 2026.  That paper was primarily generated with the help of artificial-intelligence tools.
 
-[^32]: "[**A characterization of pushdown Bernoulli factories**](https://hexagonmath.org/2612.01352v1)", contributed by C. Long on Hexagon on Dec. 12, 2026.  That paper was primarily generated with the help of artificial-intelligence tools.
+[^32]: Stone, B., "[**Strong Bernoulli and degenerate factories at degenerate inputs**](https://github.com/blakestone-x/math/blob/main/Probability/OccilPaesLemeSchneider-StrongBernoulliFactories-ExactDegenerateVertexCriterion-CountableCategoricalOutputs-20261231/manuscript.pdf)", which appeared to have involved significant use of artificial-intelligence tools.
 
-[^33]: Stone, B., "[**Strong Bernoulli and degenerate factories at degenerate inputs**](https://github.com/blakestone-x/math/blob/main/Probability/OccilPaesLemeSchneider-StrongBernoulliFactories-ExactDegenerateVertexCriterion-CountableCategoricalOutputs-20261231/manuscript.pdf)", which appeared to have involved significant use of artificial-intelligence tools.
-
-[^34]: He, Zixuan (2026). An exact positive-rate factory with at most 27 expected input tosses. Preprint. [**https://worldresearchstate.com/research/papers/WRS-P006599**](https://worldresearchstate.com/research/papers/WRS-P006599)
+[^33]: He, Zixuan (2026). An exact positive-rate factory with at most 27 expected input tosses. Preprint. [**https://worldresearchstate.com/research/papers/WRS-P006599**](https://worldresearchstate.com/research/papers/WRS-P006599)

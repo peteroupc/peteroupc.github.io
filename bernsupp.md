@@ -507,6 +507,8 @@ In addition, there are results that claim to characterize the functions $f(\lamb
 
 [^68]: Richman, F. (2012). Algebraic functions, calculus style. Communications in Algebra, 40(7), 2671-2683. [**https://doi.org/10.1080/00927872.2011.584337**](https://doi.org/10.1080/00927872.2011.584337)
 
+[^69]: He, Zixuan (2026). Quadratic logarithmic growth of the maximal integer coin-flipping degree. Preprint. [https://worldresearchstate.com/research/papers/WRS-P005060](https://worldresearchstate.com/research/papers/WRS-P005060) . This paper appeared to involve the significant use of artificial-intelligence tools.
+
 <a id=Appendix></a>
 
 ## Appendix
@@ -595,6 +597,7 @@ Suppose $p$ is in Bernstein form of degree $m$ with Bernstein coefficients $b_0,
     $$\text{iceil}\left(\frac{m(m-1)}{2}\frac{\max(1-b_0, ..., 1-b_m)}{1-\text{Pmax}}\right),$$
 
     where iceil($x$) is $x+1$ if $x$ is an integer, or ceil($x$) otherwise, and where $\text{Pmax}$ is the maximum value of $p(\lambda)$ on the closed unit interval (Powers and Reznick 2001)[^21]; see also Boudaoud et al. (2007)[^22]
+- The coin-flipping degree is no more than $m+m^2HB$, where $H=3\cdot 14^m$ and $B=(2m)!(mH+2)^{2m}$  (He 2026)[^69].
 - If $\min(b_0, ..., b_m)\lt 0$ and $\max(b_0, ..., b_m)\le 1$, then the coin-flipping degree is no more than&mdash;
 
     $$\text{iceil}\left(\frac{m(m-1)}{2}\frac{\max(b_0, ..., b_m)}{\text{Pmin}} \right),$$

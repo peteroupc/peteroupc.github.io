@@ -801,6 +801,7 @@
 
     <p>where iceil($x$) is $x+1$ if $x$ is an integer, or ceil($x$) otherwise, and where $\text{Pmax}$ is the maximum value of $p(\lambda)$ on the closed unit interval (Powers and Reznick 2001)<sup id="fnref:21"><a href="#fn:21" class="footnote" rel="footnote" role="doc-noteref">21</a></sup>; see also Boudaoud et al. (2007)<sup id="fnref:22"><a href="#fn:22" class="footnote" rel="footnote" role="doc-noteref">22</a></sup></p>
   </li>
+  <li>The coin-flipping degree is no more than $m+m^2HB$, where $H=3\cdot 14^m$ and $B=(2m)!(mH+2)^{2m}$  (He 2026)<sup id="fnref:69"><a href="#fn:69" class="footnote" rel="footnote" role="doc-noteref">23</a></sup>.</li>
   <li>
     <p>If $\min(b_0, …, b_m)\lt 0$ and $\max(b_0, …, b_m)\le 1$, then the coin-flipping degree is no more than—</p>
 
@@ -809,7 +810,7 @@
     <p>where $\text{Pmin}$ is the <em>minimum</em> value of $p(\lambda)$ on the closed unit interval (Powers and Reznick 2001)<sup id="fnref:21:1"><a href="#fn:21" class="footnote" rel="footnote" role="doc-noteref">21</a></sup>; see also Boudaoud et al. (2007)<sup id="fnref:22:1"><a href="#fn:22" class="footnote" rel="footnote" role="doc-noteref">22</a></sup></p>
   </li>
   <li>
-    <p>Suppose $m\ge 2$, that $b_0=0$ or $b_m=0$ or both, and that the following necessary conditions are satisfied (Mok and To 2008; Theorem 1 and Corollary 3)<sup id="fnref:23"><a href="#fn:23" class="footnote" rel="footnote" role="doc-noteref">23</a></sup>:</p>
+    <p>Suppose $m\ge 2$, that $b_0=0$ or $b_m=0$ or both, and that the following necessary conditions are satisfied (Mok and To 2008; Theorem 1 and Corollary 3)<sup id="fnref:23"><a href="#fn:23" class="footnote" rel="footnote" role="doc-noteref">24</a></sup>:</p>
 
     <ul>
       <li>For every $i$ such that $b_i\lt 0$, if $b_m=0$, there must be $j\gt i$ such that $b_j\gt 0$.</li>
@@ -838,9 +839,9 @@
       <li>$FN(\lambda) = \sum_{k=0}^m -\min(0,\beta_k){m\choose k}\lambda^k(1-\lambda)^{m-k}$.</li>
     </ul>
 
-    <p>(Mok and To 2008; Theorem 2 and remark 1.5(v))<sup id="fnref:23:1"><a href="#fn:23" class="footnote" rel="footnote" role="doc-noteref">23</a></sup>.</p>
+    <p>(Mok and To 2008; Theorem 2 and remark 1.5(v))<sup id="fnref:23:1"><a href="#fn:23" class="footnote" rel="footnote" role="doc-noteref">24</a></sup>.</p>
 
-    <p>Additional results are found in Leroy (2008)<sup id="fnref:24"><a href="#fn:24" class="footnote" rel="footnote" role="doc-noteref">24</a></sup>.</p>
+    <p>Additional results are found in Leroy (2008)<sup id="fnref:24"><a href="#fn:24" class="footnote" rel="footnote" role="doc-noteref">25</a></sup>.</p>
   </li>
 </ul>
 
@@ -862,7 +863,7 @@
 
 <p>In the following lemmas, let $p(\lambda)=a_0 \lambda^0 + … + a_n \lambda^n$ be a polynomial that maps the closed unit interval to itself and satisfies $0\lt p(\lambda)\lt 1$ whenever $0\lt\lambda\lt 1$.</p>
 
-<p><strong>Lemma</strong> (Chok and Vasil 2025, theorem 3)<sup id="fnref:25"><a href="#fn:25" class="footnote" rel="footnote" role="doc-noteref">25</a></sup>: Suppose $p$ is positive on the closed unit interval.  Then the Bernstein coefficients of $p$ (once $p$ is written in Bernstein form of degree $m$) will all be positive as soon as—</p>
+<p><strong>Lemma</strong> (Chok and Vasil 2025, theorem 3)<sup id="fnref:25"><a href="#fn:25" class="footnote" rel="footnote" role="doc-noteref">26</a></sup>: Suppose $p$ is positive on the closed unit interval.  Then the Bernstein coefficients of $p$ (once $p$ is written in Bernstein form of degree $m$) will all be positive as soon as—</p>
 
 \[m\gt\max\left(n,\text{ceil}\left(\frac{2154 n^2}{15625} \frac{\max(a_0, ..., a_n)}{\texttt{Pmin}}\right)\right),\]
 
@@ -870,19 +871,19 @@
 
 <p><strong>Lemma:</strong> If $p$’s coin-flipping degree is $n$, then $\text{abs}(a_i)\le 2^i {n\choose i}$.</p>
 
-<p><em>Proof</em>: Consider the matrix that transforms a polynomial’s Bernstein coefficients to “power” coefficients, which is $n\times n$ if the polynomial’s degree is $n$ (Ray and Nataraj 2012, eq. (8))<sup id="fnref:26"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">26</a></sup>.  Given the hypothesis of the lemma, each Bernstein coefficient must lie in the closed unit interval and the required matrix size is $n$, which is $p$’s coin-flipping degree.  For each row of the matrix ($0\le i\le n$), the corresponding “power” coefficient of the polynomial equals a linear combination of that row with a vector of Bernstein coefficients.  Thus, the $i$-th power coefficient equals $a_i$ and its absolute value is no more than $\sum_{m=0}^i {n\choose m}{n-m\choose i-m} = 2^i {n\choose i}$.  □</p>
+<p><em>Proof</em>: Consider the matrix that transforms a polynomial’s Bernstein coefficients to “power” coefficients, which is $n\times n$ if the polynomial’s degree is $n$ (Ray and Nataraj 2012, eq. (8))<sup id="fnref:26"><a href="#fn:26" class="footnote" rel="footnote" role="doc-noteref">27</a></sup>.  Given the hypothesis of the lemma, each Bernstein coefficient must lie in the closed unit interval and the required matrix size is $n$, which is $p$’s coin-flipping degree.  For each row of the matrix ($0\le i\le n$), the corresponding “power” coefficient of the polynomial equals a linear combination of that row with a vector of Bernstein coefficients.  Thus, the $i$-th power coefficient equals $a_i$ and its absolute value is no more than $\sum_{m=0}^i {n\choose m}{n-m\choose i-m} = 2^i {n\choose i}$.  □</p>
 
 <p><strong>Lemma:</strong>  $\text{abs}(a_i)\le \text{abs}(b_i)$, where $b_i$ is the corresponding power coefficient of the following polynomial:</p>
 
 \[q_n(\lambda) = b_0 \lambda^0 + ... + b_n\lambda^n = (T_n(1-2\lambda)+1)/2,\]
 
-<p>and where $T_n(x)$ is the <a href="https://mathworld.wolfram.com/ChebyshevPolynomialoftheFirstKind.html"><strong>Chebyshev polynomial of the first kind</strong></a> of degree $n$.<sup id="fnref:27"><a href="#fn:27" class="footnote" rel="footnote" role="doc-noteref">27</a></sup></p>
+<p>and where $T_n(x)$ is the <a href="https://mathworld.wolfram.com/ChebyshevPolynomialoftheFirstKind.html"><strong>Chebyshev polynomial of the first kind</strong></a> of degree $n$.<sup id="fnref:27"><a href="#fn:27" class="footnote" rel="footnote" role="doc-noteref">28</a></sup></p>
 
-<p><em>Proof</em>: For any $q_n$, the coefficient $b_0$ is 1. Combined with Lemma A, the proof is done for that coefficient.  Now for the remaining coefficients $a_1, …, a_n$  and $b_1, …, b_n$.  Given that adding 1 to $q_n$ doesn’t change these coefficients, simplify $q_n$ to $(T_n(1-2\lambda))/2$. Given that $T_n(1-2\lambda)/2 = (-1)^n T_n(2\lambda-1)/2$, these coefficients have the same absolute value on both sides, so rewrite $q_n$ again to $(T_n(2\lambda-1))/2$. Finally, even after doubling $a_1, …, a_n$ and $b_1, …, b_n$ they still remain comparable, so rewrite $q_n$ to $(T_n(2\lambda-1))$.  Then the result follows from lemma 4 of Dubickas (2021)<sup id="fnref:28"><a href="#fn:28" class="footnote" rel="footnote" role="doc-noteref">28</a></sup>.</p>
+<p><em>Proof</em>: For any $q_n$, the coefficient $b_0$ is 1. Combined with Lemma A, the proof is done for that coefficient.  Now for the remaining coefficients $a_1, …, a_n$  and $b_1, …, b_n$.  Given that adding 1 to $q_n$ doesn’t change these coefficients, simplify $q_n$ to $(T_n(1-2\lambda))/2$. Given that $T_n(1-2\lambda)/2 = (-1)^n T_n(2\lambda-1)/2$, these coefficients have the same absolute value on both sides, so rewrite $q_n$ again to $(T_n(2\lambda-1))/2$. Finally, even after doubling $a_1, …, a_n$ and $b_1, …, b_n$ they still remain comparable, so rewrite $q_n$ to $(T_n(2\lambda-1))$.  Then the result follows from lemma 4 of Dubickas (2021)<sup id="fnref:28"><a href="#fn:28" class="footnote" rel="footnote" role="doc-noteref">29</a></sup>.</p>
 
 <p><strong>Lemma:</strong> When $p$ is written in Bernstein form with coefficients $\beta_1, \beta_2, …, \beta_n$, then $\text{abs}(2\beta_i-1)\le \text{abs}(d_i) = {2n \choose 2i}/{n\choose i}$, where $d_i$ is the corresponding Bernstein coefficient of the polynomial $T_n(2\lambda-1)$.</p>
 
-<p>The proof follows from Theorem 3 of Lubinsky and Ziegler (1990)<sup id="fnref:29"><a href="#fn:29" class="footnote" rel="footnote" role="doc-noteref">29</a></sup> and the proof of Theorem 3.3 of Popa and Raşa (2013)<sup id="fnref:30"><a href="#fn:30" class="footnote" rel="footnote" role="doc-noteref">30</a></sup>.   As a result, the polynomials $q_n(\lambda)$ exhibit the highest possible <em>offshoot</em> for a $p$ within the lemma’s scope.  The <em>offshoot</em> is the farthest away a polynomial’s Bernstein coefficients ($\beta_0, …, \beta_n$) are from the closed unit interval, calculated as $\max(\max(-\beta_0, \beta_0-1,0), …, \max(-\beta_n, \beta_n-1,0))$.  (For example, $q_3$ has Bernstein coefficients $[1, -2, 3, 0]$ and an offshoot of 2, because the coefficient 3 is 2 away from the closed unit interval.) The following table shows the offshoot for degrees from 2 through 12:</p>
+<p>The proof follows from Theorem 3 of Lubinsky and Ziegler (1990)<sup id="fnref:29"><a href="#fn:29" class="footnote" rel="footnote" role="doc-noteref">30</a></sup> and the proof of Theorem 3.3 of Popa and Raşa (2013)<sup id="fnref:30"><a href="#fn:30" class="footnote" rel="footnote" role="doc-noteref">31</a></sup>.   As a result, the polynomials $q_n(\lambda)$ exhibit the highest possible <em>offshoot</em> for a $p$ within the lemma’s scope.  The <em>offshoot</em> is the farthest away a polynomial’s Bernstein coefficients ($\beta_0, …, \beta_n$) are from the closed unit interval, calculated as $\max(\max(-\beta_0, \beta_0-1,0), …, \max(-\beta_n, \beta_n-1,0))$.  (For example, $q_3$ has Bernstein coefficients $[1, -2, 3, 0]$ and an offshoot of 2, because the coefficient 3 is 2 away from the closed unit interval.) The following table shows the offshoot for degrees from 2 through 12:</p>
 
 <table>
   <thead>
@@ -1083,7 +1084,7 @@
 <p>Condition (iv) of Proposition 3 is mostly ensured by item 3 of Theorem 1.  For <em>n</em>=$n_1$, condition (iv) is maintained by noting that the degree-$n_1$ polynomial’s Bernstein coefficients must be bounded by 0 and 1 by condition (i) so they will likewise be bounded by those of the lower and upper polynomials of degree less than $n_1$, and those polynomials are the constant 0 and the constant 1, respectively, as are their Bernstein coefficients. Finally, for values of $n$ that are neither admissible nor less than $n_0$, defining $g_n = g_{n-1}$ and $h_n = h_{n-1}$ maintains condition (iv) by Remark B of Nacu and Peres (2005)<sup id="fnref:1:14"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>.  □</p>
 
 <blockquote>
-  <p><strong>Note:</strong> The last condition of Proposition 3, condition (ii), says <strong>fabove</strong>(<em>n</em>, <em>k</em>)×choose(<em>n</em>,<em>k</em>) and <strong>fbelow</strong>(<em>n</em>, <em>k</em>)×choose(<em>n</em>,<em>k</em>) must be integers. <sup id="fnref:31"><a href="#fn:31" class="footnote" rel="footnote" role="doc-noteref">31</a></sup> But Proposition 3 assumes only the biased coin and no other randomness is used, and that the coin doesn’t show heads every time or tails every time.  Therefore, $f(0)$, if it exists, must be an integer, and the same is true for $f(1), so that condition (ii) is redundant with condition (iii) due to a result that goes back to Kantorovich (1931)<sup id="fnref:32"><a href="#fn:32" class="footnote" rel="footnote" role="doc-noteref">32</a></sup>; see also Remark C of Nacu and Peres (2005)<sup id="fnref:1:15"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>.</p>
+  <p><strong>Note:</strong> The last condition of Proposition 3, condition (ii), says <strong>fabove</strong>(<em>n</em>, <em>k</em>)×choose(<em>n</em>,<em>k</em>) and <strong>fbelow</strong>(<em>n</em>, <em>k</em>)×choose(<em>n</em>,<em>k</em>) must be integers. <sup id="fnref:31"><a href="#fn:31" class="footnote" rel="footnote" role="doc-noteref">32</a></sup> But Proposition 3 assumes only the biased coin and no other randomness is used, and that the coin doesn’t show heads every time or tails every time.  Therefore, $f(0)$, if it exists, must be an integer, and the same is true for $f(1), so that condition (ii) is redundant with condition (iii) due to a result that goes back to Kantorovich (1931)<sup id="fnref:32"><a href="#fn:32" class="footnote" rel="footnote" role="doc-noteref">33</a></sup>; see also Remark C of Nacu and Peres (2005)<sup id="fnref:1:15"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>.</p>
 </blockquote>
 
 <p><strong>Corollary 1.</strong> <em>Let f(λ) be continuous on the closed unit interval and have a minimum greater than 0 and a maximum less than 1. If that function is Hölder continuous with Hölder constant M or less and Hölder exponent $\alpha$, then each of the following schemes is valid in the sense of Theorem 1:</em></p>
@@ -1117,7 +1118,7 @@
   <ol>
     <li>For specific values of <em>α</em>, the equation <em>D</em>(<em>n</em>) = <em>D</em>(2 × <em>n</em>) + <em>φ</em>(<em>n</em>) can be solved via linear recurrences; an example for <em>α</em> = 1/2 is the following code in Python that uses the SymPy computer algebra library: <code>alpha=(S(1)/2); rsolve(Eq(f(n), f(n+1)+z*(1/(2*2**n))**(alpha/2)), f(n)).subs(n,ln(n,2)).simplify()</code>.  Trying different values of <em>α</em> suggested the following formula for Hölder-continuous functions with <em>α</em> of 1/<em>j</em> or greater: (<em>M</em>× $\sum_{i=0}^{2j-1} 2^{i/(2j)}$)/<em>n</em><sup>1/(2×<em>j</em>)</sup> = <em>M</em> / ((2<sup>1/(2×<em>j</em>)</sup>−1)×<em>n</em><sup>1/(2×<em>j</em>)</sup>); and generalizing the latter expression led to the term in the theorem.</li>
     <li>The third scheme given here is a special case of Theorem 1 that was already found by Nacu and Peres (2005)<sup id="fnref:1:16"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>.</li>
-    <li>A scheme $n_0=1$ and $\eta(n)$ equal to the maximum of $\text{abs}(B_n(f)(\lambda)-f(\lambda))$, where $0\le\lambda\le 1$ and $B_n(f)$ is the degree-$n$ Bernstein polynomial of $f$, does not work, even if $f$ is convex.  A scheme $n_0=1$ and $\eta(n) = \text{abs}(B_n(f)(1/2)-f(1/2))$ also does not work, even if $f$ is convex and symmetric about 1/2.  In both cases, Jessica Taylor on November 3, 2026 let me know of a counterexample involving the convex function $f(\lambda)=1/2 + (\lambda-1/2)^2$, and Ma and Zhang (2026, section 1)<sup id="fnref:33"><a href="#fn:33" class="footnote" rel="footnote" role="doc-noteref">33</a></sup> extended this counterexample to a broader family of convex functions.</li>
+    <li>A scheme $n_0=1$ and $\eta(n)$ equal to the maximum of $\text{abs}(B_n(f)(\lambda)-f(\lambda))$, where $0\le\lambda\le 1$ and $B_n(f)$ is the degree-$n$ Bernstein polynomial of $f$, does not work, even if $f$ is convex.  A scheme $n_0=1$ and $\eta(n) = \text{abs}(B_n(f)(1/2)-f(1/2))$ also does not work, even if $f$ is convex and symmetric about 1/2.  In both cases, Jessica Taylor on November 3, 2026 let me know of a counterexample involving the convex function $f(\lambda)=1/2 + (\lambda-1/2)^2$, and Ma and Zhang (2026, section 1)<sup id="fnref:33"><a href="#fn:33" class="footnote" rel="footnote" role="doc-noteref">34</a></sup> extended this counterexample to a broader family of convex functions.</li>
   </ol>
 </blockquote>
 
@@ -1133,11 +1134,11 @@
 
 <p><em>Proof.</em>  Follows from Theorem 1 and part 4 of Lemma 2 above. With the <em>φ</em> given in this theorem, the series <em>η</em>(<em>n</em>) in Theorem 1 remains nonnegative; also, this theorem adopts Theorem 1’s assumption that the series converges, so that <em>η</em>(<em>n</em>) still decreases with increasing <em>n</em>. □</p>
 
-<p><strong>Result 1</strong> (Ma and Zhang 2026, Theorem 1 and Corollary 2)<sup id="fnref:33:1"><a href="#fn:33" class="footnote" rel="footnote" role="doc-noteref">33</a></sup>. <em>Let f(λ) be continuous and convex on the closed unit interval, have a minimum greater than 0 and a maximum of 1 or less, and have a Lipschitz-continuous derivative with Lipschitz constant $L$ or less.  Then a scheme where $n_0$ is a positive integer and where—</em></p>
+<p><strong>Result 1</strong> (Ma and Zhang 2026, Theorem 1 and Corollary 2)<sup id="fnref:33:1"><a href="#fn:33" class="footnote" rel="footnote" role="doc-noteref">34</a></sup>. <em>Let f(λ) be continuous and convex on the closed unit interval, have a minimum greater than 0 and a maximum of 1 or less, and have a Lipschitz-continuous derivative with Lipschitz constant $L$ or less.  Then a scheme where $n_0$ is a positive integer and where—</em></p>
 
 \[\eta(n)=\frac{1}{n}\frac{L\cdot\text{floor}((2n)^2/4)}{4n(2n-1)},\]
 
-<p><em>is valid in the sense of Theorem 1.  If $n_0$ is also an integer power of 2, then a scheme with that $n_0$ and with $\eta(n)=L n_0/(4 n(2 n_0-1))$ is valid in the sense of Theorem 1.</em><sup id="fnref:34"><a href="#fn:34" class="footnote" rel="footnote" role="doc-noteref">34</a></sup></p>
+<p><em>is valid in the sense of Theorem 1.  If $n_0$ is also an integer power of 2, then a scheme with that $n_0$ and with $\eta(n)=L n_0/(4 n(2 n_0-1))$ is valid in the sense of Theorem 1.</em><sup id="fnref:34"><a href="#fn:34" class="footnote" rel="footnote" role="doc-noteref">35</a></sup></p>
 
 <blockquote>
   <p><strong>Note:</strong> The schemes in the result relate not to $\phi(n)$ (the gap between the degree-$n$ and degree-$2n$ polynomials), but to $\eta(n)$ (roughly speaking, the “sum of those gaps starting from $n_0$”).  Thus, the scheme allows <strong>fbelow</strong>($n$, $k$) = $f(k/n)-\eta(n)$, where $n$ is admissible in the sense of Theorem 1 and is large enough.</p>
@@ -1245,7 +1246,7 @@
 
       <ul>
         <li>$W_n(\lambda)=c(n)$, where $c(n)$ is a number that depends only on $n$ (in that case, $C_0 = D$), or</li>
-        <li>$W_n(\lambda)=f(\lambda)$ and $r$ is 1 or 2 (Nacu and Peres 2005)<sup id="fnref:1:21"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>. <sup id="fnref:35"><a href="#fn:35" class="footnote" rel="footnote" role="doc-noteref">35</a></sup></li>
+        <li>$W_n(\lambda)=f(\lambda)$ and $r$ is 1 or 2 (Nacu and Peres 2005)<sup id="fnref:1:21"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>. <sup id="fnref:35"><a href="#fn:35" class="footnote" rel="footnote" role="doc-noteref">36</a></sup></li>
       </ul>
     </li>
     <li>For any $C_1$ that satisfies the statement, $C_0$ can be taken as $C_0=\max(D, C_1/(1-1/2^{r/2}))$.  See Theorem 1.</li>
@@ -1254,11 +1255,11 @@
 
 <hr />
 
-<p>Butzer’s linear combinations of order $r$ are polynomials of the following form (where $h=r-1$):<sup id="fnref:36"><a href="#fn:36" class="footnote" rel="footnote" role="doc-noteref">36</a></sup></p>
+<p>Butzer’s linear combinations of order $r$ are polynomials of the following form (where $h=r-1$):<sup id="fnref:36"><a href="#fn:36" class="footnote" rel="footnote" role="doc-noteref">37</a></sup></p>
 
 \[L_{r,n/2^h}(f)(x)=\alpha_0 B_n(f)(x) + \alpha_1 B_{n/2^1}(f)(x) + ... + \alpha_h B_{n/2^h}(f)(x).\]
 
-<p>For example, the combination of order 3 is denoted $L_{3,n/2^2}$ or $L_{3,n/4}$.  See “<a href="https://peteroupc.github.io/bernapprox.html"><strong>Approximations in Bernstein Form</strong></a>.  The following table shows upper bounds for $C_1$ in the conjecture if the Bernstein polynomials of $W_n$ in the conjecture ($B_n(W_n)$) are the Butzer combinations of order $r$.  The results use Theorem 1.1 of Long (2026, section 1.2)<sup id="fnref:37"><a href="#fn:37" class="footnote" rel="footnote" role="doc-noteref">37</a></sup> and are valid only for values of $n$ that are divisible by $2^r/4$.</p>
+<p>For example, the combination of order 3 is denoted $L_{3,n/2^2}$ or $L_{3,n/4}$.  See “<a href="https://peteroupc.github.io/bernapprox.html"><strong>Approximations in Bernstein Form</strong></a>.  The following table shows upper bounds for $C_1$ in the conjecture if the Bernstein polynomials of $W_n$ in the conjecture ($B_n(W_n)$) are the Butzer combinations of order $r$.  The results use Theorem 1.1 of Long (2026, section 1.2)<sup id="fnref:37"><a href="#fn:37" class="footnote" rel="footnote" role="doc-noteref">38</a></sup> and are valid only for values of $n$ that are divisible by $2^r/4$.</p>
 
 <table>
   <thead>
@@ -1301,7 +1302,7 @@
 
 <p>The following results on hypergeometric random variables are useful.  Denote the $s$-th central absolute moment of a random variable $Y$ as $\tau_s(Y)$.</p>
 
-<p><strong>Lemma C1.</strong><sup id="fnref:38"><a href="#fn:38" class="footnote" rel="footnote" role="doc-noteref">38</a></sup> <em>Let $X$ be a hypergeometric($2n$,$k$,$n$) random variable, where $n$ and $k$ are integers satisfying $n\ge 1$ and $0\le k\le 2n$.  Then, for every even integer $s\ge 0$:</em></p>
+<p><strong>Lemma C1.</strong><sup id="fnref:38"><a href="#fn:38" class="footnote" rel="footnote" role="doc-noteref">39</a></sup> <em>Let $X$ be a hypergeometric($2n$,$k$,$n$) random variable, where $n$ and $k$ are integers satisfying $n\ge 1$ and $0\le k\le 2n$.  Then, for every even integer $s\ge 0$:</em></p>
 
 \[\tau_s(X) \le \frac{s!}{8^{s/2}((s/2)!)}n^{s/2} = \sigma(s, n).\]
 
@@ -1309,13 +1310,13 @@
 
 \[\tau_s(X) \le \sqrt{\tau_{s-1}(X)\tau_{s+1}(X)}\le \sqrt{\sigma(s-1,n)\sigma(s+1,n)}.\]
 
-<p><em>Proof</em>: If $k\gt n$, rewrite $X$ to a hypergeometric($2n$, $n$, $k$) random variable, which has the same distribution as the original, and set $k = n$, since the sample size is now $n$. (See also Johnson et al. (2005)<sup id="fnref:39"><a href="#fn:39" class="footnote" rel="footnote" role="doc-noteref">39</a></sup>.)  Now it can be assumed without loss of generality that $0\gt n\gt k$.</p>
+<p><em>Proof</em>: If $k\gt n$, rewrite $X$ to a hypergeometric($2n$, $n$, $k$) random variable, which has the same distribution as the original, and set $k = n$, since the sample size is now $n$. (See also Johnson et al. (2005)<sup id="fnref:39"><a href="#fn:39" class="footnote" rel="footnote" role="doc-noteref">40</a></sup>.)  Now it can be assumed without loss of generality that $0\gt n\gt k$.</p>
 
 <p>It is known that, if $s$ is an even integer, the $s$-th central moment of any real-number random variable, including $X$, is equal to the $s$-th central absolute moment.</p>
 
-<p>The $s$-th central moment of $X$ is the expected value or “long-run average” of a function of $X$, namely $(X - k/2)^s$.  This function is a convex function in $X$ whenever $s\ge 0$ is an even integer and $0\le X\le 2k$, and hypergeometric random variables are so-called <em>Poisson binomial</em> random variables (they are sums of independent coin flip results with possibly different probabilities of “success”, where 1 marks a “success” and 0 marks a “failure”) (Vatutin and Mikhailov 1982)<sup id="fnref:40"><a href="#fn:40" class="footnote" rel="footnote" role="doc-noteref">40</a></sup>, so by Hoeffding (1963)<sup id="fnref:41"><a href="#fn:41" class="footnote" rel="footnote" role="doc-noteref">41</a></sup>, when $s$ is even, this central moment is no more than the $s$-th central moment of $Y$, a binomial random variable expressing the number of “successful” samples among $k$ independent samples with “success” probability 1/2; $Y$ has the same mean as $X$, namely $k/2$.</p>
+<p>The $s$-th central moment of $X$ is the expected value or “long-run average” of a function of $X$, namely $(X - k/2)^s$.  This function is a convex function in $X$ whenever $s\ge 0$ is an even integer and $0\le X\le 2k$, and hypergeometric random variables are so-called <em>Poisson binomial</em> random variables (they are sums of independent coin flip results with possibly different probabilities of “success”, where 1 marks a “success” and 0 marks a “failure”) (Vatutin and Mikhailov 1982)<sup id="fnref:40"><a href="#fn:40" class="footnote" rel="footnote" role="doc-noteref">41</a></sup>, so by Hoeffding (1963)<sup id="fnref:41"><a href="#fn:41" class="footnote" rel="footnote" role="doc-noteref">42</a></sup>, when $s$ is even, this central moment is no more than the $s$-th central moment of $Y$, a binomial random variable expressing the number of “successful” samples among $k$ independent samples with “success” probability 1/2; $Y$ has the same mean as $X$, namely $k/2$.</p>
 
-<p>In turn, the first inequality of Theorem 1 of Adell and Cárdenas-Morales (2018)<sup id="fnref:42"><a href="#fn:42" class="footnote" rel="footnote" role="doc-noteref">42</a></sup> gives an upper bound of binomial central moments for even $s$ when the “success” probability is 1/2.</p>
+<p>In turn, the first inequality of Theorem 1 of Adell and Cárdenas-Morales (2018)<sup id="fnref:42"><a href="#fn:42" class="footnote" rel="footnote" role="doc-noteref">43</a></sup> gives an upper bound of binomial central moments for even $s$ when the “success” probability is 1/2.</p>
 
 <p>By that result, if $s$ is an even integer then—</p>
 
@@ -1344,7 +1345,7 @@
 
 \[h(n, k)\le\frac{\sqrt{2} DM \left(1 + 2 \sqrt{2}\right)}{4 n^{\frac{3}{2}}} + \frac{\sqrt{3} EM}{48 n^{\frac{3}{2}}}.\]
 
-<p><em>Remark</em>: Because of this claim’s assumptions, if $W_n(f)$ is continuous, $W_n$ must be a <em>nonpositive operator</em> (so that, for some $i$, $W_i(f)$ can be somewhere negative even if $f$ is nowhere negative) (Gavrea and Ivan 2018<sup id="fnref:43"><a href="#fn:43" class="footnote" rel="footnote" role="doc-noteref">43</a></sup>, Guessab et al. 2009<sup id="fnref:44"><a href="#fn:44" class="footnote" rel="footnote" role="doc-noteref">44</a></sup>); moreover, $W_n = f$ doesn’t meet the conjecture’s hypothesis (for $r\ge 3$).</p>
+<p><em>Remark</em>: Because of this claim’s assumptions, if $W_n(f)$ is continuous, $W_n$ must be a <em>nonpositive operator</em> (so that, for some $i$, $W_i(f)$ can be somewhere negative even if $f$ is nowhere negative) (Gavrea and Ivan 2018<sup id="fnref:43"><a href="#fn:43" class="footnote" rel="footnote" role="doc-noteref">44</a></sup>, Guessab et al. 2009<sup id="fnref:44"><a href="#fn:44" class="footnote" rel="footnote" role="doc-noteref">45</a></sup>); moreover, $W_n = f$ doesn’t meet the conjecture’s hypothesis (for $r\ge 3$).</p>
 
 <p><em>Provisional proof</em>: Because $W_n$ is a linear operator, the left-hand side of (PB) is not greater than—</p>
 
@@ -1438,7 +1439,7 @@ for i in range(20):
 
 <h3 id="which-functions-dont-require-outside-randomness-to-simulate">Which functions don’t require outside randomness to simulate?</h3>
 
-<p>The function <em>f</em>(<em>λ</em>) is <em>strongly simulable</em> if it admits a Bernoulli factory algorithm that uses nothing but the input coin as a source of randomness (Keane and O’Brien 1994)<sup id="fnref:45"><a href="#fn:45" class="footnote" rel="footnote" role="doc-noteref">45</a></sup>.  See “<a href="https://peteroupc.github.io/bernoulli.html#Randomized_vs_Non_Randomized_Algorithms"><strong>Randomized vs. Non-Randomized Algorithms</strong></a>”.</p>
+<p>The function <em>f</em>(<em>λ</em>) is <em>strongly simulable</em> if it admits a Bernoulli factory algorithm that uses nothing but the input coin as a source of randomness (Keane and O’Brien 1994)<sup id="fnref:45"><a href="#fn:45" class="footnote" rel="footnote" role="doc-noteref">46</a></sup>.  See “<a href="https://peteroupc.github.io/bernoulli.html#Randomized_vs_Non_Randomized_Algorithms"><strong>Randomized vs. Non-Randomized Algorithms</strong></a>”.</p>
 
 <p>In this section, $f$ is a known function whose domain is the closed unit interval or a subset of that interval, and $\lambda$ is a probability of heads that is known to lie in $f$’s domain but is otherwise unknown.</p>
 
@@ -1454,7 +1455,7 @@ for i in range(20):
 <hr />
 
 <blockquote>
-  <p><strong>Note:</strong> A function <em>f</em>(<em>λ</em>) is <em>polynomially bounded</em> if both <em>f</em>(<em>λ</em>) and 1−<em>f</em>(<em>λ</em>) are greater than or equal to min(<em>λ</em><sup><em>n</em></sup>, (1−<em>λ</em>)<sup><em>n</em></sup>) for some integer <em>n</em> (Keane and O’Brien 1994)<sup id="fnref:45:1"><a href="#fn:45" class="footnote" rel="footnote" role="doc-noteref">45</a></sup>.  For examples, see “<a href="https://peteroupc.github.io/bernoulli.html#About_Bernoulli_Factories"><strong>About Bernoulli Factories</strong></a>”.</p>
+  <p><strong>Note:</strong> A function <em>f</em>(<em>λ</em>) is <em>polynomially bounded</em> if both <em>f</em>(<em>λ</em>) and 1−<em>f</em>(<em>λ</em>) are greater than or equal to min(<em>λ</em><sup><em>n</em></sup>, (1−<em>λ</em>)<sup><em>n</em></sup>) for some integer <em>n</em> (Keane and O’Brien 1994)<sup id="fnref:45:1"><a href="#fn:45" class="footnote" rel="footnote" role="doc-noteref">46</a></sup>.  For examples, see “<a href="https://peteroupc.github.io/bernoulli.html#About_Bernoulli_Factories"><strong>About Bernoulli Factories</strong></a>”.</p>
 </blockquote>
 
 <hr />
@@ -1478,7 +1479,7 @@ for i in range(20):
 
 <p>(By the properties of the Bernstein form, <em>a</em>[0] will equal $f(0)$ and <em>a</em>[<em>n</em>] will equal <em>f</em>(1) whenever 0 or 1 is in the domain of <em>f</em>, respectively.)</p>
 
-<p>Step 4 is done by first generating fair coin flips (such as with the von Neumann trick of flipping the input coin twice until the flip returns 0 then 1 or 1 then 0 this way, then taking the result as 0 or 1, respectively (von Neumann 1951)<sup id="fnref:46"><a href="#fn:46" class="footnote" rel="footnote" role="doc-noteref">46</a></sup>), then using the algorithm in “<a href="https://peteroupc.github.io/bernoulli.html#Digit_Expansion"><strong>Digit Expansions</strong></a>” to produce the probability <em>a</em>[<em>j</em>].  The algorithm computes <em>a</em>[<em>j</em>] bit by bit and compares the computed value with the generated bits.  Since the coin returned both 0 and 1 in step 1 earlier in the algorithm, we know the coin isn’t degenerate, so that step 4 will finish with probability 1.  Now, since the Bernoulli factory used only the input coin for randomness, this shows that <em>f</em> is strongly simulable. □</p>
+<p>Step 4 is done by first generating fair coin flips (such as with the von Neumann trick of flipping the input coin twice until the flip returns 0 then 1 or 1 then 0 this way, then taking the result as 0 or 1, respectively (von Neumann 1951)<sup id="fnref:46"><a href="#fn:46" class="footnote" rel="footnote" role="doc-noteref">47</a></sup>), then using the algorithm in “<a href="https://peteroupc.github.io/bernoulli.html#Digit_Expansion"><strong>Digit Expansions</strong></a>” to produce the probability <em>a</em>[<em>j</em>].  The algorithm computes <em>a</em>[<em>j</em>] bit by bit and compares the computed value with the generated bits.  Since the coin returned both 0 and 1 in step 1 earlier in the algorithm, we know the coin isn’t degenerate, so that step 4 will finish with probability 1.  Now, since the Bernoulli factory used only the input coin for randomness, this shows that <em>f</em> is strongly simulable. □</p>
 
 <p><strong>Proposition 2.</strong> <em>If f(λ) is described in the strong simulability statement, and if either f is constant on its domain or f meets the additional conditions below, then f is strongly simulable.</em></p>
 
@@ -1488,7 +1489,7 @@ for i in range(20):
 </ol>
 
 <blockquote>
-  <p><strong>Note:</strong> Stone (2026)<sup id="fnref:47"><a href="#fn:47" class="footnote" rel="footnote" role="doc-noteref">47</a></sup> claimed that $f$ is strongly simulable only if the conditions in Proposition 2 are met.</p>
+  <p><strong>Note:</strong> Stone (2026)<sup id="fnref:47"><a href="#fn:47" class="footnote" rel="footnote" role="doc-noteref">48</a></sup> claimed that $f$ is strongly simulable only if the conditions in Proposition 2 are met.</p>
 </blockquote>
 
 <p><strong>Lemma 1.</strong> <em>If f(λ) is described in the strong simulability statement and meets the additional condition below, then f is strongly simulable.</em></p>
@@ -1600,30 +1601,30 @@ for i in range(20):
 
 <ul>
   <li>The functions $\lambda$ and $1-\lambda$.</li>
-  <li>Constants <em>c</em> satisfying $0\le c\le 1$. As Nacu and Peres (2005)<sup id="fnref:1:23"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup> already showed, any such constant admits an optimal factory: turn flips of the input coin into <em>fair coin flips</em> (numbers that each equal 1 or 0 with equal probability) using Peres’s iterated von Neumann extractor (Peres 1992)<sup id="fnref:48"><a href="#fn:48" class="footnote" rel="footnote" role="doc-noteref">48</a></sup>, then build a binary tree that generates 1 with probability <em>c</em> and 0 otherwise (Knuth and Yao 1976)<sup id="fnref:49"><a href="#fn:49" class="footnote" rel="footnote" role="doc-noteref">49</a></sup>.</li>
-  <li>Linear functions ($f(\lambda)=r\lambda + s$ where $r$ and $s$ are constants) that satisfy $0\lt f(\lambda)\lt 1$ whenever $0\lt\lambda\lt 1$.<sup id="fnref:50"><a href="#fn:50" class="footnote" rel="footnote" role="doc-noteref">50</a></sup>  This includes $\lambda/2$, discussed later.</li>
+  <li>Constants <em>c</em> satisfying $0\le c\le 1$. As Nacu and Peres (2005)<sup id="fnref:1:23"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup> already showed, any such constant admits an optimal factory: turn flips of the input coin into <em>fair coin flips</em> (numbers that each equal 1 or 0 with equal probability) using Peres’s iterated von Neumann extractor (Peres 1992)<sup id="fnref:48"><a href="#fn:48" class="footnote" rel="footnote" role="doc-noteref">49</a></sup>, then build a binary tree that generates 1 with probability <em>c</em> and 0 otherwise (Knuth and Yao 1976)<sup id="fnref:49"><a href="#fn:49" class="footnote" rel="footnote" role="doc-noteref">50</a></sup>.</li>
+  <li>Linear functions ($f(\lambda)=r\lambda + s$ where $r$ and $s$ are constants) that satisfy $0\lt f(\lambda)\lt 1$ whenever $0\lt\lambda\lt 1$.<sup id="fnref:50"><a href="#fn:50" class="footnote" rel="footnote" role="doc-noteref">51</a></sup>  This includes $\lambda/2$, discussed later.</li>
 </ul>
 
 <p>By contrast, the following functions do not admit an optimal factory:</p>
 
 <ul>
-  <li>The functions $\lambda^k$ for any integer $k\ge 2$. <sup id="fnref:51"><a href="#fn:51" class="footnote" rel="footnote" role="doc-noteref">51</a></sup></li>
+  <li>The functions $\lambda^k$ for any integer $k\ge 2$. <sup id="fnref:51"><a href="#fn:51" class="footnote" rel="footnote" role="doc-noteref">52</a></sup></li>
 </ul>
 
 <p>It is easy to see that if an <em>optimal factory</em> exists for <em>f</em>(<em>λ</em>), then one also exists for 1 − <em>f</em>(<em>λ</em>): simply change all ones returned by the <em>f</em>(<em>λ</em>) factory into zeros and vice versa.</p>
 
-<p>The paper “Exact Conversion Rates for Bernoulli Streams…”<sup id="fnref:51:1"><a href="#fn:51" class="footnote" rel="footnote" role="doc-noteref">51</a></sup> claimed that every factory function with a continuous second derivative admits an optimal factory, if the entropy bound is defined differently.  Specifically, for such a function the proper bound is the following ($R(\lambda)$) instead of the entropy bound:<sup id="fnref:52"><a href="#fn:52" class="footnote" rel="footnote" role="doc-noteref">52</a></sup></p>
+<p>The paper “Exact Conversion Rates for Bernoulli Streams…”<sup id="fnref:51:1"><a href="#fn:51" class="footnote" rel="footnote" role="doc-noteref">52</a></sup> claimed that every factory function with a continuous second derivative admits an optimal factory, if the entropy bound is defined differently.  Specifically, for such a function the proper bound is the following ($R(\lambda)$) instead of the entropy bound:<sup id="fnref:52"><a href="#fn:52" class="footnote" rel="footnote" role="doc-noteref">53</a></sup></p>
 
 \[R(\lambda) = \min\big(h(\lambda)/h(f(\lambda)), \inf\lbrace\frac{D(\lambda\Vert\mu)}{D(f(\lambda)\Vert f(\mu))}\rbrace)\big),\]
 
 <p>where $\inf$ is the least upper bound taken over all numbers $\mu$ where $a\le\mu\le b$ and $\mu\ne\lambda$, and $D(\lambda\Vert\mu)$ = $\lambda\ln(\lambda/\mu)$ + $(1-\lambda)\ln((1-\lambda)/(1-\mu))$ is the entropy of a Bernoulli variable with success probability $\lambda$ relative to one with success probability $\mu$.  The same paper claimed that every factory function that is analytic at every point in the interval $[a, b]$ admits a Bernoulli factory where the expected number of <em>inputs per sample</em> (rather than <em>samples per input</em>) is arbitrarily close to $1/R(\lambda)$, uniformly over the interval.</p>
 
-<p>As Yuval Peres (Jun. 24, 2021) told me, there is an efficient multiple-output Bernoulli factory for <em>f</em>(<em>λ</em>) = <em>λ</em>/2: the key is to flip the input coin enough times to produce fair-coin flips using his extractor (Peres 1992)<sup id="fnref:48:1"><a href="#fn:48" class="footnote" rel="footnote" role="doc-noteref">48</a></sup>, then multiply each fair-coin flip with another input coin flip to get a sample from <em>λ</em>/2.  Given that the sample is equal to 0, there are three possibilities that can “be extracted to produce more fair bits”: either the fair-coin flip is 0, or the coin flip is 0, or both are 0.</p>
+<p>As Yuval Peres (Jun. 24, 2021) told me, there is an efficient multiple-output Bernoulli factory for <em>f</em>(<em>λ</em>) = <em>λ</em>/2: the key is to flip the input coin enough times to produce fair-coin flips using his extractor (Peres 1992)<sup id="fnref:48:1"><a href="#fn:48" class="footnote" rel="footnote" role="doc-noteref">49</a></sup>, then multiply each fair-coin flip with another input coin flip to get a sample from <em>λ</em>/2.  Given that the sample is equal to 0, there are three possibilities that can “be extracted to produce more fair bits”: either the fair-coin flip is 0, or the coin flip is 0, or both are 0.</p>
 
-<p>Peres described this algorithm only incompletely, though. The paper “Exact Conversion Rates for Bernoulli Streams…”<sup id="fnref:51:2"><a href="#fn:51" class="footnote" rel="footnote" role="doc-noteref">51</a></sup> has a proof (in Theorem 6) discussing how this idea leads to an optimal factory for any linear Bernoulli factory function.  The optimal factory requires a randomness extractor that produces fair coin flips from bits that are not necessarily from fair coin flips.  The extractor must be asymptotically optimal (it must approach the entropy limit as closely as desired); one example is Peres’s extractor (1992)<sup id="fnref:48:2"><a href="#fn:48" class="footnote" rel="footnote" role="doc-noteref">48</a></sup>.  However, the proof of Theorem 6 is not in the form of a programmer-friendly, step-by-step procedure.</p>
+<p>Peres described this algorithm only incompletely, though. The paper “Exact Conversion Rates for Bernoulli Streams…”<sup id="fnref:51:2"><a href="#fn:51" class="footnote" rel="footnote" role="doc-noteref">52</a></sup> has a proof (in Theorem 6) discussing how this idea leads to an optimal factory for any linear Bernoulli factory function.  The optimal factory requires a randomness extractor that produces fair coin flips from bits that are not necessarily from fair coin flips.  The extractor must be asymptotically optimal (it must approach the entropy limit as closely as desired); one example is Peres’s extractor (1992)<sup id="fnref:48:2"><a href="#fn:48" class="footnote" rel="footnote" role="doc-noteref">49</a></sup>.  However, the proof of Theorem 6 is not in the form of a programmer-friendly, step-by-step procedure.</p>
 
 <blockquote>
-  <p><strong>Note:</strong> Earlier versions of this document described an algorithm for Peres’s <em>λ</em>/2 result as well as an algorithm for certain rational functions that is inspired by that result (and by the block-simulation idea in Mossel and Peres (2005)<sup id="fnref:53"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup>), but neither had a proof of being an optimal factory.</p>
+  <p><strong>Note:</strong> Earlier versions of this document described an algorithm for Peres’s <em>λ</em>/2 result as well as an algorithm for certain rational functions that is inspired by that result (and by the block-simulation idea in Mossel and Peres (2005)<sup id="fnref:53"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup>), but neither had a proof of being an optimal factory.</p>
 </blockquote>
 
 <p><a id="Pushdown_Automata_and_Algebraic_Functions"></a></p>
@@ -1632,12 +1633,12 @@ for i in range(20):
 
 <p>This section has mathematical proofs showing which kinds of algebraic functions (functions that can be a solution of a nonzero polynomial equation) can be simulated with a pushdown automaton (a state machine with a stack).</p>
 
-<p>The paper “A characterization of pushdown Bernoulli factories”<sup id="fnref:54"><a href="#fn:54" class="footnote" rel="footnote" role="doc-noteref">54</a></sup> claims that a function $f(\lambda)$ can be simulated with a pushdown automaton (and so is in the class <strong>PDA</strong> described later) if and only if it is analytic at every point on the open interval $(0, 1)$ and belongs in the class <strong>ALGRAT</strong> described later. If this claim holds, every function $f(\lambda)=\lambda^{1/p}$ for prime $p\ge 3$ is in <strong>PDA</strong>, but min($\lambda$, $1-\lambda$) is not.</p>
+<p>The paper “A characterization of pushdown Bernoulli factories”<sup id="fnref:54"><a href="#fn:54" class="footnote" rel="footnote" role="doc-noteref">55</a></sup> claims that a function $f(\lambda)$ can be simulated with a pushdown automaton (and so is in the class <strong>PDA</strong> described later) if and only if it is analytic at every point on the open interval $(0, 1)$ and belongs in the class <strong>ALGRAT</strong> described later. If this claim holds, every function $f(\lambda)=\lambda^{1/p}$ for prime $p\ge 3$ is in <strong>PDA</strong>, but min($\lambda$, $1-\lambda$) is not.</p>
 
 <p>Moreover, the following can be established for algebraic functions in <strong>PDA</strong>:</p>
 
 <ul>
-  <li>sqrt(<em>λ</em>) can be simulated (Mossel and Peres (2005)<sup id="fnref:53:1"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup>).</li>
+  <li>sqrt(<em>λ</em>) can be simulated (Mossel and Peres (2005)<sup id="fnref:53:1"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup>).</li>
   <li>Every rational function with rational Bernstein coefficients that maps the open interval (0, 1) to itself can be simulated.</li>
   <li>If <em>f</em>(<em>λ</em>) can be simulated, so can any Bernstein-form polynomial in the variable <em>f</em>(<em>λ</em>) with Bernstein coefficients that can be simulated.</li>
   <li>If <em>f</em>(<em>λ</em>) and <em>g</em>(<em>λ</em>) can be simulated, so can <em>f</em>(<em>λ</em>)×<em>g</em>(<em>λ</em>), <em>f</em>(<em>g</em>(<em>λ</em>)), and <em>g</em>(<em>f</em>(<em>λ</em>)).</li>
@@ -1675,12 +1676,12 @@ for i in range(20):
   <p><strong>Notes:</strong></p>
 
   <ol>
-    <li>Mossel and Peres (2005)<sup id="fnref:53:2"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup> defined pushdown automata to start with a nonempty stack of <em>arbitrary</em> size, and to allow each rule to replace the top symbol with an <em>arbitrary</em> number of symbols.  Both cases can be reduced to the definition in this section.</li>
-    <li>Pushdown automata, as defined here, are very similar to so-called <em>probabilistic right-linear indexed grammars</em> (Icard 2020)<sup id="fnref:55"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">55</a></sup> and can be translated to those grammars as well as to <em>probabilistic pushdown systems</em> (Etessami and Yannakakis 2009)<sup id="fnref:55:1"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">55</a></sup>, as long as those grammars and systems use only transition probabilities that are rational numbers.</li>
+    <li>Mossel and Peres (2005)<sup id="fnref:53:2"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup> defined pushdown automata to start with a nonempty stack of <em>arbitrary</em> size, and to allow each rule to replace the top symbol with an <em>arbitrary</em> number of symbols.  Both cases can be reduced to the definition in this section.</li>
+    <li>Pushdown automata, as defined here, are very similar to so-called <em>probabilistic right-linear indexed grammars</em> (Icard 2020)<sup id="fnref:55"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">56</a></sup> and can be translated to those grammars as well as to <em>probabilistic pushdown systems</em> (Etessami and Yannakakis 2009)<sup id="fnref:55:1"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">56</a></sup>, as long as those grammars and systems use only transition probabilities that are rational numbers.</li>
   </ol>
 </blockquote>
 
-<p><strong>Proposition 0</strong> (Mossel and Peres 2005<sup id="fnref:53:3"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup>, Theorem 1.2): <em>A full-domain pushdown automaton can simulate a function that maps (0, 1) to itself only if the function is in class <strong>ALGRAT</strong>.</em></p>
+<p><strong>Proposition 0</strong> (Mossel and Peres 2005<sup id="fnref:53:3"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup>, Theorem 1.2): <em>A full-domain pushdown automaton can simulate a function that maps (0, 1) to itself only if the function is in class <strong>ALGRAT</strong>.</em></p>
 
 <p>The following can be established about <strong>PDA</strong>:</p>
 
@@ -1737,11 +1738,11 @@ for i in range(20):
 
 <p><strong>Proposition 2:</strong> <em>If f(λ) and g(λ) are functions in the class <strong>PDA</strong>, then so is their composition, namely f(g(λ)) or (f∘g)(λ).</em></p>
 
-<p><em>Proof:</em> Let <em>F</em> be the full-domain pushdown automaton for <em>f</em>. For each state/symbol pair among the left-hand sides of <em>F</em>’s rules, apply Lemma 1A to the automaton <em>F</em>, using the function <em>g</em>.  Then the new machine <em>F</em> terminates with probability 1 because the original <em>F</em> and the original automaton for <em>g</em> do for every <em>λ</em> greater than 0 and less than 1, and because the automaton for <em>g</em> never outputs the same value with probability 0 or 1 for any <em>λ</em> greater than 0 or less than 1.  Moreover, <em>f</em> is in class <strong>PDA</strong> by Theorem 1.2 of (Mossel and Peres 2005)<sup id="fnref:53:4"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup> because the machine is a full-domain pushdown automaton.  □</p>
+<p><em>Proof:</em> Let <em>F</em> be the full-domain pushdown automaton for <em>f</em>. For each state/symbol pair among the left-hand sides of <em>F</em>’s rules, apply Lemma 1A to the automaton <em>F</em>, using the function <em>g</em>.  Then the new machine <em>F</em> terminates with probability 1 because the original <em>F</em> and the original automaton for <em>g</em> do for every <em>λ</em> greater than 0 and less than 1, and because the automaton for <em>g</em> never outputs the same value with probability 0 or 1 for any <em>λ</em> greater than 0 or less than 1.  Moreover, <em>f</em> is in class <strong>PDA</strong> by Theorem 1.2 of (Mossel and Peres 2005)<sup id="fnref:53:4"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup> because the machine is a full-domain pushdown automaton.  □</p>
 
 <p><strong>Proposition 3:</strong> <em>Every rational function with rational Bernstein coefficients that maps the open interval (0, 1) to itself is in class <strong>PDA</strong>.</em></p>
 
-<p><em>Proof:</em> These functions can be simulated by a finite-state machine (Mossel and Peres 2005)<sup id="fnref:53:5"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup>.  This corresponds to a full-domain pushdown automaton that has no stack symbols other than EMPTY, never pushes symbols onto the stack, and pops the only symbol EMPTY from the stack whenever it transitions to a final state of the finite-state machine. □</p>
+<p><em>Proof:</em> These functions can be simulated by a finite-state machine (Mossel and Peres 2005)<sup id="fnref:53:5"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup>.  This corresponds to a full-domain pushdown automaton that has no stack symbols other than EMPTY, never pushes symbols onto the stack, and pops the only symbol EMPTY from the stack whenever it transitions to a final state of the finite-state machine. □</p>
 
 <blockquote>
   <p><strong>Note:</strong> An unbounded stack size is necessary for a pushdown automaton to simulate functions that a finite-state machine can’t.  With a bounded stack size, there is a finite-state machine where each state not only holds the pushdown automaton’s original state, but also encodes the contents of the stack (which is possible because the stack’s size is bounded); each operation that would push, pop, or change the top symbol transitions to a state with the appropriate encoding of the stack instead.</p>
@@ -1763,9 +1764,9 @@ for i in range(20):
 (S′, HEADS, <em>stacksymbol</em>) → (T, <em>newstack</em>), and<br />
 (S′, TAILS, <em>stacksymbol</em>) → (FAILURE, {}).</p>
 
-<p>Then if the stack is empty upon reaching the FAILURE state, the result is 0, and if the stack is empty upon reaching any other state, the result is 1.  By Dughmi et al. (2021)<sup id="fnref:56"><a href="#fn:56" class="footnote" rel="footnote" role="doc-noteref">56</a></sup>, the machine now simulates the distribution’s probability generating function.  Moreover, the function is in class <strong>PDA</strong> by Theorem 1.2 of Mossel and Peres (2005)<sup id="fnref:53:6"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup> because the machine is a full-domain pushdown automaton.  □</p>
+<p>Then if the stack is empty upon reaching the FAILURE state, the result is 0, and if the stack is empty upon reaching any other state, the result is 1.  By Dughmi et al. (2021)<sup id="fnref:56"><a href="#fn:56" class="footnote" rel="footnote" role="doc-noteref">57</a></sup>, the machine now simulates the distribution’s probability generating function.  Moreover, the function is in class <strong>PDA</strong> by Theorem 1.2 of Mossel and Peres (2005)<sup id="fnref:53:6"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup> because the machine is a full-domain pushdown automaton.  □</p>
 
-<p>Define a <em>stochastic context-free grammar</em> as follows.  The grammar consists of a finite set of <em>nonterminals</em> and a finite set of <em>letters</em>, and rewrites one nonterminal (the starting nonterminal) into a word.  The grammar has three kinds of rules (in generalized Chomsky normal form (Etessami and Yannakakis 2009)<sup id="fnref:57"><a href="#fn:57" class="footnote" rel="footnote" role="doc-noteref">57</a></sup>):</p>
+<p>Define a <em>stochastic context-free grammar</em> as follows.  The grammar consists of a finite set of <em>nonterminals</em> and a finite set of <em>letters</em>, and rewrites one nonterminal (the starting nonterminal) into a word.  The grammar has three kinds of rules (in generalized Chomsky normal form (Etessami and Yannakakis 2009)<sup id="fnref:57"><a href="#fn:57" class="footnote" rel="footnote" role="doc-noteref">58</a></sup>):</p>
 
 <ul>
   <li><em>X</em> → <em>a</em> (rewrite <em>X</em> to the letter <em>a</em>).</li>
@@ -1781,7 +1782,7 @@ for i in range(20):
 
 <ul>
   <li><em>X</em> → <em>a</em> becomes the two rules—<br />(START, HEADS, <em>X</em>) → (<em>letter</em>, {}), and<br />(START, TAILS, <em>X</em>) → (<em>letter</em>, {}).<br />Here, <em>letter</em> is either START or a unique state in <em>F</em> that “detours” to a letter-generating operation for <em>a</em> and sets the state back to START when finished (see Proposition 4).  If <em>a</em> is <em>ε</em>, <em>letter</em> is START and no letter-generating operation is done.</li>
-  <li><em>X</em> →<sub><em>p</em><sub><em>i</em></sub></sub> (<em>a</em><sub><em>i</em></sub>, <em>Y</em><sub><em>i</em></sub>) (all rules with the same nonterminal <em>X</em>) are rewritten to enough rules to transition to a letter-generating operation for <em>a</em><sub><em>i</em></sub>, and swap the top stack symbol with <em>Y</em><sub><em>i</em></sub>, with probability <em>p</em><sub><em>i</em></sub>, which is possible with just a finite-state machine (see Proposition 4) because all the probabilities are rational numbers (Mossel and Peres 2005)<sup id="fnref:53:7"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup>.  If <em>a</em><sub><em>i</em></sub> is <em>ε</em>, no letter-generating operation is done.</li>
+  <li><em>X</em> →<sub><em>p</em><sub><em>i</em></sub></sub> (<em>a</em><sub><em>i</em></sub>, <em>Y</em><sub><em>i</em></sub>) (all rules with the same nonterminal <em>X</em>) are rewritten to enough rules to transition to a letter-generating operation for <em>a</em><sub><em>i</em></sub>, and swap the top stack symbol with <em>Y</em><sub><em>i</em></sub>, with probability <em>p</em><sub><em>i</em></sub>, which is possible with just a finite-state machine (see Proposition 4) because all the probabilities are rational numbers (Mossel and Peres 2005)<sup id="fnref:53:7"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup>.  If <em>a</em><sub><em>i</em></sub> is <em>ε</em>, no letter-generating operation is done.</li>
   <li><em>X</em> → (<em>Y</em>, <em>Z</em>) becomes the two rules—<br />(START, HEADS, <em>X</em>) → (START, {<em>Z</em>, <em>Y</em>}), and<br />(START, TAILS, <em>X</em>) → (START, {<em>Z</em>, <em>Y</em>}).</li>
 </ul>
 
@@ -1793,19 +1794,19 @@ for i in range(20):
   <li><em>X</em> → (<em>Y</em>, <em>Z</em>) becomes <em>X</em> = <em>Y</em>×<em>Z</em>.</li>
 </ul>
 
-<p>Solving this system for the grammar’s starting nonterminal, and applying Proposition 4, leads to the <em>probability generating function</em> for the grammar’s word distribution.  (See also Flajolet et al. 2010<sup id="fnref:58"><a href="#fn:58" class="footnote" rel="footnote" role="doc-noteref">58</a></sup>, Icard 2020<sup id="fnref:59"><a href="#fn:59" class="footnote" rel="footnote" role="doc-noteref">59</a></sup>.) □</p>
+<p>Solving this system for the grammar’s starting nonterminal, and applying Proposition 4, leads to the <em>probability generating function</em> for the grammar’s word distribution.  (See also Flajolet et al. 2010<sup id="fnref:58"><a href="#fn:58" class="footnote" rel="footnote" role="doc-noteref">59</a></sup>, Icard 2020<sup id="fnref:59"><a href="#fn:59" class="footnote" rel="footnote" role="doc-noteref">60</a></sup>.) □</p>
 
 <blockquote>
-  <p><strong>Example:</strong> The stochastic context-free grammar—<br /><em>X</em> →<sub>1/2</sub> (<em>a</em>, <em>X1</em>),<br /><em>X1</em> → (<em>X</em>, <em>X2</em>),<br /><em>X2</em> → (<em>X</em>, <em>X</em>),<br /><em>X</em> →<sub>1/2</sub> (<em>a</em>, <em>X3</em>),<br /><em>X3</em> → <em>ε</em>,<br />which encodes ternary trees (Flajolet et al. 2010)<sup id="fnref:58:1"><a href="#fn:58" class="footnote" rel="footnote" role="doc-noteref">58</a></sup>, corresponds to the equation <em>X</em> = (1/2) × <em>λ</em>×<em>X</em>×<em>X</em>×<em>X</em> + (1/2)×<em>λ</em>×1, and solving this equation for <em>X</em> leads to the probability generating function for such trees, which is a complicated expression.</p>
+  <p><strong>Example:</strong> The stochastic context-free grammar—<br /><em>X</em> →<sub>1/2</sub> (<em>a</em>, <em>X1</em>),<br /><em>X1</em> → (<em>X</em>, <em>X2</em>),<br /><em>X2</em> → (<em>X</em>, <em>X</em>),<br /><em>X</em> →<sub>1/2</sub> (<em>a</em>, <em>X3</em>),<br /><em>X3</em> → <em>ε</em>,<br />which encodes ternary trees (Flajolet et al. 2010)<sup id="fnref:58:1"><a href="#fn:58" class="footnote" rel="footnote" role="doc-noteref">59</a></sup>, corresponds to the equation <em>X</em> = (1/2) × <em>λ</em>×<em>X</em>×<em>X</em>×<em>X</em> + (1/2)×<em>λ</em>×1, and solving this equation for <em>X</em> leads to the probability generating function for such trees, which is a complicated expression.</p>
 
   <p><strong>Notes:</strong></p>
 
   <ol>
     <li>
-      <p>A stochastic context-free grammar in which all the probabilities are 1/2 is called a <em>binary stochastic grammar</em> (Flajolet et al. 2010)<sup id="fnref:58:2"><a href="#fn:58" class="footnote" rel="footnote" role="doc-noteref">58</a></sup>.  If every probability is a multiple of 1/<em>n</em>, then the grammar can be called an “<em>n</em>-ary stochastic grammar”.  It is even possible for a nonterminal to have two rules of probability <em>λ</em> and (1− <em>λ</em>), which are used when the input coin returns 1 (HEADS) or 0 (TAILS), respectively.</p>
+      <p>A stochastic context-free grammar in which all the probabilities are 1/2 is called a <em>binary stochastic grammar</em> (Flajolet et al. 2010)<sup id="fnref:58:2"><a href="#fn:58" class="footnote" rel="footnote" role="doc-noteref">59</a></sup>.  If every probability is a multiple of 1/<em>n</em>, then the grammar can be called an “<em>n</em>-ary stochastic grammar”.  It is even possible for a nonterminal to have two rules of probability <em>λ</em> and (1− <em>λ</em>), which are used when the input coin returns 1 (HEADS) or 0 (TAILS), respectively.</p>
     </li>
     <li>
-      <p>If a pushdown automaton simulates the function <em>f</em>(<em>λ</em>), then <em>f</em> corresponds to a special system of equations, built as follows (Mossel and Peres 2005)<sup id="fnref:53:8"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup>; see also Esparza et al. (2004)<sup id="fnref:60"><a href="#fn:60" class="footnote" rel="footnote" role="doc-noteref">60</a></sup>.  For each state of the automaton (call the state <em>en</em>), include the following equations in the system based on the automaton’s transition rules:</p>
+      <p>If a pushdown automaton simulates the function <em>f</em>(<em>λ</em>), then <em>f</em> corresponds to a special system of equations, built as follows (Mossel and Peres 2005)<sup id="fnref:53:8"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup>; see also Esparza et al. (2004)<sup id="fnref:60"><a href="#fn:60" class="footnote" rel="footnote" role="doc-noteref">61</a></sup>.  For each state of the automaton (call the state <em>en</em>), include the following equations in the system based on the automaton’s transition rules:</p>
 
       <ul>
         <li>(<em>st</em>, <em>p</em>, <em>sy</em>) → (<em>s2</em>, {}) becomes either <em>α</em><sub><em>st</em>,<em>sy</em>,<em>en</em></sub> = <em>p</em> if <em>s2</em> is <em>en</em>, or <em>α</em><sub><em>st</em>,<em>sy</em>,<em>en</em></sub> = 0 otherwise.</li>
@@ -1823,7 +1824,7 @@ for i in range(20):
         <li>When the stack is empty, output 0 if <em>G</em> is in the FAILURE state, or 1 otherwise.</li>
       </ol>
 
-      <p>Then <em>G</em> returns 1 with the same probability as <em>F</em> accepts an input word with letters randomly generated as in the second step.  Also, one of the <em>N</em> letters can be a so-called “end-of-string” symbol, so that a pushdown automaton can be built that accepts “empty strings”; an example is Elder et al. (2015)<sup id="fnref:61"><a href="#fn:61" class="footnote" rel="footnote" role="doc-noteref">61</a></sup>.</p>
+      <p>Then <em>G</em> returns 1 with the same probability as <em>F</em> accepts an input word with letters randomly generated as in the second step.  Also, one of the <em>N</em> letters can be a so-called “end-of-string” symbol, so that a pushdown automaton can be built that accepts “empty strings”; an example is Elder et al. (2015)<sup id="fnref:61"><a href="#fn:61" class="footnote" rel="footnote" role="doc-noteref">62</a></sup>.</p>
     </li>
   </ol>
 </blockquote>
@@ -1854,7 +1855,7 @@ for i in range(20):
 
 <p><em>Proof:</em>  By Lagrange’s continued fraction theorem, every quadratic irrational number has a continued fraction expansion that is eventually periodic; the expansion can be described using a finite number of partial denominators, the last “few” of which repeat forever.  The following example describes a periodic continued fraction expansion: [0; 1, 2, (5, 4, 3)], which is the same as [0; 1, 2, 5, 4, 3, 5, 4, 3, 5, 4, 3, …].  In this example, the partial denominators are the numbers after the semicolon; the size of the period (<code>(5, 4, 3)</code>) is 3; and the size of the nonperiod (<code>1, 2</code>) is 2.</p>
 
-<p>Given a periodic expansion, and with the aid of an algorithm for simulating <a href="https://peteroupc.github.io/bernoulli.html#Continued_Fractions"><strong>continued fractions</strong></a>, a recursive Markov chain for the expansion (Etessami and Yannakakis 2009)<sup id="fnref:57:1"><a href="#fn:57" class="footnote" rel="footnote" role="doc-noteref">57</a></sup> can be described as follows.  The chain’s components are all built on the following template.  The template component has one entry E, one inner node N, one box, and two exits X0 and X1.  The box has one <em>call port</em> as well as two <em>return ports</em> B0 and B1.</p>
+<p>Given a periodic expansion, and with the aid of an algorithm for simulating <a href="https://peteroupc.github.io/bernoulli.html#Continued_Fractions"><strong>continued fractions</strong></a>, a recursive Markov chain for the expansion (Etessami and Yannakakis 2009)<sup id="fnref:57:1"><a href="#fn:57" class="footnote" rel="footnote" role="doc-noteref">58</a></sup> can be described as follows.  The chain’s components are all built on the following template.  The template component has one entry E, one inner node N, one box, and two exits X0 and X1.  The box has one <em>call port</em> as well as two <em>return ports</em> B0 and B1.</p>
 
 <ul>
   <li>From E: Go to N with probability <em>x</em>, or to the box’s call port with probability 1 − <em>x</em>.</li>
@@ -1869,15 +1870,15 @@ for i in range(20):
   <li>For each <em>i</em> in [1, <em>n</em>+1], there is a component labeled <em>i</em>.  It is the same as the template component, except <em>x</em> = <em>a</em>[<em>i</em>]/(1 + <em>a</em>[<em>i</em>]), and <em>y</em> = 1/<em>a</em>[<em>i</em>].  The component’s single box goes to the component labeled <em>i</em>+1, <em>except</em> that for component <em>n</em>+<em>p</em>, the component’s single box goes to the component labeled <em>n</em>+1.</li>
 </ul>
 
-<p>According to Etessami and Yannakakis (2009)<sup id="fnref:57:2"><a href="#fn:57" class="footnote" rel="footnote" role="doc-noteref">57</a></sup>, the recursive Markov chain can be translated to a pushdown automaton of the kind used in this section. Now all that’s left is to argue that the recursive Markov chain terminates with probability 1.  For every component in the chain, it goes from its entry to its box with probability 1/2 or less (because each partial numerator must be 1 or greater).  Thus, the component recurses with no greater probability than not, and there are otherwise no probability-1 loops in each component, so the overall chain terminates with probability 1. □</p>
+<p>According to Etessami and Yannakakis (2009)<sup id="fnref:57:2"><a href="#fn:57" class="footnote" rel="footnote" role="doc-noteref">58</a></sup>, the recursive Markov chain can be translated to a pushdown automaton of the kind used in this section. Now all that’s left is to argue that the recursive Markov chain terminates with probability 1.  For every component in the chain, it goes from its entry to its box with probability 1/2 or less (because each partial numerator must be 1 or greater).  Thus, the component recurses with no greater probability than not, and there are otherwise no probability-1 loops in each component, so the overall chain terminates with probability 1. □</p>
 
 <p><strong>Corollary 1:</strong> <em>The function f(λ) = λ<sup>m/(2<sup>n</sup>)</sup>, where $n$ and $m$ are positive integers, is in class <strong>PDA</strong>.</em></p>
 
-<p><em>Proof:</em> Start with the case <em>m</em>=1.  If <em>n</em> is 1, write <em>f</em> as sqrt(<em>λ</em>); if <em>n</em> is 2, write <em>f</em> as (sqrt∘sqrt)(<em>λ</em>); and for general <em>n</em>, write <em>f</em> as (sqrt∘sqrt∘…∘sqrt)(<em>λ</em>), with <em>n</em> instances of sqrt.  Because this is a composition and sqrt can be simulated by a full-domain pushdown automaton (as shown by Mossel and Peres 2005<sup id="fnref:53:9"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup>), so can <em>f</em>.</p>
+<p><em>Proof:</em> Start with the case <em>m</em>=1.  If <em>n</em> is 1, write <em>f</em> as sqrt(<em>λ</em>); if <em>n</em> is 2, write <em>f</em> as (sqrt∘sqrt)(<em>λ</em>); and for general <em>n</em>, write <em>f</em> as (sqrt∘sqrt∘…∘sqrt)(<em>λ</em>), with <em>n</em> instances of sqrt.  Because this is a composition and sqrt can be simulated by a full-domain pushdown automaton (as shown by Mossel and Peres 2005<sup id="fnref:53:9"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup>), so can <em>f</em>.</p>
 
 <p>For general <em>m</em> and <em>n</em>, write <em>f</em> as ((sqrt∘sqrt∘…∘sqrt)(<em>λ</em>))<sup><em>m</em></sup>, with <em>n</em> instances of sqrt.  This involves doing <em>m</em> multiplications of sqrt∘sqrt∘…∘sqrt, and because this is an integer power of a function that can be simulated by a full-domain pushdown automaton, so can <em>f</em>.</p>
 
-<p>Moreover, <em>f</em> is in class <strong>PDA</strong> by Theorem 1.2 of (Mossel and Peres 2005)<sup id="fnref:53:10"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">53</a></sup> because the machine is a full-domain pushdown automaton. □</p>
+<p>Moreover, <em>f</em> is in class <strong>PDA</strong> by Theorem 1.2 of (Mossel and Peres 2005)<sup id="fnref:53:10"><a href="#fn:53" class="footnote" rel="footnote" role="doc-noteref">54</a></sup> because the machine is a full-domain pushdown automaton. □</p>
 
 <p><a id="Finite_State_and_Pushdown_Generators"></a></p>
 
@@ -1898,7 +1899,7 @@ for i in range(20):
   <li><code>PDF(z)</code> is the probability density function of <em>X</em>, or the derivative of <code>CDF(z)</code>, or the relative probability of choosing a number “close” to <em>z</em> at random.</li>
 </ul>
 
-<p>A <em>finite-state generator</em> (Knuth and Yao 1976)<sup id="fnref:49:1"><a href="#fn:49" class="footnote" rel="footnote" role="doc-noteref">49</a></sup> is the special case where the probability of heads is 1/2, each digit is either 0 or 1, rules can’t push stack symbols, and only one stack symbol is used.  Then if <code>PDF(z)</code> has infinitely many derivatives on the open interval (0, 1), it must be a polynomial with rational Bernstein coefficients and satisfy <code>PDF(z) &gt; 0</code> whenever 0 ≤ <code>z</code> ≤ 1 is irrational (Vatan 2001)<sup id="fnref:62"><a href="#fn:62" class="footnote" rel="footnote" role="doc-noteref">62</a></sup>, (Kindler and Romik 2004)<sup id="fnref:63"><a href="#fn:63" class="footnote" rel="footnote" role="doc-noteref">63</a></sup>, and it can be shown that the expected value (mean or “long-run average”) of <em>X</em> must be a rational number. <sup id="fnref:64"><a href="#fn:64" class="footnote" rel="footnote" role="doc-noteref">64</a></sup></p>
+<p>A <em>finite-state generator</em> (Knuth and Yao 1976)<sup id="fnref:49:1"><a href="#fn:49" class="footnote" rel="footnote" role="doc-noteref">50</a></sup> is the special case where the probability of heads is 1/2, each digit is either 0 or 1, rules can’t push stack symbols, and only one stack symbol is used.  Then if <code>PDF(z)</code> has infinitely many derivatives on the open interval (0, 1), it must be a polynomial with rational Bernstein coefficients and satisfy <code>PDF(z) &gt; 0</code> whenever 0 ≤ <code>z</code> ≤ 1 is irrational (Vatan 2001)<sup id="fnref:62"><a href="#fn:62" class="footnote" rel="footnote" role="doc-noteref">63</a></sup>, (Kindler and Romik 2004)<sup id="fnref:63"><a href="#fn:63" class="footnote" rel="footnote" role="doc-noteref">64</a></sup>, and it can be shown that the expected value (mean or “long-run average”) of <em>X</em> must be a rational number. <sup id="fnref:64"><a href="#fn:64" class="footnote" rel="footnote" role="doc-noteref">65</a></sup></p>
 
 <p><strong>Proposition 8.</strong> <em>Suppose a finite-state generator can generate a probability distribution that takes on finitely many values.  Then:</em></p>
 
@@ -1911,7 +1912,7 @@ for i in range(20):
 
 <p>Proving this proposition involves the following lemma, which shows that a finite-state generator is related to a machine with a one-way read-only input and a one-way write-only output:</p>
 
-<p><strong>Lemma 2.</strong> <em>A finite-state generator can fit the model of a one-way transducer-like k-machine (as defined in Adamczewski et al. (2020)<sup id="fnref:65"><a href="#fn:65" class="footnote" rel="footnote" role="doc-noteref">65</a></sup> section 5.3), for some k equal to 2 or greater.</em></p>
+<p><strong>Lemma 2.</strong> <em>A finite-state generator can fit the model of a one-way transducer-like k-machine (as defined in Adamczewski et al. (2020)<sup id="fnref:65"><a href="#fn:65" class="footnote" rel="footnote" role="doc-noteref">66</a></sup> section 5.3), for some k equal to 2 or greater.</em></p>
 
 <p><em>Proof Sketch:</em> There are two cases.</p>
 
@@ -1922,15 +1923,15 @@ for i in range(20):
   <li>The <em>output function</em> takes a configuration described earlier and returns a digit.  If the coin wasn’t flipped yet, the function returns an arbitrary digit (which is not used in proposition 4.6 of the Adamczewski paper).</li>
 </ol>
 
-<p>Case 2: If at least one transition rule does not give out a digit, then the finite-state generator can be transformed to a machine where HEADS/TAILS is replaced with 50% probabilities, then transformed to an equivalent machine whose rules always output one or more digits, as claimed in Lemma 5.2 of Vatan (2001)<sup id="fnref:62:1"><a href="#fn:62" class="footnote" rel="footnote" role="doc-noteref">62</a></sup>.  In case the resulting generator has rules that output more than one digit, additional states and rules can be added so that the generator’s rules output only one digit as desired.  Now at this point the generator’s probabilities will be rational numbers. Now transform the generator from probabilities to inputs of size <em>k</em>, where <em>k</em> is the number of unique probabilities, by adding additional rules as desired.  □</p>
+<p>Case 2: If at least one transition rule does not give out a digit, then the finite-state generator can be transformed to a machine where HEADS/TAILS is replaced with 50% probabilities, then transformed to an equivalent machine whose rules always output one or more digits, as claimed in Lemma 5.2 of Vatan (2001)<sup id="fnref:62:1"><a href="#fn:62" class="footnote" rel="footnote" role="doc-noteref">63</a></sup>.  In case the resulting generator has rules that output more than one digit, additional states and rules can be added so that the generator’s rules output only one digit as desired.  Now at this point the generator’s probabilities will be rational numbers. Now transform the generator from probabilities to inputs of size <em>k</em>, where <em>k</em> is the number of unique probabilities, by adding additional rules as desired.  □</p>
 
-<p><em>Proof of Proposition 8:</em> Let <em>n</em> be an integer greater than 0. Take a finite-state generator that starts at state START and branches to one of <em>n</em> finite-state generators (subgenerators) with some probability, which must be rational because the overall generator is a finite-state machine (Icard 2020, Proposition 13)<sup id="fnref:55:2"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">55</a></sup>.  The branching process outputs no digit, and part 3 of the proposition follows from Corollary 9 of Icard (2020)<sup id="fnref:55:3"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">55</a></sup>.  The <em>n</em> subgenerators are special; each of them generates the binary expansion of a single real number in the closed unit interval with probability 1.</p>
+<p><em>Proof of Proposition 8:</em> Let <em>n</em> be an integer greater than 0. Take a finite-state generator that starts at state START and branches to one of <em>n</em> finite-state generators (subgenerators) with some probability, which must be rational because the overall generator is a finite-state machine (Icard 2020, Proposition 13)<sup id="fnref:55:2"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">56</a></sup>.  The branching process outputs no digit, and part 3 of the proposition follows from Corollary 9 of Icard (2020)<sup id="fnref:55:3"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">56</a></sup>.  The <em>n</em> subgenerators are special; each of them generates the binary expansion of a single real number in the closed unit interval with probability 1.</p>
 
-<p>To prove part 2 of the proposition, translate an arbitrary finite-state generator to a machine described in Lemma 2.  Once that is done, all that must be shown is that there are two different nonempty sequences of coin flips that end up at the same configuration. This is easy using the pigeonhole principle, since the finite-state generator has a finite number of configurations. Thus, by propositions 5.11, 4.6, and AB of Adamczewski et al. (2020)<sup id="fnref:65:1"><a href="#fn:65" class="footnote" rel="footnote" role="doc-noteref">65</a></sup>, the generator can generate a real number’s binary expansion only if that number is rational or transcendental (see also Cobham (1968)<sup id="fnref:66"><a href="#fn:66" class="footnote" rel="footnote" role="doc-noteref">66</a></sup>; Adamczewski and Bugeaud (2007)<sup id="fnref:67"><a href="#fn:67" class="footnote" rel="footnote" role="doc-noteref">67</a></sup>).  □</p>
+<p>To prove part 2 of the proposition, translate an arbitrary finite-state generator to a machine described in Lemma 2.  Once that is done, all that must be shown is that there are two different nonempty sequences of coin flips that end up at the same configuration. This is easy using the pigeonhole principle, since the finite-state generator has a finite number of configurations. Thus, by propositions 5.11, 4.6, and AB of Adamczewski et al. (2020)<sup id="fnref:65:1"><a href="#fn:65" class="footnote" rel="footnote" role="doc-noteref">66</a></sup>, the generator can generate a real number’s binary expansion only if that number is rational or transcendental (see also Cobham (1968)<sup id="fnref:66"><a href="#fn:66" class="footnote" rel="footnote" role="doc-noteref">67</a></sup>; Adamczewski and Bugeaud (2007)<sup id="fnref:67"><a href="#fn:67" class="footnote" rel="footnote" role="doc-noteref">68</a></sup>).  □</p>
 
 <p><strong>Proposition 9.</strong> <em>If the distribution function generated by a finite-state generator is continuous and algebraic on the open interval (0, 1), then that function is a piecewise polynomial function on that interval.</em></p>
 
-<p>The proof follows from combining Kindler and Romik (2004, Theorem 2)<sup id="fnref:63:1"><a href="#fn:63" class="footnote" rel="footnote" role="doc-noteref">63</a></sup> and Knuth and Yao (1976)<sup id="fnref:49:2"><a href="#fn:49" class="footnote" rel="footnote" role="doc-noteref">49</a></sup> with Richman (2012)<sup id="fnref:68"><a href="#fn:68" class="footnote" rel="footnote" role="doc-noteref">68</a></sup>, who proved that a continuous algebraic function on an open interval is piecewise analytic, so that each piece is analytic at every point except possibly at the endpoints.</p>
+<p>The proof follows from combining Kindler and Romik (2004, Theorem 2)<sup id="fnref:63:1"><a href="#fn:63" class="footnote" rel="footnote" role="doc-noteref">64</a></sup> and Knuth and Yao (1976)<sup id="fnref:49:2"><a href="#fn:49" class="footnote" rel="footnote" role="doc-noteref">50</a></sup> with Richman (2012)<sup id="fnref:68"><a href="#fn:68" class="footnote" rel="footnote" role="doc-noteref">69</a></sup>, who proved that a continuous algebraic function on an open interval is piecewise analytic, so that each piece is analytic at every point except possibly at the endpoints.</p>
 
 <p><a id="License"></a></p>
 
@@ -2004,6 +2005,9 @@ for i in range(20):
     </li>
     <li id="fn:22">
       <p>Boudaoud, F., Caruso, F. &amp; Roy, MF. Certificates of Positivity in the Bernstein Basis. Discrete Comput Geom 39, 639–655 (2008). <a href="https://doi.org/10.1007/s00454-007-9042-x"><strong>https://doi.org/10.1007/s00454-007-9042-x</strong></a> <a href="#fnref:22" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:22:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+    </li>
+    <li id="fn:69">
+      <p>He, Zixuan (2026). Quadratic logarithmic growth of the maximal integer coin-flipping degree. Preprint. https://worldresearchstate.com/research/papers/WRS-P005060 . This paper appeared to involve the significant use of artificial-intelligence tools. <a href="#fnref:69" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:23">
       <p>Mok, H-N., To, W-K., “<a href="https://doi.org/10.1016/j.jco.2008.01.003"><strong>Effective Pólya semi-positivity for nonnegative polynomials on the simplex</strong></a>”, <em>Journal of Complexity</em> 24 (2008). <a href="https://doi.org/10.1016/j.jco.2008.01.003"><strong>https://doi.org/10.1016/j.jco.2008.01.003</strong></a> <a href="#fnref:23" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:23:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
