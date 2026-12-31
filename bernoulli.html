@@ -2221,7 +2221,7 @@
 <pre>$$f(\lambda)=\exp(-(\exp(m+\lambda)-(k(m+\lambda)))) = \frac{\exp(-\exp(m+\lambda))}{\exp(-(k(m+\lambda)))},\tag{PD}$$
 </pre>
 
-<p>is described by Zixuan He (2026)<sup id="fnref:80"><a href="#fn:80" class="footnote" rel="footnote" role="doc-noteref">60</a></sup>; notably, the factory avoids calculating the unknown $\lambda$, avoids floating-point operations, and avoids the division Bernoulli factory due to the need to calculate $\epsilon$ for the division factory.</p>
+<p>is described by Zixuan He (2026)<sup id="fnref:60"><a href="#fn:60" class="footnote" rel="footnote" role="doc-noteref">60</a></sup>; notably, the factory avoids calculating the unknown $\lambda$, avoids floating-point operations, and avoids the division Bernoulli factory due to the need to calculate $\epsilon$ for the division factory.</p>
 
 <p><a id="1_2_m_k_lambda_or_exp_k_lambda_cdot_ln_2_m"></a></p>
 
@@ -2251,7 +2251,7 @@
 
 <h4 id="two-coin-algorithm-c--lambda--beta--beta--c--lambda--d--mu-minus-beta-minus-1--c--d">Two-Coin Algorithm (<em>c</em> * <em>λ</em> * <em>β</em> / (<em>β</em> * (<em>c</em> * <em>λ</em> + <em>d</em> * <em>μ</em>) − (<em>β</em> − 1) * (<em>c</em> + <em>d</em>)))</h4>
 
-<p>This is the general <strong>two-coin algorithm</strong> of Gonçalves et al. (2023)<sup id="fnref:60"><a href="#fn:60" class="footnote" rel="footnote" role="doc-noteref">61</a></sup> and (Vats et al. 2022)<sup id="fnref:61"><a href="#fn:61" class="footnote" rel="footnote" role="doc-noteref">62</a></sup>.  It takes two input coins that each output heads (1) with probability <em>λ</em> or <em>μ</em>, respectively.  It also takes parameters <em>c</em> and <em>d</em>, each 0 or greater, and <em>β</em> in the interval [0, 1], which is a so-called “portkey” or early rejection parameter (when <em>β</em> = 1, the formula simplifies to <em>c</em> * <em>λ</em> / (<em>c</em> * <em>λ</em> + <em>d</em> * <em>μ</em>)).  In Vats et al. (2022)<sup id="fnref:61:1"><a href="#fn:61" class="footnote" rel="footnote" role="doc-noteref">62</a></sup>, <em>β</em>, <em>c</em>, <em>d</em>, <em>λ</em> and <em>μ</em> correspond to <em>β</em>, <em>c</em><sub><em>y</em></sub>, <em>c</em><sub><em>x</em></sub>, <em>p</em><sub><em>y</em></sub>, and <em>p</em><sub><em>x</em></sub>, respectively, in the “portkey” algorithm, or to <em>β</em>, <em>c̃</em><sub><em>x</em></sub>, <em>c̃</em><sub><em>y</em></sub>, <em>p̃</em><sub><em>x</em></sub>, and <em>p̃</em><sub><em>y</em></sub>, respectively, in the “flipped portkey” algorithm.</p>
+<p>This is the general <strong>two-coin algorithm</strong> of Gonçalves et al. (2023)<sup id="fnref:61"><a href="#fn:61" class="footnote" rel="footnote" role="doc-noteref">61</a></sup> and (Vats et al. 2022)<sup id="fnref:62"><a href="#fn:62" class="footnote" rel="footnote" role="doc-noteref">62</a></sup>.  It takes two input coins that each output heads (1) with probability <em>λ</em> or <em>μ</em>, respectively.  It also takes parameters <em>c</em> and <em>d</em>, each 0 or greater, and <em>β</em> in the interval [0, 1], which is a so-called “portkey” or early rejection parameter (when <em>β</em> = 1, the formula simplifies to <em>c</em> * <em>λ</em> / (<em>c</em> * <em>λ</em> + <em>d</em> * <em>μ</em>)).  In Vats et al. (2022)<sup id="fnref:62:1"><a href="#fn:62" class="footnote" rel="footnote" role="doc-noteref">62</a></sup>, <em>β</em>, <em>c</em>, <em>d</em>, <em>λ</em> and <em>μ</em> correspond to <em>β</em>, <em>c</em><sub><em>y</em></sub>, <em>c</em><sub><em>x</em></sub>, <em>p</em><sub><em>y</em></sub>, and <em>p</em><sub><em>x</em></sub>, respectively, in the “portkey” algorithm, or to <em>β</em>, <em>c̃</em><sub><em>x</em></sub>, <em>c̃</em><sub><em>y</em></sub>, <em>p̃</em><sub><em>x</em></sub>, and <em>p̃</em><sub><em>y</em></sub>, respectively, in the “flipped portkey” algorithm.</p>
 
 <ol>
   <li>With probability <em>β</em>, go to step 2.  Otherwise, return 0. (For example, call <code>ZeroOrOne</code> with <em>β</em>’s numerator and denominator, and return 0 if that call returns 0, or go to step 2 otherwise.  <code>ZeroOrOne</code> is described in my article on <a href="https://peteroupc.github.io/randomfunc.html#Boolean_True_False_Conditions"><strong>random sampling methods</strong></a>.)</li>
@@ -2355,7 +2355,7 @@
 
 <h4 id="lambda">1/(1+<em>λ</em>)</h4>
 
-<p>This algorithm is a special case of the two-coin algorithm of Gonçalves et al., (2023)<sup id="fnref:60:1"><a href="#fn:60" class="footnote" rel="footnote" role="doc-noteref">61</a></sup> and has bounded expected running time for all <em>λ</em> parameters.<sup id="fnref:62"><a href="#fn:62" class="footnote" rel="footnote" role="doc-noteref">63</a></sup></p>
+<p>This algorithm is a special case of the two-coin algorithm of Gonçalves et al., (2023)<sup id="fnref:61:1"><a href="#fn:61" class="footnote" rel="footnote" role="doc-noteref">61</a></sup> and has bounded expected running time for all <em>λ</em> parameters.<sup id="fnref:63"><a href="#fn:63" class="footnote" rel="footnote" role="doc-noteref">63</a></sup></p>
 
 <ol>
   <li>Generate 1 or 0 with equal probability.  If 1 was generated this way, return 1.</li>
@@ -2439,7 +2439,7 @@
 
   <ol>
     <li>When <em>x</em>/<em>y</em> is less than 1, the expected number of flips grows without bound as <em>λ</em> approaches 0.  In fact, no fast Bernoulli factory algorithm can avoid this unbounded growth without additional information on <em>λ</em> (Mendo 2019)<sup id="fnref:24:3"><a href="#fn:24" class="footnote" rel="footnote" role="doc-noteref">24</a></sup>.</li>
-    <li>The problem of simulating $\lambda^{x/y}$ where $0\lt x/y$, was also treated by Banerjee and Sinha (1979)<sup id="fnref:63"><a href="#fn:63" class="footnote" rel="footnote" role="doc-noteref">64</a></sup>.</li>
+    <li>The problem of simulating $\lambda^{x/y}$ where $0\lt x/y$, was also treated by Banerjee and Sinha (1979)<sup id="fnref:64"><a href="#fn:64" class="footnote" rel="footnote" role="doc-noteref">64</a></sup>.</li>
   </ol>
 </blockquote>
 
@@ -2576,7 +2576,7 @@
 
 <h4 id="tanhz">tanh(<em>z</em>)</h4>
 
-<p><code>tanh</code> is the hyperbolic tangent function.  In this algorithm, <em>z</em> is 0 or greater and is written in one of the ways described in the <a href="#ExpMinus_exp_minus__z"><strong>“ExpMinus” section</strong></a>.<sup id="fnref:64"><a href="#fn:64" class="footnote" rel="footnote" role="doc-noteref">65</a></sup></p>
+<p><code>tanh</code> is the hyperbolic tangent function.  In this algorithm, <em>z</em> is 0 or greater and is written in one of the ways described in the <a href="#ExpMinus_exp_minus__z"><strong>“ExpMinus” section</strong></a>.<sup id="fnref:65"><a href="#fn:65" class="footnote" rel="footnote" role="doc-noteref">65</a></sup></p>
 
 <ul>
   <li>Do the following process repeatedly, until this algorithm returns a value:
@@ -2688,14 +2688,14 @@
     <li><em>h</em><sub><em>k</em></sub>(<em>λ</em>) = (4×<em>λ</em>×(1−<em>λ</em>))<sup><em>k</em></sup> / 2 = (<em>λ</em>×(1−<em>λ</em>))<sup><em>k</em></sup> * 4<sup><em>k</em></sup> / 2</li>
   </ul>
 
-  <p>(see also Wästlund (1999)<sup id="fnref:10:4"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>; Dale et al. (2015)<sup id="fnref:65"><a href="#fn:65" class="footnote" rel="footnote" role="doc-noteref">66</a></sup>).  The right-hand side of <em>h</em>, which is the polynomial built in step 3 of the algorithm for min(<em>λ</em>, 1−<em>λ</em>), is a polynomial of degree <em>k</em>×2 with Bernstein coefficients—</p>
+  <p>(see also Wästlund (1999)<sup id="fnref:10:4"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>; Dale et al. (2015)<sup id="fnref:66"><a href="#fn:66" class="footnote" rel="footnote" role="doc-noteref">66</a></sup>).  The right-hand side of <em>h</em>, which is the polynomial built in step 3 of the algorithm for min(<em>λ</em>, 1−<em>λ</em>), is a polynomial of degree <em>k</em>×2 with Bernstein coefficients—</p>
 
   <ul>
     <li><em>z</em> = (4<sup><em>v</em></sup>/2) / choose(<em>v</em>*2,<em>v</em>) at <em>v</em>=<em>k</em>, and</li>
     <li>0 elsewhere.</li>
   </ul>
 
-  <p>Unfortunately, <em>z</em> can be greater than 1, so that the polynomial can’t be simulated, as is, using the Bernoulli factory algorithm for <a href="https://peteroupc.github.io/bernoulli.html#Certain_Polynomials"><strong>polynomials in Bernstein form</strong></a>.  Fortunately, the polynomial’s degree can be elevated to bring the Bernstein coefficients to 1 or less (for degree elevation and other algorithms, see Tsai and Farouki (2001)<sup id="fnref:66"><a href="#fn:66" class="footnote" rel="footnote" role="doc-noteref">67</a></sup>).  Moreover, due to the special form of the Bernstein coefficients in this case, the degree elevation process can be greatly simplified.  Given an even degree <em>d</em> as well as <em>z</em> (as defined above), the degree elevation is as follows:</p>
+  <p>Unfortunately, <em>z</em> can be greater than 1, so that the polynomial can’t be simulated, as is, using the Bernoulli factory algorithm for <a href="https://peteroupc.github.io/bernoulli.html#Certain_Polynomials"><strong>polynomials in Bernstein form</strong></a>.  Fortunately, the polynomial’s degree can be elevated to bring the Bernstein coefficients to 1 or less (for degree elevation and other algorithms, see Tsai and Farouki (2001)<sup id="fnref:67"><a href="#fn:67" class="footnote" rel="footnote" role="doc-noteref">67</a></sup>).  Moreover, due to the special form of the Bernstein coefficients in this case, the degree elevation process can be greatly simplified.  Given an even degree <em>d</em> as well as <em>z</em> (as defined above), the degree elevation is as follows:</p>
 
   <ol>
     <li>Set <em>r</em> to floor(<em>d</em>/3) + 1. (This starting value is because when this routine finishes, <em>r</em>/<em>d</em> appears to converge to 1/3 as <em>d</em> gets large, for the polynomial in question.)  Let <em>c</em> be choose(<em>d</em>,<em>d</em>/2).</li>
@@ -2741,7 +2741,7 @@
 
 <h4 id="x03f5--lambda"><em>ϵ</em> / <em>λ</em></h4>
 
-<p>(Lee et al. 2014)<sup id="fnref:67"><a href="#fn:67" class="footnote" rel="footnote" role="doc-noteref">68</a></sup>.  In the following algorithm:</p>
+<p>(Lee et al. 2014)<sup id="fnref:68"><a href="#fn:68" class="footnote" rel="footnote" role="doc-noteref">68</a></sup>.  In the following algorithm:</p>
 
 <ul>
   <li><em>λ</em> is the probability of heads of an input coin.</li>
@@ -2761,7 +2761,7 @@
 
 <h4 id="mu--lambda"><em>μ</em> / <em>λ</em></h4>
 
-<p>(Morina 2021)<sup id="fnref:68"><a href="#fn:68" class="footnote" rel="footnote" role="doc-noteref">69</a></sup>.  In this division algorithm:</p>
+<p>(Morina 2021)<sup id="fnref:69"><a href="#fn:69" class="footnote" rel="footnote" role="doc-noteref">69</a></sup>.  In this division algorithm:</p>
 
 <ul>
   <li><em>μ</em> is the probability of heads of an input coin and represents the dividend.</li>
@@ -2818,7 +2818,7 @@
   <li>(<em>i</em> is 0.) Return 1.</li>
 </ol>
 
-<p>Huber (2016)<sup id="fnref:44:2"><a href="#fn:44" class="footnote" rel="footnote" role="doc-noteref">44</a></sup> presented a second algorithm using the same three parameters, but it’s omitted here because it appears to perform worse than the algorithm given earlier and the <strong>algorithm for (<em>λ</em> * <em>x</em>/<em>y</em>)<sup><em>i</em></sup></strong> below (see also Morina 2021<sup id="fnref:68:1"><a href="#fn:68" class="footnote" rel="footnote" role="doc-noteref">69</a></sup>).</p>
+<p>Huber (2016)<sup id="fnref:44:2"><a href="#fn:44" class="footnote" rel="footnote" role="doc-noteref">44</a></sup> presented a second algorithm using the same three parameters, but it’s omitted here because it appears to perform worse than the algorithm given earlier and the <strong>algorithm for (<em>λ</em> * <em>x</em>/<em>y</em>)<sup><em>i</em></sup></strong> below (see also Morina 2021<sup id="fnref:69:1"><a href="#fn:69" class="footnote" rel="footnote" role="doc-noteref">69</a></sup>).</p>
 
 <p>Huber (2016) also included a third algorithm that simulates <em>λ</em> * <em>x</em> / <em>y</em>.  The algorithm works only if <em>λ</em> * <em>x</em> / <em>y</em> is known to be less than 1/2.  This third algorithm takes three parameters:</p>
 
@@ -2844,7 +2844,7 @@
 
 <h4 id="lambda--xysupisup">(<em>λ</em> * <em>x</em>/<em>y</em>)<sup><em>i</em></sup></h4>
 
-<p>(Huber 2019)<sup id="fnref:69"><a href="#fn:69" class="footnote" rel="footnote" role="doc-noteref">70</a></sup>.  This algorithm uses four parameters:</p>
+<p>(Huber 2019)<sup id="fnref:70"><a href="#fn:70" class="footnote" rel="footnote" role="doc-noteref">70</a></sup>.  This algorithm uses four parameters:</p>
 
 <ul>
   <li><em>x</em> and <em>y</em> are integers such that <em>x</em>/<em>y</em> &gt; 0 and <em>y</em>!=0.</li>
@@ -2963,7 +2963,7 @@
 
 <h4 id="arcsinlambda--2">arcsin(<em>λ</em>) / 2</h4>
 
-<p>The Flajolet paper doesn’t explain in detail how arcsin(<em>λ</em>)/2 arises out of arcsin(<em>λ</em>) + sqrt(1 − <em>λ</em><sup>2</sup>) − 1 via Bernoulli factory constructions, but here is an algorithm.<sup id="fnref:70"><a href="#fn:70" class="footnote" rel="footnote" role="doc-noteref">71</a></sup> However, the number of input coin flips is expected to grow without bound as <em>λ</em> approaches 1.</p>
+<p>The Flajolet paper doesn’t explain in detail how arcsin(<em>λ</em>)/2 arises out of arcsin(<em>λ</em>) + sqrt(1 − <em>λ</em><sup>2</sup>) − 1 via Bernoulli factory constructions, but here is an algorithm.<sup id="fnref:71"><a href="#fn:71" class="footnote" rel="footnote" role="doc-noteref">71</a></sup> However, the number of input coin flips is expected to grow without bound as <em>λ</em> approaches 1.</p>
 
 <ol>
   <li>Generate 1 or 0 with equal probability.  If 1 was generated this way, run the <strong>algorithm for arcsin(<em>λ</em>) + sqrt(1 − <em>λ</em><sup>2</sup>) − 1</strong> and return the result.</li>
@@ -3067,7 +3067,7 @@
     </tr>
     <tr>
       <td>1 − ln(1+<em>λ</em>)</td>
-      <td>(<em>λ</em> is unknown heads probability of a coin.)<br />Run algorithm for <strong>ln(1+<em>λ</em>)</strong>, then return 1 minus the result.<sup id="fnref:71"><a href="#fn:71" class="footnote" rel="footnote" role="doc-noteref">72</a></sup></td>
+      <td>(<em>λ</em> is unknown heads probability of a coin.)<br />Run algorithm for <strong>ln(1+<em>λ</em>)</strong>, then return 1 minus the result.<sup id="fnref:72"><a href="#fn:72" class="footnote" rel="footnote" role="doc-noteref">72</a></sup></td>
     </tr>
     <tr>
       <td>sin(sqrt(<em>λ</em>)×sqrt(<em>c</em>)) / (sqrt(<em>λ</em>)×sqrt(<em>c</em>))</td>
@@ -3475,7 +3475,7 @@ kind of irrational number.</p>
   <li>Go to step 1.</li>
 </ol>
 
-<p>In fact, this algorithm takes advantage of a theorem related to the Forsythe method of random sampling (Forsythe 1972)<sup id="fnref:72"><a href="#fn:72" class="footnote" rel="footnote" role="doc-noteref">73</a></sup>.  See the section “<a href="#Probabilities_Arising_from_Certain_Permutations"><strong>Probabilities Arising from Certain Permutations</strong></a>” in the appendix for more information.</p>
+<p>In fact, this algorithm takes advantage of a theorem related to the Forsythe method of random sampling (Forsythe 1972)<sup id="fnref:73"><a href="#fn:73" class="footnote" rel="footnote" role="doc-noteref">73</a></sup>.  See the section “<a href="#Probabilities_Arising_from_Certain_Permutations"><strong>Probabilities Arising from Certain Permutations</strong></a>” in the appendix for more information.</p>
 
 <blockquote>
   <p><strong>Note:</strong> If the last step in the algorithm reads “Return 0” rather than “Go to step 1”, then the algorithm simulates the probability erf(<em>x</em>)×sqrt(π)/2 instead.</p>
@@ -3521,7 +3521,7 @@ kind of irrational number.</p>
 
 <h4 id="eulerndashmascheroni-constant-gamma">Euler–Mascheroni constant <em>γ</em></h4>
 
-<p>The following algorithm to simulate the Euler–Mascheroni constant <em>γ</em> (about 0.5772) is due to Mendo (2024)<sup id="fnref:38:2"><a href="#fn:38" class="footnote" rel="footnote" role="doc-noteref">38</a></sup>.  This solves an open question given in (Flajolet et al., 2010)<sup id="fnref:2:26"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>.  An algorithm for the Euler–Mascheroni constant appears here even though it is not yet known whether this constant is irrational.  Sondow (2005)<sup id="fnref:73"><a href="#fn:73" class="footnote" rel="footnote" role="doc-noteref">74</a></sup> described how the Euler–Mascheroni constant can be rewritten as an infinite sum, which is the form used in this algorithm.</p>
+<p>The following algorithm to simulate the Euler–Mascheroni constant <em>γ</em> (about 0.5772) is due to Mendo (2024)<sup id="fnref:38:2"><a href="#fn:38" class="footnote" rel="footnote" role="doc-noteref">38</a></sup>.  This solves an open question given in (Flajolet et al., 2010)<sup id="fnref:2:26"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>.  An algorithm for the Euler–Mascheroni constant appears here even though it is not yet known whether this constant is irrational.  Sondow (2005)<sup id="fnref:74"><a href="#fn:74" class="footnote" rel="footnote" role="doc-noteref">74</a></sup> described how the Euler–Mascheroni constant can be rewritten as an infinite sum, which is the form used in this algorithm.</p>
 
 <ol>
   <li>Set <em>ϵ</em> to 1, then set <em>n</em>, <em>lamunq</em>, <em>lam</em>, <em>s</em>, <em>k</em>, and <em>prev</em> to 0 each.</li>
@@ -3536,7 +3536,7 @@ kind of irrational number.</p>
 </ol>
 
 <blockquote>
-  <p><strong>Note:</strong> The following is another algorithm for this constant.  As <a href="https://stats.stackexchange.com/a/539564"><strong>I learned</strong></a>, the fractional part of 1/<em>U</em>, where <em>U</em> is a uniform random variate between 0 and 1, has a mean equal to 1 minus the Euler–Mascheroni constant <em>γ</em>, about 0.5772.<sup id="fnref:74"><a href="#fn:74" class="footnote" rel="footnote" role="doc-noteref">75</a></sup>  This leads to the following algorithm to sample a probability equal to <em>γ</em>:</p>
+  <p><strong>Note:</strong> The following is another algorithm for this constant.  As <a href="https://stats.stackexchange.com/a/539564"><strong>I learned</strong></a>, the fractional part of 1/<em>U</em>, where <em>U</em> is a uniform random variate between 0 and 1, has a mean equal to 1 minus the Euler–Mascheroni constant <em>γ</em>, about 0.5772.<sup id="fnref:75"><a href="#fn:75" class="footnote" rel="footnote" role="doc-noteref">75</a></sup>  This leads to the following algorithm to sample a probability equal to <em>γ</em>:</p>
 
   <ol>
     <li>Generate a random variate of the form 1/<em>U</em> − floor(1/<em>U</em>), where <em>U</em> is a uniform random variate between 0 and 1.  This can be done by generating a uniform PSRN for <a href="https://peteroupc.github.io/exporand.html#Reciprocal_of_Uniform_Random_Variate"><strong>the reciprocal of a uniform random variate</strong></a>, then setting that PSRN’s integer part to 0.  Call the variate (or PSRN) <em>f</em>.</li>
@@ -3567,7 +3567,7 @@ kind of irrational number.</p>
 
 <h4 id="certain-numbers-based-on-the-golden-ratio">Certain Numbers Based on the Golden Ratio</h4>
 
-<p>The following algorithm given by Fishman and Miller (2013)<sup id="fnref:75"><a href="#fn:75" class="footnote" rel="footnote" role="doc-noteref">76</a></sup> finds the continued fraction expansion of certain numbers described as—</p>
+<p>The following algorithm given by Fishman and Miller (2013)<sup id="fnref:76"><a href="#fn:76" class="footnote" rel="footnote" role="doc-noteref">76</a></sup> finds the continued fraction expansion of certain numbers described as—</p>
 
 <ul>
   <li><em>G</em>(<em>m</em>, <em>ℓ</em>) = (<em>m</em> + sqrt(<em>m</em><sup>2</sup> + 4 * <em>ℓ</em>))/2<br />    or (<em>m</em> − sqrt(<em>m</em><sup>2</sup> + 4 * <em>ℓ</em>))/2,</li>
@@ -3683,7 +3683,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
 <p>If a Bernoulli factory algorithm uses a fair coin, it can often generate flips of the fair coin using the input coin instead, with the help of <a href="https://peteroupc.github.io/randextract.html"><strong><em>randomness extraction</em></strong></a> techniques.</p>
 
 <blockquote>
-  <p><strong>Example:</strong> If a Bernoulli factory algorithm would generate 1 or 0 with equal probability (or flip a fair coin), instead it could flip the input coin twice until the flip returns 0 then 1 or 1 then 0 this way, then take the result as 0 or 1, respectively (von Neumann 1951)<sup id="fnref:76"><a href="#fn:76" class="footnote" rel="footnote" role="doc-noteref">77</a></sup>.  But this trick works only if the input coin’s probability of heads is neither 0 nor 1.</p>
+  <p><strong>Example:</strong> If a Bernoulli factory algorithm would generate 1 or 0 with equal probability (or flip a fair coin), instead it could flip the input coin twice until the flip returns 0 then 1 or 1 then 0 this way, then take the result as 0 or 1, respectively (von Neumann 1951)<sup id="fnref:77"><a href="#fn:77" class="footnote" rel="footnote" role="doc-noteref">77</a></sup>.  But this trick works only if the input coin’s probability of heads is neither 0 nor 1.</p>
 </blockquote>
 
 <p>When Keane and O’Brien (1994)<sup id="fnref:24:7"><a href="#fn:24" class="footnote" rel="footnote" role="doc-noteref">24</a></sup> introduced Bernoulli factories, they showed already that <em>f</em>(<em>λ</em>) is strongly simulable whenever it admits a Bernoulli factory and its domain includes neither 0 nor 1 (so the input coin doesn’t show heads every time or tails every time) — just use the von Neumann trick as in the preceding example.  But does <em>f</em> remain strongly simulable if its domain includes 0, 1, or both?  That’s a complexer question; see the <a href="https://peteroupc.github.io/bernsupp.html#Which_functions_don_t_require_outside_randomness_to_simulate"><strong>supplemental notes</strong></a>.</p>
@@ -3692,7 +3692,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
 
 <h3 id="the-entropy-bound">The Entropy Bound</h3>
 
-<p>There is a lower bound on the average number of coin flips needed to turn a coin with one probability of heads (<em>λ</em>) into a coin with another (<em>τ</em> = <em>f</em>(<em>λ</em>)).  It’s called the <em>entropy bound</em> (see, for example, (Pae 2005)<sup id="fnref:77"><a href="#fn:77" class="footnote" rel="footnote" role="doc-noteref">78</a></sup>, (Peres 1992)<sup id="fnref:78"><a href="#fn:78" class="footnote" rel="footnote" role="doc-noteref">79</a></sup>) and is calculated as—</p>
+<p>There is a lower bound on the average number of coin flips needed to turn a coin with one probability of heads (<em>λ</em>) into a coin with another (<em>τ</em> = <em>f</em>(<em>λ</em>)).  It’s called the <em>entropy bound</em> (see, for example, (Pae 2005)<sup id="fnref:78"><a href="#fn:78" class="footnote" rel="footnote" role="doc-noteref">78</a></sup>, (Peres 1992)<sup id="fnref:79"><a href="#fn:79" class="footnote" rel="footnote" role="doc-noteref">79</a></sup>) and is calculated as—</p>
 
 <ul>
   <li>((<em>τ</em> − 1) * ln(1 − <em>τ</em>) − <em>τ</em> * ln(<em>τ</em>)) / ((<em>λ</em> − 1) * ln(1 − <em>λ</em>) − <em>λ</em> * ln(<em>λ</em>)).</li>
@@ -3736,7 +3736,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
 
 <p><strong>Theorem.</strong> <em>If the algorithm given in “Continued Logarithms” terminates with probability 1, it returns 1 with probability exactly equal to the number represented by the continued logarithm c, and 0 otherwise.</em></p>
 
-<p><em>Proof.</em> This proof of correctness takes advantage of Huber’s “fundamental theorem of perfect simulation” (Huber 2019)<sup id="fnref:69:1"><a href="#fn:69" class="footnote" rel="footnote" role="doc-noteref">70</a></sup>.  Using Huber’s theorem requires proving two things:</p>
+<p><em>Proof.</em> This proof of correctness takes advantage of Huber’s “fundamental theorem of perfect simulation” (Huber 2019)<sup id="fnref:70:1"><a href="#fn:70" class="footnote" rel="footnote" role="doc-noteref">70</a></sup>.  Using Huber’s theorem requires proving two things:</p>
 
 <ul>
   <li>The algorithm finishes with probability 1 by assumption.</li>
@@ -3890,17 +3890,17 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
     <tr>
       <td>Numbers sorted in high-to-low order</td>
       <td>Each arbitrary</td>
-      <td>Odd is <em>ψ</em>(<em>x</em>) = (∫<sub>(−∞, <em>x</em>)</sub> exp(−ECDF(<em>z</em>)) * DPDF(<em>z</em>) <em>dz</em>) / (∫<sub>(−∞, ∞)</sub> exp(−ECDF(<em>z</em>)) * DPDF(<em>z</em>) <em>dz</em>) (Formula 1; see Theorem 2.1(iii) of (Devroye 1986, Chapter IV)<sup id="fnref:31:5"><a href="#fn:31" class="footnote" rel="footnote" role="doc-noteref">31</a></sup>; see also Forsythe 1972<sup id="fnref:72:1"><a href="#fn:72" class="footnote" rel="footnote" role="doc-noteref">73</a></sup>).  Here, DPDF is the probability density function (PDF) of <em>D</em>, and ECDF is the cumulative distribution function for <em>E</em>.<br />If <em>x</em> is a uniform random variate greater than 0 and less than 1, this probability becomes the integral of <em>ψ</em>(<em>z</em>) over the closed unit interval.</td>
+      <td>Odd is <em>ψ</em>(<em>x</em>) = (∫<sub>(−∞, <em>x</em>)</sub> exp(−ECDF(<em>z</em>)) * DPDF(<em>z</em>) <em>dz</em>) / (∫<sub>(−∞, ∞)</sub> exp(−ECDF(<em>z</em>)) * DPDF(<em>z</em>) <em>dz</em>) (Formula 1; see Theorem 2.1(iii) of (Devroye 1986, Chapter IV)<sup id="fnref:31:5"><a href="#fn:31" class="footnote" rel="footnote" role="doc-noteref">31</a></sup>; see also Forsythe 1972<sup id="fnref:73:1"><a href="#fn:73" class="footnote" rel="footnote" role="doc-noteref">73</a></sup>).  Here, DPDF is the probability density function (PDF) of <em>D</em>, and ECDF is the cumulative distribution function for <em>E</em>.<br />If <em>x</em> is a uniform random variate greater than 0 and less than 1, this probability becomes the integral of <em>ψ</em>(<em>z</em>) over the closed unit interval.</td>
     </tr>
     <tr>
       <td>Numbers sorted in high-to-low order</td>
       <td>Each arbitrary</td>
-      <td>Even is (∫<sub>(−∞, <em>x</em>)</sub> (1 − exp(−ECDF(<em>z</em>))) * DPDF(<em>z</em>) <em>dz</em>) / (∫<sub>(−∞, ∞)</sub> (1 − exp(−ECDF(<em>z</em>))) * DPDF(<em>z</em>) <em>dz</em>) (Formula 2; see also Monahan 1979<sup id="fnref:79"><a href="#fn:79" class="footnote" rel="footnote" role="doc-noteref">80</a></sup>).  DPDF and ECDF are as above.</td>
+      <td>Even is (∫<sub>(−∞, <em>x</em>)</sub> (1 − exp(−ECDF(<em>z</em>))) * DPDF(<em>z</em>) <em>dz</em>) / (∫<sub>(−∞, ∞)</sub> (1 − exp(−ECDF(<em>z</em>))) * DPDF(<em>z</em>) <em>dz</em>) (Formula 2; see also Monahan 1979<sup id="fnref:80"><a href="#fn:80" class="footnote" rel="footnote" role="doc-noteref">80</a></sup>).  DPDF and ECDF are as above.</td>
     </tr>
     <tr>
       <td>Numbers sorted in high-to-low order</td>
       <td>Both uniform variates between 0 and 1</td>
-      <td>Odd is ((1−exp(−<em>x</em>)))/(1−exp(−1)).  Therefore, the first number in the sequence is distributed as exponential with rate 1 and “cut off” to be not less than 0 and not greater than 1 (von Neumann 1951)<sup id="fnref:76:1"><a href="#fn:76" class="footnote" rel="footnote" role="doc-noteref">77</a></sup>.</td>
+      <td>Odd is ((1−exp(−<em>x</em>)))/(1−exp(−1)).  Therefore, the first number in the sequence is distributed as exponential with rate 1 and “cut off” to be not less than 0 and not greater than 1 (von Neumann 1951)<sup id="fnref:77:1"><a href="#fn:77" class="footnote" rel="footnote" role="doc-noteref">77</a></sup>.</td>
     </tr>
     <tr>
       <td>Numbers sorted in high-to-low order</td>
@@ -4097,7 +4097,7 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
   <li>the sum of <em>j</em><sup>th</sup> homogeneous coefficients is greater than 0, for each <em>j</em> starting at 0 and ending at <em>n</em>, except that the list of sums may begin with zeros, end with zeros, or both.</li>
 </ul>
 
-<p>If those conditions are not met, then each polynomial can be <em>augmented</em> as often as necessary to meet the conditions (Morina et al., 2022)<sup id="fnref:19:3"><a href="#fn:19" class="footnote" rel="footnote" role="doc-noteref">19</a></sup>.  For polynomials of the kind relevant here, augmenting a polynomial amounts to degree elevation similar to that of polynomials in Bernstein form (see also Tsai and Farouki 2001<sup id="fnref:66:1"><a href="#fn:66" class="footnote" rel="footnote" role="doc-noteref">67</a></sup>).  It is implemented as follows:</p>
+<p>If those conditions are not met, then each polynomial can be <em>augmented</em> as often as necessary to meet the conditions (Morina et al., 2022)<sup id="fnref:19:3"><a href="#fn:19" class="footnote" rel="footnote" role="doc-noteref">19</a></sup>.  For polynomials of the kind relevant here, augmenting a polynomial amounts to degree elevation similar to that of polynomials in Bernstein form (see also Tsai and Farouki 2001<sup id="fnref:67:1"><a href="#fn:67" class="footnote" rel="footnote" role="doc-noteref">67</a></sup>).  It is implemented as follows:</p>
 
 <ul>
   <li>Let <em>n</em> be the polynomial’s old degree.  For each integer <em>k</em> satisfying 0 ≤ <em>k</em> ≤ <em>n</em>+1, the new polynomial’s homogeneous coefficient at <em>k</em> is found as follows:
@@ -4297,68 +4297,68 @@ Due to a suggestion by Michael Shoemate who suggested it was “easy to get lost
     <li id="fn:59">
       <p>J. S. Sadowsky and J. A. Bucklew, “On large deviations theory and asymptotically efficient Monte Carlo estimation,” in IEEE Transactions on Information Theory, vol. 36, no. 3, pp. 579-588, May 1990, <a href="https://doi.org/10.1109/18.54903"><strong>https://doi.org/10.1109/18.54903</strong></a> <a href="#fnref:59" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
-    <li id="fn:80">
-      <p>He, Zixuan (2026). An exact positive-rate factory with at most 27 expected input tosses. Preprint. https://worldresearchstate.com/research/papers/WRS-P006599 <a href="#fnref:80" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
-    </li>
     <li id="fn:60">
-      <p>Flávio B Gonçalves, Krzysztof Łatuszyński, Gareth O Roberts, “Exact Monte Carlo likelihood-based inference for jump-diffusion processes”, Journal of the Royal Statistical Society Series B: Statistical Methodology, Volume 85, Issue 3, July 2023, Pages 732–756, <a href="https://doi.org/10.1093/jrsssb/qkad022"><strong>https://doi.org/10.1093/jrsssb/qkad022</strong></a> <a href="#fnref:60" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:60:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>He, Zixuan (2026). An exact positive-rate factory with at most 27 expected input tosses. Preprint. <a href="https://worldresearchstate.com/research/papers/WRS-P006599"><strong>https://worldresearchstate.com/research/papers/WRS-P006599</strong></a> <a href="#fnref:60" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:61">
-      <p>Vats, D., Gonçalves, F. B., Łatuszyński, K. G., Roberts, G. O., “Efficient Bernoulli factory Markov chain Monte Carlo for intractable posteriors”, <em>Biometrika</em> 109(2), June 2022 (also in arXiv:2004.07471 [stat.CO]). <a href="https://doi.org/10.1093/biomet/asab031"><strong>https://doi.org/10.1093/biomet/asab031</strong></a> <a href="#fnref:61" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:61:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Flávio B Gonçalves, Krzysztof Łatuszyński, Gareth O Roberts, “Exact Monte Carlo likelihood-based inference for jump-diffusion processes”, Journal of the Royal Statistical Society Series B: Statistical Methodology, Volume 85, Issue 3, July 2023, Pages 732–756, <a href="https://doi.org/10.1093/jrsssb/qkad022"><strong>https://doi.org/10.1093/jrsssb/qkad022</strong></a> <a href="#fnref:61" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:61:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:62">
-      <p>There are two other algorithms for this function, but they both converge very slowly when <em>λ</em> is very close to 1.  One is the <strong>general martingale algorithm</strong> with $g(\lambda)=\lambda$, $d_0 = 1$, and $a_i=(-1)^i$.  The other is the so-called “even-parity” construction from Flajolet et al. 2011: “(1) Flip the input coin.  If it returns 0, return 1. (2) Flip the input coin.  If it returns 0, return 0.  Otherwise, go to step 1.” <a href="#fnref:62" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Vats, D., Gonçalves, F. B., Łatuszyński, K. G., Roberts, G. O., “Efficient Bernoulli factory Markov chain Monte Carlo for intractable posteriors”, <em>Biometrika</em> 109(2), June 2022 (also in arXiv:2004.07471 [stat.CO]). <a href="https://doi.org/10.1093/biomet/asab031"><strong>https://doi.org/10.1093/biomet/asab031</strong></a> <a href="#fnref:62" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:62:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:63">
-      <p>Banerjee, P. K., &amp; Sinha, B. K., “Generating an Event with Probability $p^\alpha$, $\alpha\gt 0$”, <em>Sankhyā: The Indian Journal of Statistics</em>, Series B, 282-285, 1979. <a href="http://www.jstor.org/stable/25052158"><strong>http://www.jstor.org/stable/25052158</strong></a> <a href="#fnref:63" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>There are two other algorithms for this function, but they both converge very slowly when <em>λ</em> is very close to 1.  One is the <strong>general martingale algorithm</strong> with $g(\lambda)=\lambda$, $d_0 = 1$, and $a_i=(-1)^i$.  The other is the so-called “even-parity” construction from Flajolet et al. 2011: “(1) Flip the input coin.  If it returns 0, return 1. (2) Flip the input coin.  If it returns 0, return 0.  Otherwise, go to step 1.” <a href="#fnref:63" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:64">
-      <p>There is another algorithm for tanh(<em>z</em>), based on Lambert’s continued fraction for tanh(.), but it works only if 0 ≤ <em>z</em> ≤ 1 and if <em>z</em> is the probability of heads of an input coin.  The algorithm begins with <em>k</em> equal to 1.  Then: (1) If <em>k</em> is 1, generate either 1 or 0 with equal probability, then if 1 was generated this way, flip the input coin and return the result; (2) If <em>k</em> is greater than 1, then with probability <em>k</em>/(1+<em>k</em>), flip the input coin twice, and if either or both flips returned 0, return 0, and if both flips returned 1, return a number that is 1 with probability 1/<em>k</em> and 0 otherwise; (3) Do a separate run of the currently running algorithm, but with <em>k</em> = <em>k</em> + 2.  If the separate run returns 1, return 0; (4) Go to step 2. <a href="#fnref:64" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Banerjee, P. K., &amp; Sinha, B. K., “Generating an Event with Probability $p^\alpha$, $\alpha\gt 0$”, <em>Sankhyā: The Indian Journal of Statistics</em>, Series B, 282-285, 1979. <a href="http://www.jstor.org/stable/25052158"><strong>http://www.jstor.org/stable/25052158</strong></a> <a href="#fnref:64" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:65">
-      <p>Dale, H., Jennings, D. &amp; Rudolph, T. Provable quantum advantage in randomness processing. Nat Commun 6, 8203 (2015). <a href="https://doi.org/10.1038/ncomms9203"><strong>https://doi.org/10.1038/ncomms9203</strong></a> <a href="#fnref:65" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>There is another algorithm for tanh(<em>z</em>), based on Lambert’s continued fraction for tanh(.), but it works only if 0 ≤ <em>z</em> ≤ 1 and if <em>z</em> is the probability of heads of an input coin.  The algorithm begins with <em>k</em> equal to 1.  Then: (1) If <em>k</em> is 1, generate either 1 or 0 with equal probability, then if 1 was generated this way, flip the input coin and return the result; (2) If <em>k</em> is greater than 1, then with probability <em>k</em>/(1+<em>k</em>), flip the input coin twice, and if either or both flips returned 0, return 0, and if both flips returned 1, return a number that is 1 with probability 1/<em>k</em> and 0 otherwise; (3) Do a separate run of the currently running algorithm, but with <em>k</em> = <em>k</em> + 2.  If the separate run returns 1, return 0; (4) Go to step 2. <a href="#fnref:65" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:66">
-      <p>Yi-Feng Tsai and Rida T. Farouki. 2001. Algorithm 812: BPOLY: An object-oriented library of numerical algorithms for polynomials in Bernstein form. ACM Trans. Math. Softw. 27, 2 (June 2001), 267–296. <a href="https://doi.org/10.1145/383738.383743"><strong>https://doi.org/10.1145/383738.383743</strong></a> <a href="#fnref:66" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:66:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Dale, H., Jennings, D. &amp; Rudolph, T. Provable quantum advantage in randomness processing. Nat Commun 6, 8203 (2015). <a href="https://doi.org/10.1038/ncomms9203"><strong>https://doi.org/10.1038/ncomms9203</strong></a> <a href="#fnref:66" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:67">
-      <p>Lee, A., Doucet, A. and Łatuszyński, K., 2014. “<a href="https://arxiv.org/abs/1407.5770v1"><strong>Perfect simulation using atomic regeneration with application to Sequential Monte Carlo</strong></a>”, arXiv:1407.5770v1  [stat.CO]. <a href="#fnref:67" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Yi-Feng Tsai and Rida T. Farouki. 2001. Algorithm 812: BPOLY: An object-oriented library of numerical algorithms for polynomials in Bernstein form. ACM Trans. Math. Softw. 27, 2 (June 2001), 267–296. <a href="https://doi.org/10.1145/383738.383743"><strong>https://doi.org/10.1145/383738.383743</strong></a> <a href="#fnref:67" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:67:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:68">
-      <p>Morina, Giulio (2021) Extending the Bernoulli Factory to a dice enterprise. PhD thesis, University of Warwick. <a href="#fnref:68" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:68:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Lee, A., Doucet, A. and Łatuszyński, K., 2014. “<a href="https://arxiv.org/abs/1407.5770v1"><strong>Perfect simulation using atomic regeneration with application to Sequential Monte Carlo</strong></a>”, arXiv:1407.5770v1  [stat.CO]. <a href="#fnref:68" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:69">
-      <p>Huber, M., “<a href="https://arxiv.org/abs/1907.06748v1"><strong>Designing perfect simulation algorithms using local correctness</strong></a>”, arXiv:1907.06748v1 [cs.DS], 2019. <a href="#fnref:69" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:69:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Morina, Giulio (2021) Extending the Bernoulli Factory to a dice enterprise. PhD thesis, University of Warwick. <a href="#fnref:69" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:69:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:70">
-      <p>One of the only implementations I could find of this, if not the only, was a <a href="https://github.com/derekelkins/buffon/blob/master/Data/Distribution/Buffon.hs"><strong>Haskell implementation</strong></a>. <a href="#fnref:70" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Huber, M., “<a href="https://arxiv.org/abs/1907.06748v1"><strong>Designing perfect simulation algorithms using local correctness</strong></a>”, arXiv:1907.06748v1 [cs.DS], 2019. <a href="#fnref:70" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:70:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:71">
-      <p>Another algorithm for this function uses the <strong>general martingale algorithm</strong> with $g(\lambda)=\lambda$, $d_0 = 1$ and $a_i=(-1)^{i+1}/i$ (except $a_0 = 0$), but uses more bits on average as <em>λ</em> approaches 1. <a href="#fnref:71" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>One of the only implementations I could find of this, if not the only, was a <a href="https://github.com/derekelkins/buffon/blob/master/Data/Distribution/Buffon.hs"><strong>Haskell implementation</strong></a>. <a href="#fnref:71" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:72">
-      <p>Forsythe, G.E., “Von Neumann’s Comparison Method for Random Sampling from the Normal and Other Distributions”, <em>Mathematics of Computation</em> 26(120), October 1972. <a href="https://doi.org/10.1090/S0025-5718-1972-0315863-9"><strong>https://doi.org/10.1090/S0025-5718-1972-0315863-9</strong></a> <a href="#fnref:72" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:72:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Another algorithm for this function uses the <strong>general martingale algorithm</strong> with $g(\lambda)=\lambda$, $d_0 = 1$ and $a_i=(-1)^{i+1}/i$ (except $a_0 = 0$), but uses more bits on average as <em>λ</em> approaches 1. <a href="#fnref:72" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:73">
-      <p><a href="https://scholar.google.com/scholar?q=Sondow,+Jonathan.+New+Vacca-Type+Rational+Series+for+Eulers+Constant+and+Its+Alternating+Analog+ln+4_pi_."><strong>Sondow, Jonathan. “New Vacca-Type Rational Series for Euler’s Constant and Its ‘Alternating’ Analog ln 4/<em>π</em>.”</strong></a>, 2005. <a href="#fnref:73" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Forsythe, G.E., “Von Neumann’s Comparison Method for Random Sampling from the Normal and Other Distributions”, <em>Mathematics of Computation</em> 26(120), October 1972. <a href="https://doi.org/10.1090/S0025-5718-1972-0315863-9"><strong>https://doi.org/10.1090/S0025-5718-1972-0315863-9</strong></a> <a href="#fnref:73" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:73:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:74">
-      <p>It can also be said that the integral (see “<a href="#Integrals"><strong>Integrals</strong></a>”) of <em>x</em> − floor(1/<em>x</em>), where <em>x</em> is greater than 0 but not greater than 1, equals 1 minus <em>γ</em>.  See, for example, Havil, J., <em>Gamma: Exploring Euler’s Constant</em>, 2003. <a href="#fnref:74" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p><a href="https://scholar.google.com/scholar?q=Sondow,+Jonathan.+New+Vacca-Type+Rational+Series+for+Eulers+Constant+and+Its+Alternating+Analog+ln+4_pi_."><strong>Sondow, Jonathan. “New Vacca-Type Rational Series for Euler’s Constant and Its ‘Alternating’ Analog ln 4/<em>π</em>.”</strong></a>, 2005. <a href="#fnref:74" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:75">
-      <p>Fishman, Daniel, Miller, Steven J., Closed Form Continued Fraction Expansions of Special Quadratic Irrationals, International Scholarly Research Notices, 2013, 414623, 5 pages, 2013. <a href="https://doi.org/10.1155/2013/414623"><strong>https://doi.org/10.1155/2013/414623</strong></a> <a href="#fnref:75" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>It can also be said that the integral (see “<a href="#Integrals"><strong>Integrals</strong></a>”) of <em>x</em> − floor(1/<em>x</em>), where <em>x</em> is greater than 0 but not greater than 1, equals 1 minus <em>γ</em>.  See, for example, Havil, J., <em>Gamma: Exploring Euler’s Constant</em>, 2003. <a href="#fnref:75" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:76">
-      <p><a href="https://scholar.google.com/scholar?q=von+Neumann,+J.+Various+Techniques+Used+in+Connection+with+Random+Digits"><strong>von Neumann, J. “Various Techniques Used in Connection with Random Digits.”</strong></a> <em>NBS Appl. Math. Ser.</em> 12, pp. 36-38, 1951. <a href="#fnref:76" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:76:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
+      <p>Fishman, Daniel, Miller, Steven J., Closed Form Continued Fraction Expansions of Special Quadratic Irrationals, International Scholarly Research Notices, 2013, 414623, 5 pages, 2013. <a href="https://doi.org/10.1155/2013/414623"><strong>https://doi.org/10.1155/2013/414623</strong></a> <a href="#fnref:76" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:77">
-      <p><a href="https://scholar.google.com/scholar?q=Pae,+S.,+Random+number+generation+using+a+biased+source"><strong>Pae, S., “Random number generation using a biased source”</strong></a>, dissertation, University of Illinois at Urbana-Champaign, 2005. <a href="#fnref:77" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p><a href="https://scholar.google.com/scholar?q=von+Neumann,+J.+Various+Techniques+Used+in+Connection+with+Random+Digits"><strong>von Neumann, J. “Various Techniques Used in Connection with Random Digits.”</strong></a> <em>NBS Appl. Math. Ser.</em> 12, pp. 36-38, 1951. <a href="#fnref:77" class="reversefootnote" role="doc-backlink">&#8617;</a> <a href="#fnref:77:1" class="reversefootnote" role="doc-backlink">&#8617;<sup>2</sup></a></p>
     </li>
     <li id="fn:78">
-      <p>Peres, Y., “Iterating von Neumann’s procedure for extracting random bits”, <em>Annals of Statistics</em> 1992,20,1, p. 590-597. <a href="https://doi.org/10.1214/aos/1176348543"><strong>https://doi.org/10.1214/aos/1176348543</strong></a> <a href="#fnref:78" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p><a href="https://scholar.google.com/scholar?q=Pae,+S.,+Random+number+generation+using+a+biased+source"><strong>Pae, S., “Random number generation using a biased source”</strong></a>, dissertation, University of Illinois at Urbana-Champaign, 2005. <a href="#fnref:78" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:79">
-      <p>Monahan, J.. “Extensions of von Neumann’s method for generating random variables.” Mathematics of Computation 33 (1979): 1065-1069. <a href="https://doi.org/10.1090/S0025-5718-1979-0528058-7"><strong>https://doi.org/10.1090/S0025-5718-1979-0528058-7</strong></a> <a href="#fnref:79" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Peres, Y., “Iterating von Neumann’s procedure for extracting random bits”, <em>Annals of Statistics</em> 1992,20,1, p. 590-597. <a href="https://doi.org/10.1214/aos/1176348543"><strong>https://doi.org/10.1214/aos/1176348543</strong></a> <a href="#fnref:79" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:80">
+      <p>Monahan, J.. “Extensions of von Neumann’s method for generating random variables.” Mathematics of Computation 33 (1979): 1065-1069. <a href="https://doi.org/10.1090/S0025-5718-1979-0528058-7"><strong>https://doi.org/10.1090/S0025-5718-1979-0528058-7</strong></a> <a href="#fnref:80" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>
 </div>

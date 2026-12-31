@@ -22,19 +22,20 @@ The following are in-scope games for MS-DOS and Windows. It is requested to help
 | _Outpost 2_[^7] | 1997 | 60 MHz | 16 MiB | n.s. | Local bus | 1 MiB | 640 &times; 480 | 16-bit color | n.s. | Not measured |
 | _Actua Soccer_ (_VR Soccer '96_) | 1995 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 776[^8] |
 | _Terminal Velocity_ (MS-DOS)| 1995 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Triangles per frame: average 498[^9] |
+| _Descent II_[^42] (Windows 95) | 1996 | 50 MHz (Pentium[^10] recommended, especially for resolutions above 320 &times; 400) |  8 MiB (16 MiB recommended) | n.s. | n.s. | n.s. | [^43] | n.s. | n.s. | Not measured |
 | _Actua Soccer 2_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _Katharsis_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | "Phong shading" (obs.\)[^10] | Not measured |
+| _Katharsis_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | "Phong shading" (obs.\)[^11] | Not measured |
 | _LEGO Island_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _Quake_ [^11] \(MS-DOS) | 1996 | Pentium[^12] with floating-point unit |  8 MiB (16 MiB recommended or in Windows 95) | n.s. | VGA compatible | n.s. | 320 &times; 200[^13] | 256 colors[^14] | Light maps, Gouraud shading, MIP mapping.[^15] | Not measured |
+| _Quake_ [^12] \(MS-DOS) | 1996 | Pentium[^10] with floating-point unit |  8 MiB (16 MiB recommended or in Windows 95) | n.s. | VGA compatible | n.s. | 320 &times; 200[^13] | 256 colors[^14] | Light maps, Gouraud shading, MIP mapping.[^15] | Not measured |
 | _Falcon 4.0_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _The Elder Scrolls Adventures: Redguard_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _G-Police_ | 1997 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Adrenix_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Carmageddon II: Carpocalypse Now_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _CyberStorm 2: Corporate Wars_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _CyberStorm 2: Corporate Wars_[^44] | 1998 |133 MHz (166 MHz recommended) |  24 MiB (32 MiB recommended) | n.s. | Local-bus "super VGA" (PCI video card recommended) | 1 MiB | n.s. | n.s. | n.s. | Not measured |
 | _Enemy Infestation_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Glover_ | 1998 | n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _Half-Life_ | 1998 | n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _Half-Life_[^45] | 1998 | 133 MHz (166 MHz recommended) |  24 MiB (32 MiB recommended) | n.s. | "Super VGA" (3-D accelerator recommended) | n.s. | 640 &times; 480 | 16-bit color | n.s. | Not measured |
 | _Incoming_ | 1998 | n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Unreal_ | 1998 | n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Jane's F-15_ | 1998 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
@@ -75,8 +76,8 @@ Many small video games for PCs have no special system requirements beyond the op
 | Windows 3.0[^20] [^21] | 8088 or 8086 processor[^22] | 640 + 256 KiB, 640 + 0 KiB in real mode |  "Graphics adapter card" (such as Enhanced Graphics Adapter [EGA], VGA, IBM 8514/a, or Hercules Graphics Card)[^23] | Was 512 + 0 KiB in version 2.11. |
 | Windows 3.1[^24] | 286 processor[^25]  \(386 processor in enhanced mode[^26]) | 640 + 256 KiB (640 + 1024 KiB in enhanced mode) |  EGA, VGA, 8514/a, XGA, Hercules Graphics Card, or compatible[^20] [^23] | WinG component (offered separately) requires 386 processor[^27]. |
 | Windows for Workgroups 3.11[^28] | 386SX processor[^29] | 3 MiB (4 MiB recommended) |  n.s. | &ndash; |
-| Windows 95[^30] | 386DX (in general), 20 MHz[^31] \(486 recommended) | 4 MiB (8 MiB recommended) |  "VGA or higher resolution"[^32] \("super VGA" with 256 colors recommended) | As "general guideline", swap space should be enough so that total memory is 14 MiB or more.[^31] |
-| Windows 98[^33] | 486DX, 66 MHz (Pentium processor[^12] recommended) | 16 MiB (24 MiB recommended or for Windows 98 Second Edition[^34]) |  "VGA or higher resolution"[^32] \("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
+| Windows 95[^30] | 386DX (in general), 20 MHz[^31] \(486 recommended) | 4 MiB (8 MiB recommended) |  "VGA or higher resolution"[^32] \("super VGA" with 256 colors recommended) | As "general guideline", swap space should be enough so that total memory is 14 MiB or more.[^31]<br>DirectX 2 requires 66 MHz and 8 MiB, and recommends 90 MHz and 16 MiB.<<Ledoux, S., "Getting Started with Direct3D: A Tour and Resource Guide". Microsoft Developer Network, Aug. 5, 1996.>> |
+| Windows 98[^33] | 486DX, 66 MHz (Pentium processor[^10] recommended) | 16 MiB (24 MiB recommended or for Windows 98 Second Edition[^34]) |  "VGA or higher resolution"[^32] \("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
 
 Multimedia titles for PCs tended to have at least the following requirements:[^35]
 
@@ -155,11 +156,11 @@ Among other in-scope video games, the following PC games before 2000, according 
 
 [^9]: _Terminal Velocity_ [**averaged 498 triangles per frame**](http://www-graphics.stanford.edu/~bjohanso/tv_stats/) at 640 &times; 480 resolution.
 
-[^10]: There is an option for Phong shading, but it is unknown whether this shading is implemented as a precomputed "light map", which would be within the spirit of the specification.
+[^10]: The Intel Pentium processor's speed was as low as 60 MHz: [**http://www.roylongbottom.org.uk/mips.htm**](http://www.roylongbottom.org.uk/mips.htm)
 
-[^11]: From the README.TXT for WinQuake.
+[^11]: There is an option for Phong shading, but it is unknown whether this shading is implemented as a precomputed "light map", which would be within the spirit of the specification.
 
-[^12]: The Intel Pentium processor's speed was as low as 60 MHz: [**http://www.roylongbottom.org.uk/mips.htm**](http://www.roylongbottom.org.uk/mips.htm)
+[^12]: From the README.TXT for WinQuake.
 
 [^13]: Chapter 68 of Abrash, M., [**_Michael Abrash's Graphics Programming Black Book: Special Edition_**](https://github.com/jagregory/abrash-black-book), 1997.
 
@@ -218,3 +219,11 @@ Among other in-scope video games, the following PC games before 2000, according 
 [^40]: Also targeted texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache. [**https://x.com/jonk1969/status/1636183310203498496**](https://x.com/jonk1969/status/1636183310203498496)
 
 [^41]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.
+
+[^42]: From the game's manual.
+
+[^43]: Comes with low-resolution (320-by-200) and high-resolution (640-by-480) videos, per the game's manual.
+
+[^44]: From the game's manual.
+
+[^45]: From the manual for _Half-Life_.
