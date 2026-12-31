@@ -451,7 +451,7 @@ For 3-D games in scope, statements like the following are useful: "Game X shows 
 - Microsoft Corp., "AVI Video Authoring Tips & Compression Options Dialog Box", Microsoft Knowledge Base article Q139826, 1995.
 - PC hardware guidelines:
     - Multimedia PC Marketing Council, "Multimedia PC Level 1 and Level 2 Specifications" (May 1993), also in Microsoft Knowledge Base article Q106055 (1993).  The two specifications are called MPC Level 1 (from 1990) and MPC Level 2 (from 1993) in this document.
-    - In _Dr. Dobbs' Journal_, Sep. 1995 ("Of Interest"), it was announced that the Multimedia PC Software Publishers Association released an MPC Level 3 specification.
+    - In _Dr. Dobbs' Journal_, Sep. 1995 ("Of Interest"), it was reported that the Multimedia PC Software Publishers Association released an MPC Level 3 specification.
     - Microsoft Corp., _Hardware Design Guide for Microsoft Windows 95_, Microsoft Press, 1994. ISBN 1-55615-642-1.  This book is called the PC 95 Guide in this document.
     - Microsoft Corp., _Hardware Design Guide Supplement for Microsoft Windows 95_, 1996.
     - Microsoft Corp., _PC 97 Hardware Design Guide_, Microsoft Press, 1997. ISBN 1-57231-381-1.

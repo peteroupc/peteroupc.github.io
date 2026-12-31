@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/bernapprox.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/bernapprox.html">
 <meta name="citation_title" content="Approximations in Bernstein Form">
-<meta name="dc.date" content="2026-12-21">
-<meta name="citation_date" content="2026/12/21">
-<meta name="citation_publication_date" content="2026/12/21">
-<meta name="citation_online_date" content="2026/12/21">
+<meta name="dc.date" content="2026-12-31">
+<meta name="citation_date" content="2026/12/31">
+<meta name="citation_publication_date" content="2026/12/31">
+<meta name="citation_online_date" content="2026/12/31">
 <meta property="og:title" content="Approximations in Bernstein Form">
 <meta property="og:description" content="This page describes how to compute a Bernstein-form polynomial that comes close to a known function $f(\lambda)$ with a user-defined error tolerance.  The polynomial is often simpler to calculate than the original function.">
 <meta name="description" content="This page describes how to compute a Bernstein-form polynomial that comes close to a known function $f(\lambda)$ with a user-defined error tolerance.  The polynomial is often simpler to calculate than the original function.">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="approximations-in-bernstein-form">Approximations in Bernstein Form</h1><p>This version of the document is dated 2026-12-21.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="approximations-in-bernstein-form">Approximations in Bernstein Form</h1><p>This version of the document is dated 2026-12-31.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -48,7 +48,7 @@
   <p><strong>Notes:</strong></p>
 
   <ol>
-    <li>This page was originally developed as part of a section on <em>approximate Bernoulli factories</em>, or algorithms that toss heads with probability equal to a polynomial that comes close to a continuous function, $f(\lambda)$, where $\lambda$ is unknown.  However, the information in this page is of much broader interest than the approximate Bernoulli factory problem.</li>
+    <li>This page was originally developed as part of a section on <a href="https://peteroupc.github.io/bernsupp.html#Approximate_Bernoulli_Factories"><strong><em>approximate Bernoulli factories</em></strong></a>, or algorithms that toss heads with probability equal to a polynomial that comes close to a continuous function, $f(\lambda)$, where $\lambda$ is unknown.  However, the information in this page is of much broader interest than the approximate Bernoulli factory problem.</li>
     <li>
       <p>In practice, the level at which the function $f(\lambda)$ is known may vary:</p>
 
@@ -132,6 +132,8 @@
 <p>Suppose $f(\lambda)$ is continuous and maps the closed unit interval to the closed unit interval.</p>
 
 <p>Then, a polynomial of a high enough degree (called $n$) can be used to approximate $f(\lambda)$ with an error no more than $\epsilon$, as long as the polynomial’s Bernstein coefficients can be calculated and an explicit upper bound on the approximation error is available. See my <a href="https://mathoverflow.net/questions/442057/explicit-and-fast-error-bounds-for-approximating-continuous-functions"><strong>question on MathOverflow</strong></a>.  Examples of these polynomials (all of degree $n$) are given in the following table.</p>
+
+<p>Note that, in all cases given next, the Bernstein coefficients can be calculated without having to know the value of $\lambda$.  Such cases are emphasized throughout this article.</p>
 
 <table>
   <thead>

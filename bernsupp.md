@@ -356,7 +356,7 @@ The following table summarizes the rate of simulation (in terms of the number of
 | "Fast simulation" (requires more than _n_ flips with a probability that decays exponentially or faster as _n_ gets large).  Also known as "strongly realizable" by Flajolet et al. (2010\)[^13]. | If and only if _f_ is analytic at every point in its domain (see note later) (Nacu and Peres 2005\)[^1].   |
 | Average number of flips greater than or equal to (_f&prime;_(_&lambda;_))<sup>2</sup>&times;_&lambda;_&times;(1&minus;_&lambda;_)/(_f_(_&lambda;_)&times;(1&minus;_f_(_&lambda;_))), where _f&prime;_ is the first derivative of _f_.  | Whenever _f_ admits a fast simulation (Mendo 2019\)[^14]. |
 
-In addition, there are results that claim to characterize the functions $f(\lambda)$ on the closed unit interval that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite (both uniformly over the interval and for each $\lambda$ on the interval).[^66]
+In addition, there are results that claim to characterize the functions $f(\lambda)$ on the closed unit interval that admit a Bernoulli factory where the expected number of coin flips, raised to the power of $r$, is finite (both uniformly over the interval and for each $\lambda$ on the interval).[^17]
 
 > **Note:** A function $f(\lambda)$ is:
 >
@@ -403,105 +403,105 @@ In addition, there are results that claim to characterize the functions $f(\lamb
 
 [^16]: Holtz, O., Nazarov, F., Peres, Y., "[**New Coins from Old, Smoothly**](https://link.springer.com/content/pdf/10.1007/s00365-010-9108-5.pdf)", _Constructive Approximation_ 33 (2011).
 
-[^17]: This function's second derivative's absolute value can be plotted using the SymPy library as follows: `plot(diff(Abs(exp(-x)),(x,2)),(x,0,1))`.  In this plot, the maximum is 1, the same as the first derivative's Lipschitz constant.
+[^17]: See the following three papers, which all appear to involve significant help of artificial-intelligence tools: "[**Finite moments of the number of tosses in Bernoulli factories: The Besov condition is sufficient but not necessary**](https://github.com/paatai/nazarov-problems/blob/main/paper/factory-moments/main.pdf)", curated by P. Ivanisvili, Dec. 8, 2026; "[**Bernoulli factories with a finite moment: characterization by local polynomial approximation**](https://github.com/paatai/nazarov-problems/blob/main/paper/factory-moments-characterization/main.pdf)", curated by P. Ivanisvili, Dec. 22, 2026; "[**Finite moments of nonadaptive Bernoulli factories: an exact approximation criterion**](https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/nonadaptive-bernoulli-moment-characterization/paper.en.md), Nov. 25, 2026.  The latter paper relates to Bernoulli factories that choose a random number of coin flips to do before doing them.
 
-[^18]: Wästlund, J., "[**Functions arising by coin flipping**](https://www.math.chalmers.se/~wastlund/coinFlip.pdf)", 1999.
+[^18]: This function's second derivative's absolute value can be plotted using the SymPy library as follows: `plot(diff(Abs(exp(-x)),(x,2)),(x,0,1))`.  In this plot, the maximum is 1, the same as the first derivative's Lipschitz constant.
 
-[^19]: The coin-flipping degree is very similar to the so-called _Bernstein degree_ or _Lorentz degree_, which is the smallest integer $n$ such that $p$'s Bernstein coefficients of degree $n$ are all nonnegative, assuming that $p$ is nonnegative.  See, for example, Erdélyi, T., and J. Szabados. "On polynomials with positive coefficients." Journal of Approximation Theory 54.1 (1988): 107-122.
+[^19]: Wästlund, J., "[**Functions arising by coin flipping**](https://www.math.chalmers.se/~wastlund/coinFlip.pdf)", 1999.
 
-[^20]: Powers, V., Reznick, B., "[**A new bound for Pólya's Theorem with applications to polynomials positive on polyhedra**](https://www.sciencedirect.com/science/article/pii/S0022404900001559)", _Journal of Pure and Applied Algebra_ 164 (24 October 2001). [**https://doi.org/10.1016/S0022-4049%2800%2900155-9**](https://doi.org/10.1016/S0022-4049%2800%2900155-9)
+[^20]: The coin-flipping degree is very similar to the so-called _Bernstein degree_ or _Lorentz degree_, which is the smallest integer $n$ such that $p$'s Bernstein coefficients of degree $n$ are all nonnegative, assuming that $p$ is nonnegative.  See, for example, Erdélyi, T., and J. Szabados. "On polynomials with positive coefficients." Journal of Approximation Theory 54.1 (1988): 107-122.
 
-[^21]: Boudaoud, F., Caruso, F. & Roy, MF. Certificates of Positivity in the Bernstein Basis. Discrete Comput Geom 39, 639–655 (2008). [**https://doi.org/10.1007/s00454-007-9042-x**](https://doi.org/10.1007/s00454-007-9042-x)
+[^21]: Powers, V., Reznick, B., "[**A new bound for Pólya's Theorem with applications to polynomials positive on polyhedra**](https://www.sciencedirect.com/science/article/pii/S0022404900001559)", _Journal of Pure and Applied Algebra_ 164 (24 October 2001). [**https://doi.org/10.1016/S0022-4049%2800%2900155-9**](https://doi.org/10.1016/S0022-4049%2800%2900155-9)
 
-[^22]: Mok, H-N., To, W-K., "[**Effective Pólya semi-positivity for nonnegative polynomials on the simplex**](https://doi.org/10.1016/j.jco.2008.01.003)", _Journal of Complexity_ 24 (2008). [**https://doi.org/10.1016/j.jco.2008.01.003**](https://doi.org/10.1016/j.jco.2008.01.003)
+[^22]: Boudaoud, F., Caruso, F. & Roy, MF. Certificates of Positivity in the Bernstein Basis. Discrete Comput Geom 39, 639–655 (2008). [**https://doi.org/10.1007/s00454-007-9042-x**](https://doi.org/10.1007/s00454-007-9042-x)
 
-[^23]: [**Leroy, Richard. "Certificats de positivité et minimisation polynomiale dans la base de Bernstein multivariée."**](https://scholar.google.com/scholar?q=Leroy,+Richard.+Certificats+de+positivité+et+minimisation+polynomiale+dans+la+base+de+Bernstein+multivariée) PhD diss., Université Rennes 1, 2008
+[^23]: Mok, H-N., To, W-K., "[**Effective Pólya semi-positivity for nonnegative polynomials on the simplex**](https://doi.org/10.1016/j.jco.2008.01.003)", _Journal of Complexity_ 24 (2008). [**https://doi.org/10.1016/j.jco.2008.01.003**](https://doi.org/10.1016/j.jco.2008.01.003)
 
-[^24]: Chok, James, and Geoffrey Vasil. "Rational function approximation with normalized positive denominators." SIAM Journal on Scientific Computing 47.5 (2025): A2699-A2721. [**https://doi.org/10.1137/24M1632139**](https://doi.org/10.1137/24M1632139)
+[^24]: [**Leroy, Richard. "Certificats de positivité et minimisation polynomiale dans la base de Bernstein multivariée."**](https://scholar.google.com/scholar?q=Leroy,+Richard.+Certificats+de+positivité+et+minimisation+polynomiale+dans+la+base+de+Bernstein+multivariée) PhD diss., Université Rennes 1, 2008
 
-[^25]: S. Ray, P.S.V. Nataraj, "[**A Matrix Method for Efficient Computation of Bernstein Coefficients**](https://interval.louisiana.edu/reliable-computing-journal/volume-17/reliable-computing-17-pp-40-71.pdf)", Reliable Computing 17(1), 2012.
+[^25]: Chok, James, and Geoffrey Vasil. "Rational function approximation with normalized positive denominators." SIAM Journal on Scientific Computing 47.5 (2025): A2699-A2721. [**https://doi.org/10.1137/24M1632139**](https://doi.org/10.1137/24M1632139)
 
-[^26]: This statement was slightly modified from a statement with a proof by Fedor Petrov [**on _MathOverflow_**](https://mathoverflow.net/questions/449135).
+[^26]: S. Ray, P.S.V. Nataraj, "[**A Matrix Method for Efficient Computation of Bernstein Coefficients**](https://interval.louisiana.edu/reliable-computing-journal/volume-17/reliable-computing-17-pp-40-71.pdf)", Reliable Computing 17(1), 2012.
 
-[^27]: Dubickas, Artūras. "Inequalities between height and deviation of polynomials" Open Mathematics, vol. 19, no. 1, 2021, pp. 540-550. [**https://doi.org/10.1515/math-2021-0055**](https://doi.org/10.1515/math-2021-0055)
+[^27]: This statement was slightly modified from a statement with a proof by Fedor Petrov [**on _MathOverflow_**](https://mathoverflow.net/questions/449135).
 
-[^28]: Lubinsky, D. S., and Z. Ziegler. "[**Coefficient bounds in the Lorentz representation of a polynomial**](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/coefficient-bounds-in-the-lorentz-representation-of-a-polynomial/DF34F2E23B329A44C3B37E8C11073AE4)". Canadian Mathematical Bulletin 33.2 (1990): 197-206. [**https://doi.org/10.4153/CMB-1990-033-1**](https://doi.org/10.4153/CMB-1990-033-1)
+[^28]: Dubickas, Artūras. "Inequalities between height and deviation of polynomials" Open Mathematics, vol. 19, no. 1, 2021, pp. 540-550. [**https://doi.org/10.1515/math-2021-0055**](https://doi.org/10.1515/math-2021-0055)
 
-[^29]: Dorian Popa, Ioan Raşa, "On the stability of some classical operators from approximation theory", _Expositiones Mathematicae_ 31(3), 2013, [**https://doi.org/10.1016/j.exmath.2013.01.007**](https://doi.org/10.1016/j.exmath.2013.01.007) [**https://www.sciencedirect.com/science/article/pii/S072308691300008X**](https://www.sciencedirect.com/science/article/pii/S072308691300008X)
+[^29]: Lubinsky, D. S., and Z. Ziegler. "[**Coefficient bounds in the Lorentz representation of a polynomial**](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/coefficient-bounds-in-the-lorentz-representation-of-a-polynomial/DF34F2E23B329A44C3B37E8C11073AE4)". Canadian Mathematical Bulletin 33.2 (1990): 197-206. [**https://doi.org/10.4153/CMB-1990-033-1**](https://doi.org/10.4153/CMB-1990-033-1)
 
-[^30]: choose(_n_, _k_) = (1 &times; 2&times;3&times;...&times;_n_)/((1&times;...&times;_k_)&times;(1&times;...&times;(_n_&minus;_k_))) =  _n_!/(_k_! * (_n_ &minus; _k_)!) $={n \choose k}$ is a _binomial coefficient_, or the number of ways to choose _k_ out of _n_ labeled items.  It can be calculated, for example, by calculating _i_/(_n_&minus;_i_+1) for each integer _i_ satisfying _n_&minus;_k_+1 &le; _i_ &le; _n_, then multiplying the results (Yannis Manolopoulos. 2002. "Binomial coefficient computation: recursion or iteration?", SIGCSE Bull. 34, 4 (December 2002), 65–67. DOI: [**https://doi.org/10.1145/820127.820168**](https://doi.org/10.1145/820127.820168)).  For every _m_>0, choose(_m_, 0) = choose(_m_, _m_) = 1 and choose(_m_, 1) = choose(_m_, _m_&minus;1) = _m_; also, in this document, choose(_n_, _k_) is 0 when _k_ is less than 0 or greater than _n_.<br>_n_! = 1 &times; 2&times;3&times;...&times;_n_ is also known as _n_ factorial; in this document, (0!) = 1.
+[^30]: Dorian Popa, Ioan Raşa, "On the stability of some classical operators from approximation theory", _Expositiones Mathematicae_ 31(3), 2013, [**https://doi.org/10.1016/j.exmath.2013.01.007**](https://doi.org/10.1016/j.exmath.2013.01.007) [**https://www.sciencedirect.com/science/article/pii/S072308691300008X**](https://www.sciencedirect.com/science/article/pii/S072308691300008X)
 
-[^31]: [**Kantorovich, L.V., "Some remarks on the approximation of functions by means of polynomials with integer coefficients"**](https://scholar.google.com/scholar?q=Kantorovich,+L.V.,+Some+remarks+on+the+approximation+of+functions+by+means+of+polynomials+with+integer+coefficients), 1931.
+[^31]: choose(_n_, _k_) = (1 &times; 2&times;3&times;...&times;_n_)/((1&times;...&times;_k_)&times;(1&times;...&times;(_n_&minus;_k_))) =  _n_!/(_k_! * (_n_ &minus; _k_)!) $={n \choose k}$ is a _binomial coefficient_, or the number of ways to choose _k_ out of _n_ labeled items.  It can be calculated, for example, by calculating _i_/(_n_&minus;_i_+1) for each integer _i_ satisfying _n_&minus;_k_+1 &le; _i_ &le; _n_, then multiplying the results (Yannis Manolopoulos. 2002. "Binomial coefficient computation: recursion or iteration?", SIGCSE Bull. 34, 4 (December 2002), 65–67. DOI: [**https://doi.org/10.1145/820127.820168**](https://doi.org/10.1145/820127.820168)).  For every _m_>0, choose(_m_, 0) = choose(_m_, _m_) = 1 and choose(_m_, 1) = choose(_m_, _m_&minus;1) = _m_; also, in this document, choose(_n_, _k_) is 0 when _k_ is less than 0 or greater than _n_.<br>_n_! = 1 &times; 2&times;3&times;...&times;_n_ is also known as _n_ factorial; in this document, (0!) = 1.
 
-[^32]: Haobo Ma, Wenlin Zhang (2026). Sharp corrections for Occil's Bernstein question: beyond Taylor's counterexample. Mathesis, version 2. [**https://doi.org/10.5281/zenodo.24663756**](https://doi.org/10.5281/zenodo.24663756)
+[^32]: [**Kantorovich, L.V., "Some remarks on the approximation of functions by means of polynomials with integer coefficients"**](https://scholar.google.com/scholar?q=Kantorovich,+L.V.,+Some+remarks+on+the+approximation+of+functions+by+means+of+polynomials+with+integer+coefficients), 1931.
 
-[^33]: I acknowledge Zhang for pointing out an error in this result's presentation in a previous version of this document.
+[^33]: Haobo Ma, Wenlin Zhang (2026). Sharp corrections for Occil's Bernstein question: beyond Taylor's counterexample. Mathesis, version 2. [**https://doi.org/10.5281/zenodo.24663756**](https://doi.org/10.5281/zenodo.24663756)
 
-[^34]: When $r$ is 1 or 2, this case includes cases where $W_n$ equals $f$ at $0, 1/n, ..., n/n$ and converges uniformly to $f$.  One example is where $W_n$ is the Lagrange interpolating polynomial of degree $n$; given that $r$ is 1 or 2, $f$ is continuous and of bounded variation, so that $W_n$ converges uniformly to $f$ by a result of P. Vértesi, "[**Lagrange interpolation for continuous functions of bounded variation**](https://doi.org/10.1007/BF01896819)", _Acta Mathematica Hungarica_ 35(1), 1980. Another example is where $W_n$ is a rational interpolation described in Zhang and Liu, “[**Rational interpolation operator with finite Lebesgue constant**](https://doi.org/10.1007/s10092-021-00454-1)”, _Calcolo_ 59.1 (2022).
+[^34]: I acknowledge Zhang for pointing out an error in this result's presentation in a previous version of this document.
 
-[^35]: Butzer, P. L. (1953). Linear Combinations of Bernstein Polynomials. Canadian Journal of Mathematics, 5, 559–567. [**https://doi.org/10.4153/CJM-1953-063-7**](https://doi.org/10.4153/CJM-1953-063-7)
+[^35]: When $r$ is 1 or 2, this case includes cases where $W_n$ equals $f$ at $0, 1/n, ..., n/n$ and converges uniformly to $f$.  One example is where $W_n$ is the Lagrange interpolating polynomial of degree $n$; given that $r$ is 1 or 2, $f$ is continuous and of bounded variation, so that $W_n$ converges uniformly to $f$ by a result of P. Vértesi, "[**Lagrange interpolation for continuous functions of bounded variation**](https://doi.org/10.1007/BF01896819)", _Acta Mathematica Hungarica_ 35(1), 1980. Another example is where $W_n$ is a rational interpolation described in Zhang and Liu, “[**Rational interpolation operator with finite Lebesgue constant**](https://doi.org/10.1007/s10092-021-00454-1)”, _Calcolo_ 59.1 (2022).
 
-[^36]: [**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)", which was contributed by C. Long on Hexagon on December 12, 2026 and involved significant help of artificial intelligence.
+[^36]: Butzer, P. L. (1953). Linear Combinations of Bernstein Polynomials. Canadian Journal of Mathematics, 5, 559–567. [**https://doi.org/10.4153/CJM-1953-063-7**](https://doi.org/10.4153/CJM-1953-063-7)
 
-[^37]: S. Spektor, "[**Restricted Khinchine Inequality**](https://doi.org/10.4153/CMB-2015-047-8)", _Canadian Mathematical Bulletin_ 59(1), 2016, proposition 3.1, proved the bound $\tau_s(X) \le \sqrt{2}(s/4)^{s/2} n^{s/2}$ assuming $s\ge 2$ is a real number and $k\ge n$ is an integer (and the result extends to $0\le k\lt n$ by symmetry), but this bound is looser than the one given by this lemma.
+[^37]: [**Positive polynomial and rational approximation for Bernoulli factories**](https://hexagonmath.org/2612.01365)", which was contributed by C. Long on Hexagon on December 12, 2026 and involved significant help of artificial intelligence.
 
-[^38]: Johnson, N.L., Kemp, A.W., Kotz, S., _Univariate Discrete Distributions, Third Edition_, Wiley, 2005.
+[^38]: S. Spektor, "[**Restricted Khinchine Inequality**](https://doi.org/10.4153/CMB-2015-047-8)", _Canadian Mathematical Bulletin_ 59(1), 2016, proposition 3.1, proved the bound $\tau_s(X) \le \sqrt{2}(s/4)^{s/2} n^{s/2}$ assuming $s\ge 2$ is a real number and $k\ge n$ is an integer (and the result extends to $0\le k\lt n$ by symmetry), but this bound is looser than the one given by this lemma.
 
-[^39]: Vatutin, V. A., and V. G. Mikhailov. "Limit theorems for the number of empty cells in an equiprobable scheme for group allocation of particles." Theory of Probability & Its Applications 27.4 (1983): 734-743.  [**https://doi.org/10.1137/1127084**](https://doi.org/10.1137/1127084)
+[^39]: Johnson, N.L., Kemp, A.W., Kotz, S., _Univariate Discrete Distributions, Third Edition_, Wiley, 2005.
 
-[^40]: Hoeffding, W., "Probability inequalities for sums of bounded random variables", Journal of the American Statistical Association 58 (1963). [**https://doi.org/10.1080/01621459.1963.10500830**](https://doi.org/10.1080/01621459.1963.10500830)
+[^40]: Vatutin, V. A., and V. G. Mikhailov. "Limit theorems for the number of empty cells in an equiprobable scheme for group allocation of particles." Theory of Probability & Its Applications 27.4 (1983): 734-743.  [**https://doi.org/10.1137/1127084**](https://doi.org/10.1137/1127084)
 
-[^41]: Adell, J.A., Cárdenas-Morales, D., "[**Quantitative generalized Voronovskaja’s formulae for Bernstein polynomials**](https://www.sciencedirect.com/science/article/pii/S0021904518300376)", Journal of Approximation Theory 231, July 2018.
+[^41]: Hoeffding, W., "Probability inequalities for sums of bounded random variables", Journal of the American Statistical Association 58 (1963). [**https://doi.org/10.1080/01621459.1963.10500830**](https://doi.org/10.1080/01621459.1963.10500830)
 
-[^42]: Ioan Gavrea, Mircea Ivan, "A note on the fixed points of positive linear operators", Journal of Approximation Theory (227), 2018, [**https://doi.org/10.1016/j.jat.2017.12.001.**](https://doi.org/10.1016/j.jat.2017.12.001.)
+[^42]: Adell, J.A., Cárdenas-Morales, D., "[**Quantitative generalized Voronovskaja’s formulae for Bernstein polynomials**](https://www.sciencedirect.com/science/article/pii/S0021904518300376)", Journal of Approximation Theory 231, July 2018.
 
-[^43]: Guessab, A., Nouisser, O. & Schmeisser, G. Enhancement of the algebraic precision of a linear operator and consequences under positivity. Positivity 13, 693–707 (2009). [**https://doi.org/10.1007/s11117-008-2253-4**](https://doi.org/10.1007/s11117-008-2253-4)
+[^43]: Ioan Gavrea, Mircea Ivan, "A note on the fixed points of positive linear operators", Journal of Approximation Theory (227), 2018, [**https://doi.org/10.1016/j.jat.2017.12.001.**](https://doi.org/10.1016/j.jat.2017.12.001.)
 
-[^44]: Keane,  M.  S.,  and  O'Brien,  G.  L., "A Bernoulli factory", _ACM Transactions on Modeling and Computer Simulation_ 4(2), 1994. [**https://doi.org/10.1145/175007.175019**](https://doi.org/10.1145/175007.175019)
+[^44]: Guessab, A., Nouisser, O. & Schmeisser, G. Enhancement of the algebraic precision of a linear operator and consequences under positivity. Positivity 13, 693–707 (2009). [**https://doi.org/10.1007/s11117-008-2253-4**](https://doi.org/10.1007/s11117-008-2253-4)
 
-[^45]: [**von Neumann, J. "Various Techniques Used in Connection with Random Digits."**](https://scholar.google.com/scholar?q=von+Neumann,+J.+Various+Techniques+Used+in+Connection+with+Random+Digits) _NBS Appl. Math. Ser._ 12, pp. 36-38, 1951.
+[^45]: Keane,  M.  S.,  and  O'Brien,  G.  L., "A Bernoulli factory", _ACM Transactions on Modeling and Computer Simulation_ 4(2), 1994. [**https://doi.org/10.1145/175007.175019**](https://doi.org/10.1145/175007.175019)
 
-[^46]: Peres, Y., "[**Iterating von Neumann's procedure for extracting random bits**](https://projecteuclid.org/euclid.aos/1176348543)", Annals of Statistics 1992,20,1, p. 590-597. [**https://doi.org/10.1214/aos/1176348543**](https://doi.org/10.1214/aos/1176348543)
+[^46]: [**von Neumann, J. "Various Techniques Used in Connection with Random Digits."**](https://scholar.google.com/scholar?q=von+Neumann,+J.+Various+Techniques+Used+in+Connection+with+Random+Digits) _NBS Appl. Math. Ser._ 12, pp. 36-38, 1951.
 
-[^47]: [**Knuth, Donald E. and Andrew Chi-Chih Yao. "The complexity of nonuniform random number generation"**](https://scholar.google.com/scholar?q=Knuth,+Donald+E.+and+Andrew+Chi-Chih+Yao.+The+complexity+of+nonuniform+random+number+generation), in _Algorithms and Complexity: New Directions and Recent Results_, 1976.
+[^47]: Peres, Y., "[**Iterating von Neumann's procedure for extracting random bits**](https://projecteuclid.org/euclid.aos/1176348543)", Annals of Statistics 1992,20,1, p. 590-597. [**https://doi.org/10.1214/aos/1176348543**](https://doi.org/10.1214/aos/1176348543)
 
-[^48]: See Theorem 6 of "Exact Conversion Rates...", mentioned in a later footnote.
+[^48]: [**Knuth, Donald E. and Andrew Chi-Chih Yao. "The complexity of nonuniform random number generation"**](https://scholar.google.com/scholar?q=Knuth,+Donald+E.+and+Andrew+Chi-Chih+Yao.+The+complexity+of+nonuniform+random+number+generation), in _Algorithms and Complexity: New Directions and Recent Results_, 1976.
 
-[^49]: See "[**Exact Conversion Rates for Bernoulli Streams: A Resolution of the Nacu&ndash;Peres Conjecture**](https://hexagonmath.org/2612.01349v1)", contributed by C. Long on Hexagon on Dec. 12, 2026, and "[**Exact Throughput of Bernoulli Factories for Unknown Finite-Alphabet Sources**](https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/bernoulli-factory-throughput-converse/paper.pdf)" on Nov, 26, 2026 by an unstated author.  Both papers appeared to involve the significant help of artificial-intelligence tools.
+[^49]: See Theorem 6 of "Exact Conversion Rates...", mentioned in a later footnote.
 
-[^50]: Mossel, Elchanan, and Yuval Peres. New coins from old: computing with unknown bias. Combinatorica, 25(6), pp.707-724, 2005. With an appendix by Christopher Hillar. [**https://doi.org/10.1007/s00493-005-0043-1**](https://doi.org/10.1007/s00493-005-0043-1)
+[^50]: See "[**Exact Conversion Rates for Bernoulli Streams: A Resolution of the Nacu&ndash;Peres Conjecture**](https://hexagonmath.org/2612.01349v1)", contributed by C. Long on Hexagon on Dec. 12, 2026, and "[**Exact Throughput of Bernoulli Factories for Unknown Finite-Alphabet Sources**](https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/bernoulli-factory-throughput-converse/paper.pdf)" on Nov, 26, 2026 by an unstated author.  Both papers appeared to involve the significant help of artificial-intelligence tools.
 
-[^51]: "[**A characterization of pushdown Bernoulli factories**](https://hexagonmath.org/2612.01352v1)", contributed by C. Long on Hexagon on Dec. 12, 2026.  That paper was primarily generated with the help of artificial-intelligence tools.
+[^51]: Mossel, Elchanan, and Yuval Peres. New coins from old: computing with unknown bias. Combinatorica, 25(6), pp.707-724, 2005. With an appendix by Christopher Hillar. [**https://doi.org/10.1007/s00493-005-0043-1**](https://doi.org/10.1007/s00493-005-0043-1)
 
-[^52]: Icard, Thomas F., "Calibrating generative models: The probabilistic Chomsky–Schützenberger hierarchy", _Journal of Mathematical Psychology_ 95 (2020): 102308. [**https://doi.org/10.1016/j.jmp.2019.102308**](https://doi.org/10.1016/j.jmp.2019.102308)
+[^52]: "[**A characterization of pushdown Bernoulli factories**](https://hexagonmath.org/2612.01352v1)", contributed by C. Long on Hexagon on Dec. 12, 2026.  That paper was primarily generated with the help of artificial-intelligence tools.
 
-[^53]: Shaddin Dughmi, Jason Hartline, Robert D. Kleinberg, and Rad Niazadeh. 2021. Bernoulli Factories and Black-box Reductions in Mechanism Design. J. ACM 68, 2, Article 10 (April 2021), 30 pages. [**https://doi.org/10.1145/3440988**](https://doi.org/10.1145/3440988)
+[^53]: Icard, Thomas F., "Calibrating generative models: The probabilistic Chomsky–Schützenberger hierarchy", _Journal of Mathematical Psychology_ 95 (2020): 102308. [**https://doi.org/10.1016/j.jmp.2019.102308**](https://doi.org/10.1016/j.jmp.2019.102308)
 
-[^54]: Kousha Etessami and Mihalis Yannakakis. 2009. Recursive Markov chains, stochastic grammars, and monotone systems of nonlinear equations. J. ACM 56, 1, Article 1 (January 2009), 66 pages. [**https://doi.org/10.1145/1462153.1462154**](https://doi.org/10.1145/1462153.1462154)
+[^54]: Shaddin Dughmi, Jason Hartline, Robert D. Kleinberg, and Rad Niazadeh. 2021. Bernoulli Factories and Black-box Reductions in Mechanism Design. J. ACM 68, 2, Article 10 (April 2021), 30 pages. [**https://doi.org/10.1145/3440988**](https://doi.org/10.1145/3440988)
 
-[^55]: Flajolet, P., Pelletier, M., Soria, M., "[**On Buffon machines and numbers**](https://arxiv.org/abs/0906.5560)", arXiv:0906.5560  [math.PR], 2010
+[^55]: Kousha Etessami and Mihalis Yannakakis. 2009. Recursive Markov chains, stochastic grammars, and monotone systems of nonlinear equations. J. ACM 56, 1, Article 1 (January 2009), 66 pages. [**https://doi.org/10.1145/1462153.1462154**](https://doi.org/10.1145/1462153.1462154)
 
-[^56]: Levy, H., _Stochastic dominance_, 1998.
+[^56]: Flajolet, P., Pelletier, M., Soria, M., "[**On Buffon machines and numbers**](https://arxiv.org/abs/0906.5560)", arXiv:0906.5560  [math.PR], 2010
 
-[^57]: Esparza, J., Kučera, A. and Mayr, R., "Model checking probabilistic pushdown automata." In _Proceedings of the 19th Annual IEEE Symposium on Logic in Computer Science_, 2004. (pp. 12-21). IEEE. [**https://doi.org/10.1109/LICS.2004.1319596**](https://doi.org/10.1109/LICS.2004.1319596)
+[^57]: Levy, H., _Stochastic dominance_, 1998.
 
-[^58]: [**Elder, Murray, Geoffrey Lee, and Andrew Rechnitzer. "Permutations generated by a depth 2 stack and an infinite stack in series are algebraic."**](https://scholar.google.com/scholar?q=Elder,+Murray,+Geoffrey+Lee,+and+Andrew+Rechnitzer.+Permutations+generated+by+a+depth+2+stack+and+an+infinite+stack+in+series+ar) _Electronic Journal of Combinatorics_ 22(1), 2015.
+[^58]: Esparza, J., Kučera, A. and Mayr, R., "Model checking probabilistic pushdown automata." In _Proceedings of the 19th Annual IEEE Symposium on Logic in Computer Science_, 2004. (pp. 12-21). IEEE. [**https://doi.org/10.1109/LICS.2004.1319596**](https://doi.org/10.1109/LICS.2004.1319596)
 
-[^59]: Farrokh Vatan. 2001. Distribution functions of probabilistic automata. In Proceedings of the thirty-third annual ACM symposium on Theory of computing (STOC '01). Association for Computing Machinery, New York, NY, USA, 684–693. [**https://doi.org/10.1145/380752.380872**](https://doi.org/10.1145/380752.380872)
+[^59]: [**Elder, Murray, Geoffrey Lee, and Andrew Rechnitzer. "Permutations generated by a depth 2 stack and an infinite stack in series are algebraic."**](https://scholar.google.com/scholar?q=Elder,+Murray,+Geoffrey+Lee,+and+Andrew+Rechnitzer.+Permutations+generated+by+a+depth+2+stack+and+an+infinite+stack+in+series+ar) _Electronic Journal of Combinatorics_ 22(1), 2015.
 
-[^60]: Kindler, Guy and D. Romik, "On distributions computable by random walks on graphs," SIAM Journal on Discrete Mathematics 17 (2004): 624-633. [**https://doi.org/10.1137/S089548010343106X**](https://doi.org/10.1137/S089548010343106X)
+[^60]: Farrokh Vatan. 2001. Distribution functions of probabilistic automata. In Proceedings of the thirty-third annual ACM symposium on Theory of computing (STOC '01). Association for Computing Machinery, New York, NY, USA, 684–693. [**https://doi.org/10.1145/380752.380872**](https://doi.org/10.1145/380752.380872)
 
-[^61]: Vatan (2001) claims that a finite-state generator has a continuous `CDF` (unless it produces a single value with probability 1), but this is not necessarily true if the generator has a state that outputs 0 forever.
+[^61]: Kindler, Guy and D. Romik, "On distributions computable by random walks on graphs," SIAM Journal on Discrete Mathematics 17 (2004): 624-633. [**https://doi.org/10.1137/S089548010343106X**](https://doi.org/10.1137/S089548010343106X)
 
-[^62]: Adamczewski, B., Cassaigne, J. and Le Gonidec, M., 2020. "On the computational complexity of algebraic numbers: the Hartmanis–Stearns problem revisited."  Transactions of the American Mathematical Society, 373(5), pp.3085-3115. [**https://doi.org/10.1090/tran/7915**](https://doi.org/10.1090/tran/7915)
+[^62]: Vatan (2001) claims that a finite-state generator has a continuous `CDF` (unless it produces a single value with probability 1), but this is not necessarily true if the generator has a state that outputs 0 forever.
 
-[^63]: [**Cobham, A., "On the Hartmanis-Stearns problem for a class of tag machines"**](https://scholar.google.com/scholar?q=Cobham,+A.,+On+the+Hartmanis-Stearns+problem+for+a+class+of+tag+machines), in _IEEE Conference Record of 1968 Ninth Annual Symposium on Switching and Automata Theory_ 1968.
+[^63]: Adamczewski, B., Cassaigne, J. and Le Gonidec, M., 2020. "On the computational complexity of algebraic numbers: the Hartmanis–Stearns problem revisited."  Transactions of the American Mathematical Society, 373(5), pp.3085-3115. [**https://doi.org/10.1090/tran/7915**](https://doi.org/10.1090/tran/7915)
 
-[^64]: Adamczewski, Boris, and Yann Bugeaud. “On the Complexity of Algebraic Numbers I. Expansions in Integer Bases.” Annals of Mathematics 165, no. 2 (2007): 547–65. [**http://www.jstor.org/stable/20160035.**](http://www.jstor.org/stable/20160035.)
+[^64]: [**Cobham, A., "On the Hartmanis-Stearns problem for a class of tag machines"**](https://scholar.google.com/scholar?q=Cobham,+A.,+On+the+Hartmanis-Stearns+problem+for+a+class+of+tag+machines), in _IEEE Conference Record of 1968 Ninth Annual Symposium on Switching and Automata Theory_ 1968.
 
-[^65]: Richman, F. (2012). Algebraic functions, calculus style. Communications in Algebra, 40(7), 2671-2683. [**https://doi.org/10.1080/00927872.2011.584337**](https://doi.org/10.1080/00927872.2011.584337)
+[^65]: Adamczewski, Boris, and Yann Bugeaud. “On the Complexity of Algebraic Numbers I. Expansions in Integer Bases.” Annals of Mathematics 165, no. 2 (2007): 547–65. [**http://www.jstor.org/stable/20160035.**](http://www.jstor.org/stable/20160035.)
 
-[^66]: See the following three papers, which all appear to involve significant help of artificial-intelligence tools: "[**Finite moments of the number of tosses in Bernoulli factories: The Besov condition is sufficient but not necessary**](https://github.com/paatai/nazarov-problems/blob/main/paper/factory-moments/main.pdf)", curated by P. Ivanisvili, Dec. 8, 2026; "[**Bernoulli factories with a finite moment: characterization by local polynomial approximation**](https://github.com/paatai/nazarov-problems/blob/main/paper/factory-moments-characterization/main.pdf)", curated by P. Ivanisvili, Dec. 22, 2026; "[**Finite moments of nonadaptive Bernoulli factories: an exact approximation criterion**](https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/nonadaptive-bernoulli-moment-characterization/paper.en.md), Nov. 25, 2026.  The latter paper relates to Bernoulli factories that choose a random number of coin flips to do before doing them.
+[^66]: Richman, F. (2012). Algebraic functions, calculus style. Communications in Algebra, 40(7), 2671-2683. [**https://doi.org/10.1080/00927872.2011.584337**](https://doi.org/10.1080/00927872.2011.584337)
 
 <a id=Appendix></a>
 
@@ -562,7 +562,7 @@ The following example, which uses the SymPy computer algebra library, plots $\ma
 | $\lambda\cdot\sin(z\lambda)/4+1/2$. | _&alpha;_=1.<br>_L_ = $z(2+z\lambda)/4$. | Continuous second derivative. _L_ is an upper bound of its absolute value. $z>0$. |
 | $\sin(z\lambda)/4+1/2$. | _&alpha;_=1.<br>_L_ = $(z^2)/4$. | Continuous second derivative; _L_ is an upper bound of its absolute value, namely abs($-\sin(z\lambda)\cdot z^2/4$). $z>0$. |
 | _&lambda;_<sup>2</sup>/2 + 1/10 if _&lambda;_ &le; 1/2; _&lambda;_/2 &minus; 1/40 otherwise. | _&alpha;_=1.<br>_L_ = 1. | Lipschitz-continuous derivative, with Lipschitz constant 1. |
-| exp(&minus;_&lambda;_). | _&alpha;_=1.<br>_L_ = 1. | Lipschitz-continuous derivative, with Lipschitz constant 1.[^17] |
+| exp(&minus;_&lambda;_). | _&alpha;_=1.<br>_L_ = 1. | Lipschitz-continuous derivative, with Lipschitz constant 1.[^18] |
 | _&lambda;_/2 if _&lambda;_ &le; 1/2; (4&times;_&lambda;_ &minus; 1)/(8&times;_&lambda;_) otherwise. |_&alpha;_=1.<br>_L_=1.| Concave. Lipschitz-continuous derivative with Lipschitz constant 2. |
 
 <a id=Results_Used_in_Approximate_Bernoulli_Factories></a>
@@ -577,7 +577,7 @@ See the appendix of the page [**"Approximations in Bernstein Form"**](https://pe
 
 Let $p(\lambda)$ be a polynomial that maps the closed unit interval to itself and satisfies $0\lt p(\lambda)\lt 1$ whenever $0\lt\lambda\lt 1$.
 
-Then $p$'s _coin-flipping degree_ (Wästlund 1999)[^18] is the smallest value of $n$ such that $p$'s Bernstein coefficients of degree $n$ lie in the closed unit interval. [^19]  \(This is broader than the use of the term in Wästlund, where a polynomial can have a coin-flipping degree only if its "power" coefficients are integers.)  The coin-flipping degree is the smallest value of $n$ such that the algorithm of Goyal and Sigman (2012)[^7] can toss heads with probability $p(\lambda)$ using exactly $n$ biased coin flips (in addition to a fair coin).
+Then $p$'s _coin-flipping degree_ (Wästlund 1999)[^19] is the smallest value of $n$ such that $p$'s Bernstein coefficients of degree $n$ lie in the closed unit interval. [^20]  \(This is broader than the use of the term in Wästlund, where a polynomial can have a coin-flipping degree only if its "power" coefficients are integers.)  The coin-flipping degree is the smallest value of $n$ such that the algorithm of Goyal and Sigman (2012)[^7] can toss heads with probability $p(\lambda)$ using exactly $n$ biased coin flips (in addition to a fair coin).
 
 Let $m$ be the degree of $p$ in "power" form.  The document "[**Quadratic-exponential growth of the integer coin-flipping degree**](https://github.com/FlareZ123/sniper/blob/main/problems/coin-flipping-degree/im-results/quadratic-exponential-growth-agent49.md)", which appears to involve significant help of artificial intelligence, claims that, when $m$ is large enough, the largest coin-flipping degree for any $p$ of degree $m$ whose "power" coefficients are integers is less than $2^{Am^2}$ and greater than $2^{Bm^2}$ for some positive constants $A$ and $B$.
 
@@ -590,13 +590,13 @@ Suppose $p$ is in Bernstein form of degree $m$ with Bernstein coefficients $b_0,
 
     $$\text{iceil}\left(\frac{m(m-1)}{2}\frac{\max(1-b_0, ..., 1-b_m)}{1-\text{Pmax}}\right),$$
 
-    where iceil($x$) is $x+1$ if $x$ is an integer, or ceil($x$) otherwise, and where $\text{Pmax}$ is the maximum value of $p(\lambda)$ on the closed unit interval (Powers and Reznick 2001)[^20]; see also Boudaoud et al. (2007)[^21]
+    where iceil($x$) is $x+1$ if $x$ is an integer, or ceil($x$) otherwise, and where $\text{Pmax}$ is the maximum value of $p(\lambda)$ on the closed unit interval (Powers and Reznick 2001)[^21]; see also Boudaoud et al. (2007)[^22]
 - If $\min(b_0, ..., b_m)\lt 0$ and $\max(b_0, ..., b_m)\le 1$, then the coin-flipping degree is no more than&mdash;
 
     $$\text{iceil}\left(\frac{m(m-1)}{2}\frac{\max(b_0, ..., b_m)}{\text{Pmin}} \right),$$
 
-    where $\text{Pmin}$ is the _minimum_ value of $p(\lambda)$ on the closed unit interval (Powers and Reznick 2001)[^20]; see also Boudaoud et al. (2007)[^21]
-- Suppose $m\ge 2$, that $b_0=0$ or $b_m=0$ or both, and that the following necessary conditions are satisfied (Mok and To 2008; Theorem 1 and Corollary 3)[^22]\:
+    where $\text{Pmin}$ is the _minimum_ value of $p(\lambda)$ on the closed unit interval (Powers and Reznick 2001)[^21]; see also Boudaoud et al. (2007)[^22]
+- Suppose $m\ge 2$, that $b_0=0$ or $b_m=0$ or both, and that the following necessary conditions are satisfied (Mok and To 2008; Theorem 1 and Corollary 3)[^23]\:
 
     - For every $i$ such that $b_i\lt 0$, if $b_m=0$, there must be $j\gt i$ such that $b_j\gt 0$.
     - For every $i$ such that $b_i\lt 0$, if $b_0=0$, there must be $j\lt i$ such that $b_j\gt 0$.
@@ -621,13 +621,13 @@ Suppose $p$ is in Bernstein form of degree $m$ with Bernstein coefficients $b_0,
     - $FP(\lambda) = \sum_{k=0}^m \max(0,\beta_k){m\choose k}\lambda^k(1-\lambda)^{m-k}$.
     - $FN(\lambda) = \sum_{k=0}^m -\min(0,\beta_k){m\choose k}\lambda^k(1-\lambda)^{m-k}$.
 
-    (Mok and To 2008; Theorem 2 and remark 1.5(v))[^22].
+    (Mok and To 2008; Theorem 2 and remark 1.5(v))[^23].
 
-    Additional results are found in Leroy (2008)[^23].
+    Additional results are found in Leroy (2008)[^24].
 
 > **Examples:**
 >
-> 1. Let $p(\lambda)=1 -8\lambda +20\lambda^2 -13\lambda^3$, a polynomial of degree $m=3$.  $p$'s Bernstein coefficients are $b_0=1, b_1=-5/3, b_2=7/3, b_3=0$, and its coin-flipping degree is 46 (Wästlund 1999, Example 4.4)[^18].
+> 1. Let $p(\lambda)=1 -8\lambda +20\lambda^2 -13\lambda^3$, a polynomial of degree $m=3$.  $p$'s Bernstein coefficients are $b_0=1, b_1=-5/3, b_2=7/3, b_3=0$, and its coin-flipping degree is 46 (Wästlund 1999, Example 4.4)[^19].
 > 2. An exhaustive search shows that 46 is the highest possible coin-flipping degree for a degree-3 polynomial whose "power" coefficients are integers.
 > 3. The degree-4 polynomial $-43\lambda^4 + 81\lambda^3 - 47\lambda^2 + 9\lambda$ has a coin-flipping degree of 5284.
 >
@@ -639,7 +639,7 @@ _Proof_:  This can be seen by evaluating $p(1) = a_0 + ... + a_n$ and $p(0) = a_
 
 In the following lemmas, let $p(\lambda)=a_0 \lambda^0 + ... + a_n \lambda^n$ be a polynomial that maps the closed unit interval to itself and satisfies $0\lt p(\lambda)\lt 1$ whenever $0\lt\lambda\lt 1$.
 
-**Lemma** (Chok and Vasil 2025, theorem 3)[^24]\: Suppose $p$ is positive on the closed unit interval.  Then the Bernstein coefficients of $p$ (once $p$ is written in Bernstein form of degree $m$) will all be positive as soon as&mdash;
+**Lemma** (Chok and Vasil 2025, theorem 3)[^25]\: Suppose $p$ is positive on the closed unit interval.  Then the Bernstein coefficients of $p$ (once $p$ is written in Bernstein form of degree $m$) will all be positive as soon as&mdash;
 
 $$m\gt\max\left(n,\text{ceil}\left(\frac{2154 n^2}{15625} \frac{\max(a_0, ..., a_n)}{\texttt{Pmin}}\right)\right),$$
 
@@ -647,19 +647,19 @@ where `Pmin` is the minimum of $p(\lambda)$ on the closed unit interval.
 
 **Lemma:** If $p$'s coin-flipping degree is $n$, then $\text{abs}(a_i)\le 2^i {n\choose i}$.
 
-_Proof_: Consider the matrix that transforms a polynomial's Bernstein coefficients to "power" coefficients, which is $n\times n$ if the polynomial's degree is $n$ (Ray and Nataraj 2012, eq. (8))[^25].  Given the hypothesis of the lemma, each Bernstein coefficient must lie in the closed unit interval and the required matrix size is $n$, which is $p$'s coin-flipping degree.  For each row of the matrix ($0\le i\le n$), the corresponding "power" coefficient of the polynomial equals a linear combination of that row with a vector of Bernstein coefficients.  Thus, the $i$-th power coefficient equals $a_i$ and its absolute value is no more than $\sum_{m=0}^i {n\choose m}{n-m\choose i-m} = 2^i {n\choose i}$.  &#x25a1;
+_Proof_: Consider the matrix that transforms a polynomial's Bernstein coefficients to "power" coefficients, which is $n\times n$ if the polynomial's degree is $n$ (Ray and Nataraj 2012, eq. (8))[^26].  Given the hypothesis of the lemma, each Bernstein coefficient must lie in the closed unit interval and the required matrix size is $n$, which is $p$'s coin-flipping degree.  For each row of the matrix ($0\le i\le n$), the corresponding "power" coefficient of the polynomial equals a linear combination of that row with a vector of Bernstein coefficients.  Thus, the $i$-th power coefficient equals $a_i$ and its absolute value is no more than $\sum_{m=0}^i {n\choose m}{n-m\choose i-m} = 2^i {n\choose i}$.  &#x25a1;
 
 **Lemma:**  $\text{abs}(a_i)\le \text{abs}(b_i)$, where $b_i$ is the corresponding power coefficient of the following polynomial:
 
 $$q_n(\lambda) = b_0 \lambda^0 + ... + b_n\lambda^n = (T_n(1-2\lambda)+1)/2,$$
 
-and where $T_n(x)$ is the [**Chebyshev polynomial of the first kind**](https://mathworld.wolfram.com/ChebyshevPolynomialoftheFirstKind.html) of degree $n$.[^26]
+and where $T_n(x)$ is the [**Chebyshev polynomial of the first kind**](https://mathworld.wolfram.com/ChebyshevPolynomialoftheFirstKind.html) of degree $n$.[^27]
 
-_Proof_: For any $q_n$, the coefficient $b_0$ is 1. Combined with Lemma A, the proof is done for that coefficient.  Now for the remaining coefficients $a_1, ..., a_n$  and $b_1, ..., b_n$.  Given that adding 1 to $q_n$ doesn't change these coefficients, simplify $q_n$ to $(T_n(1-2\lambda))/2$. Given that $T_n(1-2\lambda)/2 = (-1)^n T_n(2\lambda-1)/2$, these coefficients have the same absolute value on both sides, so rewrite $q_n$ again to $(T_n(2\lambda-1))/2$. Finally, even after doubling $a_1, ..., a_n$ and $b_1, ..., b_n$ they still remain comparable, so rewrite $q_n$ to $(T_n(2\lambda-1))$.  Then the result follows from lemma 4 of Dubickas (2021)[^27].
+_Proof_: For any $q_n$, the coefficient $b_0$ is 1. Combined with Lemma A, the proof is done for that coefficient.  Now for the remaining coefficients $a_1, ..., a_n$  and $b_1, ..., b_n$.  Given that adding 1 to $q_n$ doesn't change these coefficients, simplify $q_n$ to $(T_n(1-2\lambda))/2$. Given that $T_n(1-2\lambda)/2 = (-1)^n T_n(2\lambda-1)/2$, these coefficients have the same absolute value on both sides, so rewrite $q_n$ again to $(T_n(2\lambda-1))/2$. Finally, even after doubling $a_1, ..., a_n$ and $b_1, ..., b_n$ they still remain comparable, so rewrite $q_n$ to $(T_n(2\lambda-1))$.  Then the result follows from lemma 4 of Dubickas (2021)[^28].
 
 **Lemma:** When $p$ is written in Bernstein form with coefficients $\beta_1, \beta_2, ..., \beta_n$, then $\text{abs}(2\beta_i-1)\le \text{abs}(d_i) = {2n \choose 2i}/{n\choose i}$, where $d_i$ is the corresponding Bernstein coefficient of the polynomial $T_n(2\lambda-1)$.
 
-The proof follows from Theorem 3 of Lubinsky and Ziegler (1990)[^28] and the proof of Theorem 3.3 of Popa and Raşa (2013)[^29].   As a result, the polynomials $q_n(\lambda)$ exhibit the highest possible _offshoot_ for a $p$ within the lemma's scope.  The _offshoot_ is the farthest away a polynomial's Bernstein coefficients ($\beta_0, ..., \beta_n$) are from the closed unit interval, calculated as $\max(\max(-\beta_0, \beta_0-1,0), ..., \max(-\beta_n, \beta_n-1,0))$.  (For example, $q_3$ has Bernstein coefficients $[1, -2, 3, 0]$ and an offshoot of 2, because the coefficient 3 is 2 away from the closed unit interval.) The following table shows the offshoot for degrees from 2 through 12:
+The proof follows from Theorem 3 of Lubinsky and Ziegler (1990)[^29] and the proof of Theorem 3.3 of Popa and Raşa (2013)[^30].   As a result, the polynomials $q_n(\lambda)$ exhibit the highest possible _offshoot_ for a $p$ within the lemma's scope.  The _offshoot_ is the farthest away a polynomial's Bernstein coefficients ($\beta_0, ..., \beta_n$) are from the closed unit interval, calculated as $\max(\max(-\beta_0, \beta_0-1,0), ..., \max(-\beta_n, \beta_n-1,0))$.  (For example, $q_3$ has Bernstein coefficients $[1, -2, 3, 0]$ and an offshoot of 2, because the coefficient 3 is 2 away from the closed unit interval.) The following table shows the offshoot for degrees from 2 through 12:
 
 | Degree | Offshoot |
   - | ---- |
@@ -782,7 +782,7 @@ Condition (iii) of Proposition 3 is mostly ensured by item 2 of Theorem 1.  The 
 
 Condition (iv) of Proposition 3 is mostly ensured by item 3 of Theorem 1.  For _n_=$n_1$, condition (iv) is maintained by noting that the degree-$n_1$ polynomial's Bernstein coefficients must be bounded by 0 and 1 by condition (i) so they will likewise be bounded by those of the lower and upper polynomials of degree less than $n_1$, and those polynomials are the constant 0 and the constant 1, respectively, as are their Bernstein coefficients. Finally, for values of $n$ that are neither admissible nor less than $n_0$, defining $g_n = g_{n-1}$ and $h_n = h_{n-1}$ maintains condition (iv) by Remark B of Nacu and Peres (2005)[^1].  &#x25a1;
 
-> **Note:** The last condition of Proposition 3, condition (ii), says **fabove**(_n_, _k_)&times;choose(_n_,_k_) and **fbelow**(_n_, _k_)&times;choose(_n_,_k_) must be integers. [^30] But Proposition 3 assumes only the biased coin and no other randomness is used, and that the coin doesn't show heads every time or tails every time.  Therefore, $f(0)$, if it exists, must be an integer, and the same is true for $f(1), so that condition (ii) is redundant with condition (iii) due to a result that goes back to Kantorovich (1931)[^31]; see also Remark C of Nacu and Peres (2005)[^1].
+> **Note:** The last condition of Proposition 3, condition (ii), says **fabove**(_n_, _k_)&times;choose(_n_,_k_) and **fbelow**(_n_, _k_)&times;choose(_n_,_k_) must be integers. [^31] But Proposition 3 assumes only the biased coin and no other randomness is used, and that the coin doesn't show heads every time or tails every time.  Therefore, $f(0)$, if it exists, must be an integer, and the same is true for $f(1), so that condition (ii) is redundant with condition (iii) due to a result that goes back to Kantorovich (1931)[^32]; see also Remark C of Nacu and Peres (2005)[^1].
 
 **Corollary 1.** _Let f(&lambda;) be continuous on the closed unit interval and have a minimum greater than 0 and a maximum less than 1. If that function is Hölder continuous with Hölder constant M or less and Hölder exponent $\alpha$, then each of the following schemes is valid in the sense of Theorem 1:_
 
@@ -807,7 +807,7 @@ The first and second schemes then follow from Theorem 1. The third and fourth sc
 >
 > 1. For specific values of _&alpha;_, the equation _D_(_n_) = _D_(2 &times; _n_) + _&phi;_(_n_) can be solved via linear recurrences; an example for _&alpha;_ = 1/2 is the following code in Python that uses the SymPy computer algebra library: `alpha=(S(1)/2); rsolve(Eq(f(n), f(n+1)+z*(1/(2*2**n))**(alpha/2)), f(n)).subs(n,ln(n,2)).simplify()`.  Trying different values of _&alpha;_ suggested the following formula for Hölder-continuous functions with _&alpha;_ of 1/_j_ or greater: (_M_&times; $\sum_{i=0}^{2j-1} 2^{i/(2j)}$)/_n_<sup>1/(2&times;_j_)</sup> = _M_ / ((2<sup>1/(2&times;_j_)</sup>&minus;1)&times;_n_<sup>1/(2&times;_j_)</sup>); and generalizing the latter expression led to the term in the theorem.
 > 2. The third scheme given here is a special case of Theorem 1 that was already found by Nacu and Peres (2005\)[^1].
-> 3. A scheme $n_0=1$ and $\eta(n)$ equal to the maximum of $\text{abs}(B_n(f)(\lambda)-f(\lambda))$, where $0\le\lambda\le 1$ and $B_n(f)$ is the degree-$n$ Bernstein polynomial of $f$, does not work, even if $f$ is convex.  A scheme $n_0=1$ and $\eta(n) = \text{abs}(B_n(f)(1/2)-f(1/2))$ also does not work, even if $f$ is convex and symmetric about 1/2.  In both cases, Jessica Taylor on November 3, 2026 let me know of a counterexample involving the convex function $f(\lambda)=1/2 + (\lambda-1/2)^2$, and Ma and Zhang (2026, section 1)[^32] extended this counterexample to a broader family of convex functions.
+> 3. A scheme $n_0=1$ and $\eta(n)$ equal to the maximum of $\text{abs}(B_n(f)(\lambda)-f(\lambda))$, where $0\le\lambda\le 1$ and $B_n(f)$ is the degree-$n$ Bernstein polynomial of $f$, does not work, even if $f$ is convex.  A scheme $n_0=1$ and $\eta(n) = \text{abs}(B_n(f)(1/2)-f(1/2))$ also does not work, even if $f$ is convex and symmetric about 1/2.  In both cases, Jessica Taylor on November 3, 2026 let me know of a counterexample involving the convex function $f(\lambda)=1/2 + (\lambda-1/2)^2$, and Ma and Zhang (2026, section 1)[^33] extended this counterexample to a broader family of convex functions.
 
 **Corollary 3.** _Let f(&lambda;) be continuous on the closed unit interval and have a minimum greater than 0 and a maximum less than 1. If that function has a Lipschitz-continuous derivative with Lipschitz constant L, then a scheme where_ $n_0=4$ _and_ $\eta(n)=L/(7n)$ _is valid in the sense of Theorem 1._
 
@@ -819,11 +819,11 @@ _Proof._ By part 3 of lemma 2, for each integer $n\ge 4$ that's a power of 2 ($n
 
 _Proof._  Follows from Theorem 1 and part 4 of Lemma 2 above. With the _&phi;_ given in this theorem, the series _&eta;_(_n_) in Theorem 1 remains nonnegative; also, this theorem adopts Theorem 1's assumption that the series converges, so that _&eta;_(_n_) still decreases with increasing _n_. &#x25a1;
 
-**Result 1** (Ma and Zhang 2026, Theorem 1 and Corollary 2)[^32]. _Let f(&lambda;) be continuous and convex on the closed unit interval, have a minimum greater than 0 and a maximum of 1 or less, and have a Lipschitz-continuous derivative with Lipschitz constant $L$ or less.  Then a scheme where $n_0$ is a positive integer and where&mdash;_
+**Result 1** (Ma and Zhang 2026, Theorem 1 and Corollary 2)[^33]. _Let f(&lambda;) be continuous and convex on the closed unit interval, have a minimum greater than 0 and a maximum of 1 or less, and have a Lipschitz-continuous derivative with Lipschitz constant $L$ or less.  Then a scheme where $n_0$ is a positive integer and where&mdash;_
 
 $$\eta(n)=\frac{1}{n}\frac{L\cdot\text{floor}((2n)^2/4)}{4n(2n-1)},$$
 
-_is valid in the sense of Theorem 1.  If $n_0$ is also an integer power of 2, then a scheme with that $n_0$ and with $\eta(n)=L n_0/(4 n(2 n_0-1))$ is valid in the sense of Theorem 1._[^33]
+_is valid in the sense of Theorem 1.  If $n_0$ is also an integer power of 2, then a scheme with that $n_0$ and with $\eta(n)=L n_0/(4 n(2 n_0-1))$ is valid in the sense of Theorem 1._[^34]
 
 > **Note:** The schemes in the result relate not to $\phi(n)$ (the gap between the degree-$n$ and degree-$2n$ polynomials), but to $\eta(n)$ (roughly speaking, the "sum of those gaps starting from $n_0$").  Thus, the scheme allows **fbelow**($n$, $k$) = $f(k/n)-\eta(n)$, where $n$ is admissible in the sense of Theorem 1 and is large enough.
 
@@ -915,16 +915,16 @@ Given the convergence rate of the $W_n$ in the counterexample, the statement rem
 > 2. The statement given is true in particular cases.  For example, it is true if $W_n$ converges uniformly to $f$ and, for each $n$ and whenever $\lambda=i/n$ where $0\le i\le n$:
 >
 >     - $W_n(\lambda)=c(n)$, where $c(n)$ is a number that depends only on $n$ (in that case, $C_0 = D$), or
->     - $W_n(\lambda)=f(\lambda)$ and $r$ is 1 or 2 (Nacu and Peres 2005)[^1]. [^34]
+>     - $W_n(\lambda)=f(\lambda)$ and $r$ is 1 or 2 (Nacu and Peres 2005)[^1]. [^35]
 > 3. For any $C_1$ that satisfies the statement, $C_0$ can be taken as $C_0=\max(D, C_1/(1-1/2^{r/2}))$.  See Theorem 1.
 
 ----------
 
-Butzer's linear combinations of order $r$ are polynomials of the following form (where $h=r-1$)\:[^35]
+Butzer's linear combinations of order $r$ are polynomials of the following form (where $h=r-1$)\:[^36]
 
 $$L_{r,n/2^h}(f)(x)=\alpha_0 B_n(f)(x) + \alpha_1 B_{n/2^1}(f)(x) + ... + \alpha_h B_{n/2^h}(f)(x).$$
 
-For example, the combination of order 3 is denoted $L_{3,n/2^2}$ or $L_{3,n/4}$.  See "[**Approximations in Bernstein Form**](https://peteroupc.github.io/bernapprox.html).  The following table shows upper bounds for $C_1$ in the conjecture if the Bernstein polynomials of $W_n$ in the conjecture ($B_n(W_n)$) are the Butzer combinations of order $r$.  The results use Theorem 1.1 of Long (2026, section 1.2)[^36] and are valid only for values of $n$ that are divisible by $2^r/4$.
+For example, the combination of order 3 is denoted $L_{3,n/2^2}$ or $L_{3,n/4}$.  See "[**Approximations in Bernstein Form**](https://peteroupc.github.io/bernapprox.html).  The following table shows upper bounds for $C_1$ in the conjecture if the Bernstein polynomials of $W_n$ in the conjecture ($B_n(W_n)$) are the Butzer combinations of order $r$.  The results use Theorem 1.1 of Long (2026, section 1.2)[^37] and are valid only for values of $n$ that are divisible by $2^r/4$.
 
 | Value of $r$ | Property of $f$ on the closed unit interval | $\alpha_0$, $\alpha_1$, ... | Upper bound of $C_1$ |
  -- | ---- | --- | - | ---
@@ -937,7 +937,7 @@ For example, the combination of order 3 is denoted $L_{3,n/2^2}$ or $L_{3,n/4}$.
 
 The following results on hypergeometric random variables are useful.  Denote the $s$-th central absolute moment of a random variable $Y$ as $\tau_s(Y)$.
 
-**Lemma C1.**[^37] _Let $X$ be a hypergeometric($2n$,$k$,$n$) random variable, where $n$ and $k$ are integers satisfying $n\ge 1$ and $0\le k\le 2n$.  Then, for every even integer $s\ge 0$:_
+**Lemma C1.**[^38] _Let $X$ be a hypergeometric($2n$,$k$,$n$) random variable, where $n$ and $k$ are integers satisfying $n\ge 1$ and $0\le k\le 2n$.  Then, for every even integer $s\ge 0$:_
 
 $$\tau_s(X) \le \frac{s!}{8^{s/2}((s/2)!)}n^{s/2} = \sigma(s, n).$$
 
@@ -945,13 +945,13 @@ _For every odd integer $s\ge 1$:_
 
 $$\tau_s(X) \le \sqrt{\tau_{s-1}(X)\tau_{s+1}(X)}\le \sqrt{\sigma(s-1,n)\sigma(s+1,n)}.$$
 
-_Proof_: If $k\gt n$, rewrite $X$ to a hypergeometric($2n$, $n$, $k$) random variable, which has the same distribution as the original, and set $k = n$, since the sample size is now $n$. (See also Johnson et al. (2005)[^38].)  Now it can be assumed without loss of generality that $0\gt n\gt k$.
+_Proof_: If $k\gt n$, rewrite $X$ to a hypergeometric($2n$, $n$, $k$) random variable, which has the same distribution as the original, and set $k = n$, since the sample size is now $n$. (See also Johnson et al. (2005)[^39].)  Now it can be assumed without loss of generality that $0\gt n\gt k$.
 
 It is known that, if $s$ is an even integer, the $s$-th central moment of any real-number random variable, including $X$, is equal to the $s$-th central absolute moment.
 
-The $s$-th central moment of $X$ is the expected value or “long-run average” of a function of $X$, namely $(X - k/2)^s$.  This function is a convex function in $X$ whenever $s\ge 0$ is an even integer and $0\le X\le 2k$, and hypergeometric random variables are so-called _Poisson binomial_ random variables (they are sums of independent coin flip results with possibly different probabilities of "success", where 1 marks a "success" and 0 marks a "failure") (Vatutin and Mikhailov 1982)[^39], so by Hoeffding (1963)[^40], when $s$ is even, this central moment is no more than the $s$-th central moment of $Y$, a binomial random variable expressing the number of "successful" samples among $k$ independent samples with "success" probability 1/2; $Y$ has the same mean as $X$, namely $k/2$.
+The $s$-th central moment of $X$ is the expected value or “long-run average” of a function of $X$, namely $(X - k/2)^s$.  This function is a convex function in $X$ whenever $s\ge 0$ is an even integer and $0\le X\le 2k$, and hypergeometric random variables are so-called _Poisson binomial_ random variables (they are sums of independent coin flip results with possibly different probabilities of "success", where 1 marks a "success" and 0 marks a "failure") (Vatutin and Mikhailov 1982)[^40], so by Hoeffding (1963)[^41], when $s$ is even, this central moment is no more than the $s$-th central moment of $Y$, a binomial random variable expressing the number of "successful" samples among $k$ independent samples with "success" probability 1/2; $Y$ has the same mean as $X$, namely $k/2$.
 
-In turn, the first inequality of Theorem 1 of Adell and Cárdenas-Morales (2018)[^41] gives an upper bound of binomial central moments for even $s$ when the "success" probability is 1/2.
+In turn, the first inequality of Theorem 1 of Adell and Cárdenas-Morales (2018)[^42] gives an upper bound of binomial central moments for even $s$ when the "success" probability is 1/2.
 
 By that result, if $s$ is an even integer then&mdash;
 
@@ -978,7 +978,7 @@ Then&mdash;
 
 $$h(n, k)\le\frac{\sqrt{2} DM \left(1 + 2 \sqrt{2}\right)}{4 n^{\frac{3}{2}}} + \frac{\sqrt{3} EM}{48 n^{\frac{3}{2}}}.$$
 
-_Remark_: Because of this claim's assumptions, if $W_n(f)$ is continuous, $W_n$ must be a _nonpositive operator_ (so that, for some $i$, $W_i(f)$ can be somewhere negative even if $f$ is nowhere negative) (Gavrea and Ivan 2018[^42], Guessab et al. 2009[^43]); moreover, $W_n = f$ doesn't meet the conjecture's hypothesis (for $r\ge 3$).
+_Remark_: Because of this claim's assumptions, if $W_n(f)$ is continuous, $W_n$ must be a _nonpositive operator_ (so that, for some $i$, $W_i(f)$ can be somewhere negative even if $f$ is nowhere negative) (Gavrea and Ivan 2018[^43], Guessab et al. 2009[^44]); moreover, $W_n = f$ doesn't meet the conjecture's hypothesis (for $r\ge 3$).
 
 _Provisional proof_: Because $W_n$ is a linear operator, the left-hand side of (PB) is not greater than&mdash;
 
@@ -1066,7 +1066,7 @@ for i in range(20):
 
 ### Which functions don't require outside randomness to simulate?
 
-The function _f_(_&lambda;_) is _strongly simulable_ if it admits a Bernoulli factory algorithm that uses nothing but the input coin as a source of randomness (Keane and O'Brien 1994\)[^44].  See "[**Randomized vs. Non-Randomized Algorithms**](https://peteroupc.github.io/bernoulli.html#Randomized_vs_Non_Randomized_Algorithms)".
+The function _f_(_&lambda;_) is _strongly simulable_ if it admits a Bernoulli factory algorithm that uses nothing but the input coin as a source of randomness (Keane and O'Brien 1994\)[^45].  See "[**Randomized vs. Non-Randomized Algorithms**](https://peteroupc.github.io/bernoulli.html#Randomized_vs_Non_Randomized_Algorithms)".
 
 In this section, $f$ is a known function whose domain is the closed unit interval or a subset of that interval, and $\lambda$ is a probability of heads that is known to lie in $f$'s domain but is otherwise unknown.
 
@@ -1079,7 +1079,7 @@ In this section, $f$ is a known function whose domain is the closed unit interva
 
 ---
 
-> **Note:** A function _f_(_&lambda;_) is _polynomially bounded_ if both _f_(_&lambda;_) and 1&minus;_f_(_&lambda;_) are greater than or equal to min(_&lambda;_<sup>_n_</sup>, (1&minus;_&lambda;_)<sup>_n_</sup>) for some integer _n_ (Keane and O'Brien 1994\)[^44].  For examples, see "[**About Bernoulli Factories**](https://peteroupc.github.io/bernoulli.html#About_Bernoulli_Factories)".
+> **Note:** A function _f_(_&lambda;_) is _polynomially bounded_ if both _f_(_&lambda;_) and 1&minus;_f_(_&lambda;_) are greater than or equal to min(_&lambda;_<sup>_n_</sup>, (1&minus;_&lambda;_)<sup>_n_</sup>) for some integer _n_ (Keane and O'Brien 1994\)[^45].  For examples, see "[**About Bernoulli Factories**](https://peteroupc.github.io/bernoulli.html#About_Bernoulli_Factories)".
 
 ---
 
@@ -1100,7 +1100,7 @@ Otherwise: Let _a_\[_j_\] be the _j_<sup>th</sup> Bernstein coefficient of the p
 
 (By the properties of the Bernstein form, _a_\[0\] will equal $f(0)$ and _a_\[_n_\] will equal _f_(1) whenever 0 or 1 is in the domain of _f_, respectively.)
 
-Step 4 is done by first generating fair coin flips (such as with the von Neumann trick of flipping the input coin twice until the flip returns 0 then 1 or 1 then 0 this way, then taking the result as 0 or 1, respectively (von Neumann 1951\)[^45]), then using the algorithm in "[**Digit Expansions**](https://peteroupc.github.io/bernoulli.html#Digit_Expansion)" to produce the probability _a_\[_j_\].  The algorithm computes _a_\[_j_\] bit by bit and compares the computed value with the generated bits.  Since the coin returned both 0 and 1 in step 1 earlier in the algorithm, we know the coin isn't degenerate, so that step 4 will finish with probability 1.  Now, since the Bernoulli factory used only the input coin for randomness, this shows that _f_ is strongly simulable. &#x25a1;
+Step 4 is done by first generating fair coin flips (such as with the von Neumann trick of flipping the input coin twice until the flip returns 0 then 1 or 1 then 0 this way, then taking the result as 0 or 1, respectively (von Neumann 1951\)[^46]), then using the algorithm in "[**Digit Expansions**](https://peteroupc.github.io/bernoulli.html#Digit_Expansion)" to produce the probability _a_\[_j_\].  The algorithm computes _a_\[_j_\] bit by bit and compares the computed value with the generated bits.  Since the coin returned both 0 and 1 in step 1 earlier in the algorithm, we know the coin isn't degenerate, so that step 4 will finish with probability 1.  Now, since the Bernoulli factory used only the input coin for randomness, this shows that _f_ is strongly simulable. &#x25a1;
 
 **Proposition 2.** _If f(&lambda;) is described in the strong simulability statement, and if either f is constant on its domain or f meets the additional conditions below, then f is strongly simulable._
 
@@ -1205,26 +1205,26 @@ _When the probability &lambda; is in the interval $[a, b]$, is there a multiple-
 So far, the following functions do admit an _optimal factory_:
 
 - The functions $\lambda$ and $1-\lambda$.
-- Constants _c_ satisfying $0\le c\le 1$. As Nacu and Peres (2005\)[^1] already showed, any such constant admits an optimal factory: turn flips of the input coin into _fair coin flips_ (numbers that each equal 1 or 0 with equal probability) using Peres's iterated von Neumann extractor (Peres 1992\)[^46], then build a binary tree that generates 1 with probability _c_ and 0 otherwise (Knuth and Yao 1976\)[^47].
-- Linear functions ($f(\lambda)=r\lambda + s$ where $r$ and $s$ are constants) that satisfy $0\lt f(\lambda)\lt 1$ whenever $0\lt\lambda\lt 1$.[^48]  This includes $\lambda/2$, discussed later.
+- Constants _c_ satisfying $0\le c\le 1$. As Nacu and Peres (2005\)[^1] already showed, any such constant admits an optimal factory: turn flips of the input coin into _fair coin flips_ (numbers that each equal 1 or 0 with equal probability) using Peres's iterated von Neumann extractor (Peres 1992\)[^47], then build a binary tree that generates 1 with probability _c_ and 0 otherwise (Knuth and Yao 1976\)[^48].
+- Linear functions ($f(\lambda)=r\lambda + s$ where $r$ and $s$ are constants) that satisfy $0\lt f(\lambda)\lt 1$ whenever $0\lt\lambda\lt 1$.[^49]  This includes $\lambda/2$, discussed later.
 
 By contrast, the following functions do not admit an optimal factory:
 
-- The functions $\lambda^k$ for any integer $k\ge 2$. [^49]
+- The functions $\lambda^k$ for any integer $k\ge 2$. [^50]
 
 It is easy to see that if an _optimal factory_ exists for _f_(_&lambda;_), then one also exists for 1 &minus; _f_(_&lambda;_): simply change all ones returned by the _f_(_&lambda;_) factory into zeros and vice versa.
 
-The paper "Exact Conversion Rates for Bernoulli Streams..."[^49] claimed that every factory function with a continuous second derivative admits an optimal factory, if the entropy bound is defined differently.  Specifically, for such a function the proper bound is the following ($R(\lambda)$) instead of the entropy bound:
+The paper "Exact Conversion Rates for Bernoulli Streams..."[^50] claimed that every factory function with a continuous second derivative admits an optimal factory, if the entropy bound is defined differently.  Specifically, for such a function the proper bound is the following ($R(\lambda)$) instead of the entropy bound:
 
 $$R(\lambda) = \min\big(h(\lambda)/h(f(\lambda)), \inf\lbrace\frac{D(\lambda\Vert\mu)}{D(f(\lambda)\Vert f(\mu))}\rbrace)\big),$$
 
 where $\inf$ is the least upper bound taken over all numbers $\mu$ where $a\le\mu\le b$ and $\mu\ne\lambda$, and $D(\lambda\Vert\mu)$ = $\lambda\ln(\lambda/\mu)$ + $(1-\lambda)\ln((1-\lambda)/(1-\mu))$ is the entropy of a Bernoulli variable with success probability $\lambda$ relative to one with success probability $\mu$.  The same paper claimed that every factory function that is analytic at every point in the interval $[a, b]$ admits a Bernoulli factory where the expected number of _inputs per sample_ (rather than _samples per input_) is arbitrarily close to $1/R(\lambda)$, uniformly over the interval.
 
-As Yuval Peres (Jun. 24, 2021) told me, there is an efficient multiple-output Bernoulli factory for _f_(_&lambda;_) = _&lambda;_/2: the key is to flip the input coin enough times to produce fair-coin flips using his extractor (Peres 1992\)[^46], then multiply each fair-coin flip with another input coin flip to get a sample from _&lambda;_/2.  Given that the sample is equal to 0, there are three possibilities that can "be extracted to produce more fair bits": either the fair-coin flip is 0, or the coin flip is 0, or both are 0.
+As Yuval Peres (Jun. 24, 2021) told me, there is an efficient multiple-output Bernoulli factory for _f_(_&lambda;_) = _&lambda;_/2: the key is to flip the input coin enough times to produce fair-coin flips using his extractor (Peres 1992\)[^47], then multiply each fair-coin flip with another input coin flip to get a sample from _&lambda;_/2.  Given that the sample is equal to 0, there are three possibilities that can "be extracted to produce more fair bits": either the fair-coin flip is 0, or the coin flip is 0, or both are 0.
 
-Peres described this algorithm only incompletely, though. The paper "Exact Conversion Rates for Bernoulli Streams..."[^49] has a proof (in Theorem 6) discussing how this idea leads to an optimal factory for any linear Bernoulli factory function.  The optimal factory requires a randomness extractor that produces fair coin flips from bits that are not necessarily from fair coin flips.  The extractor must be asymptotically optimal (it must approach the entropy limit as closely as desired); one example is Peres's extractor (1992\)[^46].  However, the proof of Theorem 6 is not in the form of a programmer-friendly, step-by-step procedure.
+Peres described this algorithm only incompletely, though. The paper "Exact Conversion Rates for Bernoulli Streams..."[^50] has a proof (in Theorem 6) discussing how this idea leads to an optimal factory for any linear Bernoulli factory function.  The optimal factory requires a randomness extractor that produces fair coin flips from bits that are not necessarily from fair coin flips.  The extractor must be asymptotically optimal (it must approach the entropy limit as closely as desired); one example is Peres's extractor (1992\)[^47].  However, the proof of Theorem 6 is not in the form of a programmer-friendly, step-by-step procedure.
 
-> **Note:** Earlier versions of this document described an algorithm for Peres's _&lambda;_/2 result as well as an algorithm for certain rational functions that is inspired by that result (and by the block-simulation idea in Mossel and Peres (2005)[^50]), but neither had a proof of being an optimal factory.
+> **Note:** Earlier versions of this document described an algorithm for Peres's _&lambda;_/2 result as well as an algorithm for certain rational functions that is inspired by that result (and by the block-simulation idea in Mossel and Peres (2005)[^51]), but neither had a proof of being an optimal factory.
 
 <a id=Pushdown_Automata_and_Algebraic_Functions></a>
 
@@ -1232,11 +1232,11 @@ Peres described this algorithm only incompletely, though. The paper "Exact Conve
 
 This section has mathematical proofs showing which kinds of algebraic functions (functions that can be a solution of a nonzero polynomial equation) can be simulated with a pushdown automaton (a state machine with a stack).
 
-The paper "A characterization of pushdown Bernoulli factories"[^51] claims that a function $f(\lambda)$ can be simulated with a pushdown automaton (and so is in the class **PDA** described later) if and only if it is analytic at every point on the open interval $(0, 1)$ and belongs in the class **ALGRAT** described later. If this claim holds, every function $f(\lambda)=\lambda^{1/p}$ for prime $p\ge 3$ is in **PDA**, but min($\lambda$, $1-\lambda$) is not.
+The paper "A characterization of pushdown Bernoulli factories"[^52] claims that a function $f(\lambda)$ can be simulated with a pushdown automaton (and so is in the class **PDA** described later) if and only if it is analytic at every point on the open interval $(0, 1)$ and belongs in the class **ALGRAT** described later. If this claim holds, every function $f(\lambda)=\lambda^{1/p}$ for prime $p\ge 3$ is in **PDA**, but min($\lambda$, $1-\lambda$) is not.
 
 Moreover, the following can be established for algebraic functions in **PDA**:
 
-- sqrt(_&lambda;_) can be simulated (Mossel and Peres (2005)[^50]).
+- sqrt(_&lambda;_) can be simulated (Mossel and Peres (2005)[^51]).
 - Every rational function with rational Bernstein coefficients that maps the open interval (0, 1) to itself can be simulated.
 - If _f_(_&lambda;_) can be simulated, so can any Bernstein-form polynomial in the variable _f_(_&lambda;_) with Bernstein coefficients that can be simulated.
 - If _f_(_&lambda;_) and _g_(_&lambda;_) can be simulated, so can _f_(_&lambda;_)&times;_g_(_&lambda;_), _f_(_g_(_&lambda;_)), and _g_(_f_(_&lambda;_)).
@@ -1264,10 +1264,10 @@ The following definitions are used in this section:
 
 > **Notes:**
 >
-> 1. Mossel and Peres (2005\)[^50] defined pushdown automata to start with a nonempty stack of _arbitrary_ size, and to allow each rule to replace the top symbol with an _arbitrary_ number of symbols.  Both cases can be reduced to the definition in this section.
-> 2. Pushdown automata, as defined here, are very similar to so-called _probabilistic right-linear indexed grammars_ (Icard 2020\)[^52] and can be translated to those grammars as well as to _probabilistic pushdown systems_ (Etessami and Yannakakis 2009\)[^52], as long as those grammars and systems use only transition probabilities that are rational numbers.
+> 1. Mossel and Peres (2005\)[^51] defined pushdown automata to start with a nonempty stack of _arbitrary_ size, and to allow each rule to replace the top symbol with an _arbitrary_ number of symbols.  Both cases can be reduced to the definition in this section.
+> 2. Pushdown automata, as defined here, are very similar to so-called _probabilistic right-linear indexed grammars_ (Icard 2020\)[^53] and can be translated to those grammars as well as to _probabilistic pushdown systems_ (Etessami and Yannakakis 2009\)[^53], as long as those grammars and systems use only transition probabilities that are rational numbers.
 
-**Proposition 0** (Mossel and Peres 2005[^50], Theorem 1.2): _A full-domain pushdown automaton can simulate a function that maps (0, 1) to itself only if the function is in class **ALGRAT**._
+**Proposition 0** (Mossel and Peres 2005[^51], Theorem 1.2): _A full-domain pushdown automaton can simulate a function that maps (0, 1) to itself only if the function is in class **ALGRAT**._
 
 The following can be established about **PDA**:
 
@@ -1322,11 +1322,11 @@ _Proof:_ Special case of Proposition 1A with _n_=1, _f_(_&lambda;_)=_f_(_&lambda
 
 **Proposition 2:** _If f(&lambda;) and g(&lambda;) are functions in the class **PDA**, then so is their composition, namely f(g(&lambda;)) or (f&#x2218;g)(&lambda;)._
 
-_Proof:_ Let _F_ be the full-domain pushdown automaton for _f_. For each state/symbol pair among the left-hand sides of _F_'s rules, apply Lemma 1A to the automaton _F_, using the function _g_.  Then the new machine _F_ terminates with probability 1 because the original _F_ and the original automaton for _g_ do for every _&lambda;_ greater than 0 and less than 1, and because the automaton for _g_ never outputs the same value with probability 0 or 1 for any _&lambda;_ greater than 0 or less than 1.  Moreover, _f_ is in class **PDA** by Theorem 1.2 of (Mossel and Peres 2005\)[^50] because the machine is a full-domain pushdown automaton.  &#x25a1;
+_Proof:_ Let _F_ be the full-domain pushdown automaton for _f_. For each state/symbol pair among the left-hand sides of _F_'s rules, apply Lemma 1A to the automaton _F_, using the function _g_.  Then the new machine _F_ terminates with probability 1 because the original _F_ and the original automaton for _g_ do for every _&lambda;_ greater than 0 and less than 1, and because the automaton for _g_ never outputs the same value with probability 0 or 1 for any _&lambda;_ greater than 0 or less than 1.  Moreover, _f_ is in class **PDA** by Theorem 1.2 of (Mossel and Peres 2005\)[^51] because the machine is a full-domain pushdown automaton.  &#x25a1;
 
 **Proposition 3:** _Every rational function with rational Bernstein coefficients that maps the open interval (0, 1) to itself is in class **PDA**._
 
-_Proof:_ These functions can be simulated by a finite-state machine (Mossel and Peres 2005\)[^50].  This corresponds to a full-domain pushdown automaton that has no stack symbols other than EMPTY, never pushes symbols onto the stack, and pops the only symbol EMPTY from the stack whenever it transitions to a final state of the finite-state machine. &#x25a1;
+_Proof:_ These functions can be simulated by a finite-state machine (Mossel and Peres 2005\)[^51].  This corresponds to a full-domain pushdown automaton that has no stack symbols other than EMPTY, never pushes symbols onto the stack, and pops the only symbol EMPTY from the stack whenever it transitions to a final state of the finite-state machine. &#x25a1;
 
 > **Note:** An unbounded stack size is necessary for a pushdown automaton to simulate functions that a finite-state machine can't.  With a bounded stack size, there is a finite-state machine where each state not only holds the pushdown automaton's original state, but also encodes the contents of the stack (which is possible because the stack's size is bounded); each operation that would push, pop, or change the top symbol transitions to a state with the appropriate encoding of the stack instead.
 
@@ -1346,9 +1346,9 @@ add another state S&prime; (with a name that differs from all other states) and 
 (S&prime;, HEADS, _stacksymbol_) &rarr; (T, _newstack_), and<br/>
 (S&prime;, TAILS, _stacksymbol_) &rarr; (FAILURE, {}).
 
-Then if the stack is empty upon reaching the FAILURE state, the result is 0, and if the stack is empty upon reaching any other state, the result is 1.  By Dughmi et al. (2021)[^53], the machine now simulates the distribution's probability generating function.  Moreover, the function is in class **PDA** by Theorem 1.2 of Mossel and Peres (2005)[^50] because the machine is a full-domain pushdown automaton.  &#x25a1;
+Then if the stack is empty upon reaching the FAILURE state, the result is 0, and if the stack is empty upon reaching any other state, the result is 1.  By Dughmi et al. (2021)[^54], the machine now simulates the distribution's probability generating function.  Moreover, the function is in class **PDA** by Theorem 1.2 of Mossel and Peres (2005)[^51] because the machine is a full-domain pushdown automaton.  &#x25a1;
 
-Define a _stochastic context-free grammar_ as follows.  The grammar consists of a finite set of _nonterminals_ and a finite set of _letters_, and rewrites one nonterminal (the starting nonterminal) into a word.  The grammar has three kinds of rules (in generalized Chomsky normal form (Etessami and Yannakakis 2009)[^54]):
+Define a _stochastic context-free grammar_ as follows.  The grammar consists of a finite set of _nonterminals_ and a finite set of _letters_, and rewrites one nonterminal (the starting nonterminal) into a word.  The grammar has three kinds of rules (in generalized Chomsky normal form (Etessami and Yannakakis 2009)[^55]):
 
 - _X_ &rarr; _a_ (rewrite _X_ to the letter _a_).
 - _X_ &rarr;<sub>_p_</sub> (_a_, _Y_) (with rational probability _p_, rewrite _X_ to the letter _a_ followed by the nonterminal _Y_).  For the same left-hand side, all the _p_ values must sum to 1.
@@ -1361,7 +1361,7 @@ Instead of a letter (such as _a_), a rule can use _&epsilon;_ (the empty string)
 _Proof Sketch:_ In the equivalent pushdown automaton:
 
 - _X_ &rarr; _a_ becomes the two rules&mdash;<br>(START, HEADS, _X_) &rarr; (_letter_, {}), and<br>(START, TAILS, _X_) &rarr; (_letter_, {}).<br>Here, _letter_ is either START or a unique state in _F_ that "detours" to a letter-generating operation for _a_ and sets the state back to START when finished (see Proposition 4).  If _a_ is _&epsilon;_, _letter_ is START and no letter-generating operation is done.
-- _X_ &rarr;<sub>_p_<sub>_i_</sub></sub> (_a_<sub>_i_</sub>, _Y_<sub>_i_</sub>) (all rules with the same nonterminal _X_) are rewritten to enough rules to transition to a letter-generating operation for _a_<sub>_i_</sub>, and swap the top stack symbol with _Y_<sub>_i_</sub>, with probability _p_<sub>_i_</sub>, which is possible with just a finite-state machine (see Proposition 4) because all the probabilities are rational numbers (Mossel and Peres 2005)[^50].  If _a_<sub>_i_</sub> is _&epsilon;_, no letter-generating operation is done.
+- _X_ &rarr;<sub>_p_<sub>_i_</sub></sub> (_a_<sub>_i_</sub>, _Y_<sub>_i_</sub>) (all rules with the same nonterminal _X_) are rewritten to enough rules to transition to a letter-generating operation for _a_<sub>_i_</sub>, and swap the top stack symbol with _Y_<sub>_i_</sub>, with probability _p_<sub>_i_</sub>, which is possible with just a finite-state machine (see Proposition 4) because all the probabilities are rational numbers (Mossel and Peres 2005)[^51].  If _a_<sub>_i_</sub> is _&epsilon;_, no letter-generating operation is done.
 - _X_ &rarr; (_Y_, _Z_) becomes the two rules&mdash;<br>(START, HEADS, _X_) &rarr; (START, {_Z_, _Y_}), and<br>(START, TAILS, _X_) &rarr; (START, {_Z_, _Y_}).
 
 Here, _X_ is the stack symbol EMPTY if _X_ is the grammar's starting nonterminal. Now, assuming the automaton is full-domain, the rest of the result follows easily.   For a single-letter alphabet, the grammar corresponds to a system of polynomial equations, one for each rule in the grammar, as follows:
@@ -1370,15 +1370,15 @@ Here, _X_ is the stack symbol EMPTY if _X_ is the grammar's starting nonterminal
 - For each nonterminal _X_, all _n_ rules of the form _X_ &rarr;<sub>_p_<sub>_i_</sub></sub> (_a_<sub>_i_</sub>, _Y_<sub>_i_</sub>) become the equation _X_ = _p_<sub>1</sub>&times;_&lambda;_<sub>1</sub>&times;_Y_<sub>1</sub> + _p_<sub>2</sub>&times;_&lambda;_<sub>2</sub>&times;_Y_<sub>2</sub> + ... + _p_<sub>_n_</sub>&times;_&lambda;_<sub>_n_</sub>&times;_Y_<sub>_n_</sub>, where _&lambda;_<sub>_i_</sub> is either 1 if _a_<sub>_i_</sub> is _&epsilon;_, or _&lambda;_ otherwise.
 - _X_ &rarr; (_Y_, _Z_) becomes _X_ = _Y_&times;_Z_.
 
-Solving this system for the grammar's starting nonterminal, and applying Proposition 4, leads to the _probability generating function_ for the grammar's word distribution.  (See also Flajolet et al. 2010[^55], Icard 2020[^56].) &#x25a1;
+Solving this system for the grammar's starting nonterminal, and applying Proposition 4, leads to the _probability generating function_ for the grammar's word distribution.  (See also Flajolet et al. 2010[^56], Icard 2020[^57].) &#x25a1;
 
-> **Example:** The stochastic context-free grammar&mdash;<br>_X_ &rarr;<sub>1/2</sub> (_a_, _X1_),<br>_X1_ &rarr; (_X_, _X2_),<br>_X2_ &rarr; (_X_, _X_),<br>_X_ &rarr;<sub>1/2</sub> (_a_, _X3_),<br>_X3_ &rarr; _&epsilon;_,<br>which encodes ternary trees (Flajolet et al. 2010)[^55], corresponds to the equation _X_ = (1/2) &times; _&lambda;_&times;_X_&times;_X_&times;_X_ + (1/2)&times;_&lambda;_&times;1, and solving this equation for _X_ leads to the probability generating function for such trees, which is a complicated expression.
+> **Example:** The stochastic context-free grammar&mdash;<br>_X_ &rarr;<sub>1/2</sub> (_a_, _X1_),<br>_X1_ &rarr; (_X_, _X2_),<br>_X2_ &rarr; (_X_, _X_),<br>_X_ &rarr;<sub>1/2</sub> (_a_, _X3_),<br>_X3_ &rarr; _&epsilon;_,<br>which encodes ternary trees (Flajolet et al. 2010)[^56], corresponds to the equation _X_ = (1/2) &times; _&lambda;_&times;_X_&times;_X_&times;_X_ + (1/2)&times;_&lambda;_&times;1, and solving this equation for _X_ leads to the probability generating function for such trees, which is a complicated expression.
 >
 > **Notes:**
 >
-> 1. A stochastic context-free grammar in which all the probabilities are 1/2 is called a _binary stochastic grammar_ (Flajolet et al. 2010)[^55].  If every probability is a multiple of 1/_n_, then the grammar can be called an "_n_-ary stochastic grammar".  It is even possible for a nonterminal to have two rules of probability _&lambda;_ and (1&minus; _&lambda;_), which are used when the input coin returns 1 (HEADS) or 0 (TAILS), respectively.
+> 1. A stochastic context-free grammar in which all the probabilities are 1/2 is called a _binary stochastic grammar_ (Flajolet et al. 2010)[^56].  If every probability is a multiple of 1/_n_, then the grammar can be called an "_n_-ary stochastic grammar".  It is even possible for a nonterminal to have two rules of probability _&lambda;_ and (1&minus; _&lambda;_), which are used when the input coin returns 1 (HEADS) or 0 (TAILS), respectively.
 >
-> 2. If a pushdown automaton simulates the function _f_(_&lambda;_), then _f_ corresponds to a special system of equations, built as follows (Mossel and Peres 2005)[^50]; see also Esparza et al. (2004)[^57].  For each state of the automaton (call the state _en_), include the following equations in the system based on the automaton's transition rules:
+> 2. If a pushdown automaton simulates the function _f_(_&lambda;_), then _f_ corresponds to a special system of equations, built as follows (Mossel and Peres 2005)[^51]; see also Esparza et al. (2004)[^58].  For each state of the automaton (call the state _en_), include the following equations in the system based on the automaton's transition rules:
 >
 >     - (_st_, _p_, _sy_) &rarr; (_s2_, {}) becomes either _&alpha;_<sub>_st_,_sy_,_en_</sub> = _p_ if _s2_ is _en_, or _&alpha;_<sub>_st_,_sy_,_en_</sub> = 0 otherwise.
 >     - (_st_, _p_, _sy_) &rarr; (_s2_, {_sy1_}) becomes _&alpha;_<sub>_st_,_sy_,_en_</sub> = _p_ &times; _&alpha;_<sub>_s2_,_sy1_,_en_</sub>.
@@ -1391,7 +1391,7 @@ Solving this system for the grammar's starting nonterminal, and applying Proposi
 >     2. For each pair (_state_, _stacksymbol_) for _F_, add a set of rules that generate one of the input letters (each letter _i_ generated with probability _f_<sub> _i_</sub>(_&lambda;_), which must be a function in **PDA**), then use the generated letter to perform the transition stated in the corresponding rule for _F_.  If there is no such transition, transition to the FAILURE state instead.
 >     3. When the stack is empty, output 0 if _G_ is in the FAILURE state, or 1 otherwise.
 >
->     Then _G_ returns 1 with the same probability as _F_ accepts an input word with letters randomly generated as in the second step.  Also, one of the _N_ letters can be a so-called "end-of-string" symbol, so that a pushdown automaton can be built that accepts "empty strings"; an example is Elder et al. (2015)[^58].
+>     Then _G_ returns 1 with the same probability as _F_ accepts an input word with letters randomly generated as in the second step.  Also, one of the _N_ letters can be a so-called "end-of-string" symbol, so that a pushdown automaton can be built that accepts "empty strings"; an example is Elder et al. (2015)[^59].
 
 **Proposition 6:** _If a full-domain pushdown automaton can generate a distribution of words with the same letter, there is a full-domain pushdown automaton that can generate a distribution of such words conditioned on&mdash;_
 
@@ -1412,7 +1412,7 @@ A _continued fraction_ is one way to write a real number.  For purposes of the f
 
 _Proof:_  By Lagrange's continued fraction theorem, every quadratic irrational number has a continued fraction expansion that is eventually periodic; the expansion can be described using a finite number of partial denominators, the last "few" of which repeat forever.  The following example describes a periodic continued fraction expansion: \[0; 1, 2, (5, 4, 3)\], which is the same as \[0; 1, 2, 5, 4, 3, 5, 4, 3, 5, 4, 3, ...\].  In this example, the partial denominators are the numbers after the semicolon; the size of the period (`(5, 4, 3)`) is 3; and the size of the nonperiod (`1, 2`) is 2.
 
-Given a periodic expansion, and with the aid of an algorithm for simulating [**continued fractions**](https://peteroupc.github.io/bernoulli.html#Continued_Fractions), a recursive Markov chain for the expansion (Etessami and Yannakakis 2009)[^54] can be described as follows.  The chain's components are all built on the following template.  The template component has one entry E, one inner node N, one box, and two exits X0 and X1.  The box has one _call port_ as well as two _return ports_ B0 and B1.
+Given a periodic expansion, and with the aid of an algorithm for simulating [**continued fractions**](https://peteroupc.github.io/bernoulli.html#Continued_Fractions), a recursive Markov chain for the expansion (Etessami and Yannakakis 2009)[^55] can be described as follows.  The chain's components are all built on the following template.  The template component has one entry E, one inner node N, one box, and two exits X0 and X1.  The box has one _call port_ as well as two _return ports_ B0 and B1.
 
 - From E: Go to N with probability _x_, or to the box's call port with probability 1 &minus; _x_.
 - From N: Go to X1 with probability _y_, or to X0 with probability 1 &minus; _y_.
@@ -1423,15 +1423,15 @@ Let _p_ be the period size, and let _n_ be the nonperiod size.  Now the recursiv
 
 - For each _i_ in \[1, _n_+1\], there is a component labeled _i_.  It is the same as the template component, except _x_ = _a_\[_i_\]/(1 + _a_\[_i_\]), and _y_ = 1/_a_\[_i_\].  The component's single box goes to the component labeled _i_+1, _except_ that for component _n_+_p_, the component's single box goes to the component labeled _n_+1.
 
-According to Etessami and Yannakakis (2009)[^54], the recursive Markov chain can be translated to a pushdown automaton of the kind used in this section. Now all that's left is to argue that the recursive Markov chain terminates with probability 1.  For every component in the chain, it goes from its entry to its box with probability 1/2 or less (because each partial numerator must be 1 or greater).  Thus, the component recurses with no greater probability than not, and there are otherwise no probability-1 loops in each component, so the overall chain terminates with probability 1. &#x25a1;
+According to Etessami and Yannakakis (2009)[^55], the recursive Markov chain can be translated to a pushdown automaton of the kind used in this section. Now all that's left is to argue that the recursive Markov chain terminates with probability 1.  For every component in the chain, it goes from its entry to its box with probability 1/2 or less (because each partial numerator must be 1 or greater).  Thus, the component recurses with no greater probability than not, and there are otherwise no probability-1 loops in each component, so the overall chain terminates with probability 1. &#x25a1;
 
 **Corollary 1:** _The function f(&lambda;) = &lambda;<sup>m/(2<sup>n</sup>)</sup>, where $n$ and $m$ are positive integers, is in class **PDA**._
 
-_Proof:_ Start with the case _m_=1.  If _n_ is 1, write _f_ as sqrt(_&lambda;_); if _n_ is 2, write _f_ as (sqrt&#x2218;sqrt)(_&lambda;_); and for general _n_, write _f_ as (sqrt&#x2218;sqrt&#x2218;...&#x2218;sqrt)(_&lambda;_), with _n_ instances of sqrt.  Because this is a composition and sqrt can be simulated by a full-domain pushdown automaton (as shown by Mossel and Peres 2005[^50]), so can _f_.
+_Proof:_ Start with the case _m_=1.  If _n_ is 1, write _f_ as sqrt(_&lambda;_); if _n_ is 2, write _f_ as (sqrt&#x2218;sqrt)(_&lambda;_); and for general _n_, write _f_ as (sqrt&#x2218;sqrt&#x2218;...&#x2218;sqrt)(_&lambda;_), with _n_ instances of sqrt.  Because this is a composition and sqrt can be simulated by a full-domain pushdown automaton (as shown by Mossel and Peres 2005[^51]), so can _f_.
 
 For general _m_ and _n_, write _f_ as ((sqrt&#x2218;sqrt&#x2218;...&#x2218;sqrt)(_&lambda;_))<sup>_m_</sup>, with _n_ instances of sqrt.  This involves doing _m_ multiplications of sqrt&#x2218;sqrt&#x2218;...&#x2218;sqrt, and because this is an integer power of a function that can be simulated by a full-domain pushdown automaton, so can _f_.
 
-Moreover, _f_ is in class **PDA** by Theorem 1.2 of (Mossel and Peres 2005)[^50] because the machine is a full-domain pushdown automaton. &#x25a1;
+Moreover, _f_ is in class **PDA** by Theorem 1.2 of (Mossel and Peres 2005)[^51] because the machine is a full-domain pushdown automaton. &#x25a1;
 
 <a id=Finite_State_and_Pushdown_Generators></a>
 
@@ -1448,7 +1448,7 @@ The "output" of the machine is now a real number _X_ in the form of the base-_N_
 - `CDF(z)` is the cumulative distribution function of _X_, or the probability that _X_ is _z_ or less.
 - `PDF(z)` is the probability density function of _X_, or the derivative of `CDF(z)`, or the relative probability of choosing a number "close" to _z_ at random.
 
-A _finite-state generator_ (Knuth and Yao 1976)[^47] is the special case where the probability of heads is 1/2, each digit is either 0 or 1, rules can't push stack symbols, and only one stack symbol is used.  Then if `PDF(z)` has infinitely many derivatives on the open interval (0, 1), it must be a polynomial with rational Bernstein coefficients and satisfy `PDF(z) > 0` whenever 0 &le; `z` &le; 1 is irrational (Vatan 2001)[^59], (Kindler and Romik 2004)[^60], and it can be shown that the expected value (mean or “long-run average”) of _X_ must be a rational number. [^61]
+A _finite-state generator_ (Knuth and Yao 1976)[^48] is the special case where the probability of heads is 1/2, each digit is either 0 or 1, rules can't push stack symbols, and only one stack symbol is used.  Then if `PDF(z)` has infinitely many derivatives on the open interval (0, 1), it must be a polynomial with rational Bernstein coefficients and satisfy `PDF(z) > 0` whenever 0 &le; `z` &le; 1 is irrational (Vatan 2001)[^60], (Kindler and Romik 2004)[^61], and it can be shown that the expected value (mean or “long-run average”) of _X_ must be a rational number. [^62]
 
 **Proposition 8.** _Suppose a finite-state generator can generate a probability distribution that takes on finitely many values.  Then:_
 
@@ -1459,7 +1459,7 @@ A real number is _transcendental_ if it can't be a root of a nonzero polynomial 
 
 Proving this proposition involves the following lemma, which shows that a finite-state generator is related to a machine with a one-way read-only input and a one-way write-only output:
 
-**Lemma 2.** _A finite-state generator can fit the model of a one-way transducer-like k-machine (as defined in Adamczewski et al. (2020\)[^62] section 5.3), for some k equal to 2 or greater._
+**Lemma 2.** _A finite-state generator can fit the model of a one-way transducer-like k-machine (as defined in Adamczewski et al. (2020\)[^63] section 5.3), for some k equal to 2 or greater._
 
 _Proof Sketch:_ There are two cases.
 
@@ -1468,15 +1468,15 @@ Case 1: If every transition rule of the generator gives out a digit, then _k_ is
 1. A _configuration_ of the finite-state generator consists of its current state together with either the last coin flip result or, if the coin wasn't flipped yet, the empty string.
 2. The _output function_ takes a configuration described earlier and returns a digit.  If the coin wasn't flipped yet, the function returns an arbitrary digit (which is not used in proposition 4.6 of the Adamczewski paper).
 
-Case 2: If at least one transition rule does not give out a digit, then the finite-state generator can be transformed to a machine where HEADS/TAILS is replaced with 50% probabilities, then transformed to an equivalent machine whose rules always output one or more digits, as claimed in Lemma 5.2 of Vatan (2001)[^59].  In case the resulting generator has rules that output more than one digit, additional states and rules can be added so that the generator's rules output only one digit as desired.  Now at this point the generator's probabilities will be rational numbers. Now transform the generator from probabilities to inputs of size _k_, where _k_ is the number of unique probabilities, by adding additional rules as desired.  &#x25a1;
+Case 2: If at least one transition rule does not give out a digit, then the finite-state generator can be transformed to a machine where HEADS/TAILS is replaced with 50% probabilities, then transformed to an equivalent machine whose rules always output one or more digits, as claimed in Lemma 5.2 of Vatan (2001)[^60].  In case the resulting generator has rules that output more than one digit, additional states and rules can be added so that the generator's rules output only one digit as desired.  Now at this point the generator's probabilities will be rational numbers. Now transform the generator from probabilities to inputs of size _k_, where _k_ is the number of unique probabilities, by adding additional rules as desired.  &#x25a1;
 
-_Proof of Proposition 8:_ Let _n_ be an integer greater than 0. Take a finite-state generator that starts at state START and branches to one of _n_ finite-state generators (subgenerators) with some probability, which must be rational because the overall generator is a finite-state machine (Icard 2020, Proposition 13)[^52].  The branching process outputs no digit, and part 3 of the proposition follows from Corollary 9 of Icard (2020)[^52].  The _n_ subgenerators are special; each of them generates the binary expansion of a single real number in the closed unit interval with probability 1.
+_Proof of Proposition 8:_ Let _n_ be an integer greater than 0. Take a finite-state generator that starts at state START and branches to one of _n_ finite-state generators (subgenerators) with some probability, which must be rational because the overall generator is a finite-state machine (Icard 2020, Proposition 13)[^53].  The branching process outputs no digit, and part 3 of the proposition follows from Corollary 9 of Icard (2020)[^53].  The _n_ subgenerators are special; each of them generates the binary expansion of a single real number in the closed unit interval with probability 1.
 
-To prove part 2 of the proposition, translate an arbitrary finite-state generator to a machine described in Lemma 2.  Once that is done, all that must be shown is that there are two different nonempty sequences of coin flips that end up at the same configuration. This is easy using the pigeonhole principle, since the finite-state generator has a finite number of configurations. Thus, by propositions 5.11, 4.6, and AB of Adamczewski et al. (2020)[^62], the generator can generate a real number's binary expansion only if that number is rational or transcendental (see also Cobham (1968)[^63]; Adamczewski and Bugeaud (2007)[^64]).  &#x25a1;
+To prove part 2 of the proposition, translate an arbitrary finite-state generator to a machine described in Lemma 2.  Once that is done, all that must be shown is that there are two different nonempty sequences of coin flips that end up at the same configuration. This is easy using the pigeonhole principle, since the finite-state generator has a finite number of configurations. Thus, by propositions 5.11, 4.6, and AB of Adamczewski et al. (2020)[^63], the generator can generate a real number's binary expansion only if that number is rational or transcendental (see also Cobham (1968)[^64]; Adamczewski and Bugeaud (2007)[^65]).  &#x25a1;
 
 **Proposition 9.** _If the distribution function generated by a finite-state generator is continuous and algebraic on the open interval (0, 1), then that function is a piecewise polynomial function on that interval._
 
-The proof follows from combining Kindler and Romik (2004, Theorem 2)[^60] and Knuth and Yao (1976)[^47] with Richman (2012)[^65], who proved that a continuous algebraic function on an open interval is piecewise analytic, so that each piece is analytic at every point except possibly at the endpoints.
+The proof follows from combining Kindler and Romik (2004, Theorem 2)[^61] and Knuth and Yao (1976)[^48] with Richman (2012)[^66], who proved that a continuous algebraic function on an open interval is piecewise analytic, so that each piece is analytic at every point except possibly at the endpoints.
 
 <a id=License></a>
 

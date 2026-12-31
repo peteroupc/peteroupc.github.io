@@ -14,7 +14,7 @@ The goal of these approximations is to avoid introducing transcendental and trig
 
 > **Notes:**
 >
-> 1. This page was originally developed as part of a section on _approximate Bernoulli factories_, or algorithms that toss heads with probability equal to a polynomial that comes close to a continuous function, $f(\lambda)$, where $\lambda$ is unknown.  However, the information in this page is of much broader interest than the approximate Bernoulli factory problem.
+> 1. This page was originally developed as part of a section on [**_approximate Bernoulli factories_**](https://peteroupc.github.io/bernsupp.html#Approximate_Bernoulli_Factories), or algorithms that toss heads with probability equal to a polynomial that comes close to a continuous function, $f(\lambda)$, where $\lambda$ is unknown.  However, the information in this page is of much broader interest than the approximate Bernoulli factory problem.
 > 2. In practice, the level at which the function $f(\lambda)$ is known may vary:
 >
 >     1. $f(\lambda)$ may be known so completely that any property of $f$ that is needed can be computed (for example, $f(\lambda)$ is given in a symbolic form such as $\sin(\lambda)/3$ or $\exp(-\lambda/4)$). Or...
@@ -84,6 +84,8 @@ This section first shows how to approximate a function on the closed unit interv
 Suppose $f(\lambda)$ is continuous and maps the closed unit interval to the closed unit interval.
 
 Then, a polynomial of a high enough degree (called $n$) can be used to approximate $f(\lambda)$ with an error no more than $\epsilon$, as long as the polynomial's Bernstein coefficients can be calculated and an explicit upper bound on the approximation error is available. See my [**question on MathOverflow**](https://mathoverflow.net/questions/442057/explicit-and-fast-error-bounds-for-approximating-continuous-functions).  Examples of these polynomials (all of degree $n$) are given in the following table.
+
+Note that, in all cases given next, the Bernstein coefficients can be calculated without having to know the value of $\lambda$.  Such cases are emphasized throughout this article.
 
 | Name |  Polynomial | Its Bernstein coefficients are found as follows: | Notes |
  --- | --- | --- | --- |
