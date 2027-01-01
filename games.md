@@ -44,7 +44,7 @@ The following are in-scope games for MS-DOS and Windows. It is requested to help
 | _Omikron_ (_The Nomad Soul_)[^7] \(Windows 95/98) | 1999 | 233 MHz (266 MHz recommended) |  32 MiB | n.s. | "Super VGA", DirectX 6.1 compatible ("3D card" recommended) | 4 MiB | n.s. | 640 &times; 480 and higher (supported) | n.s. | Not measured |
 | _Nocturne_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 | _Biosys_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
-| _MechCommander Gold_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
+| _MechCommander Gold_ (_MechCommander Desperate Measures_)[^44]  (Windows 95) | 1999 | 133 MHz (166 MHz recommended) |  32 MiB (64 MiB recommended) | n.s. | "Super VGA" | n.s. | 640 &times; 480 | 256 colors | n.s. | Not measured |
 | _Unreal Tournament_ | 1999 |n.s. |  n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | n.s. | Not measured |
 
 In the preceding table:
@@ -76,7 +76,7 @@ Many small video games for PCs have no special system requirements beyond the op
 | Windows 3.0[^22] [^23] | 8088 or 8086 processor[^24] | 640 + 256 KiB, 640 + 0 KiB in real mode |  "Graphics adapter card" (such as Enhanced Graphics Adapter [EGA], VGA, IBM 8514/a, or Hercules Graphics Card)[^25] | Was 512 + 0 KiB in version 2.11. |
 | Windows 3.1[^26] | 286 processor[^27]  \(386 processor in enhanced mode[^28]) | 640 + 256 KiB (640 + 1024 KiB in enhanced mode) |  EGA, VGA, 8514/a, XGA, Hercules Graphics Card, or compatible[^22] [^25] | WinG component (offered separately) requires 386 processor[^29]. |
 | Windows for Workgroups 3.11[^30] | 386SX processor[^31] | 3 MiB (4 MiB recommended) |  n.s. | &ndash; |
-| Windows 95[^32] | 386DX (in general), 20 MHz[^33] \(486 recommended) | 4 MiB (8 MiB recommended) |  "VGA or higher resolution"[^34] \("super VGA" with 256 colors recommended) | As "general guideline", swap space should be enough so that total memory is 14 MiB or more.[^33]<br>DirectX 2 requires 66 MHz and 8 MiB, and recommends 90 MHz and 16 MiB.<<Ledoux, S., "Getting Started with Direct3D: A Tour and Resource Guide". Microsoft Developer Network, Aug. 5, 1996.>> |
+| Windows 95[^32] | 386DX (in general), 20 MHz[^33] \(486 recommended) | 4 MiB (8 MiB recommended) |  "VGA or higher resolution"[^34] \("super VGA" with 256 colors recommended) | As "general guideline", swap space should be enough so that total memory is 14 MiB or more.[^33]<br>DirectX 2 requires 66 MHz and 8 MiB, and recommends 90 MHz and 16 MiB.[^45] |
 | Windows 98[^35] | 486DX, 66 MHz (Pentium processor[^10] recommended) | 16 MiB (24 MiB recommended or for Windows 98 Second Edition[^36]) |  "VGA or higher resolution"[^34] \("super VGA" with 16- or 24-bit color recommended) | Swap space needed not specified. |
 
 Multimedia titles for PCs tended to have at least the following requirements:[^37]
@@ -223,3 +223,7 @@ Among other in-scope video games, the following PC games before 2000, according 
 [^42]: Also targeted texture sizes that appeared to respect the Nintendo 64's 4096-byte texture cache. [**https://x.com/jonk1969/status/1636183310203498496**](https://x.com/jonk1969/status/1636183310203498496)
 
 [^43]: Statements like this are hard to find and cannot always be inferred from screenshots or videos of gameplay.  For example:<br>(1) "A typical scene in a current [PC] application has 2000 to 2500 triangles per frame" (R. Fosner, “DirectX 6.0 Goes Ballistic With Multiple New Features And Much Faster Code”, _Microsoft Systems Journal_ January 1999).<br>(2) According to the help for the 3DMark2000 benchmark, that benchmark comes with two game scenes that average up to 9,400 polygons in low detail and up to 55,000 in high detail.
+
+[^44]: From the game's manual.
+
+[^45]: Ledoux, S., "Getting Started with Direct3D: A Tour and Resource Guide". Microsoft Developer Network, Aug. 5, 1996.  DirectX 2 was integrated into Windows 95 OEM Service Release 2; see Microsoft Knowledge Base article Q155003, "Description of Windows 95 OEM Service Release 2".
