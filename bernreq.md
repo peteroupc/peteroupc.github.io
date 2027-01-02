@@ -101,7 +101,7 @@ On November 28, 2026, Zachary L. Perkinson sent to me a short proof of another c
 - $f(\lambda)-2f(0)\lambda(1-\lambda)\cos(\pi\lambda n)/n^{1/2}$ if $n=4^j$ for some positive integer $j$, and
 - $f(\lambda)$ otherwise.
 
-Thus, the statement is false (with or without the power-of-two assumptions) even if $W_n$ is known to converge at the rate $O(1/n^{1/2})$.  But the statement may remain true under certain additional assumptions on $f$, $W_n$, and/or $B_n(W_n)$; for example, the assumption that $f$ is nonlinear (the counterexamples so far assume $f$ is linear), or assumptions on the convergence rate of $W_n$ and $B_n(W_n)$.  Thus, it is of interest to characterize the sequences $(W_n)_n$ such that the statement is true, as well as upper bounds for $C_1$ (either generally or in specific cases).
+Thus, the statement is false (with or without the power-of-two assumptions) even if $W_n$ is known to converge at the rate $O(1/n^{1/2})$.  But the statement may remain true under certain additional assumptions on $f$, $W_n$, and/or $B_n(W_n)$; for example, the assumption that $f$ is nonlinear (the counterexamples so far assume $f$ is linear), or assumptions on the convergence rate of $W_n$ and $B_n(W_n)$.  Thus, it is of interest to characterize the sequences $(W_n)_n$ such that the statement is true, as well as explicit upper bounds for $C_1$ (either generally or in specific cases).
 
 > **Notes:**
 >
