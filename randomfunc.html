@@ -2,10 +2,10 @@
 <meta name="citation_pdf_url" content="https://peteroupc.github.io/randomfunc.pdf">
 <meta name="citation_url" content="https://peteroupc.github.io/randomfunc.html">
 <meta name="citation_title" content="Randomization and Sampling Methods">
-<meta name="dc.date" content="2026-11-17">
-<meta name="citation_date" content="2026/11/17">
-<meta name="citation_publication_date" content="2026/11/17">
-<meta name="citation_online_date" content="2026/11/17">
+<meta name="dc.date" content="2027-01-02">
+<meta name="citation_date" content="2027/01/02">
+<meta name="citation_publication_date" content="2027/01/02">
+<meta name="citation_online_date" content="2027/01/02">
 <meta property="og:title" content="Randomization and Sampling Methods">
 <meta property="og:description" content="This page discusses many ways applications can sample randomized content by transforming the numbers produced by an underlying source of random numbers, such as numbers produced by a pseudorandom number generator, and offers pseudocode and Python sample code for many of these methods.">
 <meta name="description" content="This page discusses many ways applications can sample randomized content by transforming the numbers produced by an underlying source of random numbers, such as numbers produced by a pseudorandom number generator, and offers pseudocode and Python sample code for many of these methods.">
@@ -30,7 +30,7 @@
             </script><script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script></head><body>  <div class="header">
 <nav><p><a href="#navigation">Menu</a> - <a href="#top">Top</a> - <a href="/">Home</a></nav></div>
 <div class="mainarea" id="top">
-<h1 id="randomization-and-sampling-methods">Randomization and Sampling Methods</h1><p>This version of the document is dated 2026-11-17.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
+<h1 id="randomization-and-sampling-methods">Randomization and Sampling Methods</h1><p>This version of the document is dated 2027-01-02.  <a href='https://github.com/peteroupc/peteroupc.github.io/issues'>Post an issue or comment on this document</a>.</p>
 
 <p><a href="mailto:poccil14@gmail.com"><strong>Peter Occil</strong></a></p>
 
@@ -1517,10 +1517,9 @@ END METHOD
 
 <p>In this document, <code>Poisson(mean)</code> is a Poisson-distributed number if <code>mean</code> is greater than 0, or 0 if <code>mean</code> is 0.</p>
 
-<p>The method <code>PoissonInt</code> generates a Poisson random variate with mean <code>mx</code>/<code>my</code>, with the <code>Poisson1</code> method using an algorithm by Duchon and Duvignau (2016)<sup id="fnref:55"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">55</a></sup>; see also Duvignau (2015)<sup id="fnref:56"><a href="#fn:56" class="footnote" rel="footnote" role="doc-noteref">56</a></sup></p>
+<p>The method <code>PoissonInt</code> generates a Poisson random variate with mean <code>mx</code>/<code>my</code>, with the <code>Poisson1</code> method using an algorithm by Duchon and Duvignau (2016)<sup id="fnref:55"><a href="#fn:55" class="footnote" rel="footnote" role="doc-noteref">55</a></sup>; see also Duvignau (2015)<sup id="fnref:56"><a href="#fn:56" class="footnote" rel="footnote" role="doc-noteref">56</a></sup>.</p>
 
-<p>```
-METHOD Poisson1()
+<pre>METHOD Poisson1()
   ret=1; a=1; b=0
   while true // until this method returns
     j=RNDINT(a)
@@ -1531,9 +1530,9 @@ METHOD Poisson1()
     end
     a=a+1
   end
-END METHOD</p>
+END METHOD
 
-<p>METHOD PoissonInt(mx, my)
+METHOD PoissonInt(mx, my)
   if my == 0: return error
   if mx == 0 or (mx &lt; 0 and my &lt; 0) or (mx &gt; 0 and my &lt; 0): return 0
   r=0
@@ -1547,7 +1546,7 @@ END METHOD</p>
   end
   return r
 END METHOD
-```</p>
+</pre>
 
 <blockquote>
   <p><strong>Note:</strong> To generate a sum of <code>n</code> independent Poisson random variates with separate means, generate a Poisson random variate whose mean is the sum of those means (see (Devroye 1986)<sup id="fnref:20:4"><a href="#fn:20" class="footnote" rel="footnote" role="doc-noteref">20</a></sup>, p. 501).  For example, to generate a sum of 1000 independent Poisson random variates with a mean of 1/1000000, simply generate <code>PoissonInt(1, 1000)</code> (because 1/1000000 * 1000 = 1/1000).</p>
@@ -2870,7 +2869,7 @@ END METHOD
       <p>Duchon, P., &amp; Duvignau, R. (2016). Preserving the Number of Cycles of Length in a Growing Uniform Permutation. <em>The Electronic Journal of Combinatorics</em>, 23(4), #P4.22. <a href="https://doi.org/10.37236/6014"><strong>https://doi.org/10.37236/6014</strong></a> <a href="#fnref:55" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:56">
-      <p>Duvignau, R., “Maintenance et simulation de graphes aléatoires dynamiques”, Doctoral dissertation, Université de Bordeaux, 2015. <a href="https://doi.org/10.70675/a3eacbb7zb986z4051z9022z444d8bfe03bc"><strong>https://doi.org/10.70675/a3eacbb7zb986z4051z9022z444d8bfe03bc</strong></a>. <a href="#fnref:56" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Duvignau, R., “Maintenance et simulation de graphes aléatoires dynamiques”, Doctoral dissertation, Université de Bordeaux, 2015. <a href="https://doi.org/10.70675/a3eacbb7zb986z4051z9022z444d8bfe03bc"><strong>https://doi.org/10.70675/a3eacbb7zb986z4051z9022z444d8bfe03bc</strong></a>.   See also Duvignau, R. “<a href="https://arxiv.org/abs/2612.39867"><strong>Sampling from an Unknown Uniform Generator</strong></a>”, arXiv:2612.39867 [cs.DM] (2026). <a href="#fnref:56" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
     <li id="fn:57">
       <p><a href="https://scholar.google.com/scholar?q=Johnson+and+Kotz,+Discrete+Distributions"><strong>Johnson and Kotz, “Discrete Distributions”</strong></a>, 1969. <a href="#fnref:57" class="reversefootnote" role="doc-backlink">&#8617;</a></p>

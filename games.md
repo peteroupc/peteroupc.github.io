@@ -6,7 +6,7 @@ Some purposes of this page are the following:
 
 - To inform the resource limits given in the specification, by performing a comparative analysis of in-scope video games.
 - Currently, information on the system requirements of in-scope video games is hard to find and scattered across many documents.
-- To inspire modern video games that seek to follow certain limits of classic video games'(for example, to limit memory use to 4 MiB of system memory plus enough memory to store two 640-by-480 frame buffers with one byte per pixel).
+- To inspire modern video games that seek to follow certain limits of classic video games (for example, to limit memory use to 4 MiB of system memory plus enough memory to store two 640-by-480 frame buffers with one byte per pixel).
 
 This page is not intended to list unsupported configurations in which a game may run, especially configurations enabled only through an unofficial patch.
 

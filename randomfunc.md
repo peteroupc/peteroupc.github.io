@@ -1149,37 +1149,35 @@ The _Poisson distribution_ uses a parameter `mean` (also known as &lambda;). &la
 
 In this document, `Poisson(mean)` is a Poisson-distributed number if `mean` is greater than 0, or 0 if `mean` is 0.
 
-The method `PoissonInt` generates a Poisson random variate with mean `mx`/`my`, with the `Poisson1` method using an algorithm by Duchon and Duvignau (2016\)[^55]; see also Duvignau (2015)[^56]
+The method `PoissonInt` generates a Poisson random variate with mean `mx`/`my`, with the `Poisson1` method using an algorithm by Duchon and Duvignau (2016\)[^55]; see also Duvignau (2015)[^56].
 
-```
-METHOD Poisson1()
-  ret=1; a=1; b=0
-  while true // until this method returns
-    j=RNDINT(a)
-    if j<a and j<b: return ret
-    if j==a: ret=ret+1
-    else
-      ret=ret-1; b=a+1
-    end
-    a=a+1
-  end
-END METHOD
+    METHOD Poisson1()
+      ret=1; a=1; b=0
+      while true // until this method returns
+        j=RNDINT(a)
+        if j<a and j<b: return ret
+        if j==a: ret=ret+1
+        else
+          ret=ret-1; b=a+1
+        end
+        a=a+1
+      end
+    END METHOD
 
-METHOD PoissonInt(mx, my)
-  if my == 0: return error
-  if mx == 0 or (mx < 0 and my < 0) or (mx > 0 and my < 0): return 0
-  r=0
-  while mx>=my
-     r=r+Poisson1(); mx=mx-my
-  end
-  if mx>0
-    // At this point, mx/my < 1, so sum a Poisson number
-    // of coin flips with heads prob. mx/my; see Devroye 1986, p. 487
-    r=r+BinomialInt(Poisson1(), mx, my)
-  end
-  return r
-END METHOD
-```
+    METHOD PoissonInt(mx, my)
+      if my == 0: return error
+      if mx == 0 or (mx < 0 and my < 0) or (mx > 0 and my < 0): return 0
+      r=0
+      while mx>=my
+         r=r+Poisson1(); mx=mx-my
+      end
+      if mx>0
+        // At this point, mx/my < 1, so sum a Poisson number
+        // of coin flips with heads prob. mx/my; see Devroye 1986, p. 487
+        r=r+BinomialInt(Poisson1(), mx, my)
+      end
+      return r
+    END METHOD
 
 > **Note:** To generate a sum of `n` independent Poisson random variates with separate means, generate a Poisson random variate whose mean is the sum of those means (see (Devroye 1986\)[^20], p. 501).  For example, to generate a sum of 1000 independent Poisson random variates with a mean of 1/1000000, simply generate `PoissonInt(1, 1000)` (because 1/1000000 * 1000 = 1/1000).
 
@@ -2221,7 +2219,7 @@ The following are some additional articles I have written on the topic of random
 
 [^55]: Duchon, P., & Duvignau, R. (2016). Preserving the Number of Cycles of Length in a Growing Uniform Permutation. _The Electronic Journal of Combinatorics_, 23(4), #P4.22. [**https://doi.org/10.37236/6014**](https://doi.org/10.37236/6014)
 
-[^56]: Duvignau, R., "Maintenance et simulation de graphes aléatoires dynamiques", Doctoral dissertation, Université de Bordeaux, 2015. [**https://doi.org/10.70675/a3eacbb7zb986z4051z9022z444d8bfe03bc**](https://doi.org/10.70675/a3eacbb7zb986z4051z9022z444d8bfe03bc).
+[^56]: Duvignau, R., "Maintenance et simulation de graphes aléatoires dynamiques", Doctoral dissertation, Université de Bordeaux, 2015. [**https://doi.org/10.70675/a3eacbb7zb986z4051z9022z444d8bfe03bc**](https://doi.org/10.70675/a3eacbb7zb986z4051z9022z444d8bfe03bc).   See also Duvignau, R. "[**Sampling from an Unknown Uniform Generator**](https://arxiv.org/abs/2612.39867)", arXiv:2612.39867 [cs.DM] (2026).
 
 [^57]: [**Johnson and Kotz, "Discrete Distributions"**](https://scholar.google.com/scholar?q=Johnson+and+Kotz,+Discrete+Distributions), 1969.
 
